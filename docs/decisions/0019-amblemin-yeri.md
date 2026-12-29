@@ -12,18 +12,22 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 
 ## Karar
 
-**1. Dev iz yalnızca kapaktadır.** Uygulamada bu, karşılamanın ilk ekranıdır. Belgede kitabın kapağıdır. Başka hiçbir ekranın, kartın, formun ve belge sayfasının zemininde iz yoktur.
+**1. Dev iz yalnızca kapaktadır.** Uygulamada bu, karşılamanın ilk ekranıdır. Belgede kitabın kapağıdır. Başka hiçbir ekranın, kartın, formun ve belge sayfasının zemininde iz yoktur. Storybook'un ilk sayfası da izsizdir, orada Tofy durur.
+
+Kapakta da iz ancak bütünüyle göründüğü yerde durur: geniş ekranda. Telefonda ve dikey tablette parmakları kesiliyordu, pati diye okunmuyordu.
 
 **2. Başka her yerde pati iş görür.** Silinince ekran bir bilgi yitirmiyorsa orada durmaz.
 
 | Kalan yer | İşi |
 |---|---|
 | `SkillProgress` | Şehrin dört becerisi, dört parça |
+| `CityWindow` | Şehrin kapısı: parmaklarından şehirler görünür, dokununca içine girilir |
 | `JourneyMap` | İki şehir arasındaki yol |
 | `LessonProgress` | Çubuğun ucunda tek pati: çocuğun bulunduğu yer |
 | `HiddenObject` | Bulunan nesnenin izi |
 | `Spinner`, `LoadingState`, `PullToRefresh` | Bekleme |
-| `ScreenTransition`, `AppOpening` | Geçiş ve açılış |
+| `ScreenTransition`, `AppOpening` | Geçiş ve açılış: pasaportun kapağı, günün izinden inen gece |
+| `StampPress` | Damganın sapı. Basılınca yerine şehrin damgası gelir |
 | `Avatar` | Adı yazılmamış çocuk |
 | `EmptyState` | Kendi ikonu verilmeyen boş durum |
 
@@ -57,4 +61,4 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 ## Tekrarını yakalayan denetim
 
 - `@ds/lint` içindeki `one-emblem` kuralı: bir dosyada ikinci `emblem` ya da kartın, listenin içinde `emblem` uygulamada uyarı, bu depoda hata verir.
-- `node scripts/acceptance.ts --only amblem`: örnek ekranların her hâlinde, iki platformda, telefonda ve bilgisayarda patileri sayar. Dev iz yalnızca karşılamanın ilk ekranında kabul edilir, öbür patilerin ekranda tek işi olur, yetişkin ekranında hiç pati olmaz. Deneme bu karardan önceki siteye karşı koşuldu ve patili ekranların hepsini yakaladı.
+- `node scripts/acceptance.ts --only amblem`: örnek ekranların her hâlinde, iki platformda, telefonda ve bilgisayarda patileri sayar. Dev iz yalnızca geniş ekranda ve karşılamanın ilk ekranında kabul edilir, öbür patilerin ekranda tek işi olur, yetişkin ekranında hiç pati olmaz. Deneme bu karardan önceki siteye karşı koşuldu ve patili ekranların hepsini yakaladı.

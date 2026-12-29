@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**İki platform aynı raporu ayrı çizdi.** 1024 piksellik tablette öğretmenin raporu web'de iki, telefon kütüphanesinde tek sütundu. "Ekran geniş mi?" sorusu web'de pencereye, native'de en yakın kaba bakar; kap menü kadar dardır. Kural: örnek ekran genişliği kökünde bir kez sorar, parçalarına prop olarak verir.
+
+**Belgedeki işaret yavaş cihazda gelmedi.** Bileşen sayfası, parçayı gerçek bir ekranın içinde halkayla gösterir. İki saniyede bulamazsa vazgeçiyordu. Yüklü makinede CoachMark işaretsiz kaldı, elle açınca işaret yerindeydi. Tek yolu olan parça artık on iki saniye beklenir.
+
+**Numara butonun halkasına bindi.** Belgenin çizimi parçanın kutusuna bakıyordu, dinle butonunun halkası kutudan taşar. Göze görünmeyen, yalnızca ekran okuyucunun duyduğu parçaya da numara düşüyordu. Artık boyanan alanın hepsi sayılır, görünmeyen parça sayılmaz.
+
+**Denemenin tip hatası depoya girdi.** Yeni deneme geçti, commit atıldı, tip denetimi sonra düştü: deneme koşucusu tiplere bakmaz. Kural: yeni denemeden sonra `tsc` de koşulur.
+
 **İki Tofy birlikte göründü.** Oyun bitince sonuç çubuğunda bir Tofy durur, oyunlar sayfasının başlığına da bir Tofy geldi. Sayfa kayarken ikisi 280 milisaniye boyunca birlikte ekrandaydı. Akışı kare kare izleyen kabul denetimi yakaladı. Yeni ekranda karakter varsa giden ekrandaki eşi artık hemen çekilir. Kural: bir ekrana Tofy eklenince o ekrana gelen ve ondan giden yollar da izlenir.
 
 **Telefon denemesi kalkan başlığı bekledi.** Ebeveyn raporu artık haftanın cümlesiyle açılıyor, Android denemesi eski "Tasks finished" başlığını iki dakika bekleyip düştü. Denemelerin beklediği söz, telefon açılmadan önce önizlemede de aranır.

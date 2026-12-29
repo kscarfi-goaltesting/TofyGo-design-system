@@ -24,7 +24,7 @@ export default {
     { id: 'name-days', do: 'Ad, günlerin neyi kapsadığını söylüyor.', dont: 'Ad yalnızca "Dates".', why: 'Kişi hangi günleri verdiğini alanın çevresinden tahmin etmek zorunda kalmaz.' },
     { id: 'one-field', do: 'Başlangıç ve bitiş tek alanda.', dont: 'Aralık için iki ayrı gün alanı.', why: 'İki ayrı takvim aradaki günleri ve gün sayısını göstermez. Ters sıra da ancak sonradan fark edilir.' },
     { id: 'say-limit', do: 'Cümle en çok kaç gün seçilebileceğini yazıyor.', dont: 'Cümle yalnızca aralığın olmadığını söylüyor.', why: 'Sınırı bilmeyen kişi aralığı tek tek kısaltarak dener.' },
-    { id: 'few-presets', do: 'Üç hazır aralık, adları kısa.', dont: 'Birbirine benzeyen yedi hazır aralık.', why: 'Hazır aralık takvimden çabuk olmak içindir. Uzun liste okunurken takvimden seçmek biter.' },
+    { id: 'few-presets', wide: 'fit', do: 'Üç hazır aralık, adları kısa.', dont: 'Birbirine benzeyen yedi hazır aralık.', why: 'Hazır aralık takvimden çabuk olmak içindir. Uzun liste okunurken takvimden seçmek biter.' },
   ],
   behavior: [
     { topic: 'Seçim', text: 'İlk basış başlangıçtır, ikincisi bitiş. İkinci gün daha erkense uçlar yer değiştirir. Aynı güne iki kez basmak tek gün seçer.' },
