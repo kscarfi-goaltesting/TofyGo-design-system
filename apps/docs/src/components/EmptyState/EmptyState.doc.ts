@@ -28,7 +28,7 @@ export default {
     { topic: 'Dar kap', text: 'Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez.' },
     { topic: 'Boş hâl', text: 'Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir.' },
-    { topic: 'Hata hâli', text: 'Hata için kullanılmaz. Bağlantı yoksa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur.' },
+    { topic: 'Hata hâli', text: 'Hata için kullanılmaz. Bağlantı yoksa ya da çocuğun sayfası açılmadıysa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur.' },
   ],
   motion: {
     story: 'PeekIn',

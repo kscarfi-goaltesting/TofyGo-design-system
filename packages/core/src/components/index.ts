@@ -119,6 +119,7 @@ export * from './Spinner.ts';
 export * from './SplitView.ts';
 export * from './Stack.ts';
 export * from './Stamp.ts';
+export * from './StampPress.ts';
 export * from './Stepper.ts';
 export * from './Surface.ts';
 export * from './SwipeActions.ts';

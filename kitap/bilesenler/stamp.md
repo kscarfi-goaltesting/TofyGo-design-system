@@ -46,6 +46,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ## Başkasını seçin
 
 - Damgaların tamamı gösterilecekse: [PassportPage](passport-page.md)
+- Kazanılan damgayı çocuk basacaksa: [StampPress](stamp-press.md)
 - Şehir daha bitmediyse ve ilerleme gösterilecekse: [SkillProgress](skill-progress.md)
 - Şehrin büyük resmi gerekiyorsa: [CityWindow](city-window.md)
 
@@ -154,6 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Eğim** | Şehrin adından gelir, 4 ile 9 derece arasıdır. Aynı şehir her yerde aynı açıyla durur. |
 | **Büyük boy** | 240 px boyda baskının titrek kenarı ve yer yer eksik mürekkebi görünür. |
+| **Mürekkep** | `ink` izin ne kadar dolu olduğunu söyler, 0 ile 1 arası. Az mürekkepli izde baskının dokusu görünür. |
 | **Dar kap** | Damga kabın genişliğine küçülür, oranı bozulmaz. |
 | **Yetişkin ekranı** | Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil. |
 | **Yeniden açılınca** | `animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz. |
@@ -247,7 +249,7 @@ import Animated from 'react-native-reanimated';
 import { stampSources } from '@tofygo/art/native';
 import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
 
-export default function StampPress() {
+export default function StampLands() {
   const t = useTokens();
   // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
   const press: Keyframes = {
@@ -370,6 +372,7 @@ export default function Example() {
 | `city` (zorunlu) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damganın şehri. Markanın çizmediği yerde damganın içinde adı yazar: `new-york` → "New York". |
 | `state` | `'empty' \| 'stamped'` | `'stamped'` | `empty`: damganın yeri kesik çizgiyle bekler. Basılan damga silinmez. |
 | `tilt` | `number` |  | Eğim, −9 ile 9 derece arası. Verilmezse şehre göre sabit bir eğim gelir. |
+| `ink` | `number` |  | Mürekkebi, 0 ile 1 arası: azında kâğıdın dokusu görünür, çoğunda iz dolar. Verilmezse boyu belirler: `xl` damga dokuludur. |
 | `size` | `'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160 ya da 240 px. |
 | `animated` | `boolean` |  | Damga gözün önünde basılır. Yalnızca kazanıldığı anda. |
 | `decorative` | `boolean` |  | Yanında şehrin adı yazıyorsa `true`. |
@@ -420,4 +423,4 @@ Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-press` `motio
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>StampPress</strong></td><td>Kazanılan damgayı çocuğun kendi eliyle bastığı pasaport sayfası.</td><td><a href="stamp-press.md">stamp-press.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>

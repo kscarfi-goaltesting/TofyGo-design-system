@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { loadStamp, svgToUrl } from '@ds/art';
 import './web.css';
 
-export default function StampPress() {
+export default function StampLands() {
   const [url, setUrl] = useState<string>();
   useEffect(() => {
     void loadStamp('istanbul').then((svg) => setUrl(svgToUrl(svg)));

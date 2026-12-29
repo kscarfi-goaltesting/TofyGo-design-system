@@ -36,18 +36,20 @@ export function stampWords(name: string): { size: number; lines: readonly { text
 export const stampFrame = 'translate(28 28) scale(0.86)';
 
 /** Eğimin üst sınırı, derece. */
-const maxTilt = 9;
+export const stampMaxTilt = 9;
 
 /** Damganın eğimi, -1 ile 1 arası; açıyı `tilt.stamp` verir. Şehrin adından gelir: aynı damga her sayfada aynı durur. */
 export function stampTurn(city: CityName, tilt?: number): number {
-  if (tilt !== undefined) return Math.min(maxTilt, Math.max(-maxTilt, tilt)) / maxTilt;
+  if (tilt !== undefined) return Math.min(stampMaxTilt, Math.max(-stampMaxTilt, tilt)) / stampMaxTilt;
   let hash = 0;
   for (const letter of city) hash = (hash * 31 + letter.charCodeAt(0)) % 13;
   const steps = 4 + Math.floor(hash / 2);
-  return Math.min(maxTilt, steps) * (hash % 2 ? 1 : -1) / maxTilt;
+  return Math.min(stampMaxTilt, steps) * (hash % 2 ? 1 : -1) / stampMaxTilt;
 }
 
-const drops = [0, 0.26, 0.06, 0.34, 0.16];
+/** Aşağı kaymanın en çoğu. */
+export const stampMostDrop = 0.34;
+const drops = [0, 0.26, 0.06, stampMostDrop, 0.16];
 const shifts = [0.1, 0.85, 0.35, 0.7, 0, 0.55, 1];
 
 /** Pasaport sayfasında damganın yeri: elle basılmış gibi kayar. `drop` damga boyunun, `shift` boş yerin oranı. */

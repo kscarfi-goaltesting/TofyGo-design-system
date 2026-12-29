@@ -189,7 +189,7 @@ const next = () => {
 
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
-The system has 143 components.
+The system has 144 components.
 
 ### Text and layout
 
@@ -344,6 +344,7 @@ The system has 143 components.
 - `SkillProgress`: Shows the four skills of a city with the four fingers of the paw.
 - `Stamp`: The stamp of a finished city, or the place of a stamp not pressed yet.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
+- `StampPress`: The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
 - `CityWindow`: A window where four cities show through the fingers of a giant paw.
 - `VisitedDays`: Shows the seven days of this week with prints, and the total days in words.
@@ -360,7 +361,7 @@ The system has 143 components.
 ### States
 
 - `LoadingState`: Four fingers that fill in turn while a whole screen is on its way.
-- `OfflineState`: Says that there is no connection, blames no one and offers to try again.
+- `OfflineState`: Says that there is no connection or that a page did not open, blames no one and offers to try again.
 - `DayDone`: The night screen at the end of the day that makes closing the app a good ending.
 - `ParentGate`: Asks a short multiplication before entering a place for adults.
 - `AppOpening`: The first second of the app: the paw prints itself, the name comes, one short sound; pressing skips it.
@@ -2756,7 +2757,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır.
 - Uzun metin: İçerik uzayınca ekran kayar, alt parça yerinde kalır.
 - Boş hâl: Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır.
-- Hata hâli: Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`), içine konmaz. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur.
+- Hata hâli: Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`). Alt menü kalacaksa içine konur. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur.
 
 ### Writing
 
@@ -12844,7 +12845,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner.
 - Uzun metin: Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez.
 - Boş hâl: Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir.
-- Hata hâli: Hata için kullanılmaz. Bağlantı yoksa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur.
+- Hata hâli: Hata için kullanılmaz. Bağlantı yoksa ya da çocuğun sayfası açılmadıysa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur.
 
 ### Writing
 
@@ -16966,10 +16967,11 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: m
 ### When not to use
 
 - Damgaların tamamı gösterilecekse: use PassportPage
+- Kazanılan damgayı çocuk basacaksa: use StampPress
 - Şehir daha bitmediyse ve ilerleme gösterilecekse: use SkillProgress
 - Şehrin büyük resmi gerekiyorsa: use CityWindow
 
-Related: PassportPage, JourneyMap, SkillProgress, Celebration
+Related: PassportPage, StampPress, JourneyMap, SkillProgress, Celebration
 
 ### Props
 
@@ -16978,6 +16980,7 @@ Related: PassportPage, JourneyMap, SkillProgress, Celebration
 | city (required) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damganın şehri. Markanın çizmediği yerde damganın içinde adı yazar: `new-york` → "New York". |
 | state | `'empty' \| 'stamped'` | `'stamped'` | `empty`: damganın yeri kesik çizgiyle bekler. Basılan damga silinmez. |
 | tilt | `number` |  | Eğim, −9 ile 9 derece arası. Verilmezse şehre göre sabit bir eğim gelir. |
+| ink | `number` |  | Mürekkebi, 0 ile 1 arası: azında kâğıdın dokusu görünür, çoğunda iz dolar. Verilmezse boyu belirler: `xl` damga dokuludur. |
 | size | `'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160 ya da 240 px. |
 | animated | `boolean` |  | Damga gözün önünde basılır. Yalnızca kazanıldığı anda. |
 | decorative | `boolean` |  | Yanında şehrin adı yazıyorsa `true`. |
@@ -16994,6 +16997,7 @@ Also takes: testID, className, id, ref, style.
 
 - Eğim: Şehrin adından gelir, 4 ile 9 derece arasıdır. Aynı şehir her yerde aynı açıyla durur.
 - Büyük boy: 240 px boyda baskının titrek kenarı ve yer yer eksik mürekkebi görünür.
+- Mürekkep: `ink` izin ne kadar dolu olduğunu söyler, 0 ile 1 arası. Az mürekkepli izde baskının dokusu görünür.
 - Dar kap: Damga kabın genişliğine küçülür, oranı bozulmaz.
 - Yetişkin ekranı: Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil.
 - Yeniden açılınca: `animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz.
@@ -17071,26 +17075,50 @@ Group: Journey. Platforms: React, React Native. Audience: child. Sizes: md, lg.
 ### When to use
 
 - Çocuğun pasaport ekranında.
-- Yeni kazanılan damga sayfaya basılırken.
+- Çocuğun bastığı izler yeniden gösterilirken.
 - Raporda bitirilen şehirler gösterilirken.
 
 ### When not to use
 
+- Yeni kazanılan damgayı çocuk basacaksa: use StampPress
 - Tek bir damga gösterilecekse: use Stamp
 - Şehirler arası yol gösterilecekse: use JourneyMap
 - Gelinen günler gösterilecekse: use VisitedDays
 
-Related: Stamp, JourneyMap, VisitedDays, Celebration
+Related: StampPress, Stamp, JourneyMap, VisitedDays, Celebration
 
 ### Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | title (required) | `string` |  | Sayfanın adı, çoğunlukla ülke. |
-| stamps (required) | `readonly { city: CityName; stamped: boolean; note?: string \| undefined }[]` |  | Damgalar ve boş yerler. |
-| newStamp | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde basılır. |
+| stamps (required) | `readonly PassportStamp[]` |  | Damgalar ve boş yerler. İçlerinden birinde `mark` varsa sayfa elle basılmış durur: damgalar her ekran boyunda ikişerdir. |
+| newStamp | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde kendiliğinden basılır. Çocuk basacaksa `StampPress` kullanılır. |
 | onPressStamp | `(city: CityName) => void` |  | Damgaya dokununca. |
+| children | `ReactNode` |  | Sayfanın altındaki tek iş: sıradaki şehre giden buton. Markanın karakteri yanında durur, geniş ekranda ikisi sayfanın yanına geçer. |
 | size | `'md' \| 'lg'` | `'lg'` | Boy. `lg` varsayılandır; `md` damgaların sık durduğu sayfadır, örneğin raporda. |
+
+#### PassportStamp
+
+Pasaport sayfasında bir yer: basılmış damga ya da sıradaki şehrin boş yeri.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| city (required) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  |  |
+| stamped (required) | `boolean` |  |  |
+| note | `string` |  | Damganın basıldığı gün. Boş yerde yazmaz. |
+| mark | `StampMark` |  | Çocuğun kendi eliyle bastığı iz: `StampPress` verir. Verilmezse damga listedeki sırasına düşer. |
+
+#### StampMark
+
+Çocuğun elinden çıkan iz: dört sayı. Uygulama saklar, her ekran boyunda aynı yere düşer.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| x (required) | `number` |  | Sayfadaki yeri, soldan sağa: 0 ile 1 arası. |
+| y (required) | `number` |  | Sayfadaki yeri, yukarıdan aşağı: 0 ile 1 arası. |
+| turn (required) | `number` |  | Açısı, derece: -9 ile 9 arası. |
+| ink (required) | `number` |  | Mürekkebi: kısa basışta 0'a yakındır ve kâğıdın dokusu görünür, uzun basışta 1'dir ve iz dolar. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -17107,10 +17135,14 @@ Also takes: testID, className, id, ref, style.
 - Kâğıt ekranın içinde: Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır.
 - Yeni damga: `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez.
 - Damganın yeri: Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.
+- Çocuğun izi: `mark` verilen damga çocuğun bastığı yerde, açıda ve mürekkeple durur. O zaman sayfa her ekranda iki sütundur, iz her boyda aynı yere düşer. İzi olmayan damgalar kalan yerlere sırayla gelir.
+- Sayfanın işi: `children` damgaların altına sayfanın tek işini koyar: sıradaki şehre giden buton. Tofy yanında durur, büyük yazıda butonun üstüne çıkar. Karakteri olmayan markada buton satırı doldurur.
+- Ekran değişirken: Gelen sayfanın Tofy'si geçiş bitince belirir, giden sayfanınki hemen çekilir. Ekranda hep tek Tofy vardır, buton yerinden oynamaz.
+- Yatay ekran: İşi olan sayfada buton ve Tofy damgaların yanına geçer. Yatay telefonda iki sıra damga ilk ekrana sığar.
 - Dokunma: `onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz.
 - Boş hâl: Damga yoksa sayı yerine “No stamps yet. Where first?” yazar.
 - Uzun metin: Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez.
-- Hata hâli: Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur.
+- Hata hâli: Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile.
 
 ### Writing
 
@@ -17182,6 +17214,165 @@ export default function Example() {
 }
 ```
 
+## StampPress
+
+The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
+
+Kazanılan damgayı çocuğun kendi eliyle bastığı pasaport sayfası.
+
+Group: Journey. Platforms: React, React Native. Audience: child.
+
+### When to use
+
+- Çocuk bir şehri yeni bitirdiyse.
+- Kazanılan damga basılmadan çıkıldıysa: pasaport yeniden açılınca onu bekler.
+
+### When not to use
+
+- Yalnızca basılmış damgalar gösterilecekse: use PassportPage
+- Tek bir damga gösterilecekse: use Stamp
+- Şehrin bitişi bütün ekranda kutlanacaksa: use Celebration
+
+Related: PassportPage, Stamp, Celebration, SkillProgress
+
+### Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| city (required) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damgası basılacak şehir. Şehir değişince basış baştan başlar. |
+| stamps (required) | `readonly PassportStamp[]` |  | Sayfadaki bütün damgalar ve boş yerler, basılacak şehir de içinde: `PassportPage` ile aynı liste. Yer sayısı değişmez, iz yerini ona göre bilir. |
+| value | `StampMark` |  | Basılmış iz. Verilirse sayfa basılmış durur ve yeniden basılmaz. |
+| onStamp | `(mark: StampMark) => void` |  | Damga kâğıttan kalkınca izi verir. Dört sayı saklanır, sonra `PassportPage` içinde `mark` olarak verilir. |
+| children | `ReactNode` |  | Damga basılınca "Stamp it" butonunun yerine gelen iş: sıradaki şehre giden buton. |
+
+#### PassportStamp
+
+Pasaport sayfasında bir yer: basılmış damga ya da sıradaki şehrin boş yeri.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| city (required) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  |  |
+| stamped (required) | `boolean` |  |  |
+| note | `string` |  | Damganın basıldığı gün. Boş yerde yazmaz. |
+| mark | `StampMark` |  | Çocuğun kendi eliyle bastığı iz: `StampPress` verir. Verilmezse damga listedeki sırasına düşer. |
+
+#### StampMark
+
+Çocuğun elinden çıkan iz: dört sayı. Uygulama saklar, her ekran boyunda aynı yere düşer.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| x (required) | `number` |  | Sayfadaki yeri, soldan sağa: 0 ile 1 arası. |
+| y (required) | `number` |  | Sayfadaki yeri, yukarıdan aşağı: 0 ile 1 arası. |
+| turn (required) | `number` |  | Açısı, derece: -9 ile 9 arası. |
+| ink (required) | `number` |  | Mürekkebi: kısa basışta 0'a yakındır ve kâğıdın dokusu görünür, uzun basışta 1'dir ve iz dolar. |
+
+Also takes: testID, className, id, ref, style.
+
+### Rules
+
+- Do: Damgayı çocuk basar. Don't: Damga kendiliğinden basılıyor, çocuk izliyor. Why: Kendi bastığı iz onundur. İzlediği damga ona verilmiş bir çıkartmadır.
+- Do: Basılan iz kalır, sıradaki iş gelir. Don't: İzin altında “Try again” butonu duruyor. Why: Yeniden denemek ilk izin yanlış olduğunu söyler. Burada yanlış iz yoktur.
+- Do: Damga basılana kadar tek iş odur. Don't: Sıradaki şehrin butonu baştan duruyor. Why: İki iş yan yana durursa çocuk kazandığını atlar. Damga ise bir kez basılır.
+
+### Behavior
+
+- Basmak: Kâğıda dokunulur ya da damga sürüklenir, sonra basılı tutulur. Kısa basış dokulu, 0,9 saniyelik basış dolu bir iz bırakır.
+- Dört sayı: `onStamp` izi verir: `x` ve `y` yeri, `turn` açısı, `ink` mürekkebi. Uygulama saklar, `PassportPage` içinde `mark` olarak geri verir.
+- Yer: Sayfa her ekranda iki sütundur, damga kendi yerinin içinde kayar. Dolu yere ya da sayfanın dışına bırakılan damga en yakın boş yere oturur.
+- Açı: Basılıyken parmak yana kayarsa damga döner, en çok 9 derece.
+- Titreyen el: 28 pikselden kısa kayma taşıma sayılmaz, damga basılır. Çok kısa dokunuş da bir basıştır.
+- Kaydırma: Damga taşınırken ve basılıyken sayfa kaymaz. Kâğıdın boş yerinden kaydıran parmak sayfayı kaydırır.
+- Fare: Damga imleci izler. Tuşa basılınca iner, bırakılınca kalkar.
+- Basılmış sayfa: `value` baştan verilirse sayfa basılmış açılır, sevinç oynamaz. Verilmezse basılan izi bileşen tutar. İki durumda da yeniden basılmaz.
+- Sıradaki iş: `children` damga basılınca butonun yerine gelir. Kâğıt ve buton yerinden oynamaz.
+- Dar kap: İki damga her ende yan yana durur ve birlikte küçülür. İz aynı yerde kalır.
+- Yatay ekran: Buton ve Tofy damgaların yanına geçer, sayfanın öbür kenarına yaslanır. Yatay telefonda iki sıra damga ilk ekrana sığar.
+- Uzun metin: Sözler alt satıra iner. Kâğıt yerini uzun olana göre ayırır, damga basılınca kıpırdamaz. Büyük yazıda Tofy butonun üstüne çıkar.
+- Boş hâl: İlk şehirde sayfa boştur, damga ilk yerde bekler. Kâğıt bütün yerleri baştan tutar: öbür boş yerler basınca görünür, sayfa kıpırdamaz.
+- Hata hâli: Yoktur: her basış bir iz verir ve süre dolmaz. Damgalar gelmediyse sayfanın yerine `OfflineState` konur, `reason="not-loaded"` ile.
+
+### Writing
+
+- Adımlar üç kısa emirdir.
+- Basınca başlık şehrin adıyla başlar.
+- Basış ölçülmez ve övülmez: “Perfect!” yazılmaz.
+- For the child, write "Touch the page. Hold. Let go." and not "Press and hold to apply your stamp."
+- For the child, write "New York is in!" and not "Perfect stamp! 100%"
+
+### Accessibility
+
+- Screen reader says: "Press your stamp, region"
+- Screen reader says: "Press the New York stamp, button"
+- Screen reader says: "Stamp it, button"
+- Screen reader says: "New York stamp"
+- Screen reader says: "New York is in!, region"
+- Tab: Eldeki damgaya, sonra “Stamp it” butonuna gelir.
+- Ok tuşları: Damgayı yerinin içinde kaydırır, ucuna gelince sıradaki boş yere geçirir.
+- Boşluk, Enter: Basılı tutuldukça damgayı bastırır, bırakılınca kaldırır.
+- “Stamp it” ekran okuyucu ve anahtar kullanan çocuk içindir, isteyen herkes basabilir. Sonuç aynı izdir.
+- Damga basılınca buton gider. Odak sayfaya geçer, belgenin başına düşmez.
+- Native’de ekran okuyucu eldeki damgayı görmez, butonu okur.
+- Hareketi azaltan çocukta iz 150 ms içinde belirir. Tofy zıplamaz, şehrin eşyasıyla durur.
+
+### Example
+
+React:
+
+```tsx
+import { useState } from 'react';
+import { Button, StampPress, type StampMark } from '@tofygo/react';
+
+/** İz dört sayıdır: saklanır, sonra `PassportPage` içinde `mark` olarak verilir. */
+export default function Example({ onNext = () => {} }: { onNext?: () => void }) {
+  const [mark, setMark] = useState<StampMark>();
+  return (
+    <StampPress
+      city="london"
+      stamps={[
+        { city: 'istanbul', stamped: true, note: '24 May' },
+        { city: 'london', stamped: true, note: '2 June' },
+        { city: 'tokyo', stamped: false },
+      ]}
+      value={mark}
+      onStamp={setMark}
+    >
+      <Button fullWidth onPress={onNext}>
+        Go to Tokyo
+      </Button>
+    </StampPress>
+  );
+}
+```
+
+React Native:
+
+```tsx
+import { useState } from 'react';
+import { Button, StampPress, type StampMark } from '@tofygo/react-native';
+
+/** İz dört sayıdır: saklanır, sonra `PassportPage` içinde `mark` olarak verilir. */
+export default function Example({ onNext = () => {} }: { onNext?: () => void }) {
+  const [mark, setMark] = useState<StampMark>();
+  return (
+    <StampPress
+      city="london"
+      stamps={[
+        { city: 'istanbul', stamped: true, note: '24 May' },
+        { city: 'london', stamped: true, note: '2 June' },
+        { city: 'tokyo', stamped: false },
+      ]}
+      value={mark}
+      onStamp={setMark}
+    >
+      <Button fullWidth onPress={onNext}>
+        Go to Tokyo
+      </Button>
+    </StampPress>
+  );
+}
+```
+
 ## JourneyMap
 
 The road between cities: visited cities, where the child is, and the next stop.
@@ -17239,7 +17430,7 @@ Also takes: testID, className, id, ref, style.
 - Eski şehre dönüş: `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.
 - Dokunma: `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.
 - Boş hâl: `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.
-- Hata hâli: Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur.
+- Hata hâli: Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile.
 
 ### Writing
 
@@ -18121,7 +18312,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Alanı ne kadarsa sayfa o kadar kayar.
 - Uzun metin: Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır.
 - Boş hâl: İlk ekran hareketsiz gelir, çünkü arkasında gidecek bir ekran yoktur.
-- Hata hâli: Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir.
+- Hata hâli: Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir. Bağlantı varken gelemeyen ekranda `reason="not-loaded"` yazılır.
 
 ### Writing
 
@@ -18309,9 +18500,9 @@ export default function Example() {
 
 ## OfflineState
 
-Says that there is no connection, blames no one and offers to try again.
+Says that there is no connection or that a page did not open, blames no one and offers to try again.
 
-Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.
+Bağlantı olmadığını ya da sayfanın açılmadığını kimseyi suçlamadan söyler ve yeniden denetir.
 
 Group: States. Platforms: React, React Native. Audience: child, adult. Sizes: md, full.
 
@@ -18319,7 +18510,7 @@ Group: States. Platforms: React, React Native. Audience: child, adult. Sizes: md
 
 - Ekranın içeriği internetten gelecekken bağlantı yoksa.
 - Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
-- Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.
+- Bağlantı varken çocuğun sayfası açılmadıysa, `reason="not-loaded"` ile.
 
 ### When not to use
 
@@ -18335,9 +18526,10 @@ Related: EmptyState, LoadingState, Banner, Toast
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | onRetry (required) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
-| title | `string` |  | Verilmezse "No internet right now." |
-| description | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
-| icon | `IconData` | `WifiOffIcon` | Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. |
+| reason | `'offline' \| 'not-loaded'` | `'offline'` | Neden: `offline` bağlantı yok, `not-loaded` bağlantı var ama sayfa açılmadı. Çizim, zemin ve hazır cümleler buna göre gelir. |
+| title | `string` |  | Verilmezse nedenin cümlesi yazar: "No internet right now." ya da "This page did not open." |
+| description | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." Açılmayan sayfada verilmezse "Your stamps are safe." yazar. |
+| icon | `IconData` | `reason === 'offline' ? WifiOffIcon : RetryIcon` | Gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı, açılmayan sayfada yeniden deneme ikonu durur. |
 | retrying | `boolean` | `false` | Yeniden denenirken `true`. |
 | size | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -18351,16 +18543,17 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Boylar: `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur.
-- Başka bir neden: Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir.
+- Boylar: `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir. Ekranın alt menüsü varsa `SafeAreaScreen` içine konur, menü yerinde kalır.
+- Açılmayan sayfa: `reason="not-loaded"` bağlantı varken gelmeyen sayfadır. "This page did not open." yazar, çocuğa damgalarının durduğunu söyler. Tam ekranda pasaportun kâğıdında boş bir bank durur, Tofy görünmez.
+- Kendi başlığı: Gelmeyenin adı belliyse `title` onu söyler: "This game did not open." `icon` da o işi gösterir.
 - Denerken: `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.
 - Bağlantı gelince: Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.
-- Kitle: Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.
-- Çizim: Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur.
+- Kitle: Bağlantısız çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.
+- Çizim: Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur. Çizimi olmayan markada da öyledir.
 - Dar kap: Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır.
 - Yatay telefon: `full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar.
-- Boş hâl: Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.
+- Boş hâl: Yoktur: içerik geldiyse bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.
 - Hata hâli: Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır.
 
 ### Writing
@@ -18374,6 +18567,7 @@ Also takes: testID, className, id, ref, style.
 ### Accessibility
 
 - Screen reader says: "No internet right now."
+- Screen reader says: "This page did not open."
 - Screen reader says: "Try again, button"
 - Screen reader says: "Looking…"
 - Tab: Butona gelir. Denerken de odak butonda kalır.
@@ -20072,7 +20266,7 @@ import { useEffect, useState } from 'react';
 import { loadStamp, svgToUrl } from '@tofygo/art';
 import './web.css';
 
-export default function StampPress() {
+export default function StampLands() {
   const [url, setUrl] = useState<string>();
   useEffect(() => {
     void loadStamp('istanbul').then((svg) => setUrl(svgToUrl(svg)));
@@ -20096,7 +20290,7 @@ import Animated from 'react-native-reanimated';
 import { stampSources } from '@tofygo/art/native';
 import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
 
-export default function StampPress() {
+export default function StampLands() {
   const t = useTokens();
   // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
   const press: Keyframes = {
@@ -22079,7 +22273,7 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
           {ready ? (
             children
           ) : opened ? (
-            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+            <OfflineState reason={opened === 'failed' ? 'not-loaded' : 'offline'} title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
           ) : (
             <LoadingState size="md" />
           )}
@@ -22258,10 +22452,14 @@ function Order({ steps, shell, onDone }: BoardProps) {
 
 Çocuğun üç sayfası: bugünkü şehir, pasaport ve yolculuk.
 
-Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, CharacterStage, ScreenTransition.
+Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, StampPress, JourneyMap, CityWindow, VisitedDays, CharacterStage, ScreenTransition, OfflineState.
 
+- Damgayı çocuk basar: Yeri, açısı ve mürekkebi onundur. Her basış güzel bir iz verir, geri sayım yoktur. Basmadan çıkarsa damga onu bekler.
+- İz her ekranda aynı yerde: Sayfa telefonda da masaüstünde de iki sütundur. Telefonda basılan damga tablette aynı köşede durur.
 - Damgalar önce gelir: Telefonda dört damga ve “Go to Tokyo” butonu ilk ekrana sığar. Gelinen günler altta durur, çocuk ne yapacağını aramaz.
-- Kazanılan silinmez: Damga, gün ve yol geri alınmaz. Boş yer “eksik” diye adlandırılmaz, sıradaki şehirdir.
+- Kazanılan silinmez: Damga, gün ve yol geri alınmaz. Boş yer “eksik” diye adlandırılmaz, sıradaki şehirdir. Sayfadaki tek pati oradadır.
+- Tofy işin yanında: Butonun yanında bekler, damga basılınca sevinir. Butondan artan yer kadar büyür, onu ekranın dışına itmez.
+- Sayfa açılmazsa: İnternet varken pasaport gelmezse yerinde boş bir bank durur. Çocuk damgalarının durduğunu okur, menüden öbür sayfalara gider.
 - Günler seri değildir: “23 days on the road” yalnızca artar. Gelinmeyen gün bir şey kaybettirmez ve söylenmez.
 - Dört parmak, dört beceri: Sıra değişmez: reading, listening, speaking, writing. Sıradaki parmak kesik kenarla bekler, çocuk ne yapacağını oradan bulur.
 - Yer yoksa şehrin sahnesi: Pati penceresi 480 px altında şehir gösteremez. Telefonda ve yatay tablette yerine şehrin sahnesi, geniş ekranda pencerenin kendisi durur.
@@ -22271,7 +22469,7 @@ Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, P
 ```tsx
 import { useState, type ReactNode } from 'react';
 import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
+import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -22280,8 +22478,8 @@ const pages = [
 ];
 
 export interface PassportProps {
-  /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. */
-  stops: { id: CityName; name: string; stampedOn?: string }[];
+  /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
+  stops: { id: CityName; name: string; stampedOn?: string; mark?: StampMark }[];
   /** Çocuğun bulunduğu şehir. Öncekilerin damgası basılmıştır. */
   current: CityName;
   /** O şehrin sahnesinde ne göründüğü, tek cümle. */
@@ -22289,26 +22487,33 @@ export interface PassportProps {
   /** Bu şehirde biten beceriler ve sıradaki. */
   skills: { reading?: boolean; listening?: boolean; speaking?: boolean; writing?: boolean };
   next: { skill: Skill; title: string; action: string };
-  /** Son girişten sonra kazanılan damga. Pasaport ilk açılınca gözün önünde basılır. */
+  /** Son girişten sonra kazanılan şehir. Damgasını pasaportta çocuk basar. Basmadan çıkarsa damga onu bekler. */
   newStamp?: CityName;
+  /** Çocuk bastı: iz saklanır, sonra `stops` içinde `mark` olarak gelir. */
+  onStamp?: (city: CityName, mark: StampMark) => void;
   days: DayString[];
   today: DayString;
   totalDays: number;
   onStart: () => void;
+  /** İnternet var ama damgaların kaydı gelmedi: pasaportun yerinde mola ekranı durur. Menü yerinde kalır, öbür sayfalar açılır. */
+  missing?: Pick<OfflineStateProps, 'onRetry' | 'retrying'>;
 }
 
 /** Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez. */
-export function Passport({ stops, current, view, skills, next, newStamp, days, today: day, totalDays, onStart }: PassportProps) {
-  const wide = useAtLeast('lg');
+export function Passport({ stops, current, view, skills, next, newStamp, onStamp, days, today: day, totalDays, onStart, missing }: PassportProps) {
+  const [roomy, wide] = [useAtLeast('md'), useAtLeast('lg')];
   const today = useTodayLayout();
   const [page, setPage] = useState('passport');
   const [stop, setStop] = useState<string>(current);
   const [isInside, setInside] = useState(false);
+  /** Yeni basılan iz. Sayfa değişene kadar çocuk onu sevinciyle görür, sonra öbür damgaların arasındadır. */
+  const [mark, setMark] = useState<StampMark>();
   const [isFresh, setFresh] = useState(true);
   /** Kaçıncı kez şehre gidildi. Menüde sayfa yerinde değişir; şehre ise yol gidilir: dar ekranda Tofy yürür. */
   const [trip, setTrip] = useState(0);
   const city = stops.find(({ id }) => id === current)!;
   const reached = stops.indexOf(city);
+  const stamps = stops.slice(0, 4).map(({ id, stampedOn, mark: old }, index) => ({ city: id, stamped: index < reached, note: stampedOn, mark: id === newStamp ? mark : old }));
   const enter = () => setInside(true);
   const open = (id: string) => {
     setPage(id);
@@ -22320,6 +22525,16 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
     setTrip(trip + 1);
   };
   const menu = { items: pages, value: page, onChange: open };
+  const visited = <VisitedDays days={days} today={day} total={totalDays} size={wide ? 'lg' : 'md'} />;
+  /** Boş yer sıradaki şehirdir, tek ana buton oraya götürür. Tablette ve masaüstünde gelinen günler de yanına sığar. */
+  const go = (
+    <>
+      <Button fullWidth onPress={travel}>
+        {`Go to ${city.name}`}
+      </Button>
+      {roomy && visited}
+    </>
+  );
   const screen = { scroll: true, footer: wide ? undefined : <NavigationBar {...menu} /> };
 
   return (
@@ -22333,21 +22548,40 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'passport' && (
           <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
-            <PageHeader size="lg" title="My passport" />
-            <PassportPage
-              title="First trip"
-              stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
-              newStamp={isFresh ? newStamp : undefined}
-              onPressStamp={(pressed) => {
-                setStop(pressed);
-                open('journey');
-              }}
-            />
-            {/* Boş yer sıradaki şehirdir. Tek ana buton onun altındadır ve oraya götürür. */}
-            <Button fullWidth={!wide} onPress={travel}>
-              {`Go to ${city.name}`}
-            </Button>
-            <VisitedDays days={days} today={day} total={totalDays} size={wide ? 'lg' : 'md'} />
+            <ScreenTransition screenKey={missing ? 'missing' : 'sheet'}>
+              {missing ? (
+                <OfflineState reason="not-loaded" size="full" {...missing} />
+              ) : (
+                <Stack gap="md">
+                  <PageHeader size="lg" title="My passport" />
+                  {newStamp && (isFresh || !mark) ? (
+                    <StampPress
+                      city={newStamp}
+                      stamps={stamps}
+                      value={mark}
+                      onStamp={(print) => {
+                        setMark(print);
+                        onStamp?.(newStamp, print);
+                      }}
+                    >
+                      {go}
+                    </StampPress>
+                  ) : (
+                    <PassportPage
+                      title="First trip"
+                      stamps={stamps}
+                      onPressStamp={(pressed) => {
+                        setStop(pressed);
+                        open('journey');
+                      }}
+                    >
+                      {go}
+                    </PassportPage>
+                  )}
+                  {!roomy && visited}
+                </Stack>
+              )}
+            </ScreenTransition>
           </SafeAreaScreen>
         )}
         {page === 'journey' && (
@@ -22408,9 +22642,12 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
               <Card size="md">
                 <Stack gap="xs">
                   <Text size="question">{next.title}</Text>
-                  <Stack direction="horizontal" align="center" justify="between" gap="xs">
-                    <SkillProgress size="lg" skills={skills} current={next.skill} />
-                    <CharacterStage motion="breathe" size="md" alt="" />
+                  <Stack direction="horizontal" align="center" gap="xs">
+                    <SkillProgress skills={skills} current={next.skill} />
+                    {/* Tofy kalan yeri doldurur: dar telefonda küçülür, karttan taşmaz. */}
+                    <Stack grow align="end">
+                      <CharacterStage motion="breathe" size="md" alt="" />
+                    </Stack>
                   </Stack>
                 </Stack>
               </Card>
@@ -23288,18 +23525,18 @@ function PrintPages({ words, worksheets, onPrint, beside, roomy }: { words: Page
 
 Uygulamanın ilk iki dakikası: Tofy pasaportu verir, çocuk bir şehir seçer ve ilk damgasını basar.
 
-Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, CharacterStage, ScreenTransition.
+Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, StampPress, CharacterStage, ScreenTransition.
 
-- Önce kazanç: İlk dakikada pasaportta bir damga vardır. Çocuktan ad, okul ya da hesap istenmez.
+- Önce kazanç: İlk iki dakikada pasaportta çocuğun kendi eliyle bastığı bir damga vardır. Ad, okul ya da hesap istenmez.
 - Adımda tek iş: Her adımda bir cümle ve bir ana buton bulunur. Çocuk iki saniyede ne yapacağını görür.
 - Seçmek ilerlemektir: Şehir kartına basınca sonraki adım açılır. Ayrı bir “Next” butonu yoktur.
-- Renk yol gösterir: Lila selam, krem pasaport sayfası seçim, gece damga içindir. Dev pati izi yalnızca ilk ekrandadır, çünkü orası uygulamanın kapağıdır.
+- Renk yol gösterir: Lila selam verir. Krem kâğıt pasaporttur: şehir onda seçilir, damga ona basılır. Dev pati izi yalnızca ilk ekrandadır, çünkü orası uygulamanın kapağıdır.
 - Pasaport gerçekten açılır: Çocuk butona basınca açılan şey Tofy'nin elindeki pasaporttur. Şehirler onun sayfasında durur.
-- Tofy sahnede: Önce el sallar, sonra pasaportu uzatır. Söz ile butonun arasında kalan yeri doldurur, ilk ona bakılır. Geniş ekranda söz ve buton sola geçer.
+- Tofy sahnede: Önce el sallar, sonra pasaportu uzatır. Söz ile butonun arasında kalan yeri doldurur, ilk ona bakılır. Damga basılınca sevinir ve seçilen şehrin eşyasını tutar.
 
 ```tsx
 import { useState, type ReactNode } from 'react';
-import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react';
+import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, StampPress, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName, type StampMark } from '@tofygo/react';
 
 const cities = [
   { id: 'istanbul', name: 'Istanbul' },
@@ -23309,37 +23546,34 @@ const cities = [
 ] as const;
 
 export interface WelcomeProps {
-  /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
-  onDone: (city: CityName) => void;
+  /** Çocuk ilk damgasını bastı, pasaportu açılır. `mark`: bıraktığı iz. Saklanır, pasaportta aynı yerde durur. */
+  onDone: (city: CityName, mark: StampMark) => void;
 }
 
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
   const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
-  const [stamped, setStamped] = useState(false);
+  const [mark, setMark] = useState<StampMark>();
   const wide = useAtLeast('lg');
   const roomy = useAtLeast('md');
   const tall = useAtLeast('md', 'height');
-  const short = !useAtLeast('sm', 'height');
-  // Tablette kartlar büyür ve sayfanın ortasında durur.
+  // Tablette kartlar büyür, ikişer durur.
   const page = roomy && tall;
-  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
-  const large = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
     // “Open it”: pasaport Tofy'nin elinden kalkıp açılır, altından ikinci ekran çıkar.
     <ScreenTransition screenKey={step} kind={step === 'where' ? 'cover' : 'page'}>
       {step === 'hello' && (
-        <Scene cover tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+        <Cover title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
           <CharacterStage motion="hello" pose="welcome" size="fill" />
-        </Scene>
+        </Cover>
       )}
       {step === 'where' && (
         // Açılan pasaportun sayfası: krem kâğıt.
         <SafeAreaScreen tone="record" width={page && wide ? 'wide' : 'default'} scroll>
-          <Stack grow justify={page ? 'center' : 'start'} gap="lg">
+          <Stack grow justify="center" gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
@@ -23367,34 +23601,32 @@ export function Welcome({ onDone }: WelcomeProps) {
         </SafeAreaScreen>
       )}
       {step === 'stamp' && (
-        <Scene
-          tone="finale"
-          title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
-          action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
-        >
-          <Stack direction={short ? 'horizontal' : 'vertical'} align="center" justify="center" gap={large ? 'sm' : 'xs'} grow>
-            <Stamp city={city.id} size={large ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-            {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. İkisi aynı boydadır. */}
-            <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={large ? 'lg' : 'md'} grounded alt="" />
+        // İlk iz çocuğun kendi elinden çıkar. Basınca aynı yerde pasaportunu açan buton durur.
+        <SafeAreaScreen tone="record" width="wide" scroll>
+          <Stack grow justify="center">
+            <StampPress city={city.id} stamps={cities.map(({ id }) => ({ city: id, stamped: false }))} value={mark} onStamp={setMark}>
+              {mark && (
+                <Button fullWidth onPress={() => onDone(city.id, mark)}>
+                  Open passport
+                </Button>
+              )}
+            </StampPress>
           </Stack>
-        </Scene>
+        </SafeAreaScreen>
       )}
     </ScreenTransition>
   );
 }
 
-interface SceneProps {
-  /** Uygulamanın kapağı: dev pati izinin durduğu tek ekran. */
-  cover?: boolean;
-  tone: 'welcome' | 'finale';
+interface CoverProps {
   title: string;
-  text?: string;
+  text: string;
   action: ButtonProps;
   children: ReactNode;
 }
 
-/** Tek renk ekran: söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
-function Scene({ cover, tone, title, text, action, children }: SceneProps) {
+/** Uygulamanın kapağı: dev pati izi yalnızca burada durur. Söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
+function Cover({ title, text, action, children }: CoverProps) {
   const wide = useAtLeast('lg');
   const long = useAtLeast('sm');
   const tall = useAtLeast('md', 'height');
@@ -23404,12 +23636,12 @@ function Scene({ cover, tone, title, text, action, children }: SceneProps) {
       <Heading level={1} size={short ? 'title' : 'display'}>
         {title}
       </Heading>
-      {text && <Text size="question">{text}</Text>}
+      <Text size="question">{text}</Text>
     </Stack>
   );
   return (
     // Maskotu olmayan markada kapağı şehir penceresi doldurur.
-    <SafeAreaScreen tone={tone} emblem={cover ? 'bottom-right' : undefined} city={cover && !hasCharacter ? 'istanbul' : undefined} width="wide" scroll>
+    <SafeAreaScreen tone="welcome" emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>
@@ -23421,8 +23653,8 @@ function Scene({ cover, tone, title, text, action, children }: SceneProps) {
       ) : (
         <Stack gap="md" grow>
           {words}
-          <Stack gap={cover ? 'none' : 'md'} grow>
-            {/* Maskotu olmayan markada da yer tutar: buton altta kalır. Kapakta Tofy butonun kenarına basar. */}
+          <Stack gap="none" grow>
+            {/* Tofy butonun kenarına basar. Maskotu olmayan markada da yer tutar: buton altta kalır. */}
             <Stack grow>{children}</Stack>
             <Button size="xl" {...action} fullWidth />
           </Stack>
@@ -23495,6 +23727,8 @@ function Scene({ cover, tone, title, text, action, children }: SceneProps) {
 - delay.speech-start: 10000 ms. not in CSS, native t.delay.speechStart. Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir
 - delay.speech-start-adult: 6000 ms. not in CSS, native t.delay.speechStartAdult. Yetişkin için aynı bekleme
 - delay.spinner: 1000 ms. not in CSS, native t.delay.spinner. İlk saniyede bekleme göstergesi çıkmaz
+- delay.stamp-hold: 150 ms. not in CSS, native t.delay.stampHold. Parmak kâğıtta bu kadar durunca damga basar. Daha kısa dokunuş da bir basıştır
+- delay.stamp-soak: 900 ms. CSS var(--tg-delay-stamp-soak), native t.delay.stampSoak. Mürekkebin kâğıda işlemesi: bu kadar basılı duran damga dolu iz bırakır
 - delay.step: 170 ms. CSS var(--tg-delay-step), native t.delay.step. Haritada iki adım arası
 - delay.toast: 6000 ms. not in CSS, native t.delay.toast. Haberin ekranda kaldığı süre
 - delay.toast-action: 10000 ms. not in CSS, native t.delay.toastAction. Butonu olan haberin ekranda kaldığı süre

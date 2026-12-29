@@ -2906,6 +2906,25 @@
       "note": "Zemin Paper. Damga silinmez. Ülke, şehirlerinin damgalarını toplar."
     },
     {
+      "name": "StampPress",
+      "list": "E",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "`section`, `button`",
+      "native": "`View` + Gesture Handler",
+      "audience": [
+        "child"
+      ],
+      "sizes": [],
+      "states": [
+        "focus",
+        "pressed",
+        "stamped"
+      ],
+      "motion": "Damga kâğıda iner, basılı durdukça mürekkep yayılır, bırakınca kalkar",
+      "note": "Damgayı çocuk basar: yer, açı ve mürekkep onundur. Her basış bir iz verir, iz silinmez. “Stamp it” butonu yeri kendisi seçer."
+    },
+    {
       "name": "JourneyMap",
       "list": "D",
       "group": "Yolculuk",
@@ -3139,10 +3158,11 @@
       ],
       "states": [
         "offline",
+        "not-loaded",
         "retrying"
       ],
       "motion": "EmptyState gibi; bağlantı dönünce içerik 150 ms’de belirir",
-      "note": "\"No internet right now.\" ve \"Try again\". Suçlu ve teknik kelime yok. Tofy görünmez."
+      "note": "\"No internet right now.\" ve \"Try again\". Suçlu ve teknik kelime yok. Bağlantı varken açılmayan sayfada boş bank durur."
     },
     {
       "name": "DayDone",

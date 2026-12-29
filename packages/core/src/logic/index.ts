@@ -70,6 +70,8 @@ export * from './speech.ts';
 export * from './spell.ts';
 export * from './spell-groups.ts';
 export * from './stamp.ts';
+export * from './stamp-page.ts';
+export * from './stamp-press.ts';
 export * from './stepper.ts';
 export * from './stopwatch.ts';
 export * from './table.ts';

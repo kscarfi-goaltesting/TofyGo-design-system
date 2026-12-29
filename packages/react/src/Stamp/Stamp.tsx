@@ -9,7 +9,7 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface StampProps extends CoreStampProps, WebProps<HTMLSpanElement> {}
 
-export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, className, id, ref }: StampProps) {
+export function Stamp({ city, state = 'stamped', tilt, ink, size = 'md', animated, decorative, testID, className, id, ref }: StampProps) {
   const messages = useMessages(StampTexts);
   const moment = useMoment();
   const name = useCityName()(city);
@@ -18,8 +18,8 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   // Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
   const [waited, setWaited] = useState(false);
   if ((!stamped || playing) && !waited) setWaited(true);
-  // Büyük boyda baskının titrek kenarı ve eksik mürekkebi görünür.
-  const [load, art] = size === 'xl' ? [loadPrintedStamp, `printed-${city}`] : [loadStamp, city];
+  // Büyük boyda baskının titrek kenarı ve eksik mürekkebi görünür. Mürekkebi verilen iz bu dokudan başlar, dolusu üstüne iner.
+  const [load, art] = (ink === undefined ? size === 'xl' : ink < 1) ? [loadPrintedStamp, `printed-${city}`] : [loadStamp, city];
   return (
     <span
       ref={ref}
@@ -46,6 +46,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
           </span>
         )}
         {stamped && (isDrawnCity(city) ? <SvgArt className="ds-stamp__print" name={art} load={() => load(city)} /> : <Plain name={name} />)}
+        {stamped && isDrawnCity(city) && ink !== undefined && ink > 0 && ink < 1 && <SvgArt className="ds-stamp__print" name={city} load={() => loadStamp(city)} place={{ opacity: ink }} />}
         {playing && (
           <svg className="ds-stamp__ring" viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
             <path d={stampOutline} />

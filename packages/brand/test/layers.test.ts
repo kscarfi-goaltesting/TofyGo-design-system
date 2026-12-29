@@ -15,10 +15,12 @@ const sources = (folder: string): string[] =>
     .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file) && statSync(file).isFile());
 const importsOf = (file: string): string[] => [...readFileSync(file, 'utf8').matchAll(/(?:from|import)\s*\(?\s*'([^']+)'/g)].map((match) => match[1]!);
 
-/** Temel bileşenden üstünü kullanan parçalar: ikisini de yalnızca o katmanın bileşenleri okur. */
+/** Temel bileşenden üstünü kullanan parçalar: hepsini yalnızca o katmanın bileşenleri okur. */
 const raisedParts: Record<string, (typeof order)[number]> = {
   /** Dar şeritte adı `Tooltip` söyler. */
   navigation: 'composite',
+  /** Pasaportun kâğıdında damgalar durur. */
+  passport: 'product',
   /** Kelimenin sesini `AudioButton` çalar. */
   'word-audio': 'product',
 };

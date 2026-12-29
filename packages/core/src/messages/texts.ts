@@ -70,6 +70,7 @@ export const SkillProgressTexts: Texts<'SkillProgress'> = { group: 'SkillProgres
 export const TaskStarsTexts: Texts<'TaskStars'> = { group: 'TaskStars', en: en.TaskStars, tr: tr.TaskStars, own: own.TaskStars };
 export const StampTexts: Texts<'Stamp'> = { group: 'Stamp', en: en.Stamp, tr: tr.Stamp, own: own.Stamp };
 export const PassportPageTexts: Texts<'PassportPage'> = { group: 'PassportPage', en: en.PassportPage, tr: tr.PassportPage, own: own.PassportPage };
+export const StampPressTexts: Texts<'StampPress'> = { group: 'StampPress', en: en.StampPress, tr: tr.StampPress, own: own.StampPress };
 export const JourneyMapTexts: Texts<'JourneyMap'> = { group: 'JourneyMap', en: en.JourneyMap, tr: tr.JourneyMap, own: own.JourneyMap };
 export const VisitedDaysTexts: Texts<'VisitedDays'> = { group: 'VisitedDays', en: en.VisitedDays, tr: tr.VisitedDays, own: own.VisitedDays };
 export const InkCounterTexts: Texts<'InkCounter'> = { group: 'InkCounter', en: en.InkCounter, tr: tr.InkCounter, own: own.InkCounter };

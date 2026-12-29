@@ -1,0 +1,10 @@
+{
+  "$description": "StampPress: çocuğun bastığı damga. Gövde markanın damga biçimi ve amblemidir",
+  "stamp-press": {
+    "rise": {
+      "$type": "number",
+      "$description": "Elde duran damga kâğıdın bu kadar üstündedir, kendi boyunun oranı: ineceği yer altından görünür",
+      "$value": 0.12
+    }
+  }
+}

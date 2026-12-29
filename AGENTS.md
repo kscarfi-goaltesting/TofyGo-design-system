@@ -194,7 +194,7 @@ const next = () => {
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
 <!-- ds:begin components -->
-The system has 143 components.
+The system has 144 components.
 
 ### Text and layout
 
@@ -349,6 +349,7 @@ The system has 143 components.
 - `SkillProgress`: Shows the four skills of a city with the four fingers of the paw.
 - `Stamp`: The stamp of a finished city, or the place of a stamp not pressed yet.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
+- `StampPress`: The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
 - `CityWindow`: A window where four cities show through the fingers of a giant paw.
 - `VisitedDays`: Shows the seven days of this week with prints, and the total days in words.
@@ -365,7 +366,7 @@ The system has 143 components.
 ### States
 
 - `LoadingState`: Four fingers that fill in turn while a whole screen is on its way.
-- `OfflineState`: Says that there is no connection, blames no one and offers to try again.
+- `OfflineState`: Says that there is no connection or that a page did not open, blames no one and offers to try again.
 - `DayDone`: The night screen at the end of the day that makes closing the app a good ending.
 - `ParentGate`: Asks a short multiplication before entering a place for adults.
 - `AppOpening`: The first second of the app: the paw prints itself, the name comes, one short sound; pressing skips it.

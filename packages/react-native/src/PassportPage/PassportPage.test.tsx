@@ -1,8 +1,12 @@
+import { hasCharacter } from '@ds/brand';
 import { stampSpot } from '@ds/core';
 import { fireEvent, waitFor } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { Button } from '../Button/Button.tsx';
+import { ScreenTransition } from '../ScreenTransition/ScreenTransition.tsx';
 import { PassportPage } from './PassportPage.tsx';
 
 const stamps = [
@@ -84,5 +88,70 @@ describe('PassportPage', () => {
     expect(count(plain.toJSON())).toBe(0);
     const fresh = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />, { motion: 'reduce' });
     expect(count(fresh.toJSON())).toBe(1);
+  });
+
+  it('çocuğun izi bastığı yerdedir, öbürleri kalan yerlere sırayla gelir', async () => {
+    const marked = [stamps[0], { ...stamps[1], mark: { x: 0.7, y: 0.75, turn: 4, ink: 0.5 } }, stamps[2]];
+    const { container } = await render(<PassportPage title="My passport" stamps={marked} />);
+    const byRole = (role: string) => container.queryAll((node) => node.props.role === role);
+    await fireEvent(byRole('list')[0]!, 'layout', layout(330));
+    expect(byRole('img').map((node) => node.props['aria-label'])).toEqual(['London stamp', 'A space for the Tokyo stamp', 'Istanbul stamp']);
+    const [london, tokyo, istanbul] = byRole('listitem').map((item) => StyleSheet.flatten(item.props.style) as { left: number; top: number; width: number });
+    expect(london).toMatchObject({ left: 0, top: 0 });
+    expect(tokyo).toMatchObject({ left: london!.width + getTokens().passportPage.gap.lg, top: 0 });
+    expect(istanbul!.left).toBe(tokyo!.left);
+    expect(istanbul!.top).toBeGreaterThan(istanbul!.width / 2);
+    expect(JSON.stringify(byRole('img')[2]!.props.style)).toContain('"rotate":"4deg"');
+  });
+
+  it('sayfanın tek işi altında durur, karakter yanındadır; okunuşa karışmaz', async () => {
+    const { container, getByRole } = await render(
+      <PassportPage title="My passport" stamps={stamps}>
+        <Button fullWidth>Go to Tokyo</Button>
+      </PassportPage>,
+    );
+    expect(getByRole('button', { name: 'Go to Tokyo' })).toBeOnTheScreen();
+    expect(container.queryAll((node) => node.props.role === 'img')).toHaveLength(3);
+    const [place, ...others] = container.queryAll((node) => styleOf(node).pointerEvents === 'none' && styleOf(node).flexShrink === 0);
+    expect(others).toEqual([]);
+    expect(!!place).toBe(hasCharacter);
+    // Yeri baştan bellidir. Saydam payı ekranın kenarından taşmaz.
+    if (place) expect(styleOf(place)).toMatchObject({ overflow: 'hidden', width: expect.any(Number) as number, height: expect.any(Number) as number });
+  });
+
+  (hasCharacter ? it : it.skip)('şehre yürünürken sayfanın karakteri hemen çekilir, yeri durur: ekranda iki karakter olmaz', async () => {
+    const screens = (screenKey: 'passport' | 'today') => (
+      <ScreenTransition screenKey={screenKey} kind="city">
+        <PassportPage title={screenKey} stamps={stamps}>
+          {screenKey === 'passport' && <Button fullWidth>Go to Tokyo</Button>}
+        </PassportPage>
+      </ScreenTransition>
+    );
+    const { container, update } = await render(screens('passport'));
+    const place = () => container.queryAll((node) => styleOf(node).pointerEvents === 'none' && styleOf(node).flexShrink === 0)[0]!;
+    const { width, height } = styleOf(place());
+    expect(place().children).toHaveLength(1);
+    await update(screens('today'));
+    expect(place().children).toHaveLength(0);
+    expect(styleOf(place())).toMatchObject({ width, height });
+  });
+
+  it('büyük yazıda iş daha çok yer ister: sığmazsa karakter üstüne çıkar', async () => {
+    const needs = async (fontScale: number) => {
+      const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+      const { container, unmount } = await render(
+        <PassportPage title="My passport" stamps={stamps}>
+          <Button fullWidth>Go to Tokyo</Button>
+        </PassportPage>,
+      );
+      const row = container.queryAll((node) => styleOf(node).flexWrap === 'wrap-reverse')[0]!;
+      const basis = Number(styleOf(row.children[0] as typeof row).flexBasis);
+      await unmount();
+      window.mockRestore();
+      return basis;
+    };
+    const { textWidth } = getTokens().passportPage.work;
+    expect(await needs(1)).toBe(textWidth);
+    expect(await needs(2)).toBe(2 * textWidth);
   });
 });

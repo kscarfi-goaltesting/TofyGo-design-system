@@ -31,6 +31,19 @@ describe('Stamp', () => {
     }
   });
 
+  it('mürekkep: dokunun üstüne dolu çizim basıldığı kadar iner; verilmezse tek çizim vardır', async () => {
+    const layers = async (ink?: number) => {
+      const { container, unmount } = await render(<Stamp city="london" ink={ink} />);
+      const found = container.queryAll((node) => node.type === 'Image').map((node) => StyleSheet.flatten(node.props.style).opacity as number | undefined);
+      await unmount();
+      return found;
+    };
+    // Adı yazılan damganın çizimi yoktur.
+    const one = isDrawnCity('london') ? [undefined] : [];
+    for (const ink of [undefined, 0, 1]) expect(await layers(ink)).toEqual(one);
+    expect(await layers(0.4)).toEqual(isDrawnCity('london') ? [undefined, 0.4] : []);
+  });
+
   it('markanın çizmediği yerin damgasında adı yazar; altında boş yer kalmaz', async () => {
     const { getByRole, toJSON, update } = await render(<Stamp city={'new-carthage' as CityName} />);
     expect(getByRole('img', { name: 'New Carthage stamp' })).toBeOnTheScreen();

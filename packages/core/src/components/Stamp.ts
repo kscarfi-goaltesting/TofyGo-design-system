@@ -12,6 +12,8 @@ export interface StampProps extends CommonProps {
   state?: 'empty' | 'stamped' | undefined;
   /** Eğim, −9 ile 9 derece arası. Verilmezse şehre göre sabit bir eğim gelir. */
   tilt?: number | undefined;
+  /** Mürekkebi, 0 ile 1 arası: azında kâğıdın dokusu görünür, çoğunda iz dolar. Verilmezse boyu belirler: `xl` damga dokuludur. */
+  ink?: number | undefined;
   /** 96, 160 ya da 240 px. */
   size?: StampSize | undefined;
   /** Damga gözün önünde basılır. Yalnızca kazanıldığı anda. */

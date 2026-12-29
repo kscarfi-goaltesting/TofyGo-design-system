@@ -377,6 +377,16 @@ export const Stamp: Messages['Stamp'] = {
 
 export const PassportPage: Messages['PassportPage'] = { count: (count) => `${num(count)} damga`, empty: 'Henüz damga yok. Önce nereye?' };
 
+export const StampPress: Messages['StampPress'] = {
+  title: 'Damganı bas',
+  help: 'Sayfaya dokun. Tut. Bırak.',
+  press: 'Damgayı bas',
+  stamp: (city) => `${city} damgasını bas`,
+  keys: 'Oklar taşır. Boşluk tuşunu tut. Bırak.',
+  done: (city) => `${city} tamam!`,
+  kept: 'Hep pasaportunda duracak.',
+};
+
 export const JourneyMap: Messages['JourneyMap'] = {
   done: (city) => `${city}, gezildi`,
   current: (city) => `${city}, buradasın`,
@@ -428,7 +438,13 @@ export const Celebration: Messages['Celebration'] = { action: 'Devam et', ink: (
 
 export const LoadingState: Messages['LoadingState'] = { title: 'Hazırlanıyor…', long: 'Hâlâ hazırlanıyor. Bekleyebilir ya da geri dönebilirsin.' };
 
-export const OfflineState: Messages['OfflineState'] = { title: 'Şu an internet yok.', retry: 'Yeniden dene', retrying: 'Aranıyor…' };
+export const OfflineState: Messages['OfflineState'] = {
+  title: 'Şu an internet yok.',
+  notLoaded: 'Bu sayfa açılmadı.',
+  safe: 'Damgaların duruyor.',
+  retry: 'Yeniden dene',
+  retrying: 'Aranıyor…',
+};
 
 export const DayDone: Messages['DayDone'] = { day: 'Bugünlük bu kadar!', break: 'Mola zamanı.', action: 'Hoşça kal' };
 
@@ -541,7 +557,7 @@ export const turkish: Messages = {
   SideNavigation, Breadcrumbs, Pagination, Stepper, SkipLink, Toast, Alert, Tooltip, Carousel, ProgressBar, DescriptionList, Table,
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
-  PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
+  PassportPage, StampPress, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
   QRCode, SoundSettings, SoundWelcome, FoldCard, SceneCard,
 };

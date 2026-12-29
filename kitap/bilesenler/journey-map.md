@@ -152,7 +152,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Eski şehre dönüş** | `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur. |
 | **Dokunma** | `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz. |
 | **Boş hâl** | `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister. |
-| **Hata hâli** | Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur. |
+| **Hata hâli** | Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile. |
 
 ## Hareket
 

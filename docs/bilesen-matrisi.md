@@ -8,10 +8,10 @@
 | C. Eksik genel bileşenler | 20 |
 | C. Yalnızca native | 4 |
 | D. TofyGo'ya özgü | 38 |
-| E. Ekranlar için eklediklerimiz | 28 |
-| **Toplam** | **143** |
+| E. Ekranlar için eklediklerimiz | 29 |
+| **Toplam** | **144** |
 
-Web'de 140, native'de 142 bileşen var. Temel: 45, Birleşik: 56, Ürün: 42.
+Web'de 141, native'de 143 bileşen var. Temel: 45, Birleşik: 56, Ürün: 43.
 
 **Nasıl okunur**
 
@@ -195,6 +195,7 @@ Web'de 140, native'de 142 bileşen var. Temel: 45, Birleşik: 56, Ürün: 42.
 | **SkillProgress** | Ürün | SVG, rol img | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg, xl | - | 0-4 parmak, done | Parmak 340 ms: kaldır 120, bas 80, otur 140. Birden çok parmak 110 ms arayla | Sıra hep reading, listening, speaking, writing. Geri gitmez, yüzde yazmaz. |
 | **Stamp** | Ürün | SVG | `react-native-svg` | Çocuk, Yetişkin | md, lg, xl | - | empty, stamped | Damga: kaldır, bas, iz kalsın | Çizim marka dosyasından gelir. -9° ile 9° arası döner. Boş yer kesik çizgiyle bekler. |
 | **PassportPage** | Ürün | `section`, `ul` | `View` | Çocuk | md, lg | - | empty, stamped | Damga basılır, en çok 2800 ms | Zemin Paper. Damga silinmez. Ülke, şehirlerinin damgalarını toplar. |
+| **StampPress** | Ürün | `section`, `button` | `View` + Gesture Handler | Çocuk | - | - | focus, pressed, stamped | Damga kâğıda iner, basılı durdukça mürekkep yayılır, bırakınca kalkar | Damgayı çocuk basar: yer, açı ve mürekkep onundur. Her basış bir iz verir, iz silinmez. “Stamp it” butonu yeri kendisi seçer. |
 | **JourneyMap** | Ürün | SVG + `ol` | SVG + `View` | Çocuk | full | - | done, current, next | Adım başına 170 ms; Tofy yürürken `yuru` | Üç soru: neredeydim, neredeyim, sırada ne var. Tofy çocuğun bulunduğu yerde durur. Ülke adı, sınır ve bayrak yok. |
 | **CityWindow** | Ürün | `button` + SVG maske | `Pressable` + SVG maske | Çocuk | lg, xl | - | hover, focus, pressed | Parmağın içine girilir, 3000 ms, dokununca biter | 480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam. |
 | **VisitedDays** | Ürün | `ol` | `View` | Çocuk, Yetişkin | md, lg | - | visited, empty, today | Yeni iz `settle` 240 ms | Pazartesiden pazara yedi iz. Toplam gün sayılır, zincir değil. Gelinmeyen gün boş kalır, adlandırılmaz. |
@@ -215,7 +216,7 @@ Web'de 140, native'de 142 bileşen var. Temel: 45, Birleşik: 56, Ürün: 42.
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | **LoadingState** | Ürün | SVG | SVG + Reanimated | Çocuk, Yetişkin | md, lg | - | waiting, loading, long | Parmak başına 480 ms | Tam ekran bekleme: Spinner'ın metinli hâli. Önce "Packing…" yazar, 8 saniyeden sonra ne yapılabileceğini söyler. Tofy yok, yalnızca parmaklar. |
-| **OfflineState** | Ürün | `section` | `View` | Çocuk, Yetişkin | md, full | - | offline, retrying | EmptyState gibi; bağlantı dönünce içerik 150 ms’de belirir | "No internet right now." ve "Try again". Suçlu ve teknik kelime yok. Tofy görünmez. |
+| **OfflineState** | Ürün | `section` | `View` | Çocuk, Yetişkin | md, full | - | offline, not-loaded, retrying | EmptyState gibi; bağlantı dönünce içerik 150 ms’de belirir | "No internet right now." ve "Try again". Suçlu ve teknik kelime yok. Bağlantı varken açılmayan sayfada boş bank durur. |
 | **DayDone** | Ürün | `section` | `View` | Çocuk | full | - | - | `mola` hareketi | Kapatmak ödüldür. "Bir tane daha" denmez. 20 dakikalık mola önerisi de bu ekranla gelir; süreyi ebeveyn değiştirir. |
 | **ParentGate** | Ürün | Dialog | `Modal` | Çocuk, Yetişkin | full | - | open, not-yet, passed | Dialog gibi | Çocuk ekranında açılır, yetişkin geçer. Mağaza, dış bağlantı ve ayarların önünde. |
 | **AppOpening** | Ürün | SVG | SVG + Reanimated | Çocuk, Yetişkin | full | - | playing, waiting, ended, still | 1200 ms: amblem basar, harfler oturur | Açılışta bir kez görünür, dokununca atlanır. Sesi ve titreşimi hareketin vurduğu karededir. Amblemi olmayan markada yalnız ad gelir. |

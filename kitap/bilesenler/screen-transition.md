@@ -161,7 +161,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
 | **Uzun metin** | Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır. |
 | **Boş hâl** | İlk ekran hareketsiz gelir, çünkü arkasında gidecek bir ekran yoktur. |
-| **Hata hâli** | Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir. |
+| **Hata hâli** | Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir. Bağlantı varken gelemeyen ekranda `reason="not-loaded"` yazılır. |
 
 ## Hareket
 

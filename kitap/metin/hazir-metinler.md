@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 402 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 411 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -632,6 +632,18 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `count` | 3 stamps | 3 damga |
 | `empty` | No stamps yet. Where first? | Henüz damga yok. Önce nereye? |
 
+## StampPress
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `title` | Press your stamp | Damganı bas |
+| `help` | Touch the page. Hold. Let go. | Sayfaya dokun. Tut. Bırak. |
+| `press` | Stamp it | Damgayı bas |
+| `stamp` | Press the 3 stamp | 3 damgasını bas |
+| `keys` | Arrow keys move it. Hold Space. Let go. | Oklar taşır. Boşluk tuşunu tut. Bırak. |
+| `done` | 3 is in! | 3 tamam! |
+| `kept` | It stays in your passport. | Hep pasaportunda duracak. |
+
 ## JourneyMap
 
 | Anahtar | English | Türkçe |
@@ -717,6 +729,8 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | Anahtar | English | Türkçe |
 | --- | --- | --- |
 | `title` | No internet right now. | Şu an internet yok. |
+| `notLoaded` | This page did not open. | Bu sayfa açılmadı. |
+| `safe` | Your stamps are safe. | Damgaların duruyor. |
 | `retry` | Try again | Yeniden dene |
 | `retrying` | Looking… | Aranıyor… |
 

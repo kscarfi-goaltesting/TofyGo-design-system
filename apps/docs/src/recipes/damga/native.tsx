@@ -3,7 +3,7 @@ import Animated from 'react-native-reanimated';
 import { stampSources } from '@ds/art/native';
 import { animate, fade, useTokens, type Keyframes } from '@ds/react-native';
 
-export default function StampPress() {
+export default function StampLands() {
   const t = useTokens();
   // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
   const press: Keyframes = {

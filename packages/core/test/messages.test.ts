@@ -96,6 +96,7 @@ const samples: Samples = {
   TaskStars: { stars: [[1], [4]] },
   Stamp: { stamped: city, empty: city, pressed: city },
   PassportPage: { count: counts },
+  StampPress: { stamp: city, done: city },
   JourneyMap: { done: city, current: city, next: city, ahead: city, arrived: city },
   VisitedDays: { total: [[0], ...counts], visited: [['Wednesday']], today: [['Wednesday']], todayVisited: [['Wednesday']] },
   InkCounter: { value: counts, gained: [[1, 1], [10, 1200]] },

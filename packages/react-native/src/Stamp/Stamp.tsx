@@ -23,7 +23,7 @@ const ring = fromTokens<Keyframes>((t) => ({
 }));
 const viewBox = `0 0 ${stampBox} ${stampBox}`;
 
-export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, style, ref }: StampProps) {
+export function Stamp({ city, state = 'stamped', tilt, ink, size = 'md', animated, decorative, testID, style, ref }: StampProps) {
   const messages = useMessages(StampTexts);
   const moment = useMoment();
   const t = useTokens();
@@ -45,7 +45,9 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   }, [playing, landsAt]);
 
   // Boş yer, damganın çizimi açılana kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
-  const art = `${city}|${size === 'xl'}`;
+  // Büyük boyda baskının titrek kenarı ve eksik mürekkebi görünür. Mürekkebi verilen iz bu dokudan başlar, dolusu üstüne iner.
+  const isPrinted = ink === undefined ? size === 'xl' : ink < 1;
+  const art = `${city}|${isPrinted}`;
   const [waited, setWaited] = useState(false);
   const [opened, setOpened] = useState<string | null>(null);
   if ((!stamped || playing) && !waited) setWaited(true);
@@ -85,7 +87,10 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         {stamped && (
           <Animated.View style={[StyleSheet.absoluteFill, playing && animate([press(t), stampPress], [fade, t.motion.fade])]}>
             {isDrawnCity(city) ? (
-              <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
+              <>
+                <Image source={(isPrinted ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
+                {isPrinted && !!ink && <Image source={stampSources[city] as never} style={[StyleSheet.absoluteFill, styles.fill, { opacity: ink }]} resizeMode="contain" accessible={false} />}
+              </>
             ) : (
               <Plain name={name} />
             )}
