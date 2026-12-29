@@ -18,6 +18,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **İki özel değişken dışarıdan sızabiliyordu.** Ses çaların buton zemini ve süre çizgisinin rengi varsayılanını kullanıldığı yerde yazıyordu (`var(--_chip, …)`). Aynı adı taşıyan bir kabın içinde onun rengini alırdı. "Her bileşene aynı sorular" denetimi buldu; varsayılan artık bileşenin kökünde.
 
+**Köke taşımak krem ses çaları koyu temada bozdu.** Krem zemin koyu temada da açık temadadır. Kökte okunan renk ise dıştaki koyu temadan geldi: butonun karşıtlığı 1,13'e indi. Safari'nin motorundaki hikâye denetimi buldu. Renk artık zeminin içinde okunuyor, testi de var.
+
+**Firefox'ta iki test hareketi yanlış yerden bekliyordu.** Haritadaki karakter yerine otururken ölçülüyor, Tooltip'in açılışı ise yakalanmadan bitiyordu. İlki geçişin bitmesini, ikincisi tuştan önce hareketin başlamasını bekliyor.
+
 **Çizimdeki 1 numara Tofy'yi değil çubuğu gösteriyordu.** Tofy çubuğun arkasına geçince alt yarısı kesildi, belge ise kesilen yarıyı da ölçüyordu. Belgenin ve denetçinin ölçüsü artık kesilen yerde bitiyor.
 
 **Takvimin iki yeni butonu birbirine bitişikti.** Ay ile yıl butonunun dokunma alanları arasında 0 px vardı. `AnswerOption` örneklerinde de şıkların alanı büyüyünce aralık 1 px'e indi. Birim testi iki butonun çalıştığına baktı, aralarındaki boşluğa bakmadı. Bunu `audit.ts` hikâyeleri gezince buldu. Butonların arasına 8 px kondu, iç payları daraldı. Yalnız boşluk eklemek yılı alt satıra indiriyordu. `Calendar.test.tsx` en dar geniş biçimde iki dilde üç ayın adını ölçer: aynı satır ve en az 8 px.
