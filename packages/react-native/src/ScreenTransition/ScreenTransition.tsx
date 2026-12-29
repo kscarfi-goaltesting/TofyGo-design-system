@@ -178,7 +178,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             <View style={[styles.screen, styles.plain]}>
               <CharacterHoldContext value>
                 <Leaving>
-                  <OriginArea ref={left} taken={look === 'night' ? 'print' : isWalk ? 'character' : undefined}>
+                  <OriginArea ref={left} taken={look === 'night' ? 'print' : isWalk || look === 'fade' ? 'character' : undefined}>
                     <SteadyContext value={isPage ? animate([against.leave, t.motion.screen]) : undefined}>{leaving.children}</SteadyContext>
                   </OriginArea>
                 </Leaving>
