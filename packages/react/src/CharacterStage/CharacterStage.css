@@ -30,6 +30,7 @@
   inline-size: calc(var(--_size) * var(--_across));
   aspect-ratio: var(--_across) / var(--_down);
   overflow-x: clip;
+  contain: layout;
   --_across: calc(1 - 2 * var(--_inline));
   --_down: calc(1 - var(--_top) - var(--_bottom));
 }
@@ -52,6 +53,8 @@
   aspect-ratio: auto;
   overflow-x: clip;
   container-type: size;
+  /* Çizimin saydam altı sayfayı uzatmaz. */
+  contain: layout;
   --_share: var(--ds-character-stage-share-narrow);
   --_across: calc(1 - 2 * var(--_inline));
   --_down: calc(1 - var(--_top) - var(--_bottom));

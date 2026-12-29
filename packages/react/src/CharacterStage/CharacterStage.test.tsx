@@ -275,6 +275,16 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(same!.height).toBeCloseTo(300, 0);
   });
 
+  it.each([{ size: 'fill' }, { size: 'lg', grounded: true }] as const)('sayfanın en altında durunca çizimin saydam altı sayfayı uzatmaz: %o', async (extra) => {
+    const { container } = await render(
+      <div data-page="" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', blockSize: 500, inlineSize: 360, overflow: 'auto' }}>
+        <CharacterStage motion="hello" paused {...extra} />
+      </div>,
+    );
+    const { scrollHeight, clientHeight } = container.querySelector('[data-page]')!;
+    expect(scrollHeight).toBe(clientHeight);
+  });
+
   it('kenardan bakan karakter tam ekranda kutusunun altından taşmaz', async () => {
     const { container, update } = await render(<CharacterStage motion="peek-in" size="xl" paused />);
     const below = () => {

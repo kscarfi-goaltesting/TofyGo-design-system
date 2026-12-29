@@ -20,10 +20,13 @@
   --_align: center;
 }
 
+/* Kart karakterin kendi eninden darsa karakter küçülür, karttan taşmaz. */
 .ds-sound-welcome__art {
   display: grid;
   flex: none;
+  grid-template-columns: minmax(0, auto);
   justify-items: center;
+  max-inline-size: 100%;
 }
 
 /* Tam ekranda soru ile cevaplar yerini alır, kalan yerin hepsi karakterindir: ayakları sorunun üstüne basar. */

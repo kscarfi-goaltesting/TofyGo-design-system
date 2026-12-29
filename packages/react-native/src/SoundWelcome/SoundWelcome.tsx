@@ -123,7 +123,8 @@ const styles = StyleSheet.create({
   stacked: { alignItems: 'center' },
   beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   middle: { justifyContent: 'center' },
-  art: { flexGrow: 0, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  /** Kart karakterin kendi eninden darsa karakter küçülür, karttan taşmaz. */
+  art: { flexGrow: 0, flexShrink: 0, maxWidth: '100%', alignItems: 'center', justifyContent: 'center' },
   rest: { alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   stage: { alignSelf: 'stretch', flexShrink: 1 },
   share: equalPart,
