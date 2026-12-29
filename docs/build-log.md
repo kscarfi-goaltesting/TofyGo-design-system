@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Komşusu olmayan markada paket derlenmedi.** `SceneCard` yan komşunun adını markanın çizimlerinden alır. Kerte ve Pırpır komşu çizmez, ad tipi hiçbir değeri kabul etmiyordu. Paketin içindeki örnek boş projede derlenince ortaya çıktı. Depodaki tip denetimi yalnızca TofyGo'nun çizimlerini gördüğü için geçiyordu. Çizimi olmayan markada artık her ad yazılabilir, ekranda komşunun yeri görünür. Şehirlerde aynı kural zaten vardı; yeni çizim türü eklerken üç markayla kurulum denenir.
+
 **Kitapta açılan liste kesik çıktı.** Canlı örneğin çerçevesi kapağın boyunda, yaklaşık 190 pikseldi. Listeyi ya da onay penceresini açan okur ancak ilk satırı görüyordu. Çerçeve artık bir katman açılınca 520 piksele uzar ve öyle kalır. Denetim çerçevenin yüklendiğine bakıyordu, içinde bir şeye basmıyordu.
 
 **Üç kapak eksik çekilmişti.** Tanıtım balonunun kapağında yalnızca balonun üst kenarı vardı, çünkü sabit duran parça sayfanın boyuna girmez. Açılış ekranı ince bir şeritti. Oyunun bekleme ekranında Tofy yoktu: çekim, başlığı görünce ekranı hazır sandı. Kapaklar tek tek değil, hepsi bir tabloda yan yana durunca göze çarptı.
