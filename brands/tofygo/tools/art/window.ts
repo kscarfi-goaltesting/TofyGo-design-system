@@ -1,4 +1,4 @@
-/** Parçalardan kurulan pati penceresi: `CityWindow` bileşeninin çizdiği budur. */
+/** Parçalardan kurulan pati penceresi. Belgelerdeki şehir çizimleri bununla kurulur. */
 import { readFileSync } from 'node:fs';
 import { svgUri } from '../../../../packages/brand/build/canvas.ts';
 import { cityViewBox, emblemShape, emblemWindow, segmentTransform } from '../../../../packages/brand/src/index.ts';

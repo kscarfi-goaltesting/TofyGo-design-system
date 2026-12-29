@@ -53,4 +53,11 @@ describe('Avatar', () => {
     expect(screen.getByTestId('md')).toHaveStyle({ width: 48 });
     expect(screen.getByTestId('lg')).toHaveStyle({ width: 80 });
   });
+
+  it('tam daire: köşe boyun yarısını geçer', async () => {
+    const screen = await render(<Avatar name="Deniz" shape="circle" testID="avatar" />);
+    const { width = 0, borderRadius = 0 } = StyleSheet.flatten(screen.getByTestId('avatar').props.style) as { width?: number; borderRadius?: number };
+    expect(borderRadius).toBeGreaterThanOrEqual(width / 2);
+    expect(width).toBeGreaterThan(0);
+  });
 });

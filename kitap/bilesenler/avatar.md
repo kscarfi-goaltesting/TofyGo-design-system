@@ -1,5 +1,5 @@
 ---
-description: "Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası."
+description: "Kişinin damga ya da daire biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası."
 icon: align-left
 tone: record
 keywords:
@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar--belge) |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar--belge) |
 
 ## Ne zaman kullanılır
 
@@ -123,6 +123,30 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 **Neden?** Ekran okuyucu "Deniz, image, Deniz" derse listenin her satırı iki kat uzar.
 
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/one-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/one-shape-yap.png" alt="Doğru: Listede herkes aynı biçimde."></picture></figure>
+
+{% hint style="success" %}
+**Doğru.** Listede herkes aynı biçimde.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/one-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/one-shape-yapma.png" alt="Yanlış: Biri daire, öbürü yumuşak köşeli."></picture></figure>
+
+{% hint style="danger" %}
+**Yanlış.** Biri daire, öbürü yumuşak köşeli.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Farklı biçim bir anlam taşır sanılır: yönetici, yeni gelen. Biçimi ekran için bir kez seçin.
+
 ## Parçaları
 
 {% columns %}
@@ -152,6 +176,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Biçim** | `rounded` pasaport damgası gibi yumuşak köşelidir ve varsayılandır. `circle` tam dairedir: şehir damgası daireyi dolduracak kadar büyür. |
 | **Öncelik** | Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür. |
 | **Boş hâl** | Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar. |
 | **Damga gelirken** | Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez. |
@@ -274,6 +299,7 @@ export default function Example() {
 | `name` (zorunlu) | `string` |  | Kişinin adı. Ekran okuyucu bunu söyler, `item` ve `city` yoksa baş harfi görünür. Çocuktan istenmez, ebeveyn yazar. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `color` | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Markanın beş kişi renginden biri. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
+| `shape` | `'rounded' \| 'circle'` | `'rounded'` | Biçim. `circle` tam yuvarlaktır. Bir listede ve bir grupta tek biçim kullanılır. |
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Çerçevedeki şehir damgası. |
 | `item` | `IconData` |  | Damganın yerine duran nesne. |
 | `decorative` | `boolean` |  | Adı yanında yazıyorsa `true`: ekran okuyucu iki kez okumaz. |
@@ -299,7 +325,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Avatar okur: 25 bileşen token'ı</summary>
+<summary>Avatar okur: 27 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -311,6 +337,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.initial-most.sm` | 20 px | `ref.size.20` |
 | `avatar.initial-most.md` | 28 px | `ref.size.28` |
 | `avatar.initial-most.lg` | 48 px | `ref.size.48` |
+| `avatar.radius.circle` | 9999 px | `radius.full` |
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |
@@ -320,6 +347,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.size.sm` | 32 px | `ref.size.32` |
 | `avatar.size.md` | 48 px | `ref.size.48` |
 | `avatar.size.lg` | 80 px | `ref.size.80` |
+| `avatar.stamp-zoom` | 1.16 |  |
 | `avatar.text.1` | `#ffffff` | `person.1.text` |
 | `avatar.text.2` | `#3a2462` | `person.2.text` |
 | `avatar.text.3` | `#3a2462` | `person.3.text` |

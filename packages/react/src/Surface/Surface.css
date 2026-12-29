@@ -11,7 +11,6 @@
   background-color: var(--_surface);
   --_radius: 0px;
   --_padding: 0px;
-  --_window: var(--_emblem);
 }
 
 .ds-surface:where([data-rounded]) {
@@ -58,6 +57,7 @@
   --ds-icon-soft: var(--ds-text-default);
   --ds-icon-primary: var(--ds-text-default);
   --ds-border-control: var(--ds-text-default);
+  --ds-border-soft: var(--ds-border-placeholder);
   --ds-logo-first: var(--ds-text-default);
   --ds-logo-second: var(--ds-text-default);
 }
@@ -76,6 +76,7 @@
   --ds-border-info: var(--ds-text-default);
   --ds-border-selected: var(--ds-text-default);
   --ds-border-placeholder: var(--ds-text-default);
+  --ds-border-soft: var(--ds-text-default);
 }
 
 /* Gelmesi beklenen görselin yeri zeminin kendi tonundadır, izle aynı renkte. */
@@ -123,19 +124,6 @@
   --_side: 100cqmin;
 }
 
-/* Parçalarında şehir olan iz kendini gösterir: biraz küçüktür, gövdesi bir ton koyudur. 480 pikselden dar amblemde şehirler seçilmez. */
-.ds-surface__emblem :where(.ds-emblem-window) {
-  inline-size: max(0.96 * var(--_side), var(--ds-city-window-width-lg));
-  --_empty: var(--_window);
-}
-
-/* Dik ekranda pencereler alt yarıda kalır, ortada duran şıkların altına girmez. */
-@container (orientation: portrait) {
-  .ds-surface__emblem :where(.ds-emblem-window) {
-    --_side: min(100cqi, 66cqb);
-  }
-}
-
 .ds-surface__emblem:where([data-corner='top-left']) .ds-emblem {
   inset-block-start: calc(-0.22 * var(--_side));
   inset-inline-start: calc(-0.34 * var(--_side));
@@ -161,7 +149,6 @@
 }
 
 .ds-surface:where([data-tone='page']) {
-  --_window: var(--ds-tone-calm-emblem);
   --_surface: var(--ds-tone-page-surface);
   --_emblem: var(--ds-tone-page-emblem);
 }

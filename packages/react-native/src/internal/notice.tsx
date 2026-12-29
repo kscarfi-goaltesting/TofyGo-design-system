@@ -1,7 +1,7 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@ds/core';
+import { AlertTexts, commonTexts, useMessages, type MessageTone, type MessageVariant } from '@ds/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@ds/icons';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -11,7 +11,7 @@ import { useAdultOnly } from './adult-only.ts';
 import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
-import { useLitTokens } from './lit.tsx';
+import { Lit, useLitTokens } from './lit.tsx';
 import { useMoves } from './moving.tsx';
 import { useTight } from './room.tsx';
 import { fromTokens } from './styles.ts';
@@ -25,10 +25,34 @@ const icons: Partial<Record<NoticeTone, IconData>> = { info: InfoIcon, correct: 
 /** Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
 const insideTokens = fromTokens((t: Tokens) => overrideColors(t, { 'fill.neutral.default': t.fill.neutral.pressed }));
 /** Kırmızı kutunun kendi yazı rengi vardır. */
-const dangerTokens = fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'text.default': t.text.onDangerSubtle }));
+const dangerTokens = fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'text.default': t.text.onDangerSubtle, 'border.soft': t.notice.tint.danger.edge }));
+/** Renkli kutuda sessiz butonun kenarı kutununkiyle aynıdır: soluk kenar renkli zeminde kaybolur. */
+const tintTokens = {
+  info: fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'border.soft': t.notice.tint.info.edge })),
+  correct: fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'border.soft': t.notice.tint.correct.edge })),
+  notYet: fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'border.soft': t.notice.tint.notYet.edge })),
+  danger: dangerTokens,
+};
+
+/** Sonucun zemini her temada ışıklıdır: koyu temada da açık temanın renklerini taşır. */
+const isResult = (tone: NoticeTone) => tone === 'correct' || tone === 'not-yet';
+const keyOf = <T extends NoticeTone>(tone: T) => (tone === 'not-yet' ? 'notYet' : tone) as Exclude<T, 'not-yet'> | 'notYet';
+/** Kutunun tonu zemine de geçiyor mu? `danger` her zaman renklidir, öbürleri istenince. */
+const tintOf = (tone: NoticeTone, variant: MessageVariant = 'neutral') => (tone === 'danger' || (variant === 'tinted' && tone !== 'neutral') ? tone : null);
+
+/** Kutunun rengi: renkli kutunun zemini ve kenarı, süre çizgisinin tonu. Renkli olmayan kutu kendi zeminini korur. */
+export function useNoticeBox(tone: NoticeTone, variant?: MessageVariant) {
+  const tint = tintOf(tone, variant);
+  const { notice } = useLitTokens(tint !== null && isResult(tint));
+  return {
+    tint: tint && notice.tint[keyOf(tint) as 'info'],
+    time: { color: tone === 'neutral' ? notice.timeFill : notice.tint[keyOf(tone) as 'info'].edge, height: notice.timeHeight },
+  };
+}
 
 export interface NoticeProps {
   tone: NoticeTone;
+  variant?: MessageVariant | undefined;
   icon?: IconData | undefined;
   title: string;
   children?: ReactNode;
@@ -44,7 +68,16 @@ export interface NoticeProps {
  * Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
-export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug, arrives }: NoticeProps) {
+export function Notice(props: NoticeProps) {
+  const tint = tintOf(props.tone, props.variant);
+  return (
+    <Lit on={tint !== null && isResult(tint)}>
+      <NoticeRow {...props} />
+    </Lit>
+  );
+}
+
+function NoticeRow({ tone, variant, icon = icons[tone], title, children, action, onClose, hug, arrives }: NoticeProps) {
   const messages = useMessages(AlertTexts);
   const common = useMessages(commonTexts);
   const t = useTokens();
@@ -53,10 +86,11 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const token = t.notice;
   const { arriving } = useMoves('settle');
   const grown = useTextScale(token.type.title.lineHeight);
-  const key = tone === 'not-yet' ? 'notYet' : tone;
   // Sonucun yastığı her temada ışıklıdır.
-  const { cushion, icon: inks } = useLitTokens(tone === 'correct' || tone === 'not-yet').notice;
-  const inner = (tone === 'danger' ? dangerTokens : insideTokens)(t);
+  const lit = useLitTokens(isResult(tone)).notice;
+  const tint = tintOf(tone, variant);
+  const mark = tint ? lit.tint[keyOf(tint) as 'info'] : { cushion: lit.cushion[keyOf(tone) as 'info'], icon: lit.icon[keyOf(tone) as 'info'] };
+  const inner = (tint ? tintTokens[keyOf(tint) as 'info'] : insideTokens)(t);
   const ink = inner.text.default;
   // İkon başlığın ilk satırıyla ortalanır. Satırdan uzunsa taşan yarısının payı üsttedir; yazı büyüyünce pay sıfıra iner.
   const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * grown) / 2);
@@ -76,8 +110,8 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
             <View style={[styles.row, wraps && styles.wrap, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
               {icon && (
                 <BesideLine type={token.type.title}>
-                  <Animated.View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: cushion[key] }, arrives && arriving]}>
-                    <InkContext value={inks[key]}>
+                  <Animated.View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: mark.cushion }, arrives && arriving]}>
+                    <InkContext value={mark.icon}>
                       <Icon icon={icon} tone="inherit" />
                     </InkContext>
                   </Animated.View>
@@ -106,10 +140,6 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
     </TokensContext>
   );
 }
-
-/** Kırmızı kutunun kenarı ve zemini. Öbür tonlarda kutu kendi zeminini korur. */
-export const noticeBox = (t: Tokens, tone: NoticeTone, { dangerFill, dangerBorder }: { dangerFill: string; dangerBorder: string }) =>
-  tone === 'danger' && { borderWidth: t.lineWidth.control, borderColor: dangerBorder, backgroundColor: dangerFill };
 
 /** Haberin ekran okuyucuya söylenen hâli: "Done: Report saved. Open it from the class page." */
 export function useNoticeText(tone: NoticeTone, title: string, details?: ReactNode): string {

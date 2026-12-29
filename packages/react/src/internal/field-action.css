@@ -43,9 +43,38 @@
   margin-inline-end: calc(var(--_line) - var(--_padding) - var(--_room));
 }
 
-/* Arkasından bir buton daha geliyor: 48 px'lik iki dokunma alanının arasında da boşluk kalır. */
+/*
+ * Arkasından bir buton daha geliyor: iki ikonun arasında yalnızca dokunma boşluğu kalır. Butonlar ikon kadar yaklaşır,
+ * dokunma alanları dışa doğru uzar: temizleninki yazıya, okunki kenara. Basılınca görünen zemin yine tam boydadır.
+ */
 .ds-field-action:where([data-at='middle']) {
-  margin-inline-end: calc(var(--ds-size-touch) - var(--_side) + var(--ds-offset-touch) - var(--ds-field-gap));
+  inline-size: var(--ds-size-icon-sm);
+  margin-inline-end: calc(var(--ds-offset-touch) - var(--ds-field-gap));
+  --_over: calc((var(--ds-size-icon-sm) - var(--_side)) / 2);
+}
+
+.ds-field-action:where([data-at='middle'] + *) {
+  justify-items: start;
+  inline-size: calc((var(--_side) + var(--ds-size-icon-sm)) / 2);
+  --_over: calc((var(--ds-size-icon-sm) - var(--_side)) / 2);
+}
+
+.ds-field-action[data-at='middle']::before {
+  inset-inline: var(--_over);
+  pointer-events: none;
+}
+
+.ds-field-action[data-at='middle'] + .ds-field-action::before {
+  inset-inline: var(--_over) 0;
+  pointer-events: none;
+}
+
+.ds-field-action[data-at='middle']::after {
+  inset-inline: calc(100% - var(--ds-size-touch)) 0;
+}
+
+.ds-field-action[data-at='middle'] + .ds-field-action::after {
+  inset-inline: 0 calc(100% - var(--ds-size-touch));
 }
 
 /* Zemini görünen buton kutunun kenarına eşit payla oturur. */

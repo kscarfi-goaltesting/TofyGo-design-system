@@ -35,8 +35,9 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   /**
    * Kutunun görünen boyu. 48 px'ten küçükse dokunma alanı dışarı taşar. Yalnızca yükseklik için `height` verilir.
    * `backward`: yanda yalnızca başa doğru taşar. Kendi kutusunun sonunda duran buton, dışarıdaki dokunuşu üstüne almaz. Sayıysa başa o kadar, kalanı sona taşar.
+   * `reach`: alan 48 px'i geçse de her yandan en az bu kadar taşar.
    */
-  touch?: { width?: number | undefined; height?: number | undefined; backward?: boolean | number | undefined } | undefined;
+  touch?: { width?: number | undefined; height?: number | undefined; backward?: boolean | number | undefined; reach?: number | undefined } | undefined;
   /** Basılı ton kutunun başından bu kadar taşar: yazısı kutunun başında duran butonun dokunma alanı komşusuna değmez. */
   bleed?: number | undefined;
   /** Basınca yerinde kalsın mı? Kartın içindeki satır inmez, yalnızca tonu değişir. */
@@ -95,8 +96,8 @@ export function PressBox({ children, onPress, onLongPress, onDown, inactive = fa
   const [presses, setPresses] = useState(0);
   const down = pressed && !inactive;
   // Bitişik grupta dokunma alanı komşuya taşmaz.
-  const vertical = joint?.vertical ? 0 : touchSlop(t.size.touch, touch?.height);
-  const horizontal = joint && !joint.vertical ? 0 : touchSlop(t.size.touch, touch?.width);
+  const vertical = joint?.vertical ? 0 : Math.max(touchSlop(t.size.touch, touch?.height), touch?.reach ?? 0);
+  const horizontal = joint && !joint.vertical ? 0 : Math.max(touchSlop(t.size.touch, touch?.width), touch?.reach ?? 0);
   const before = touch?.backward ? Math.min(2 * horizontal, touch.backward === true ? Infinity : touch.backward) : horizontal;
   const after = 2 * horizontal - before;
   const box = useRef<HostInstance>(null);

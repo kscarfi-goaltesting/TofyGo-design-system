@@ -8,6 +8,11 @@
   max-inline-size: var(--ds-audio-player-max-width-lg);
 }
 
+.ds-audio-player:where([data-tone='plain']) {
+  --_chip: var(--ds-audio-player-plain-chip-fill);
+  --_words: var(--ds-audio-player-plain-words-fill);
+}
+
 .ds-audio-player__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -46,7 +51,7 @@
   padding: 0 var(--ds-audio-player-chip-padding);
   border: 0 solid transparent;
   border-radius: var(--_radius);
-  background-color: var(--ds-audio-player-chip-fill);
+  background-color: var(--_chip, var(--ds-audio-player-chip-fill));
   color: var(--ds-audio-player-chip-text);
   font: var(--ds-audio-player-chip-type);
   font-variant-numeric: tabular-nums;
@@ -69,7 +74,7 @@
   margin: 0;
   padding: var(--ds-audio-player-words-padding);
   border-radius: var(--ds-audio-player-words-radius);
-  background-color: var(--ds-audio-player-words-fill);
+  background-color: var(--_words, var(--ds-audio-player-words-fill));
   color: var(--ds-audio-player-words-text);
   font: var(--ds-audio-player-words-type);
   overflow-wrap: break-word;

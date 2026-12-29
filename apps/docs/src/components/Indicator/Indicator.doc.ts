@@ -11,7 +11,7 @@ export default {
   anatomy: {
     parts: [
       { name: 'Parça', selector: '.ds-icon-button', text: 'Noktanın üstünde durduğu buton, ikon ya da Avatar.' },
-      { name: 'Nokta', selector: '.ds-indicator__dot', text: 'Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
+      { name: 'Nokta', selector: '.ds-indicator__dot', text: 'Rengini `tone` verir, varsayılanı Passport. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
     ],
   },
   rules: [
@@ -21,6 +21,8 @@ export default {
     { id: 'few-dots', do: 'Yalnızca yeni şehirde nokta var.', dont: 'Her şehirde nokta var.', why: 'Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.' },
   ],
   behavior: [
+    { topic: 'Renk', text: '`tone` dokuz renkten birini seçer: `primary`, `secondary`, `neutral`, `inverse`, `info`, `correct`, `not-yet`, `accent` ve `danger`. `danger` yalnızca yetişkin ekranındadır.' },
+    { topic: 'Renk tek başına konuşmaz', text: 'Rengin anlamını `label` söyler. Rengi ayırt edemeyen biri noktayı yine görür, okuyucu sözü okur.' },
     { topic: 'Boş hâl', text: 'Yeni bir şey yokken `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz.' },
     { topic: 'Yer', text: 'Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz.' },
     { topic: 'Tek başına', text: 'Parça verilmezse yazının başında bir satır işareti gibi durur.' },

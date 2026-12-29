@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-react-2.1.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-icons-2.1.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-art-2.1.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-react-3.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-icons-3.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-art-3.0.0.tgz
 ```
 
 `src/App.tsx`:
@@ -54,10 +54,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-react-native-2.1.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-icons-2.1.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-art-2.1.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-motion-2.1.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-react-native-3.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-icons-3.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-art-3.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0/tofygo-motion-3.0.0.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \
@@ -112,9 +112,9 @@ Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Exp
 <!-- ds:begin sayilar -->
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
-| **Bileşen** | 144 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.239 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
-| **Kontrast ölçümü** | 1.430 | 371 renk çifti, dört renk modunda. Biri düşerse derleme durur |
+| **Bileşen** | 142 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
+| **Token** | 2.275 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Kontrast ölçümü** | 1.500 | 377 renk çifti, dört renk modunda. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
 | **Ses** | 38 + 10 | Dokunuşun ve sonucun sesi, on dakikalık derse müzik. Görüntüyle aynı karede başlar |

@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar-group--belge) |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar-group--belge) |
 
 ## Ne zaman kullanılır
 
@@ -151,6 +151,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Biçim** | `shape="circle"` herkesi ve kalan sayıyı daire yapar. Tek kişi başka biçim almaz. |
 | **Dar kap** | Sığmayan işaretler alt satıra iner, hiçbiri kesilmez. |
 | **Kalan sayı** | `max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır. |
 | **Uzun metin** | Adlar görünmez, ekran okuyucu tek tek söyler. Adı okunması gereken yerde `ChildRow` kullanılır. |
@@ -253,6 +254,7 @@ export default function Example() {
 | `avatars` (zorunlu) | `readonly (Pick<AvatarProps, 'name' \| 'color' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
 | `max` | `number` | `Infinity` | Bu sayıdan fazlası "+3" diye yazılır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `shape` | `'rounded' \| 'circle'` | `'rounded'` | Bütün işaretlerin biçimi. `circle` tam yuvarlaktır. |
 
 <details>
 
@@ -275,7 +277,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AvatarGroup okur: 11 bileşen token'ı</summary>
+<summary>AvatarGroup okur: 12 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -284,6 +286,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.gap.lg` | 8 px | `inner.sm` |
 | `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `avatar.radius.circle` | 9999 px | `radius.full` |
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |
@@ -297,4 +300,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `type.helper-strong`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="child-row.md">child-row.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Avatar</strong></td><td>Kişinin damga ya da daire biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="child-row.md">child-row.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>

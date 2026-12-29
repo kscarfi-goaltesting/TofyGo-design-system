@@ -7,14 +7,14 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface StepperProps extends CoreStepperProps, WebProps<HTMLOListElement> {}
 
-export function Stepper({ label, steps, current, done, size = 'md', testID, className, id, ref }: StepperProps) {
+export function Stepper({ label, steps, current, done, orientation = 'horizontal', size = 'md', testID, className, id, ref }: StepperProps) {
   const messages = useMessages(StepperTexts);
   const found = steps.findIndex((step) => step.id === current);
   warnOnce(found === -1 && !done && `stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
   const at = done ? steps.length : Math.max(0, found);
   const shown = Math.min(at, steps.length - 1);
   return (
-    <div className={cx('ds-stepper', 'ds-wide', className)} data-size={size}>
+    <div className={cx('ds-stepper', 'ds-wide', className)} data-size={size} data-orientation={orientation}>
       <ol ref={ref} id={id} role="list" aria-label={label} className="ds-stepper__steps" data-testid={testID} style={{ '--_count': steps.length, '--_lines': steps.length - 1 } as CSSProperties}>
         {steps.map((step, index) => {
           const state = stepState(index, at);

@@ -70,7 +70,7 @@ export function CityStamp({ city }: { city: CityName }) {
 | Logo | `logos`, `loadLockup` | `logoSources`, `lockupSources` |
 | Stamp, PassportPage, Celebration | `loadStamp`; 240 px ve üstünde `loadPrintedStamp` | `stampSources`, `printedStampSources` |
 | JourneyMap | `loadScene('world-map')`, `cities[…].map` | `sceneSources['world-map']`, `cities[…].map` |
-| CityWindow | `loadCityView`, `cityViewBox`, `emblemWindow` | `cityViewSources`, `cityViewBox`, `emblemWindow` |
+| Şehir penceresi (çizim) | `loadCityView`, `cityViewBox`, `emblemWindow` | `cityViewSources`, `cityViewBox`, `emblemWindow` |
 | WordCard, FlashCard, MemoryTile, MatchPair, AnswerOption, GameCard | `loadWord`, `words` | `wordSources`, `words` |
 | HiddenObject | `loadScene` | `sceneSources` |
 | SceneCard | `loadScene`, `loadNeighbour` | `sceneSources`, `neighbourSources` |
@@ -231,7 +231,7 @@ Kitte olmayan bir şey burada uydurulmadı. Çizim gelene kadar ne yapılacağı
 | Eksik | Nerede gerekir | Şimdilik |
 |---|---|---|
 | Lizbon, Kahire, Rio ve Seul'de Tofy'nin elindeki nesne: tart, portakal suyu, hindistan cevizi, çorba | Bu şehirlerin ekranı, Avatar | Nesnesiz Tofy |
-| Bir şehrin dört ayrı saati | CityWindow'da tek şehir göstermek | Dört parmağa dört ayrı şehir |
+| Bir şehrin dört ayrı saati | Dört parmakta tek şehir göstermek | Dört parmağa dört ayrı şehir |
 | Haritadaki yol | JourneyMap | Yolu bileşen çizer |
 | 24 kelimenin dışındaki nesneler | Kelime oyunları | Uygulamanın kendi görseli: `source` |
 | Koyu zemin için ayrı damga | Stamp | Aynı dosya; krem halka çerçeve olur |

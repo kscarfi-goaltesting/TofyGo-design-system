@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge) |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge) |
 
 ## Ne zaman kullanılır
 
@@ -124,6 +124,30 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 **Neden?** Çocuk dosya adından ne dinleyeceğini anlamaz.
 
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/record-keeps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/record-keeps-yap.png" alt="Doğru: Krem kâğıt çocuğun kendi kaydında."></picture></figure>
+
+{% hint style="success" %}
+**Doğru.** Krem kâğıt çocuğun kendi kaydında.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/record-keeps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/record-keeps-yapma.png" alt="Yanlış: Ekrandaki her çalıcı krem kâğıtta."></picture></figure>
+
+{% hint style="danger" %}
+**Yanlış.** Ekrandaki her çalıcı krem kâğıtta.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Krem kâğıt sistemde "bu sende kalır" der: pasaport, defter, kayıt. Her yerde görünürse bunu söyleyemez.
+
 ## Parçaları
 
 {% columns %}
@@ -155,6 +179,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Zemin** | `tone="plain"` varsayılandır: beyaz kart, koyu temada koyu kart. `tone="record"` krem kayıt kâğıdıdır ve koyu temada da aydınlık kalır. |
 | **Başlangıç** | Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez. |
 | **Boş hâl** | Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır. |
 | **Başka bir ses başlayınca** | Hikâye durur, yeri kaybolmaz. |
@@ -349,6 +374,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. |
 | `speeds` | `readonly number[]` | `audioRates` | Seçilebilen hızlar. |
 | `onEnd` | `() => void` |  | Sonuna gelince çalışır. |
+| `tone` | `'plain' \| 'record'` | `'plain'` | Zemin. `plain` beyaz karttır, `record` krem kâğıt: hikâye ve anı köşesi için. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 <details>
@@ -372,7 +398,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AudioPlayer okur: 17 bileşen token'ı</summary>
+<summary>AudioPlayer okur: 19 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -388,6 +414,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-player.max-width.md` | 480 px | `ref.size.480` |
 | `audio-player.max-width.lg` | 640 px | `ref.size.640` |
 | `audio-player.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
+| `audio-player.plain.chip-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `audio-player.plain.words-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.words.padding` | 24 px | `space.md` |
 | `audio-player.words.radius` | 16 px | `radius.inner` |

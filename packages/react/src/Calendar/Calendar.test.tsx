@@ -72,6 +72,27 @@ describe('Calendar', () => {
     await expect.element(getByText('This day is not available.')).not.toBeInTheDocument();
   });
 
+  it('geniş kapta ay ve yıl başlıktan seçilir; seçince günler döner ve odak güne geçer', async () => {
+    await page.viewport(900, 800);
+    const onChange = vi.fn();
+    const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-31" onChange={onChange} />, adult);
+    const tall = container.querySelector('.ds-calendar')!.getBoundingClientRect().height;
+    const year = getByRole('button', { name: 'Year: 2026' });
+    await expect.element(year).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(year);
+    await expect.element(year).toHaveAttribute('aria-expanded', 'true');
+    // Günlerin yerinde açılır: sayfa zıplamaz.
+    expect(Math.abs(container.querySelector('.ds-calendar')!.getBoundingClientRect().height - tall)).toBeLessThan(48);
+    await still(container);
+    await expectNoAxeProblems(container);
+    await userEvent.click(getByRole('button', { name: '2027', exact: true }));
+    await expect.element(getByRole('button', { name: /December 31, 2027/ })).toHaveFocus();
+    await userEvent.click(getByRole('button', { name: 'Month: December' }));
+    await userEvent.click(getByRole('button', { name: 'February 2027' }));
+    await expect.element(getByRole('button', { name: /February 28, 2027/ })).toHaveFocus();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('dar kapta yıl, ay ve gün ayrı seçilir; odak sıradaki parçaya geçer', async () => {
     const onChange = vi.fn();
     const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-31" onChange={onChange} />, adult);
@@ -224,5 +245,17 @@ describe('Calendar', () => {
     const { getByRole, update } = await render(<Calendar label="Report day" value="2026-12-17" />, adult);
     await update(<Calendar label="Report day" value="2027-03-02" />);
     await expect.element(getByRole('heading', { name: 'March 2027' })).toBeVisible();
+  });
+
+  it('ay ile yıl en dar geniş biçimde bile tek satırdadır, aralarında en az 8 px vardır', async () => {
+    for (const locale of ['en', 'tr'] as const) {
+      for (const month of ['02', '09', '12']) {
+        const { container, unmount } = await render(<div style={{ inlineSize: 336 }}><Calendar label="Day" value={`2026-${month}-10`} onChange={() => {}} /></div>, { audience: 'adult', locale });
+        const [name, year] = [...container.querySelectorAll('.ds-calendar__switch')].map((button) => button.getBoundingClientRect());
+        expect([locale, month, year!.top]).toEqual([locale, month, name!.top]);
+        expect(year!.left - name!.right).toBeGreaterThanOrEqual(8);
+        await unmount();
+      }
+    }
   });
 });

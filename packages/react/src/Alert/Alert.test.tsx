@@ -64,4 +64,15 @@ describe('Alert', () => {
     );
     await expectNoAxeProblems(container);
   });
+
+  it('renkli biçimde zemin tonu söyler; önemli haber her biçimde renklidir', async () => {
+    const { getByTestId, container } = await render(
+      messageTones.flatMap((tone) => [<Alert key={tone} tone={tone} testID={tone} title="Report saved" />, <Alert key={`${tone}-tinted`} tone={tone} variant="tinted" testID={`${tone}-tinted`} title="Report saved" />]),
+      { audience: 'adult' },
+    );
+    const fill = (id: string) => getComputedStyle(getByTestId(id).element()).backgroundColor;
+    expect(new Set(messageTones.map((tone) => fill(`${tone}-tinted`))).size).toBe(messageTones.length);
+    for (const tone of messageTones) expect(fill(tone) === fill(`${tone}-tinted`), tone).toBe(tone === 'danger');
+    await expectNoAxeProblems(container);
+  });
 });

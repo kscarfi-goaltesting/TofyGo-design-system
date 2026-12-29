@@ -1,9 +1,10 @@
 import { answerOptionStatuses } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { AnswerGroup } from '../AnswerGroup/AnswerGroup.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
 describe('AnswerOption', () => {
@@ -64,16 +65,38 @@ describe('AnswerOption', () => {
     await expect.element(option).toHaveFocus();
   });
 
-  it('boylar 56 ve 64 px, sonuç gelince kutu uzamaz', async () => {
-    const { getByTestId } = await render(
-      answerOptionStatuses.flatMap((status) => [
-        <AnswerOption key={`lg-${status}`} testID={`lg-${status}`} value="a" label="a cat" status={status} />,
-        <AnswerOption key={`xl-${status}`} testID={`xl-${status}`} size="xl" value="a" label="a cat" status={status} />,
-      ]),
+  it('boylar 64 ve 72 px, kısa ekranda 56 ve 64 px; sonuç gelince kutu uzamaz', async () => {
+    for (const [screen, lg, xl] of [[844, 64, 72], [640, 56, 64]] as const) {
+      await page.viewport(390, screen);
+      const { getByTestId, unmount } = await render(
+        answerOptionStatuses.flatMap((status) => [
+          <AnswerOption key={`lg-${status}`} testID={`lg-${status}`} value="a" label="a cat" status={status} />,
+          <AnswerOption key={`xl-${status}`} testID={`xl-${status}`} size="xl" value="a" label="a cat" status={status} />,
+        ]),
+      );
+      const height = (id: string) => Math.round(getByTestId(id).element().getBoundingClientRect().height);
+      expect(answerOptionStatuses.map((status) => height(`lg-${status}`))).toEqual(answerOptionStatuses.map(() => lg));
+      expect(answerOptionStatuses.map((status) => height(`xl-${status}`))).toEqual(answerOptionStatuses.map(() => xl));
+      await unmount();
+    }
+    await page.viewport(390, 800);
+  });
+
+  it('dokunma alanı şıkkın dört yanına taşar, iki şıkkın alanı arasında 8 px kalır', async () => {
+    const onChoose = vi.fn();
+    const { getByRole } = await render(
+      <div style={{ padding: 24 }}>
+        <AnswerGroup label="Which one?" options={[{ value: 'a', label: 'a cat' }, { value: 'b', label: 'a dog' }]} answer="a" onChoose={onChoose} />
+      </div>,
     );
-    const height = (id: string) => Math.round(getByTestId(id).element().getBoundingClientRect().height);
-    expect(answerOptionStatuses.map((status) => height(`lg-${status}`))).toEqual(answerOptionStatuses.map(() => 56));
-    expect(answerOptionStatuses.map((status) => height(`xl-${status}`))).toEqual(answerOptionStatuses.map(() => 64));
+    const [first, second] = getByRole('radio').elements().map((option) => option.getBoundingClientRect());
+    const hit = (x: number, y: number) => document.elementFromPoint(x, y)?.closest('[role=radio]')?.textContent ?? null;
+    const middle = first!.left + first!.width / 2;
+    expect(second!.top - first!.bottom).toBe(16);
+    expect(hit(middle, first!.bottom + 3)).toContain('a cat');
+    expect(hit(middle, first!.bottom + 8)).toBeNull();
+    expect(hit(middle, second!.top - 3)).toContain('a dog');
+    expect(hit(first!.left - 3, first!.top + 20)).toContain('a cat');
   });
 
   it('dar kapta uzun yazı sarılır; hiçbir durumda erişilebilirlik sorunu yok', async () => {

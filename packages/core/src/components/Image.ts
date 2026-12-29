@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { CommonProps, ImageSource } from './shared.ts';
 
-export const imageRatios = ['1:1', '4:3', '3:2', '16:9'] as const;
+/** Yatay, kare ve dikey oranlar: fotoğraf, çizim, video, telefon ekranı ve geniş şerit. */
+export const imageRatios = ['1:1', '5:4', '4:3', '3:2', '16:10', '16:9', '2:1', '21:9', '4:5', '3:4', '2:3', '9:16'] as const;
 export type ImageRatio = (typeof imageRatios)[number];
 /** Adlar `Grid`in sütunlarıyla aynıdır. */
 export const imageWidths = ['xs', 'sm', 'md', 'lg'] as const;

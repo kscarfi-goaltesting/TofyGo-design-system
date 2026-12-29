@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge) |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge) |
 
 ## Ne zaman kullanılır
 
@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Parça.** Noktanın üstünde durduğu buton, ikon ya da Avatar.
-2. **Nokta.** Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.
+2. **Nokta.** Rengini `tone` verir, varsayılanı Passport. Parçayla arasında ince bir kâğıt boşluğu kalır.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -176,6 +176,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Renk** | `tone` dokuz renkten birini seçer: `primary`, `secondary`, `neutral`, `inverse`, `info`, `correct`, `not-yet`, `accent` ve `danger`. `danger` yalnızca yetişkin ekranındadır. |
+| **Renk tek başına konuşmaz** | Rengin anlamını `label` söyler. Rengi ayırt edemeyen biri noktayı yine görür, okuyucu sözü okur. |
 | **Boş hâl** | Yeni bir şey yokken `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz. |
 | **Yer** | Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz. |
 | **Tek başına** | Parça verilmezse yazının başında bir satır işareti gibi durur. |
@@ -324,6 +326,7 @@ export default function Example() {
 | `children` | `ReactNode` |  | Noktanın köşesinde durduğu parça. |
 | `count` | `number` |  | Sayı. 9'dan fazlası "9+" yazılır. Çocuk ekranında sayı kullanılmaz. |
 | `size` | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `tone` | `'primary' \| 'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral' \| 'secondary' \| 'accent' \| 'inverse'` | `'primary'` | Anlamı ve rengi. Renk tek başına anlatmaz: neyin yeni olduğunu `label` söyler. |
 | `visible` | `boolean` | `true` | Yeni bir şey yoksa `false`. Yer kaplamaya devam eder, sayfa kaymaz. |
 
 <details>
@@ -347,26 +350,51 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Indicator okur: 11 bileşen token'ı</summary>
+<summary>Indicator okur: 36 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `indicator.count.sm` | 20 px | `ref.size.20` |
 | `indicator.count.md` | 24 px | `ref.size.24` |
-| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `indicator.gap` | 2 px | `ref.size.2` |
 | `indicator.padding` | 4 px | `inner.xs` |
 | `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `indicator.radius` | 9999 px | `radius.tag` |
 | `indicator.size.sm` | 12 px | `ref.size.12` |
 | `indicator.size.md` | 16 px | `ref.size.16` |
-| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `indicator.tone.accent.edge` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `indicator.tone.accent.fill` | `#ffd966` | `fill.accent.default` |
+| `indicator.tone.accent.text` | `#3a2462` | `text.on-accent` |
+| `indicator.tone.correct.edge` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `indicator.tone.correct.fill` | `#57b269` | `fill.correct.default` |
+| `indicator.tone.correct.text` | `#3a2462` | `text.on-correct` |
+| `indicator.tone.danger.edge` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `indicator.tone.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `indicator.tone.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
+| `indicator.tone.info.edge` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
+| `indicator.tone.info.fill` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
+| `indicator.tone.info.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-info` |
+| `indicator.tone.inverse.edge` | açık `#3a2462`, koyu `#f7f5ff` | `fill.inverse.default` |
+| `indicator.tone.inverse.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.inverse.default` |
+| `indicator.tone.inverse.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-inverse` |
+| `indicator.tone.neutral.edge` | açık `#5f5180`, koyu `#d7cbf7` | `fill.neutral.strong` |
+| `indicator.tone.neutral.fill` | açık `#5f5180`, koyu `#d7cbf7` | `fill.neutral.strong` |
+| `indicator.tone.neutral.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-neutral-strong` |
+| `indicator.tone.not-yet.edge` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `indicator.tone.not-yet.fill` | `#ffd966` | `fill.not-yet.default` |
+| `indicator.tone.not-yet.text` | `#3a2462` | `text.on-not-yet` |
+| `indicator.tone.primary.edge` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `indicator.tone.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `indicator.tone.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `indicator.tone.secondary.edge` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
+| `indicator.tone.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `indicator.tone.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.check` `motion.fade` `scale.mark`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.check` `motion.fade` `scale.mark`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Badge</strong></td><td>Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket.</td><td><a href="badge.md">badge.md</a></td><td></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td></td></tr><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Badge</strong></td><td>Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket.</td><td><a href="badge.md">badge.md</a></td><td></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td></td></tr><tr><td><strong>Avatar</strong></td><td>Kişinin damga ya da daire biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr></tbody></table>

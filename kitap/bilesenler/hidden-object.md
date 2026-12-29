@@ -372,7 +372,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `hidden-object.aside` | 240 px | `ref.size.240` |
 | `hidden-object.gap` | 16 px | `space.sm` |
-| `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `hidden-object.item.border.default` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `hidden-object.item.border.hint` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `hidden-object.item.border.target` | açık `#8350da`, koyu `#b596e9` | `border.selected` |

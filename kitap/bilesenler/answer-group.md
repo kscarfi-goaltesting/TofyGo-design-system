@@ -136,7 +136,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Grup.** Tek Tab durağıdır. Adı sorunun cümlesidir.
-2. **Şık.** İki ile dört tane. Aralarında 16 px boşluk var.
+2. **Şık.** İki ile dört tane. Aralarında 16 px boşluk var, dokunma alanları bu boşluğa 4’er px girer.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -145,8 +145,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
-| **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
-| **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+| **lg** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
+| **xl** | 72 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 | **fill** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 
 ## Davranış

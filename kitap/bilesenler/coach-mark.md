@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Çerçeve.** Gösterilen öğeyi 8 px dışından sarar, kenarı balonunkiyle aynıdır. Öğenin arkasında durur, dokunuşu almaz.
-2. **Balon.** Kuyruğu öğenin ortasına bakar. En geniş hâli 320 px.
+2. **Balon.** İki temada da beyazdır. Kuyruğu öğenin ortasına bakar. En geniş hâli 320 px.
 3. **Karakter.** Çocuk ekranında bir kez gösterir ve durur. Süstür, okunmaz. Yetişkin ekranında ve karakteri olmayan markada yeri de yoktur.
 4. **Cümle.** Ne yapılacağını söyleyen tek cümle.
 5. **Tek buton.** "Got it", sırada bir adım daha varsa "Next".
@@ -402,9 +402,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.sm` | 128 px | `ref.size.128` |
-| `coach-mark.border` | açık `#8066b4`, koyu `#9c86cc` | `overlay.border` |
+| `coach-mark.border` | açık `#d7cbf7`, koyu `#5b4386` | `overlay.border` |
 | `coach-mark.character` | 160 px | `ref.size.160` |
-| `coach-mark.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
+| `coach-mark.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 | `coach-mark.gap` | 12 px | `inner.md` |
 | `coach-mark.halo` | 8 px | `space.xs` |
 | `coach-mark.halo-fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |

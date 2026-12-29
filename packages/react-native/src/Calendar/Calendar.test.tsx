@@ -24,9 +24,10 @@ describe('Calendar', () => {
   });
 
   it('oklar ayı değiştirir ve sınırda durur', async () => {
-    const { getByRole, getByText } = await show(400, { max: '2027-01-10' });
+    const { getByRole } = await show(400, { max: '2027-01-10' });
     await user.press(getByRole('button', { name: 'Next month' }));
-    expect(getByText('January 2027')).toBeOnTheScreen();
+    expect(getByRole('button', { name: 'Month: January' })).toBeOnTheScreen();
+    expect(getByRole('button', { name: 'Year: 2027' })).toBeOnTheScreen();
     expect(getByRole('button', { name: 'Next month' })).toBeDisabled();
     expect(getByRole('button', { name: 'Monday, January 11, 2027' })).toBeDisabled();
   });
@@ -79,6 +80,20 @@ describe('Calendar', () => {
     const { getByRole, queryByText } = await show(400, { defaultValue: null });
     expect(getByRole('button', { name: /, Today$/ })).toHaveTextContent(String(Number(today().slice(8))));
     expect(queryByText(/Today/)).toBeNull();
+  });
+
+  it('geniş kapta ay ve yıl başlıktan seçilir, seçince günlere döner', async () => {
+    const onChange = jest.fn();
+    const { getByRole, queryByRole } = await show(400, { onChange });
+    await user.press(getByRole('button', { name: 'Year: 2026' }));
+    expect(getByRole('button', { name: 'Year: 2026' })).toBeExpanded();
+    expect(queryByRole('button', { name: 'Thursday, December 31, 2026' })).toBeNull();
+    await user.press(getByRole('button', { name: '2024' }));
+    await user.press(getByRole('button', { name: 'Month: December' }));
+    await user.press(getByRole('button', { name: 'February 2024' }));
+    expect(getByRole('button', { name: 'Thursday, February 29, 2024' })).toBeOnTheScreen();
+    expect(getByRole('button', { name: 'Month: February' })).toBeCollapsed();
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('dar kapta yıl, ay ve gün ayrı seçilir', async () => {

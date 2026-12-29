@@ -1,0 +1,56 @@
+/* Kalan süre: kutunun alt kenarında kısalan çizgi. Kap kutunun köşesini alır, çizgi köşeden taşmaz; kutunun kendisi kırpılmaz, odak halkası bütün kalır. */
+.ds-time-line {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(var(--_radius, 0px) - var(--_line, 0px));
+  pointer-events: none;
+}
+
+.ds-time-line__fill {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--ds-notice-time-height);
+  background-color: var(--_time, var(--ds-notice-time-fill));
+  transform: scaleX(var(--_share));
+  transform-origin: left;
+  /* token-dışı: süreyi haberin kendisi verir, hız baştan sona aynıdır. */
+  animation: ds-time-line var(--_left) linear both;
+}
+
+.ds-time-line__fill:where(:dir(rtl)) {
+  transform-origin: right;
+}
+
+.ds-time-line__fill:where([data-paused]) {
+  animation: none;
+}
+
+.ds-time-line:where([data-tone='info']) {
+  --_time: var(--ds-notice-tint-info-edge);
+}
+
+.ds-time-line:where([data-tone='correct']) {
+  --_time: var(--ds-notice-tint-correct-edge);
+}
+
+.ds-time-line:where([data-tone='not-yet']) {
+  --_time: var(--ds-notice-tint-not-yet-edge);
+}
+
+.ds-time-line:where([data-tone='danger']) {
+  --_time: var(--ds-notice-tint-danger-edge);
+}
+
+@keyframes ds-time-line {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-time-line__fill {
+    background-color: CanvasText;
+  }
+}

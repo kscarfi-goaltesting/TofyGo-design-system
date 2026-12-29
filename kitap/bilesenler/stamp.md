@@ -48,7 +48,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 - Damgaların tamamı gösterilecekse: [PassportPage](passport-page.md)
 - Kazanılan damgayı çocuk basacaksa: [StampPress](stamp-press.md)
 - Şehir daha bitmediyse ve ilerleme gösterilecekse: [SkillProgress](skill-progress.md)
-- Şehrin büyük resmi gerekiyorsa: [CityWindow](city-window.md)
+- Şehrin büyük resmi gerekiyorsa: [LearningImage](learning-image.md)
 
 ## Doğru ve yanlış
 
@@ -402,7 +402,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `stamp.border` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
 | `stamp.dash` | 8 px | `ref.size.8` |
 | `stamp.dash-gap` | 8 px | `ref.size.8` |
 | `stamp.frame` | 8 |  |

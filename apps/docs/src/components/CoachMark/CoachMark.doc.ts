@@ -13,7 +13,7 @@ export default {
     story: 'Overview',
     parts: [
       { name: 'Çerçeve', selector: '.ds-coach-mark-halo', text: 'Gösterilen öğeyi 8 px dışından sarar, kenarı balonunkiyle aynıdır. Öğenin arkasında durur, dokunuşu almaz.' },
-      { name: 'Balon', selector: '.ds-coach-mark__balloon', text: 'Kuyruğu öğenin ortasına bakar. En geniş hâli 320 px.' },
+      { name: 'Balon', selector: '.ds-coach-mark__balloon', text: 'İki temada da beyazdır. Kuyruğu öğenin ortasına bakar. En geniş hâli 320 px.' },
       { name: 'Karakter', selector: '.ds-character-stage', text: 'Çocuk ekranında bir kez gösterir ve durur. Süstür, okunmaz. Yetişkin ekranında ve karakteri olmayan markada yeri de yoktur.' },
       { name: 'Cümle', selector: '.ds-coach-mark__message', text: 'Ne yapılacağını söyleyen tek cümle.' },
       { name: 'Tek buton', selector: '.ds-button[data-size="sm"]', text: '"Got it", sırada bir adım daha varsa "Next".' },

@@ -15,7 +15,7 @@ export default {
       { name: 'Biten adım', selector: '[data-state="done"] .ds-stepper__circle', text: 'Dolu daire ve tik.' },
       { name: 'Bulunulan adım', selector: '[data-state="current"] .ds-stepper__circle', text: 'Kalın kenar ve sayı.' },
       { name: 'Çizgi', selector: '.ds-stepper__line', text: 'Adım bitince sonrakine doğru dolar.' },
-      { name: 'Adımın adı', selector: '[data-shown] .ds-stepper__label', text: 'Dar kapta yalnızca bulunulan adımın adı yazar.' },
+      { name: 'Adımın adı', selector: '[data-shown] .ds-stepper__label', text: 'Yatay sırada, dar kapta yalnızca bulunulan adımın adı yazar.' },
     ],
   },
   rules: [
@@ -24,6 +24,7 @@ export default {
     { id: 'not-a-lesson', audience: 'adult', do: 'Kurulum için kullanılıyor.', dont: 'Dersin soruları için kullanılıyor.', why: 'Çocuk derste adım saymaz. Sorular LessonProgress ile, beceriler patiyle gösterilir.' },
   ],
   behavior: [
+    { topic: 'Dikey', text: '`orientation="vertical"` adımları alt alta dizer. Her adımın adı ve açıklaması dar ekranda da görünür. Açıklaması olan ya da telefonda baştan okunacak kurulumda kullanılır.' },
     { topic: 'Dar kap', text: 'Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar.' },
     { topic: 'Geniş kap', text: '600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir.' },
     { topic: 'Geri dönmek', text: 'Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez.' },

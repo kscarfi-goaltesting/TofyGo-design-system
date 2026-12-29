@@ -21,6 +21,7 @@ import { subjects } from '../apps/docs/src/pages/screen-reader.ts';
 import { enMessages, trMessages } from '../packages/core/src/messages/all.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
+import { settled } from './lib/inspect.ts';
 import { previewOf } from './lib/preview.ts';
 import { branded, repository, root } from './lib/site.ts';
 
@@ -586,7 +587,7 @@ await Promise.all(
         });
         add('', await opening(page));
         const height = await liveHeight(page);
-        for (const found of await runAxe(page)) add('açık', found);
+        for (const found of await settled(page, () => runAxe(page))) add('açık', found);
         add('', await headings(page));
         add('', await unset(page));
         add('', await localPaths(page));
@@ -624,7 +625,7 @@ await Promise.all(
         await page.waitForTimeout(700);
         // Tema değişince örnek yeniden kurulur, çizim baştan aranır.
         if (own.includes('parcalar')) for (const found of await settledDrawings(page)) add('koyu', found);
-        for (const found of await runAxe(page, true)) add('koyu', found);
+        for (const found of await settled(page, () => runAxe(page, true))) add('koyu', found);
         if (own.includes('kod') && height) {
           await page.setViewportSize({ width: 1280, height: 900 });
           add('', await linked(page, address, height));

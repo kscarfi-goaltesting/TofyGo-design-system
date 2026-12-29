@@ -39,6 +39,16 @@ export const Info: Story = { args: { tone: 'info', title: 'New words are ready' 
 export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go' } };
 /** Hata okunup kapatılmadan gitmez. */
 export const Danger: Story = { args: { tone: 'danger', title: 'The report was not sent', description: 'The connection stopped halfway.', action: { label: 'Send again', onPress: () => {} } }, parameters: { audience: 'adult' } };
+/** Kutunun tamamı tonun rengindedir. */
+export const Tinted: Story = {
+  render: () => (
+    <Stack gap="sm">
+      <Works variant="tinted" tone="info" title="New words are ready" />
+      <Works variant="tinted" tone="correct" title="Saved to your notebook" />
+      <Works variant="tinted" tone="not-yet" title="One word to go" />
+    </Stack>
+  ),
+};
 export const WithDescription: Story = { args: { title: 'Report saved', description: 'Find it on the page of Class 4B.' }, parameters: { audience: 'adult' } };
 /** İçindeki iş ekranda da vardır. Haber giderse yol kapanmaz. */
 export const WithAction: Story = { args: { tone: 'neutral', title: 'Class 4B is archived', action: { label: 'Bring it back', onPress: () => {} } }, parameters: { audience: 'adult' } };
@@ -57,6 +67,24 @@ function Try() {
     </Stack>
   );
 }
+function TryTimed() {
+  const toast = useToast();
+  return (
+    <Button variant="secondary" onPress={() => toast.show({ title: 'Report saved', description: 'Find it on the page of Class 4B.', tone: 'correct', variant: 'tinted', showTime: true })}>
+      Save the report
+    </Button>
+  );
+}
+/** Alttaki çizgi kalan süreyi gösterir. Haberin üstünde durunca çizgi de süre de durur. Yalnızca yetişkin ekranında çizilir. */
+export const Timed: Story = {
+  render: () => (
+    <ToastProvider>
+      <TryTimed />
+    </ToastProvider>
+  ),
+  parameters: { audience: 'adult' },
+};
+
 /** Haber ekranın üstünden gelir, süresi dolunca gider. Dokununca ya da üstünde durunca bekler. */
 export const Live: Story = {
   render: () => (
@@ -94,7 +122,7 @@ export const OverDialog: Story = {
   parameters: { audience: 'adult' },
 };
 
-/** Bütün tonlar, açıklamalı ve eylemli. */
+/** Bütün tonlar, iki zemin, açıklamalı, eylemli ve süreli. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="sm">
@@ -103,7 +131,12 @@ export const Overview: Story = {
       <Works tone="info" title="New words are ready" description="Open your notebook to see them." />
       <Works tone="not-yet" title="One word to go" />
       <Works title="Word taken out" action={{ label: 'Bring it back', onPress: () => {} }} />
+      <Works variant="tinted" tone="info" title="New words are ready" />
+      <Works variant="tinted" tone="correct" title="Saved to your notebook" />
+      <Works variant="tinted" tone="not-yet" title="One word to go" description="Pick one more word first." />
       <AdultOnly>
+        <Works tone="correct" variant="tinted" title="Report saved" description="Find it on the page of Class 4B." showTime />
+        <Works title="Class 4B is archived" action={{ label: 'Bring it back', onPress: () => {} }} showTime />
         <Works tone="danger" title="The report was not sent" action={{ label: 'Send again', onPress: () => {} }} />
       </AdultOnly>
     </Stack>

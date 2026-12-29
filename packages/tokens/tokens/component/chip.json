@@ -99,10 +99,10 @@
     "border": {
       "$type": "color",
       "default": {
-        "$value": "{border.control}"
+        "$value": "{border.soft}"
       },
       "hover": {
-        "$value": "{border.control-hover}"
+        "$value": "{border.soft-hover}"
       },
       "selected": {
         "$value": "{border.selected}"

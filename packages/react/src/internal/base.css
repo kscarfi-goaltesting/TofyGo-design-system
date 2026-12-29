@@ -127,3 +127,10 @@
     transform: rotate(360deg);
   }
 }
+
+/* Son şıkla alttaki çubuğun arasında karakterin başına kalan yer. İki çubuk yer değiştirince içerik kaymasın diye ortaktır. */
+.ds-feedback-bar,
+.ds-action-bar:where([data-space]) {
+  /* token-dışı: ekranın kendi boyu */
+  --_headroom: clamp(var(--ds-feedback-bar-character-headroom-least), (100dvh - var(--ds-feedback-bar-character-headroom-from)) * var(--ds-feedback-bar-character-headroom-share), var(--ds-feedback-bar-character-headroom-most));
+}

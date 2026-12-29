@@ -7,7 +7,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 export interface AvatarGroupProps extends CoreAvatarGroupProps, NativeProps {}
 
 /** Ekran okuyucu grubu tek durakta okur: "Class 4A: Deniz, Mira and 3 more people". */
-export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testID, style, ref }: AvatarGroupProps) {
+export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', shape = 'rounded', testID, style, ref }: AvatarGroupProps) {
   const t = useTokens();
   const messages = useMessages(AvatarGroupTexts);
   const { locale } = useLocale();
@@ -20,10 +20,10 @@ export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testI
   return (
     <View ref={ref} testID={testID} accessible role="img" aria-label={`${label}: ${names}`} style={[styles.row, { gap }, style]}>
       {shown.map(({ id, ...person }) => (
-        <Avatar key={id} {...person} size={size} decorative />
+        <Avatar key={id} {...person} size={size} shape={shape} decorative />
       ))}
       {rest > 0 && (
-        <View style={[styles.more, { minWidth: side, height: side, paddingHorizontal: gap, borderRadius: t.avatar.radius[size], backgroundColor: t.avatar.more.fill }]}>
+        <View style={[styles.more, { minWidth: side, height: side, paddingHorizontal: gap, borderRadius: t.avatar.radius[shape === 'circle' ? 'circle' : size], backgroundColor: t.avatar.more.fill }]}>
           <Text style={[type, styles.count, { color: t.avatar.more.text }]}>{`+${rest}`}</Text>
         </View>
       )}

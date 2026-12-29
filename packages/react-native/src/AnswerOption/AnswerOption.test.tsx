@@ -1,5 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { wordNames } from '@ds/art';
 import { answerOptionStatuses } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
@@ -51,15 +51,15 @@ describe('AnswerOption', () => {
     expect(getByRole('radio')).toBeDisabled();
   });
 
-  it('boylar 56 ve 64 px, yazı kendi dilinde okunur', async () => {
+  it('boylar 64 ve 72 px, yazı kendi dilinde okunur', async () => {
     const { getByTestId, getAllByText } = await render(
       <>
         <AnswerOption testID="lg" value="a" label="an apple" onChoose={() => {}} />
         <AnswerOption testID="xl" size="xl" value="b" label="an apple" onChoose={() => {}} />
       </>,
     );
-    expect(getByTestId('lg')).toHaveStyle({ minHeight: 56 });
-    expect(getByTestId('xl')).toHaveStyle({ minHeight: 64 });
+    expect(getByTestId('lg')).toHaveStyle({ minHeight: 64 });
+    expect(getByTestId('xl')).toHaveStyle({ minHeight: 72 });
     expect(getAllByText('an apple')[0]).toHaveProp('accessibilityLanguage', 'en');
   });
 
@@ -107,5 +107,13 @@ describe('AnswerOption', () => {
       expect(getByRole('radio', { name: /an apple.*This one/ })).not.toBeChecked();
       await unmount();
     }
+  });
+
+  it('kısa ekranda bütün şıklar sığsın diye alçalır; parmak şıkkın biraz dışına da basabilir', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 640, scale: 3, fontScale: 1 });
+    const { getByTestId } = await render(<AnswerOption testID="lg" value="a" label="an apple" onChoose={() => {}} />);
+    expect(getByTestId('lg')).toHaveStyle({ minHeight: 56 });
+    expect(getByTestId('lg').props.hitSlop).toEqual({ top: 4, bottom: 4, left: 4, right: 4 });
+    window.mockRestore();
   });
 });

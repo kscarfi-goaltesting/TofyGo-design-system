@@ -90,7 +90,6 @@ const rows: Record<string, Row> = {
   'skip-link': [-29, -13, 300, { picture: 'bilesen/skip-link/first-yap' }],
   'side-navigation': [-11, 12, 350],
   'action-bar': [9, -30, 345, { picture: 'bilesen/action-bar/keep-in-place-yap' }],
-  footer: [-97, 28, 390, { ground: 'calm' }],
   // Açılır katman
   dialog: [-25, 12, 414, { picture: 'bilesen/dialog/say-what-yap' }],
   sheet: [-46, 13, 456, { picture: 'bilesen/sheet/title-says-yap' }],
@@ -148,7 +147,6 @@ const rows: Record<string, Row> = {
   'passport-page': [-37, 12, 432],
   'stamp-press': [43, 127, 270, { picture: 'bilesen/stamp-press/own-hand-yap' }],
   'journey-map': [-76, 12, 510],
-  'city-window': [-5, 25, 368],
   'visited-days': [12, -29, 330],
   'ink-counter': [-28, -20, 204],
   'task-stars': [16, -28, 264],

@@ -27,12 +27,17 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Herkes sığıyorsa sayı yazılmaz. */
 export const Family: Story = { args: { label: 'Family', avatars: people.slice(0, 3), size: 'lg' } };
-/** Üç boy ve dolu sınıf. */
+/** Tam daireler birbirinin üstüne biner. */
+export const Circle: Story = { args: { shape: 'circle' } };
+/** Üç boy, iki biçim ve dolu sınıf. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">
       {avatarSizes.map((size) => (
         <AvatarGroup key={size} label="Class 4A" avatars={people} max={4} size={size} />
+      ))}
+      {avatarSizes.map((size) => (
+        <AvatarGroup key={size} label="Class 4A" avatars={people} max={4} size={size} shape="circle" />
       ))}
       <AvatarGroup label="Class 4B" avatars={people} />
     </Stack>

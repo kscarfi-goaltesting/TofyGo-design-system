@@ -35,6 +35,28 @@ export const Danger: Story = {
   parameters: { audience: 'adult' },
 };
 
+/** Zemin de tonun rengindedir. */
+export const Tinted: Story = { render: (args) => <Closes {...args} />, args: { variant: 'tinted', tone: 'not-yet', icon: undefined, title: 'A new version is ready', description: 'It takes about one minute.' } };
+/** Süre dolunca kendiliğinden kapanır, alttaki çizgi kalan süreyi gösterir. Üstünde durunca bekler. Yalnızca yetişkin ekranında çizilir. */
+export const Timed: Story = {
+  render: function Render(args) {
+    const [shown, setShown] = useState(false);
+    return (
+      <Stack gap="none">
+        {shown && <Banner {...args} onClose={() => setShown(false)} />}
+        <Stack padding="md">
+          <Heading level={2}>Class 4B</Heading>
+          <Button variant="secondary" disabled={shown} onPress={() => setShown(true)}>
+            Send the report
+          </Button>
+        </Stack>
+      </Stack>
+    );
+  },
+  args: { tone: 'correct', variant: 'tinted', icon: undefined, title: 'The report is on its way', description: 'Families get it in a few minutes.', closeAfter: 8000 },
+  parameters: { audience: 'adult' },
+};
+
 /** Sayfanın üstünde: kapanınca altındaki sayfa yukarı gelir. */
 export const OnPage: Story = {
   render: function Render(args) {
@@ -65,7 +87,7 @@ export const OnPage: Story = {
   },
 };
 
-/** Bütün tonlar, eylem, kapatma ve uzun metin. */
+/** Bütün tonlar, iki zemin, eylem, kapatma ve uzun metin. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
@@ -81,6 +103,9 @@ export const Overview: Story = {
           </Button>
         }
       />
+      <Closes variant="tinted" title="New words are ready" description="Open your notebook to see them." />
+      <Closes variant="tinted" tone="correct" title="You are back online" />
+      <Closes variant="tinted" tone="not-yet" title="A new version is ready" description="It takes about one minute." />
       <AppProvider audience="adult">
         <Stack gap="none">
           {/* Şerit kenardan kenaradır, etiketi sayfanın payından başlar. */}

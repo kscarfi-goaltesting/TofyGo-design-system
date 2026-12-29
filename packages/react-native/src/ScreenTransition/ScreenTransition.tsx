@@ -74,7 +74,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   const box = useRef<HostInstance>(null);
   const screen = useRef<HostInstance>(null);
   const reveal = use(RevealContext);
-  /** Dar kapta karakter geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
+  /** Dar kapta karakter geçer. Geniş kapta yalnızca sayfa kayar. */
   const isWalk = hasCharacter && playing && way.kind === 'city' && !reached.includes('md') && !reduced;
   const isGrowing = way.kind === 'cover' || way.kind === 'night';
   /** Büyüyen parça nereden çıkar? Ekran değişince bir kez ölçülür. İkisi de yoksa yeni ekran yalnızca belirir. */

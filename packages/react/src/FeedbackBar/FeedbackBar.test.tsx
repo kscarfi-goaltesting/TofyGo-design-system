@@ -72,18 +72,18 @@ describe('FeedbackBar', () => {
   });
 
   it('basılan şık görünüyorsa ekran kımıldamaz; çubuğun ya da karakterin arkasında kalıyorsa üstüne çıkar', async () => {
-    // Şıkkın altı `end`dedir. Telefonda çubuk 666'da başlar, karakterin başı 616'dadır; yatayda karakter soldadır, şık sağda.
+    // Şıkkın altı `end`dedir. Telefonda çubuk 666'da başlar, karakterin başı 557'dedir; yatayda karakter soldadır, şık sağda.
     const Screen = ({ end, start = 0 }: { end: number; start?: number }) => {
       const flow = useAnswerFlow({ answer: 'cat' });
       return (
         <SafeAreaScreen width="wide" scroll footer={<FeedbackBar kind={flow.feedback} onAction={noop} />}>
-          <div style={{ minBlockSize: 1200, paddingBlockStart: end - 24 - 128, paddingInlineStart: `${start}%` }}>
+          <div style={{ minBlockSize: 1200, paddingBlockStart: end - 24 - (window.innerHeight > 700 ? 144 : 128), paddingInlineStart: `${start}%` }}>
             <AnswerGroup label="Which one is a cat?" options={options} flow={flow} />
           </div>
         </SafeAreaScreen>
       );
     };
-    for (const [width, height, end, start, moves] of [[390, 844, 626, 0, false], [390, 844, 660, 0, hasCharacter], [390, 844, 700, 0, true], [844, 390, 296, 50, false]] as const) {
+    for (const [width, height, end, start, moves] of [[390, 844, 566, 0, false], [390, 844, 620, 0, hasCharacter], [390, 844, 700, 0, true], [844, 390, 296, 50, false]] as const) {
       await page.viewport(width, height);
       const { getByRole, unmount } = await render(<Screen end={end} start={start} />, { motion: 'reduce' });
       window.scrollTo(0, 0);
@@ -233,19 +233,19 @@ describe('FeedbackBar', () => {
   });
 
   it('satır cümlenin sonunda bölünür: iki cümle sığmıyorsa ikincisi bütün olarak alta iner', async () => {
-    await page.viewport(390, 844);
+    await page.viewport(320, 640);
     const { container } = await render(<FeedbackBar kind="not-yet" hasAudio={false} onAction={noop} />);
     const parts = [...container.querySelectorAll('.ds-feedback-bar__sentence')];
     expect(parts.map((part) => part.textContent)).toEqual(['Not yet.', 'Look once more.']);
     const [first, second] = parts.map((part) => part.getBoundingClientRect());
-    // Maskotu olmayan markada yazıya yer çoktur: ikisi aynı satırda durur.
-    if (hasCharacter) expect(second!.top).toBeGreaterThanOrEqual(first!.bottom - 1);
+    expect(second!.top).toBeGreaterThanOrEqual(first!.bottom - 1);
     for (const { height } of [first!, second!]) expect(height).toBeLessThan(40);
+    await page.viewport(390, 844);
   });
 
-  it('büyük yazıda cümle kelime kelime inmez: yanına sığmıyorsa karakterin altına geçer', async () => {
+  it('söz her boyda satırın tamamını alır, büyük yazıda kelime kelime inmez', async () => {
     try {
-      for (const [size, width, beside] of [['100%', 390, true], ['150%', 360, false], ['175%', 390, false], ['200%', 360, false]] as const) {
+      for (const [size, width] of [['100%', 390], ['150%', 360], ['175%', 390], ['200%', 360]] as const) {
         document.documentElement.style.fontSize = size;
         await page.viewport(width, 844);
         const { container, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
@@ -261,8 +261,8 @@ describe('FeedbackBar', () => {
         line.selectNodeContents(first!);
         const middle = ({ top, height }: DOMRect) => top + height / 2;
         expect(Math.abs(middle(icon!.getBoundingClientRect()) - middle(line.getClientRects()[0]!)), size).toBeLessThanOrEqual(1);
-        // Maskotu olmayan markada yazı hep satırın başındadır.
-        expect(text!.left > row!.left, `${size} ${width}`).toBe(hasCharacter && beside);
+        // Karakter çubuğun arkasındadır, sözden yer almaz.
+        expect(Math.abs(text!.left - row!.left), `${size} ${width}`).toBeLessThanOrEqual(1);
         await unmount();
       }
     } finally {
@@ -271,24 +271,34 @@ describe('FeedbackBar', () => {
     }
   });
 
-  it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
-    const { container, update } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
-    const height = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height;
-    if (hasCharacter) {
-      // Çizimin yeri karenin saydam payından bulunur: dönen bir kolun ya da kanadın kutusu çizgisinden geniştir, yanıltır.
-      const { trim } = characterMotions.correct;
-      const square = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
-      const [left, top, bottom] = [square.left + square.width * trim.start, square.top + square.height * trim.top, square.bottom - square.height * trim.bottom];
-      const button = container.querySelector('.ds-button')!.getBoundingClientRect();
-      expect(bottom - top).toBeGreaterThanOrEqual(96);
-      expect(Math.abs(left - button.left)).toBeLessThanOrEqual(1);
-      expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
-      // Ayaklar alttaki butonun kenarına basar.
-      expect(Math.abs(bottom - button.top)).toBeLessThanOrEqual(1);
+  it('karakter çubuğun arkasından çıkar: butonla aynı hizada başlar, çubuğu büyütmez; kısa ekranda yalnız gözleri görünür', async () => {
+    const shown: number[] = [];
+    for (const [width, height] of [[390, 844], [360, 640]] as const) {
+      await page.viewport(width, height);
+      const { container, update, unmount } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
+      const panel = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect();
+      if (hasCharacter) {
+        // Çizimin yeri karenin saydam payından bulunur: dönen bir kolun ya da kanadın kutusu çizgisinden geniştir, yanıltır.
+        const { trim } = characterMotions.correct;
+        const square = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
+        const button = container.querySelector('.ds-button')!.getBoundingClientRect();
+        expect(Math.abs(square.left + square.width * trim.start - button.left)).toBeLessThanOrEqual(1);
+        const top = square.top + square.height * trim.top;
+        shown.push(panel().top - top);
+        // Çubuğun üst kenarında kesilir: gövdesi sözün üstüne binmez.
+        const box = container.querySelector('.ds-feedback-bar__character')!;
+        const hidden = parseFloat(getComputedStyle(box).clipPath.match(/([\d.]+)px\)$/)![1]!);
+        expect(Math.abs(box.getBoundingClientRect().bottom - hidden - panel().top)).toBeLessThanOrEqual(1);
+      }
+      const withCharacter = panel().height;
+      await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);
+      expect(withCharacter).toBe(panel().height);
+      await unmount();
     }
-    const withCharacter = height();
-    await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);
-    // Karaktersiz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir. Maskotu olmayan markada fark yoktur.
-    expect(withCharacter - height()).toBeLessThanOrEqual(hasCharacter ? 24.1 : 0);
+    if (hasCharacter) {
+      expect(shown[0]).toBeGreaterThanOrEqual(96);
+      expect(Math.round(shown[1]!)).toBe(48);
+    }
+    await page.viewport(390, 844);
   });
 });

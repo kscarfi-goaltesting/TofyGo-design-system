@@ -1,5 +1,5 @@
 import { stepperSizes, useStepper } from '@ds/core';
-import { Button, Card, Stack, Stepper, Text } from '@ds/ui';
+import { Button, Card, Grid, Stack, Stepper, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const steps = [
@@ -25,6 +25,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Her adımın bir satırlık açıklaması. */
 export const WithDescriptions: Story = { args: { label: 'Set up your class', steps, current: 'children' }, parameters: { audience: 'adult' } };
+/** Dikey: adımların açıklaması varsa ya da sütun darsa. */
+export const Vertical: Story = { args: { label: 'Set up your class', steps, current: 'children', orientation: 'vertical' }, parameters: { audience: 'adult' } };
 export const FirstStep: Story = { args: { current: 'city' } };
 export const Done: Story = { args: { current: 'go', done: true } };
 export const FiveSteps: Story = {
@@ -52,7 +54,7 @@ export const Live: Story = {
   },
 };
 
-/** İki boy, üç hâl. */
+/** İki boy, iki yön, üç hâl. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="xl">
@@ -61,6 +63,12 @@ export const Overview: Story = {
       ))}
       <Stepper label="First step" steps={trip} current="city" />
       <Stepper label="All done" steps={trip} current="go" done />
+      <Grid itemWidth="md" gap="lg">
+        {stepperSizes.map((size) => (
+          <Stepper key={size} label={`Set up, vertical, ${size}`} size={size} steps={steps} current="children" orientation="vertical" />
+        ))}
+        <Stepper label="All done, vertical" steps={trip} current="go" done orientation="vertical" />
+      </Grid>
     </Stack>
   ),
 };

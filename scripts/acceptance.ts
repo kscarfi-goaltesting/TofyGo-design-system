@@ -425,7 +425,7 @@ async function screens(): Promise<Outcome> {
       ['pasaport', (p) => see(p, /Deniz|passport|Passport/)],
       ['ana buton ilk ekranda, damgayı basar', async (p) => { await onFirst(p, 'Stamp it', { 390: [[360, 800], [768, 1024]] }); await press(p, 'Stamp it'); await see(p, 'New York is in!'); }],
       ['yolculuk', (p) => press(p, 'Journey')],
-      ['bugün, ekranda tek pati', async (p) => { await press(p, 'Today'); await see(p, 'Writing is next.'); const marks = await p.locator('.ds-city-window, .ds-skill-progress').count(); if (marks > 1) throw new Error(`bugünün sayfasında ${marks} pati var`); }],
+      ['bugün, ekranda tek pati', async (p) => { await press(p, 'Today'); await see(p, 'Writing is next.'); const marks = await p.locator('.ds-surface__emblem, .ds-skill-progress').count(); if (marks > 1) throw new Error(`bugünün sayfasında ${marks} pati var`); }],
       ['şehre girer', (p) => press(p, 'Open Tokyo')],
     ],
     'ebeveyn-raporu': [

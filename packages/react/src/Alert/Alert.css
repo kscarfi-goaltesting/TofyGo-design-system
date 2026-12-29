@@ -1,4 +1,4 @@
-/* Zemin `danger` dışında her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
+/* Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. Renkli kutuda ve `danger`de zemin de tonun rengindedir. */
 .ds-alert {
   position: relative;
   container: ds-box / inline-size;
@@ -10,10 +10,10 @@
   background-color: var(--ds-alert-fill);
 }
 
-.ds-alert:where([data-tone='danger']) {
+.ds-alert:where([data-tint]) {
   padding: calc(var(--ds-alert-padding) - var(--ds-line-width-control));
-  border: var(--ds-line-width-control) solid var(--ds-alert-danger-border);
-  background-color: var(--ds-alert-danger-fill);
+  border: var(--ds-line-width-control) solid var(--_edge);
+  background-color: var(--_box);
 }
 
 /*

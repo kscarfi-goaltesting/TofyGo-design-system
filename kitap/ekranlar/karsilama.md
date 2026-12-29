@@ -159,8 +159,8 @@ function Cover({ title, text, action, children }: CoverProps) {
     </Stack>
   );
   return (
-    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz. Maskotu olmayan markada izin içinden şehir görünür.
-    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
+    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz.
+    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>
@@ -296,8 +296,8 @@ function Cover({ title, text, action, children }: CoverProps) {
     </Stack>
   );
   return (
-    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz. Maskotu olmayan markada izin içinden şehir görünür.
-    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
+    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz.
+    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>

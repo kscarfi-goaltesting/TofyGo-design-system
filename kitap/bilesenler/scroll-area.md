@@ -317,13 +317,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `list-item.bleed` | 12 px | `inner.md` |
-| `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.edge` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `scroll-area.height.sm` | 200 px | `ref.size.200` |
 | `scroll-area.height.md` | 320 px | `ref.size.320` |
 | `scroll-area.height.lg` | 480 px | `ref.size.480` |
 | `scroll-area.line` | 2 px | `line-width.divider` |
 | `scroll-area.radius` | 16 px | `radius.inner` |
-| `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.thumb` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 
 </details>
 

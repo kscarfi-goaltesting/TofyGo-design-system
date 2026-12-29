@@ -478,7 +478,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.bar-radius.lg` | 12 px | `radius.control.xs` |
 | `report-bars.caption` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-bars.caption-gap` | 16 px | `space.sm` |
-| `report-bars.count.empty` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `report-bars.count.empty` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `report-bars.count.five` | 8 px | `ref.size.8` |
 | `report-bars.count.full` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
 | `report-bars.count.gap` | 4 px | `ref.size.4` |

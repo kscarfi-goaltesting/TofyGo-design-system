@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { emblemShape } from '@ds/brand';
-import { denseTones, isDrawnCity, surfaceTones } from '@ds/core';
+import { denseTones, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
@@ -126,35 +125,6 @@ describe('Surface', () => {
     const colors = (name: string) => { const { backgroundColor, color } = getComputedStyle(getByRole('button', { name }).element()); return [backgroundColor, color]; };
     expect(colors('Continue')).toEqual([dark.fill.inverse.default, dark.text.onPrimary].map(rgbOf));
     expect(colors('Start')).toEqual([dark.fill.primary.default, dark.text.onPrimary].map(rgbOf));
-  });
-
-  it.skipIf(!isDrawnCity('london'))('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
-    const { container, rerender } = await render(
-      <Surface emblem="bottom-right" city="london">
-        We were here!
-      </Surface>,
-    );
-    const emblem = container.querySelector('.ds-surface__emblem')!;
-    expect(emblem.querySelectorAll('.ds-emblem-window__segment')).toHaveLength(4);
-    expect(emblem.querySelectorAll('.ds-emblem-window__segment[data-own]')).toHaveLength(1);
-    expect(emblem.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    // Şehirler 480 pikselden dar amblemde seçilmez.
-    expect(emblem.querySelector('svg')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(480);
-    await expect.poll(() => new Set([...emblem.querySelectorAll('image')].map((image) => image.getAttribute('href'))).size).toBe(4);
-    await rerender(<Surface emblem="bottom-right">We were here!</Surface>);
-    expect(container.querySelector('.ds-emblem-window')).toBeNull();
-    expect(container.querySelector('.ds-surface__emblem svg') !== null).toBe(emblemShape.own);
-  });
-
-  it.skipIf(!isDrawnCity('london')).each([[600, 800, 506.88], [834, 844, 534.76], [1024, 768, 737.28], [390, 844, 480]])('şehir penceresi ekrana göre büyür, dik ekranda alt yarıda kalır (%i × %i)', async (width, height, size) => {
-    const { container } = await render(
-      <div style={{ display: 'grid', inlineSize: width, blockSize: height }}>
-        <Surface fill emblem="bottom-right" city="london">
-          We were here!
-        </Surface>
-      </div>,
-    );
-    expect(Number.parseFloat(getComputedStyle(container.querySelector('.ds-emblem-window')!).inlineSize)).toBeCloseTo(size, 0);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {

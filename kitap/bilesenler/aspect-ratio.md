@@ -142,7 +142,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Oran** | `1:1`, `4:3`, `3:2` ve `16:9`. Varsayılan 4:3, öğretim görsellerinin oranıdır. |
+| **Oran** | On iki hazır oran. Yatay: `5:4`, `4:3`, `3:2`, `16:10`, `16:9`, `2:1`, `21:9`. Dikey: `4:5`, `3:4`, `2:3`, `9:16`. Kare: `1:1`. Varsayılan 4:3, öğretim görsellerinin oranıdır. |
 | **Uzun içerik** | Oran en küçük boydur. İçerik sığmazsa kap uzar, hiçbir şey kesilmez. |
 | **Dar kap** | Kabının genişliğini alır, yüksekliği orandan gelir. Daralınca birlikte küçülür. |
 | **Uzun komşu** | Aynı satırda daha uzun bir kart olsa da uzamaz, oranı aynı kalır. |
@@ -229,7 +229,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Kutuyu dolduran görsel ya da video. |
-| `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Soru görselinde 4:3. |
+| `ratio` | `'1:1' \| '5:4' \| '4:3' \| '3:2' \| '16:10' \| '16:9' \| '2:1' \| '21:9' \| '4:5' \| '3:4' \| '2:3' \| '9:16'` | `'4:3'` | Soru görselinde 4:3. |
 
 <details>
 

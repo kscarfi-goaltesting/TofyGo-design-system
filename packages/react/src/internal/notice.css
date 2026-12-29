@@ -1,3 +1,32 @@
+/* Renkli kutu: zemini, kenarı ve ikon yastığı haberin rengini taşır. Kutu `--_box` ile `--_edge` okur, yastık `--_cushion` ile `--_ink`. */
+[data-tint='info'] {
+  --_box: var(--ds-notice-tint-info-fill);
+  --_edge: var(--ds-notice-tint-info-edge);
+  --_cushion: var(--ds-notice-tint-info-cushion);
+  --_ink: var(--ds-notice-tint-info-icon);
+}
+
+[data-tint='correct'] {
+  --_box: var(--ds-notice-tint-correct-fill);
+  --_edge: var(--ds-notice-tint-correct-edge);
+  --_cushion: var(--ds-notice-tint-correct-cushion);
+  --_ink: var(--ds-notice-tint-correct-icon);
+}
+
+[data-tint='not-yet'] {
+  --_box: var(--ds-notice-tint-not-yet-fill);
+  --_edge: var(--ds-notice-tint-not-yet-edge);
+  --_cushion: var(--ds-notice-tint-not-yet-cushion);
+  --_ink: var(--ds-notice-tint-not-yet-icon);
+}
+
+[data-tint='danger'] {
+  --_box: var(--ds-notice-tint-danger-fill);
+  --_edge: var(--ds-notice-tint-danger-edge);
+  --_cushion: var(--ds-notice-tint-danger-cushion);
+  --_ink: var(--ds-notice-tint-danger-icon);
+}
+
 /*
  * Alert, Banner ve Toast'un ortak satırı: ikon yastığı, yazı, eylem, kapatma. Zemini ve yeri bileşenin kendisi verir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
@@ -20,6 +49,10 @@
 /* Kırmızı kutunun kendi yazı rengi vardır. */
 .ds-notice:where([data-tone='danger']) {
   --ds-text-default: var(--ds-text-on-danger-subtle);
+}
+
+.ds-notice:where([data-tint]) {
+  --ds-border-soft: var(--_edge);
 }
 
 .ds-notice__main {
@@ -69,9 +102,15 @@
   color: var(--ds-notice-icon-not-yet);
 }
 
+/* Kutusu olmayan yerde, Timeline'ın noktasında. Haber kutusunda bu ton hep renklidir ve aşağıdaki kural geçerlidir. */
 .ds-notice__icon:where([data-tone='danger']) {
   background-color: var(--ds-notice-cushion-danger);
   color: var(--ds-notice-icon-danger);
+}
+
+.ds-notice:where([data-tint]) .ds-notice__icon {
+  background-color: var(--_cushion);
+  color: var(--_ink);
 }
 
 /* Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner. */

@@ -38,8 +38,8 @@ export interface BarPlace {
   width?: number;
   /** İki yandaki pay. */
   side: number;
-  /** Karakterin başı çubuktan taşar: ekran içeriğin sonunda ona da yer bırakır. Öteki çubuklar bunu istemez. */
-  leaveHeadroom?: (on: boolean) => void;
+  /** Karakterin başı çubuktan taşar: ekran içeriğin sonunda ona da bu kadar yer bırakır. Öteki çubuklar bunu istemez, sıfır verir. */
+  leaveHeadroom?: (room: number) => void;
   /** Yerini tutan kapalı çubuğun boyu. Ekran bu yeri içeriğin sonunda bırakır: sığmayan içerik boş bir bandın üstünde kesilmez. */
   leaveRoom?: (height: number) => void;
   /** Çubuk açıldı ya da kapandı. Basılan şıkkın örtüldüğü buradan anlaşılır. */

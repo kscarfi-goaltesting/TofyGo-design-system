@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.',
+  summary: 'Kişinin damga ya da daire biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.',
   when: ['Bir satırda ya da başlıkta kimin olduğunu göstermek için.', 'Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve renk seçer.'],
   whenNot: [
     { text: 'Birden çok kişi yan yana duracaksa', use: 'AvatarGroup' },
@@ -19,8 +19,10 @@ export default {
     { id: 'no-photo', do: 'Kişiyi eşyası ve rengi anlatıyor.', dont: 'Çocuğun fotoğrafı isteniyor.', why: 'Çocuğun yüzü kişisel veridir ve öğrenmesine katkısı yoktur. Fotoğraf yükleme yeri bu yüzden hiç yoktur.' },
     { id: 'name-near', do: 'Ad işaretin yanında yazıyor.', dont: 'İki kişi yalnızca renkle ayrılıyor.', why: 'Rengi ayırt edemeyen biri iki işareti aynı görür. Adı aynı harfle başlayan iki çocuk da karışır.' },
     { id: 'say-once', do: 'Ad yazıyorsa işaret susuyor: `decorative`.', dont: 'Ad iki kez okunuyor.', why: 'Ekran okuyucu "Deniz, image, Deniz" derse listenin her satırı iki kat uzar.' },
+    { id: 'one-shape', do: 'Listede herkes aynı biçimde.', dont: 'Biri daire, öbürü yumuşak köşeli.', why: 'Farklı biçim bir anlam taşır sanılır: yönetici, yeni gelen. Biçimi ekran için bir kez seçin.' },
   ],
   behavior: [
+    { topic: 'Biçim', text: '`rounded` pasaport damgası gibi yumuşak köşelidir ve varsayılandır. `circle` tam dairedir: şehir damgası daireyi dolduracak kadar büyür.' },
     { topic: 'Öncelik', text: 'Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür.' },
     { topic: 'Boş hâl', text: 'Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.' },
     { topic: 'Damga gelirken', text: 'Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez.' },

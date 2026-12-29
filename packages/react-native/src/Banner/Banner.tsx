@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
+import { useCountdown, usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useBasisItem, useContainer } from '../internal/container.tsx';
@@ -9,13 +9,15 @@ import { useInterrupt } from '../internal/interrupt.tsx';
 import { Leaving } from '../internal/leaving.tsx';
 import { animate, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { Notice, useNoticeText } from '../internal/notice.tsx';
+import { Notice, useNoticeBox, useNoticeText } from '../internal/notice.tsx';
+import { useQuietPause } from '../internal/quiet-pause.ts';
+import { TimeLine } from '../internal/time-line.tsx';
 
 export interface BannerProps extends CoreBannerProps, NativeProps {}
 
 const away: Keyframes = { from: { transform: [{ translateY: '0%' }] }, to: { transform: [{ translateY: '-100%' }] } };
 
-export function Banner({ title, description, tone = 'info', icon, action, onClose, testID, style, ref }: BannerProps) {
+export function Banner({ title, description, tone = 'info', variant, icon, action, closeAfter, onClose, testID, style, ref }: BannerProps) {
   const t = useTokens();
   const token = t.banner;
   const still = useReducedMotion();
@@ -36,27 +38,33 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
   }, [isMounted]);
   useInterrupt(closing, finish);
 
+  const { tint, time: line } = useNoticeBox(tone, variant);
+  // Süre, haber okunurken ya da kullanılırken işlemez (WCAG 2.2.1).
+  const time = useCountdown(open && closeAfter ? closeAfter : null, () => setOpen(false));
+  useQuietPause(time);
+
   if (!isMounted) return null;
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} style={[closing && styles.over, place, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} onTouchStart={() => time.pause('touch')} onTouchEnd={() => time.resume('touch')} onTouchCancel={() => time.resume('touch')} style={[closing && styles.over, place, style]}>
       {/* Kapanırken yeri hemen boşalır: sayfa yukarı gelir, şerit onun üstünden kayıp çekilir. */}
       <View style={closing && styles.clip} aria-hidden={closing}>
         <Animated.View
           style={[
             { paddingVertical: token.padding.block, paddingHorizontal: reached.includes('lg') ? token.padding.wide : token.padding.narrow, backgroundColor: token.fill },
-            tone === 'danger' && { borderBottomWidth: t.lineWidth.control, borderBottomColor: token.dangerBorder, backgroundColor: token.dangerFill },
+            tint && { borderBottomWidth: t.lineWidth.control, borderBottomColor: tint.edge, backgroundColor: tint.fill },
             closing && (still ? animate([fadeOut, t.motion.reduced]) : animate([away, t.motion.open])),
           ]}
         >
           <View style={[styles.content, { maxWidth: token.maxWidth }]}>
             <Leaving when={closing}>
               <ContainerScope reached={reached}>
-                <Notice tone={tone} icon={icon} title={title} action={action} onClose={onClose && (() => setOpen(false))}>
+                <Notice tone={tone} variant={variant} icon={icon} title={title} action={action} onClose={onClose && (() => setOpen(false))}>
                   {description}
                 </Notice>
               </ContainerScope>
             </Leaving>
           </View>
+          {closeAfter && time.left !== null && <TimeLine {...line} time={{ left: time.left, total: closeAfter, paused: time.paused }} />}
         </Animated.View>
       </View>
     </View>

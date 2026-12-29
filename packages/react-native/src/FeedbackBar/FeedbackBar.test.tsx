@@ -57,8 +57,8 @@ describe('FeedbackBar', () => {
   it('tuttuğu yer çubuğun kendi boyudur: dar telefonda butonun satırı da içindedir, yatay telefonda çubuk incedir', async () => {
     const { feedbackBar: bar, size, space, lineWidth } = getTokens();
     const window = jest.spyOn(Dimensions, 'get');
-    const row = bar.character.room + space.md + lineWidth.divider;
-    for (const [width, height, tall] of [[390, 844, row + 2 * bar.padding + bar.gap + size.control.lg], [844, 390, row + 2 * bar.paddingShort]] as const) {
+    const row = bar.character.room + lineWidth.divider;
+    for (const [width, height, tall] of [[390, 844, row + bar.character.headroom.most + 2 * bar.padding + bar.gap + size.control.lg], [844, 390, row + space.md + 2 * bar.paddingShort]] as const) {
       window.mockReturnValue({ width, height, scale: 3, fontScale: 1 });
       const { container, unmount } = await render(<FeedbackBar kind={null} onAction={noop} keepSpace />);
       expect(StyleSheet.flatten(container.queryAll((node) => typeof node.type === 'string').at(-1)!.props.style)).toMatchObject({ minHeight: tall });
@@ -67,21 +67,25 @@ describe('FeedbackBar', () => {
     window.mockRestore();
   });
 
-  (hasCharacter ? it : it.skip)('dar telefonda cümlenin iki satırlık yeri kalır: karakter küçülür, o da yetmezse kenar payına girer', async () => {
-    const { feedbackBar: bar, characterStage, space } = getTokens();
-    const { start, end } = characterMotions['not-yet'].trim;
-    type Box = { width?: number; marginLeft?: number; alignSelf?: string };
+  (hasCharacter ? it : it.skip)('karakter çubuğun arkasından çıkar: söz satırın tamamını alır, kısa ekranda karakter küçülür', async () => {
+    const { feedbackBar: bar, characterStage, lineWidth } = getTokens();
+    const { start } = characterMotions['not-yet'].trim;
     const window = jest.spyOn(Dimensions, 'get');
-    for (const width of [360, 390]) {
-      window.mockReturnValue({ width, height: 844, scale: 3, fontScale: 1 });
-      const { container, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
-      const { width: side = 0, marginLeft = 0 } = container.queryAll((node) => typeof node.type === 'string').map((node) => StyleSheet.flatten(node.props.style) as Box | undefined).find((style) => style?.alignSelf === 'flex-end' && (style.width ?? 0) > 0)!;
-      const aside = -marginLeft - side * start;
-      expect(side).toBeGreaterThanOrEqual(characterStage.size.sm);
-      expect(aside).toBeLessThanOrEqual(space.sm);
-      expect(side * (1 - start - end) - aside + bar.textRoom).toBeLessThanOrEqual(width + 0.01);
+    const sides: number[] = [];
+    for (const [width, height] of [[390, 844], [360, 640], [844, 390]] as const) {
+      window.mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+      const { getByTestId, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
+      const box = StyleSheet.flatten(getByTestId('feedback-character', { includeHiddenElements: true }).props.style) as { position: string; overflow: string; bottom: string; width: number; start: number; marginBottom: number };
+      const padding = width > height ? bar.paddingShort : bar.padding;
+      // Gövdenin altı çubuğun üst kenarında kesilir, sol yanı butonla aynı hizadadır.
+      expect(box).toMatchObject({ position: 'absolute', overflow: 'hidden', bottom: '100%', marginBottom: padding + lineWidth.divider });
+      if (width < height) expect(box.start + box.width * start).toBeCloseTo(0);
+      expect(box.width).toBeGreaterThanOrEqual(characterStage.size.sm);
+      sides.push(box.width);
       await unmount();
     }
+    expect(sides[0]).toBe(bar.character.size.narrow);
+    expect(sides[1]).toBeLessThan(sides[0]!);
     window.mockRestore();
   });
 
@@ -89,7 +93,7 @@ describe('FeedbackBar', () => {
     const { rise } = getTokens().feedbackBar.character;
     type Box = { marginTop?: number; paddingTop?: number };
     const bar = <FeedbackBar kind="correct" onAction={noop} />;
-    for (const [ui, room] of [[bar, getTokens().space.md], [<SafeAreaScreen key="screen" footer={bar}>{null}</SafeAreaScreen>, 0]] as const) {
+    for (const [ui, room] of [[bar, getTokens().feedbackBar.character.headroom.most], [<SafeAreaScreen key="screen" footer={bar}>{null}</SafeAreaScreen>, 0]] as const) {
       const { container, unmount } = await render(ui);
       const clip = container.queryAll((node) => typeof node.type === 'string').map((node) => StyleSheet.flatten(node.props.style) as Box | undefined).find((style) => style?.paddingTop === rise);
       expect(clip && clip.marginTop! + clip.paddingTop!).toBe(hasCharacter ? room : undefined);

@@ -24,6 +24,10 @@
       },
       "lg": {
         "$value": "{radius.place.xl}"
+      },
+      "circle": {
+        "$value": "{radius.full}",
+        "$description": "Tam yuvarlak biçim"
       }
     },
     "ring": {
@@ -39,6 +43,11 @@
     "ring-line": {
       "$type": "dimension",
       "$value": "{line-width.control}"
+    },
+    "stamp-zoom": {
+      "$type": "number",
+      "$value": 1.16,
+      "$description": "Yuvarlak biçimde damga bu kadar büyür: kare çerçevesi dışarıda kalır, içinde yalnızca şehir görünür"
     },
     "type": {
       "$type": "typography",

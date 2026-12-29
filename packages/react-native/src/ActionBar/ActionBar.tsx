@@ -5,6 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useFresh, type ActionBarProps as CoreActionBarProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, RowContext, useContainer } from '../internal/container.tsx';
+import { useHeadroom } from '../internal/headroom.ts';
 import { MovingGroup, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { BarContext } from '../internal/screen.ts';
@@ -28,11 +29,12 @@ export function ActionBar({ children, secondary, sticky = true, keepSpace = fals
   const { arriving, exiting } = useMoves('bar');
   // FeedbackBar'da karakterin başına bırakılan yer: ekranın altındaki yuvada SafeAreaScreen bırakır.
   const leaveHeadroom = place?.leaveHeadroom;
+  const head = useHeadroom();
   const tall = keepSpace && filled;
   useLayoutEffect(() => {
-    leaveHeadroom?.(tall);
-    return () => leaveHeadroom?.(false);
-  }, [leaveHeadroom, tall]);
+    leaveHeadroom?.(tall ? head : 0);
+    return () => leaveHeadroom?.(0);
+  }, [leaveHeadroom, tall, head]);
   const bar = filled && (
     <Animated.View
       ref={ref as never}
@@ -46,7 +48,7 @@ export function ActionBar({ children, secondary, sticky = true, keepSpace = fals
           paddingLeft: left,
           paddingRight: right,
         },
-        tall && !leaveHeadroom && { marginTop: t.space.md },
+        tall && !leaveHeadroom && { marginTop: head },
         sticky && { borderTopWidth: t.lineWidth.divider, borderTopColor: token.border, backgroundColor: token.fill },
         fresh && arriving,
         style,

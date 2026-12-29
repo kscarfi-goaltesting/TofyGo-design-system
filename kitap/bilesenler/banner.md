@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/banner--belge) |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/banner--belge) |
 
 ## Ne zaman kullanılır
 
@@ -136,7 +136,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Şerit.** Kenardan kenara tek renk zemin. Köşesi yoktur, sayfadan renk farkıyla ayrılır.
-2. **İkon yastığı.** Tonu yalnızca bu küçük daire taşır.
+2. **İkon yastığı.** Sakin şeritte tonu bu küçük daire taşır. `variant="tinted"` verilince zemin de tonun rengini alır.
 3. **Başlık.** Ne olduğunu tek cümleyle söyler.
 4. **Açıklama.** Neyin hâlâ çalıştığını ya da ne yapılacağını söyler.
 5. **Eylem.** İsteğe bağlı tek iş, sessiz ve küçük buton.
@@ -149,6 +149,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Renkli zemin** | `variant="tinted"` şeridi tonun rengine boyar ve altına aynı renkte ince bir kenar çeker. `danger` her zaman renklidir. |
+| **Kendiliğinden kapanma** | `closeAfter={6000}` ile şerit altı saniye sonra kapanır. Alttaki çizgi kalan süreyle birlikte kısalır. Fare üstündeyken, odaktayken, dokunurken ve sekme gizliyken süre durur. |
+| **Çocuk ekranında süre** | Şerit yine kendiliğinden kapanır ama çizgi çizilmez: çocuk ekranında geri sayım yoktur. |
 | **Yeri** | `SafeAreaScreen` içinde `banner` alanına verilir. Saatin altından başlar, kaydırınca sayfayla birlikte gider. |
 | **Kapanma** | Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır. |
 | **Yeniden gösterme** | Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez. |
@@ -163,6 +166,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Geliş** | Hareketsiz belirir. Sayfanın üstünde zıplayan bir şey okumayı böler. |  |
+| **`closeAfter` verilince** | Alttaki çizgi süre boyunca aynı hızla kısalır. Süre durunca o da durur. |  |
 | **Kapanış** | Şerit yukarı kayar ve üst kenarda kaybolur. Ekrana dokunulursa hareket orada biter. | `motion.open` |
 | **Azaltılmış hareket** | Kaymaz, olduğu yerde 150 ms içinde silinir. | `motion.reduced` |
 
@@ -231,6 +235,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Önce eyleme, sonra kapatma butonuna gelir. |
 | <kbd>Enter ya da Boşluk</kbd> | Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner. |
 
+- Okunması zaman alan ya da içinde iş olan haberde `closeAfter` kullanılmaz. Native’de ekran okuyucu açıkken süre hiç işlemez.
 - Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web'de beklemeden, öbürleri sırası gelince okunur.
 - Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
 
@@ -319,9 +324,11 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Haber, tek cümle. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
 | `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `variant` | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `action` | `ReactNode` |  | Tek buton ya da bağlantı. |
-| `onClose` | `() => void` |  | Verilirse kapatma butonu çıkar. |
+| `closeAfter` | `number` |  | Bu kadar milisaniye sonra kendiliğinden kapanır: `closeAfter={8000}`. Yetişkin ekranında kalan süreyi altta kısalan çizgi gösterir. Üstünde durulunca, dokununca, odak içindeyken, sekme arkadayken ve telefonda ekran okuyucu açıkken süre durur. |
+| `onClose` | `() => void` |  | Verilirse kapatma butonu çıkar. Süre dolunca da çalışır. |
 
 <details>
 
@@ -344,13 +351,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Banner okur: 8 bileşen token'ı</summary>
+<summary>Banner okur: 6 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `banner.basis` | 280 px | `ref.size.280` |
-| `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `banner.max-width` | 1280 px | `size.content.wide` |
 | `banner.padding.block` | 16 px | `space.sm` |

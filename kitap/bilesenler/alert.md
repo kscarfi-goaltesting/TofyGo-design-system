@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge) |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge) |
 
 ## Ne zaman kullanılır
 
@@ -150,6 +150,30 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 **Neden?** Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
 
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-tint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-tint-yap.png" alt="Doğru: Yalnızca en önemli kutu renkli."></picture></figure>
+
+{% hint style="success" %}
+**Doğru.** Yalnızca en önemli kutu renkli.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-tint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-tint-yapma.png" alt="Yanlış: Sayfadaki her kutu renkli."></picture></figure>
+
+{% hint style="danger" %}
+**Yanlış.** Sayfadaki her kutu renkli.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Her şey renkliyken hiçbiri öne çıkmaz. Rengi, kişinin ilk görmesi gereken habere verin.
+
 ## Parçaları
 
 {% columns %}
@@ -161,8 +185,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% column width="50%" %}
 
-1. **Zemin.** Her tonda aynı sakin lila. Hem sayfanın hem kartın üstünde görünür.
-2. **İkon yastığı.** Tonu yalnızca bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.
+1. **Zemin.** Kendiliğinden her tonda aynı sakin liladır. `variant="tinted"` zemini ve kenarı tonun rengine boyar.
+2. **İkon yastığı.** Sakin kutuda tonu bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.
 3. **Başlık.** Ne olduğunu söyler. Tek başına okununca da anlaşılır.
 4. **Açıklama.** Ne yapılacağını söyler. En fazla iki cümle.
 5. **Eylem.** İsteğe bağlı tek iş. Sessiz ve küçük butondur.
@@ -174,6 +198,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Renkli zemin** | `variant="tinted"` ile zemin, kenar ve ikon yastığı tonun rengini alır. `danger` her zaman renklidir. Yeşil ve sarı kutu koyu temada da ışıklı kalır, yazısı koyudur. |
 | **Dar kap** | Eylem yazının altına iner ve yazıyla aynı hizada başlar. |
 | **Geniş kap** | Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer. |
 | **Uzun metin** | Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar. |
@@ -395,6 +420,7 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Ne olduğu. İkonla birlikte anlamı taşır. |
 | `children` | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
 | `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `variant` | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `ReactNode` |  | Sorunu çözen tek buton ya da bağlantı. Kutunun içinde durur. |
 | `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler, kutu yumuşak gelir ve gider. |
@@ -420,13 +446,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Alert okur: 7 bileşen token'ı</summary>
+<summary>Alert okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `alert.basis` | 280 px | `ref.size.280` |
-| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `alert.max-width` | 680 px | `size.content.default` |
 | `alert.padding` | 16 px | `space.sm` |

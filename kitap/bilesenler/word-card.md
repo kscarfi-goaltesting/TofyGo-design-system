@@ -451,7 +451,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `word-card.padding.lg` | 32 px | `space.lg` |
 | `word-card.radius` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.default` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |

@@ -26,12 +26,11 @@ const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
   },
 ];
 
-/** Haber kutusunda ikonun yastığı kutunun zemininden ayrılır. `neutral` yalnızca Toast'tadır, `danger` kutunun zeminini de değiştirir. */
+/** Haber kutusunda ikonun yastığı kutunun zemininden ayrılır. `neutral` yalnızca Toast'tadır. */
 const boxes: Record<string, string[]> = {
   info: ['alert.fill', 'banner.fill', 'toast.fill'],
   correct: ['alert.fill', 'banner.fill', 'toast.fill'],
   'not-yet': ['alert.fill', 'banner.fill', 'toast.fill'],
-  danger: ['alert.danger-fill', 'banner.danger-fill', 'toast.danger-fill'],
   neutral: ['toast.fill'],
 };
 
@@ -68,6 +67,8 @@ export function surfacePairs(table: TokenTable): { pairs: SurfacePair[]; unused:
     // Basış, basılan şeyin kendi zemininden seçilir.
     for (const [rest, pressed] of presses(table)) pairs.push({ mode, a: rest, b: pressed });
     for (const [tone, fills] of Object.entries(boxes)) for (const fill of fills) pairs.push({ mode, a: `notice.cushion.${tone}`, b: fill });
+    // Sonucun renkli kutusu koyu temada da ışıklıdır: açık temanın renkleriyle çizilir, koyu değerleri hiç görünmez.
+    for (const tone of mode.startsWith('dark') ? ['info', 'danger'] : ['info', 'correct', 'not-yet', 'danger']) pairs.push({ mode, a: `notice.tint.${tone}.cushion`, b: `notice.tint.${tone}.fill` });
   }
   return { pairs, unused: same.filter(({ why }) => !used.has(why)).map(({ why }) => why) };
 }

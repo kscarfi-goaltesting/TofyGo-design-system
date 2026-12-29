@@ -88,29 +88,6 @@ describe('Surface', () => {
     for (const part of ['RNSVG', '"aria-hidden":true']) expect([part, JSON.stringify(toJSON()).includes(part)]).toEqual([part, emblemShape.own]);
   });
 
-  it('şehir verilince dev izin parçalarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
-    const { getByTestId, toJSON } = await render(
-      <Surface emblem="bottom-right" city="london" testID="surface">
-        <Text>We were here!</Text>
-      </Surface>,
-    );
-    await fireEvent(getByTestId('surface'), 'layout', layout(390, 844));
-    const drawn = JSON.stringify(toJSON());
-    expect(drawn.match(/"type":"RNSVGImage"/g)).toHaveLength(4);
-    expect(drawn).toContain('"bbWidth":480');
-  });
-
-  it.each([[600, 800, 506.88], [834, 844, 534.7584], [1024, 768, 737.28]])('şehir penceresi ekrana göre büyür, dik ekranda alt yarıda kalır (%i × %i)', async (width, height, size) => {
-    const { getByTestId, toJSON } = await render(
-      <Surface emblem="bottom-right" city="london" testID="surface">
-        <Text>We were here!</Text>
-      </Surface>,
-    );
-    await fireEvent(getByTestId('surface'), 'layout', layout(width, height));
-    const drawn = Number(/"bbWidth":([\d.]+)/.exec(JSON.stringify(toJSON()))?.[1]);
-    expect(drawn).toBeCloseTo(size, 2);
-  });
-
   it('tam ekranda köşe düzdür, kart gibi durunca yuvarlanır', async () => {
     const { getByTestId } = await render(
       <>

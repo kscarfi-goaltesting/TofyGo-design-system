@@ -29,6 +29,10 @@
   --_type: var(--ds-type-number);
 }
 
+.ds-avatar-group:where([data-shape='circle']) {
+  --_radius: var(--ds-avatar-radius-circle);
+}
+
 .ds-avatar-group__more {
   align-items: center;
   justify-content: center;

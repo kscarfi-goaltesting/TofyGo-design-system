@@ -1,6 +1,6 @@
 import { Fragment, createContext, use, useCallback, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { CalendarIcon, CatIcon, FishIcon, LeafIcon, MailIcon, PaletteIcon, RocketIcon } from '@ds/icons';
-import { Accordion, AppProvider, Avatar, Button, Card, CheckboxGroup, ChildRow, Collapsible, Combobox, DatePicker, DescriptionList, FieldMessage, Fieldset, Footer, Form, Grid, Heading, HintText, Label, LanguageSwitch, Link, List, ListItem, NumberInput, PageHeader, ParentGate, PasswordField, PinInput, RadioGroup, RangeSlider, SafeAreaScreen, ScreenTransition, Slider, Stack, Stepper, Text, TextField, ThemeSwitch, VisuallyHidden, enMessages, formatDay, trMessages, useAtLeast, useFormError, useStepper, type ButtonProps, type DayString, type Locale, type ThemeChoice } from '@ds/ui';
+import { Accordion, AppProvider, Avatar, Button, Card, CheckboxGroup, ChildRow, Collapsible, Combobox, DatePicker, DescriptionList, FieldMessage, Fieldset, Form, Grid, Heading, HintText, Label, LanguageSwitch, Link, List, ListItem, NumberInput, PageHeader, ParentGate, PasswordField, PinInput, RadioGroup, RangeSlider, SafeAreaScreen, ScreenTransition, Slider, Stack, Stepper, Text, TextField, ThemeSwitch, VisuallyHidden, enMessages, formatDay, trMessages, useAtLeast, useFormError, useStepper, type ButtonProps, type DayString, type Locale, type ThemeChoice } from '@ds/ui';
 
 export interface AccountDraft {
   email: string;
@@ -93,21 +93,12 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
     <AppProvider locale={language} theme={draft.theme === 'auto' ? undefined : draft.theme}>
       <SetupContext value={{ ...page, language, wide, roomy: broad && tall, low: broad && !tall }}>
         {Site ? <Site language={language}>{scenes}</Site> : scenes}
-        {/* Kapıya ve sona çocuk da bakar: sitenin bağlantıları yalnızca adımların altında durur. */}
-        {Site && isSetup && <SiteFooter />}
         {/* Adım değişince odak başlığa gider, çizimle anlatılan sıra okunmaz. Bölge bu yüzden geçişin dışındadır. */}
         <VisuallyHidden live="polite">{isSetup ? (language === 'tr' ? trMessages : enMessages).Stepper.position(step, 3) : ''}</VisuallyHidden>
         <ParentGate open={asks} onOpenChange={setAsks} description={language === 'tr' ? 'Aile hesabını bir yetişkin kurar.' : 'The family account is for a grown-up.'} onPass={go('forward')} />
       </SetupContext>
     </AppProvider>
   );
-}
-
-function SiteFooter() {
-  const { onOpen } = use(SetupContext);
-  const say = useWords();
-  const link = (label: string, page: string) => ({ label, href: `#${page}`, onPress: () => onOpen(page) });
-  return <Footer logo groups={[{ title: say('For parents', 'Ebeveynler için'), links: [link(say('Help', 'Yardım'), 'help'), link(say('Privacy notice', 'Gizlilik yazısı'), 'privacy'), link(say('Terms of use', 'Kullanım koşulları'), 'terms')] }]} legal="© 2026" />;
 }
 
 interface SceneProps {

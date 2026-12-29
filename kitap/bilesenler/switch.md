@@ -369,7 +369,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `switch.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `switch.border.default` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `switch.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `switch.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `switch.height.sm` | 24 px | `ref.size.24` |
@@ -379,7 +379,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `switch.knob.md` | 20 px | `ref.size.20` |
 | `switch.knob.lg` | 24 px | `ref.size.24` |
 | `switch.knob-fill.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `switch.knob-fill.off` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `switch.knob-fill.off` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `switch.knob-fill.on` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `switch.mark` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `switch.mark-scale.sm` | 0.5 |  |

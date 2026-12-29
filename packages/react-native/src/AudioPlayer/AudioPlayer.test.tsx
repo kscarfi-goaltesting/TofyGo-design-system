@@ -105,9 +105,9 @@ describe('AudioPlayer', () => {
     expect(getByRole('button', { name: 'Hide the words' })).toBeExpanded();
   });
 
-  it('koyu temada kart ışıklıdır; içindeki her yazı ve açılan metin kartın rengini alır', async () => {
+  it('koyu temada kayıt kâğıdı ışıklıdır; içindeki her yazı ve açılan metin kartın rengini alır', async () => {
     const audio = fakeAudio();
-    const { getByRole, getByText } = await render(<AudioPlayer {...story} />, { theme: 'dark', createAudio: audio.createAudio });
+    const { getByRole, getByText } = await render(<AudioPlayer {...story} tone="record" />, { theme: 'dark', createAudio: audio.createAudio });
     const { audioPlayer: token, text } = getTokens();
     expect(getByText('1×')).toHaveStyle({ color: token.chip.text });
     await user.press(getByRole('button', { name: 'Show the words' }));
@@ -135,5 +135,11 @@ describe('AudioPlayer', () => {
     audio.calls.length = 0;
     await user.press(getByRole('button', { name: /^Play/ }));
     expect(audio.calls.slice(-4)).toEqual(['create seal.mp3', 'rate 1', 'seek 42', 'play']);
+  });
+
+  it('zemini kendiliğinden karttır: koyu temada yazısı da koyu temanındır', async () => {
+    const audio = fakeAudio();
+    const { getByText } = await render(<AudioPlayer {...story} />, { theme: 'dark', createAudio: audio.createAudio });
+    expect(getByText(story.title)).toHaveStyle({ color: getTokens({ theme: 'dark' }).text.default });
   });
 });

@@ -140,7 +140,7 @@
     "quiet": {
       "$type": "color",
       "border": {
-        "$value": "{border.control}"
+        "$value": "{border.soft}"
       },
       "pressed": {
         "$value": "{fill.neutral.default}"

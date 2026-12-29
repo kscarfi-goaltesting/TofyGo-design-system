@@ -193,7 +193,7 @@ describe('SafeAreaScreen', () => {
     const phone = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
     // Ekranın boyu çubukla değişmez: kayan kutu 0'dan 666'ya kadardır.
     const screen = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 0, 390, 666));
-    for (const [left, end, by] of [[24, 618, 0], [203, 660, 0], [203, 700, 34], [24, 660, hasCharacter ? 6 : 0]] as const) {
+    for (const [left, end, by] of [[24, 570, 0], [203, 660, 0], [203, 700, 34], [24, 660, hasCharacter ? 6 : 0]] as const) {
       const part = createRef<HostInstance>();
       const page = (kind: 'not-yet' | null) => (
         <SafeAreaScreen scroll footer={<FeedbackBar kind={kind} onAction={() => {}} keepSpace />}>
@@ -280,7 +280,7 @@ describe('SafeAreaScreen', () => {
     const { feedbackBar: bar, lineWidth } = getTokens();
     // Jest'in penceresi tablet boyundadır: butonun satırı sözün satırıdır.
     const closed = 2 * bar.padding + bar.character.room + lineWidth.divider;
-    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24 + closed], [<FeedbackBar key="f" kind="correct" onAction={() => {}} keepSpace />, 24], [<FeedbackBar key="d" kind={null} onAction={() => {}} />, 0], [<FeedbackBar key="e" kind="correct" onAction={() => {}} />, hasCharacter ? 24 : 0], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
+    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 48 + closed], [<FeedbackBar key="f" kind="correct" onAction={() => {}} keepSpace />, 48], [<FeedbackBar key="d" kind={null} onAction={() => {}} />, 0], [<FeedbackBar key="e" kind="correct" onAction={() => {}} />, hasCharacter ? 48 : 0], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 48]] as const) {
       const screen = await render(
         <SafeAreaScreen scroll footer={footer}>
           <Text>Istanbul</Text>

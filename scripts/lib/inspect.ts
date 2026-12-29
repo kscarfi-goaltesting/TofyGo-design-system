@@ -290,3 +290,13 @@ export async function settle(page: Page) {
     await new Promise((resolve) => setTimeout(resolve, 60));
   });
 }
+
+/** Sırayla beliren yazı ölçüm anında yarı saydam olabilir, yavaş makinede daha uzun sürer. Sorun görülürse hareket bitince yeniden bakılır; hâlâ duruyorsa gerçektir. */
+export async function settled<T>(page: Page, look: () => Promise<T[]>): Promise<T[]> {
+  const found = await look();
+  if (!found.length) return found;
+  // En uzun hareket şehir kutlamasıdır: 2800 ms.
+  await page.waitForTimeout(3000);
+  await settle(page);
+  return look();
+}

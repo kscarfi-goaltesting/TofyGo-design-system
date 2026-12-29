@@ -162,7 +162,7 @@
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{border.control}"
+          "$value": "{border.soft}"
         },
         "target": {
           "$type": "color",

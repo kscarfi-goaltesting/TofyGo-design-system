@@ -194,7 +194,7 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{border.control}",
+        "$value": "{border.soft}",
         "$description": "Yalnızca dokunulan kartta"
       },
       "selected": {

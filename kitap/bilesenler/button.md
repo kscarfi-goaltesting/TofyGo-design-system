@@ -471,7 +471,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `button.quiet.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `button.quiet.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `button.quiet.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |

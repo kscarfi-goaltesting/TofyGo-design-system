@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 331 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 329 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -121,7 +121,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `border.control` | açık `#8066b4`, koyu `#9c86cc` | Şık, giriş alanı, sessiz buton |
+| `border.control` | açık `#9c86cc`, koyu `#876eba` | Giriş alanı, onay kutusu, anahtar. Kendi dolgusundan en az 3:1 ayrılır |
 | `border.control-hover` | açık `#7345c4`, koyu `#b596e9` | Fare kontrolün üstündeyken |
 | `border.correct` | açık `#2f6b3b`, koyu `#57b269` | Doğru şık ve onaylanan alan |
 | `border.danger` | açık `#c62838`, koyu `#ff8e93` | Hatalı alanın ve hata kutusunun kenarı |
@@ -130,9 +130,11 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `border.focus` | açık `#3a2462`, koyu `#ffd966` | Odak halkası, 4 px |
 | `border.info` | açık `#8350da`, koyu `#b596e9` | Bilgi kutusu. Uygulamanın kendi parçası için |
 | `border.not-yet` | açık `#765e04`, koyu `#ffd966` | Henüz doğru olmayan şık, düzeltilecek alan |
-| `border.overlay` | açık `#8066b4`, koyu `#9c86cc` | Açılır katmanın kenarı |
-| `border.placeholder` | açık `#8066b4`, koyu `#9c86cc` | Boş damga yerinin kesik çizgisi |
+| `border.overlay` | açık `#d7cbf7`, koyu `#5b4386` | Açılır katmanın kenarı |
+| `border.placeholder` | açık `#876eba`, koyu `#9c86cc` | Boş damga yerinin kesik çizgisi |
 | `border.selected` | açık `#8350da`, koyu `#b596e9` | Seçili olan |
+| `border.soft` | açık `#d7cbf7`, koyu `#5b4386` | Yumuşak kenar: şık, kart, sessiz buton. Parçayı yazısı ve dolgusu tanıtır |
+| `border.soft-hover` | `#9c86cc` | Fare yumuşak kenarlı parçanın üstündeyken |
 
 </details>
 
@@ -200,10 +202,6 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `day.afternoon` | `#ffc2b7` | Günün dört saati: öğleden sonra |
-| `day.evening` | açık `#4a3175`, koyu `#8066b4` | Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır |
-| `day.morning` | `#ffd966` | Günün dört saati: sabah |
-| `day.noon` | `#b596e9` | Günün dört saati: öğle |
 
 </details>
 
@@ -644,4 +642,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1714 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1752 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

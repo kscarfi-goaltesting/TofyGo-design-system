@@ -2,7 +2,31 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## On yedi maddelik geri bildirim (29 Aralık)
+
+**Büyüyen Tofy şıkkın kelimesini örttü.** Çubuğun arkasından çıkan Tofy ilk denemede hep aynı oranda görünüyordu. 844 piksellik ekranda iyiydi, 640'ta son şıkkın üstüne bindi. Fotoğrafta görüldü. Görünen boy artık ekranın yüksekliğinden hesaplanıyor, uzun ekranda şıkla çubuk arasına yer ekleniyor.
+
+**Yumuşak kenar renkli kutuda kayboldu.** Kenarlar yumuşayınca renkli haberin içindeki sessiz buton kutudan ayrılmaz oldu. Renkli kutu içindeki yumuşak kenara artık kendi tonunun kenarını veriyor.
+
+**Zaman çizgisi kırmızısını kaybetti.** Haber kutusunda `danger` hep renkli olunca yastığın kırmızı kuralı gereksiz görünüp silindi. Oysa `Timeline` aynı yastığı kutusuz kullanır ve web'de o satır griye döndü. "Her token'ı bir bileşen okur" testi iki sahipsiz token'ı söyleyince bulundu. Timeline artık kendi rengini test eder.
+
+**Dikey adımların testi yanlış kutuyu ölçtü.** Satırlar `display: contents` olduğu için kutu çizmez, üçünün de yeri sıfır çıktı. Görünüş doğruydu. Test artık daireleri ölçüyor.
+
+**Takvimin iki yeni butonu birbirine bitişikti.** Ay ile yıl butonunun dokunma alanları arasında 0 px vardı. `AnswerOption` örneklerinde de şıkların alanı büyüyünce aralık 1 px'e indi. Birim testi iki butonun çalıştığına baktı, aralarındaki boşluğa bakmadı. Bunu `audit.ts` hikâyeleri gezince buldu. Butonların arasına 8 px kondu, iç payları daraldı. Yalnız boşluk eklemek yılı alt satıra indiriyordu. `Calendar.test.tsx` en dar geniş biçimde iki dilde üç ayın adını ölçer: aynı satır ve en az 8 px.
+
 ## Seçilen öneriler (28-29 Aralık)
+
+**Kitabın yumuşak geçişi yavaş ağda bazen bırakılıyordu.** Geçişin izni (`@view-transition`) stil dosyasındaydı. Dosya geç gelince Chromium sayfayı izni görmeden açıyor, geçişi bırakıp konsola hata yazıyordu: 300 ms gecikmede 65 geçişin 5'inde. İzin artık sayfanın başında yazılı, aynı koşulda 117 geçişte hata yok.
+
+**Canlı denetim hızlı ağa göre yazılmıştı.** Yayından sonra duvardaki aramayı deneyen adım düştü. Arama listesi ağdan iner; deneme, kartlar daha çekilmeden ilkine basıyordu. Yerelde liste anında geldiği için görünmedi. Deneme artık süzgecin kendisini bekliyor. Yerel sunucu da basılan ve yazılan yerlerin tamamını 300 ms gecikmeyle sunuyor: yukarıdaki geçiş hatasını da bu buldu. Ders: yayında koşan deneme, yayındaki ağın hızıyla yerelde de koşmalı.
+
+**Belge denetimi yazıyı belirirken ölçtü.** Hareket sayfasının başlığındaki "hızlı basar," GitHub'da bir kez düşük kontrastla düştü, bir önceki koşuda aynı kodla geçmişti. Tema koyuya dönünce sayfa yeniden kurulur ve söz yeniden belirir. Denetim o sırada sabit 700 ms bekliyordu, yavaş makinede yazı daha yarı saydamdı. Ölçüm o ana denk getirilince on bakışın üçü yanlış uyardı. Bileşen denetiminde bunun kuralı vardı, belge denetiminde yoktu. Kural artık tek yerde (`settled`): sorun görülürse hareket bitince yeniden bakılır, orada da duran sorun gerçektir. Ders: denetim süreye değil, olayın bitmesine bağlanmalı.
+
+**Kitabın resimleri yalnızca çekildikleri makinede aynı çıkıyordu.** Yeni denetim burada 1.625 görselin hepsine "aynı" dedi, GitHub'da 36'sı düştü. Ayrılan yalnızca yazıların kenarıydı: GitHub'ın makinesi harfin kenarını renkli alt piksellerle çiziyor, buradaki gri çiziyor. Aynı yazı ayarı burada açılınca aynı görseller aynı oranla düştü. Alt piksel çizimi resim çekilirken kapatıldı; eşik değişmedi, resimler yenilenmedi. Ders: bir makinede geçen resim denetimi, öbür makinenin yazı ayarıyla da denenmeden bitmiş sayılmaz.
+
+**Kalite kapısı ikinci koşuda kendi çıktısına takıldı.** `pnpm verify` siteyi `dist-site` içine derler. Lint bu klasörü kaynak sanıp 19.901 hata saydı. İlk koşu geçer, aynı klasördeki ikincisi düşerdi. GitHub her koşuya boş klasörle başladığı için orada görünmedi. Lint artık `dist-*` klasörlerine bakmıyor. Ders: kapı, geliştiricinin bilgisayarında olduğu gibi iki kez üst üste de koşulmalı.
+
+**Görsel karşılaştırma boşuna düşebilirdi.** Chromium, hareketi biten çizimi 24 açılışın ikisinde yarım piksel kaydırıp boyuyor. Çevrimdışı ekranındaki Tofy bu yüzden iki referans çekiminde iki ayrı boyda çıktı; bileşenin ölçüsü her seferinde aynıydı. Eşik büyütülmedi. Fark çıkınca sayfa bir kez daha açılır, orada da duran fark gerçektir. Bilerek yanlış konan referans yine yakalandı.
 
 **Resim denetimi eski resmi göremedi.** Kitabın denetimi yalnızca kapaklara bakıyordu. "30 dakikada soru ekranı" sayfasındaki resimler gece 01.11'den kalmıştı: Tofy butona basmıyordu ve hiçbir denetim uyarmadı. Denetimi bütün görsellere açınca aynı örneğin her çekimde biraz başka çıktığı görüldü. Beş neden vardı. Takvimdeki "bugün" çekimin gününden, saatler makinenin saat diliminden geliyordu. Örnek yarım piksel kayık durabiliyordu. Sayfanın altı bazen boyanmadan çekiliyordu. Fare önceki işte basılan yerde kalıp sıradaki çizimi üzerine gelinmiş gösteriyordu. Beşi de çekimde sabitlendi. Bu sırada bir hatayı ben ekledim: denetim, çekmediği koyu görselleri fazlalık sanıp sildi. Hepsi git'ten geri geldi, denetim artık hiçbir dosyaya dokunmuyor. Ders: Karşılaştırılacak görseli etkileyen her şey çekimin kendisinden gelmeli, bakması gereken komut da yalnızca bakmalı.
 

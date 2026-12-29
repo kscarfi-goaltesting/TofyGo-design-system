@@ -29,8 +29,10 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
   const { pill, radius, room } = usePill(undefined, t.field.height[size], t.field.radius[size]);
   // Zemini görünen buton kutunun kenarına eşit payla oturur; hapın ucunda hepsi öyledir. Köşeli kutuda sessiz butonun ikonu hizalanır: alt alta duran alanlarda ikonlar aynı çizgidedir.
   const pull = look === 'step' || pill ? edge - t.field.padding[size] - room : (t.size.icon.sm - side) / 2;
-  // Arkasından buton geliyorsa 48 px'lik iki dokunma alanının arasında da boşluk kalır.
-  const margin = { start: { marginStart: pull }, middle: { marginEnd: t.size.touch - side + t.offset.touch - t.field.gap }, end: { marginEnd: pull } }[at];
+  // Arkasından açma oku geliyorsa iki ikonun arasında yalnızca dokunma boşluğu kalır: buton ikon kadar yaklaşır, dokunma alanı yazıya doğru uzar.
+  const middle = at === 'middle';
+  const box = middle ? t.size.icon.sm : side;
+  const margin = { start: { marginStart: pull }, middle: { marginEnd: t.offset.touch - t.field.gap }, end: { marginEnd: pull } }[at];
   const fill = look === 'quiet' || inactive ? 'transparent' : step.fill;
   return (
     <PressBox
@@ -38,9 +40,9 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
       inactive={inactive}
       aria-label={label}
       pressedFill={look === 'quiet' ? quiet.pressed : step.pressed}
-      radius={radius - edge}
-      touch={{ width: side, height: side }}
-      style={[styles.box, { width: side, height: side, backgroundColor: fill }, margin]}
+      radius={middle ? box / 2 : radius - edge}
+      touch={{ width: box, height: side, backward: middle }}
+      style={[styles.box, { width: box, height: side, backgroundColor: fill }, margin]}
     >
       <InkContext value={inactive ? disabled.icon : look === 'quiet' ? quiet.icon : step.icon}>
         <Icon icon={icon} tone="inherit" />

@@ -17,6 +17,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      'dist-*/**',
       '**/storybook-static/**',
       '.claude/**',
       '.gorsel/**',

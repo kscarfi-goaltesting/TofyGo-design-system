@@ -99,9 +99,12 @@ export function touchSize(element: Element) {
 export function touchGap(elements: Element[]) {
   const areas = elements.map((element) => {
     const box = element.getBoundingClientRect();
-    const { width, height } = touchArea(element);
-    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-    return { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 };
+    // Alan yalnızca bir yana da uzayabilir: her kenarın payı kendi değerinden okunur.
+    const after = getComputedStyle(element, '::after');
+    const style = getComputedStyle(element);
+    const line = { left: style.borderLeftWidth, right: style.borderRightWidth, top: style.borderTopWidth, bottom: style.borderBottomWidth };
+    const grown = (side: keyof typeof line) => (after.content === 'none' ? 0 : Math.max(0, -parseFloat(after[side]) - parseFloat(line[side]) || 0));
+    return { left: box.left - grown('left'), right: box.right + grown('right'), top: box.top - grown('top'), bottom: box.bottom + grown('bottom') };
   });
   const least = Math.min(...areas.slice(1).map((next, index) => Math.max(next.left - areas[index]!.right, next.top - areas[index]!.bottom)));
   // Tarayıcı kutuları 1/64 piksele yuvarlar: 7,99999 sekizdir.

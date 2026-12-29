@@ -275,7 +275,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `source` (zorunlu) | `ImageSource` |  | Görselin yeri: web’de adres, native’de adres ya da `require`. |
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. |
-| `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
+| `ratio` | `'1:1' \| '5:4' \| '4:3' \| '3:2' \| '16:10' \| '16:9' \| '2:1' \| '21:9' \| '4:5' \| '3:4' \| '2:3' \| '9:16'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
 | `width` | `'xs' \| 'sm' \| 'md' \| 'lg'` |  | Yazının yanında duran görselin eni: 128, 160, 240 ya da 320 px. Yer darsa küçülür. Verilmezse kabını doldurur. |
 | `fit` | `'cover' \| 'contain'` | `'cover'` | `cover` kırpar, `contain` tamamını gösterir. |
 | `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. |

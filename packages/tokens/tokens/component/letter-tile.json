@@ -77,7 +77,7 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{border.control}"
+        "$value": "{border.soft}"
       },
       "correct": {
         "$type": "color",

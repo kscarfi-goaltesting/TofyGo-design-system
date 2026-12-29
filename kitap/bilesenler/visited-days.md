@@ -325,7 +325,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `visited-days.spot.md` | 40 px | `ref.size.40` |
 | `visited-days.spot.lg` | 56 px | `ref.size.56` |
 | `visited-days.text-gap` | 8 px | `space.xs` |
-| `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `visited-days.today` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
 
 </details>
 

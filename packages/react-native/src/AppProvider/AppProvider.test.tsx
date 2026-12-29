@@ -151,6 +151,6 @@ describe('AppProvider', () => {
       return null;
     };
     await render(<Probe />);
-    expect(overrideColors(tokens, { 'border.control': '#000000' }).card.border).toBe('#000000');
+    expect(overrideColors(tokens, { 'border.soft': '#000000' }).card.border).toBe('#000000');
   });
 });

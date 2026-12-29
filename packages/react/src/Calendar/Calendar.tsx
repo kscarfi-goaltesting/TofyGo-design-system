@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, type Ref, type RefObject } from 'react';
 import { parseDate } from '@internationalized/date';
 import { Calendar as AriaCalendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, useMoment, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
-import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
+import { CalendarTexts, commonTexts, formatDay, monthNames, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, useMoment, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -26,6 +26,8 @@ interface GridProps {
   /** Doğan ızgara odağı alsın mı? */
   refocus: RefObject<boolean>;
   view: View;
+  /** Yedi gün yan yana sığmıyor. */
+  narrow: boolean;
 }
 
 export function Calendar({ label, value, defaultValue, onChange, min, max, isUnavailable, size = 'md', testID, className, id, ref }: CalendarProps) {
@@ -36,12 +38,12 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   /** Odaktaki kutu kaybolacak: ay ya da yıl seçildi, ya da kap değişince biçim değişti. Odak yeni ızgaraya geçer. */
   const refocus = useRef(false);
   const narrow = useNarrowBox(root, weekWidth);
+  const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
+  const { part } = view;
   useLayoutEffect(() => {
     if (refocus.current) root.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
     refocus.current = false;
-  }, [narrow]);
-  const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
-  const part = narrow ? view.part : 'day';
+  }, [narrow, part]);
   const { previousMonth, nextMonth } = messages;
   const { previous, next } = common;
   const about = view.asksUnavailable ? messages.unavailable : narrow && view.picked ? formatDay(view.picked, locale, 'full') : '';
@@ -61,14 +63,19 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
         <div className="ds-calendar__head">
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? previousMonth : previous} size="md" disabled={!view.canPrevious} onPress={() => view.step(-1)} />
           <div className="ds-calendar__title" aria-live="polite">
-            <Heading level={3} size="card" align="center">
-              {view.title}
-            </Heading>
+            {narrow ? (
+              <Heading level={3} size="card" align="center">
+                {view.title}
+              </Heading>
+            ) : (
+              <h3 className="ds-hidden">{view.title}</h3>
+            )}
           </div>
+          {!narrow && <Switches view={view} />}
           <IconButton icon={ChevronRightIcon} label={part === 'day' ? nextMonth : next} size="md" disabled={!view.canNext} onPress={() => view.step(1)} />
         </div>
-        {narrow ? (
-          <Parts key={part} root={root} view={view} refocus={refocus} />
+        {narrow || part !== 'day' ? (
+          <Parts key={part} root={root} view={view} refocus={refocus} narrow={narrow} />
         ) : (
           <I18nProvider locale={tag}>
             <Month root={root} refocus={refocus} view={view} label={label} min={min} max={max} isUnavailable={isUnavailable} />
@@ -80,6 +87,31 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
         {about}
       </p>
     </div>
+  );
+}
+
+/** Geniş biçimde ayın ve yılın adı iki butondur: basınca günlerin yerinde aylar ya da yıllar açılır. */
+function Switches({ view }: Pick<GridProps, 'view'>) {
+  const messages = useMessages(CalendarTexts);
+  const { locale } = useLocale();
+  const [year, month] = view.cursor.split('-').map(Number) as [number, number];
+  return (
+    <div className="ds-calendar__switches">
+      <Switch name={messages.month} label={monthNames(locale)[month - 1]!} open={view.part === 'month'} onPress={() => view.setPart(view.part === 'month' ? 'day' : 'month')} />
+      <Switch name={messages.year} label={String(year)} open={view.part === 'year'} onPress={() => view.setPart(view.part === 'year' ? 'day' : 'year')} />
+    </div>
+  );
+}
+
+function Switch({ name, label, open, onPress }: { name: string; label: string; open: boolean; onPress: () => void }) {
+  const { props } = usePress<HTMLButtonElement>({ onPress });
+  return (
+    <button {...props} type="button" className="ds-calendar__switch ds-press" aria-label={`${name}: ${label}`} aria-expanded={open}>
+      <Whole>{label}</Whole>
+      <span className="ds-calendar__switch-arrow">
+        <Icon icon={ChevronDownIcon} tone="soft" size="sm" />
+      </span>
+    </button>
   );
 }
 
@@ -109,7 +141,7 @@ function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?:
 }
 
 /** Geniş biçim: haftanın günleriyle ay ızgarası. Klavye, odak ve okuyucu React Aria'dan gelir. */
-function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProps & { label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
+function Month({ root, refocus, view, label, min, max, isUnavailable }: Omit<GridProps, 'narrow'> & { label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
   useHandover(root, refocus);
   const moment = useMoment();
   return (
@@ -151,8 +183,8 @@ function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProp
   );
 }
 
-/** Dar biçim: gün, ay ya da yıl. Ay ya da yıl seçilince sıradaki parçaya geçilir. */
-function Parts({ root, refocus, view }: GridProps) {
+/** Gün, ay ya da yıl kutuları. Dar biçimde yıldan sonra ay, aydan sonra gün gelir; geniş biçimde seçim hemen güne döner. */
+function Parts({ root, refocus, view, narrow }: GridProps) {
   useHandover(root, refocus);
   const messages = useMessages(commonTexts);
   const { locale } = useLocale();
@@ -182,7 +214,7 @@ function Parts({ root, refocus, view }: GridProps) {
           onPress: () => {
             refocus.current = true;
             each.go();
-            view.setPart(part === 'year' ? 'month' : 'day');
+            view.setPart(part === 'year' && narrow ? 'month' : 'day');
           },
           onFocus: undefined,
           face: (
@@ -199,7 +231,7 @@ function Parts({ root, refocus, view }: GridProps) {
     refocus.current = false;
   }, [refocus]);
   return (
-    <div key={view.title} ref={grid} role="group" aria-label={view.title} className="ds-calendar__parts" data-part={part} data-way={view.way} onKeyDown={roving.onKeyDown}>
+    <div key={view.title} ref={grid} role="group" aria-label={view.title} className="ds-calendar__parts" data-part={part} data-wide={!narrow || undefined} data-way={view.way} onKeyDown={roving.onKeyDown}>
       {items.map(({ key, face, onFocus, ...each }, index) => {
         const { onFocus: hold, ...stop } = roving.item(index);
         return (

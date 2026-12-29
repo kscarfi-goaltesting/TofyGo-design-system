@@ -88,11 +88,21 @@
     "control": {
       "$type": "color",
       "$value": "{ref.soft.300}",
-      "$description": "Şık, giriş alanı, sessiz buton"
+      "$description": "Giriş alanı, onay kutusu, anahtar. Kendi dolgusundan en az 3:1 ayrılır"
     },
     "control-hover": {
       "$type": "color",
       "$value": "{ref.soft.200}"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "{ref.soft.300}",
+      "$description": "Yumuşak kenar: şık, kart, sessiz buton. Parçayı yazısı ve dolgusu tanıtır"
+    },
+    "soft-hover": {
+      "$type": "color",
+      "$value": "{ref.soft.200}",
+      "$description": "Fare yumuşak kenarlı parçanın üstündeyken"
     },
     "disabled": {
       "$type": "color",
@@ -186,18 +196,6 @@
         "$type": "color",
         "$value": "{ref.ink.600}"
       }
-    }
-  },
-  "day": {
-    "noon": {
-      "$type": "color",
-      "$value": "{ref.soft.200}",
-      "$description": "Günün dört saati: öğle"
-    },
-    "evening": {
-      "$type": "color",
-      "$value": "{ref.soft.500}",
-      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
     }
   },
   "person": {

@@ -159,4 +159,12 @@ describe('AudioPlayer', () => {
     await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
     await expectNoAxeProblems(container);
   });
+
+  it('zemini beyaz karttır; `record` kayıt kâğıdına geçer', async () => {
+    const { container } = await render([<AudioPlayer key="a" {...story} />, <AudioPlayer key="b" {...story} tone="record" />]);
+    const [plain, record] = [...container.querySelectorAll('.ds-audio-player > :first-child')].map((box) => getComputedStyle(box).backgroundColor);
+    expect(plain).toBe('rgb(255, 255, 255)');
+    expect(record).not.toBe(plain);
+    await expectNoAxeProblems(container);
+  });
 });

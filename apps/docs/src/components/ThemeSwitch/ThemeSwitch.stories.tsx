@@ -20,13 +20,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Hap: çevresindeki butonlar da hapsa. */
+export const Pill: Story = { args: { shape: 'pill' } };
 
-/** Boylar. */
+/** Boylar ve iki biçim. */
 export const Overview: Story = {
   render: () => (
     <Stack>
       {switcherSizes.map((size) => (
         <Live key={size} size={size} label={`Size ${size}`} />
+      ))}
+      {switcherSizes.map((size) => (
+        <Live key={size} size={size} shape="pill" label={`Pill, size ${size}`} />
       ))}
     </Stack>
   ),

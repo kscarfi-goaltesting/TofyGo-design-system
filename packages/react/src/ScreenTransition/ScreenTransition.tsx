@@ -83,7 +83,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
     observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
-  /** Dar kapta karakter geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
+  /** Dar kapta karakter geçer. Geniş kapta yalnızca sayfa kayar. */
   const isWalk = hasCharacter && playing && way.kind === 'city' && !isWide && !reduced;
   const isGrowing = way.kind === 'cover' || way.kind === 'night';
   /** Kaynağı bulunmayan geçiş: yeni ekran yalnızca belirir. */

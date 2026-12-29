@@ -24,6 +24,8 @@ export default {
     { id: 'not-for-answers', do: 'Cevabın sonucu alttaki çubukta.', dont: 'Cevabın sonucu yukarıdaki haberde.', why: 'Çocuk cevap verirken aşağıya bakar. Sonuç, basılan yerin yanında olur.' },
   ],
   behavior: [
+    { topic: 'Renkli zemin', text: '`variant: "tinted"` kutuyu tonun rengine boyar. Verilmezse kutu beyazdır, `danger` her zaman renklidir.' },
+    { topic: 'Kalan süreyi göstermek', text: '`showTime: true` kutunun altına kısalan bir çizgi koyar; süre bitince haber gider. Çizgi süreyle birlikte durur ve yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur.' },
     { topic: 'Kurulum', text: '`ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir.' },
     { topic: 'Yer', text: 'Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner.' },
     { topic: 'Süre', text: 'Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir.' },
@@ -42,6 +44,7 @@ export default {
     story: 'Live',
     moments: [
       { when: 'Gelince', what: 'Yukarıdan iner ve belirir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: '`showTime` verilince', what: 'Alttaki çizgi süre boyunca aynı hızla kısalır. Süre durunca o da durur.', tokens: [] },
       { when: 'Gidince', what: 'Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
       { when: 'Sırada haber varsa', what: 'Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Parmakla itince', what: 'Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner.', tokens: ['motion.open'] },

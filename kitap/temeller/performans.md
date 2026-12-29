@@ -15,19 +15,19 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Bütçe
 
-Web’de çocuğun soru ekranı bütün koduyla 38,2 KB. Her sayının bir sınırı var, aşılırsa yayın durur.
+Web’de çocuğun soru ekranı bütün koduyla 37,4 KB. Her sayının bir sınırı var, aşılırsa yayın durur.
 
-<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Soru ekranının tamamı 38,2 KB, sınır 55 KB; Yalnızca Button 5,5 KB, sınır 6 KB; Tek ikon 0,5 KB, sınır 1 KB; Fontlar 40,9 KB, sınır 55 KB; Bütün stiller 65,5 KB, sınır 66,3 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 229,4 KB, sınır 229,8 KB."></figure>
+<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Soru ekranının tamamı 37,4 KB, sınır 55 KB; Yalnızca Button 5,5 KB, sınır 6 KB; Tek ikon 0,5 KB, sınır 1 KB; Fontlar 40,9 KB, sınır 55 KB; Bütün stiller 66,2 KB, sınır 66,3 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 228,4 KB, sınır 229,4 KB."></figure>
 
 | Ne | Ölçülen | Sınır | Not |
 | --- | --- | --- | --- |
-| Soru ekranının tamamı | 38,2 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
+| Soru ekranının tamamı | 37,4 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
 | Yalnızca Button | 5,5 KB | 6 KB | Basış, ses ve titreşim dahil. |
 | Tek ikon | 0,5 KB | 1 KB | Yalnızca kullandığınız ikon gelir. |
 | Fontlar | 40,9 KB | 55 KB | İngilizce ve Türkçe için üç dosya. |
-| Bütün stiller | 65,5 KB | 66,3 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
+| Bütün stiller | 66,2 KB | 66,3 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
 | Tofy’nin oynatıcısı | 47,3 KB | 50 KB | Yalnızca Tofy ekrana gelince iner. |
-| Kütüphanenin tamamı | 229,4 KB | 229,8 KB | Web’de hiçbir uygulama bunu indirmez. |
+| Kütüphanenin tamamı | 228,4 KB | 229,4 KB | Web’de hiçbir uygulama bunu indirmez. |
 
 ## Ne zaman ne iner
 
@@ -96,9 +96,9 @@ Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parça
 | [LanguageSwitch](../bilesenler/language-switch.md) | 62,1 KB |
 | [Select](../bilesenler/select.md) | 60,6 KB |
 | [MultiSelect](../bilesenler/multi-select.md) | 59,1 KB |
+| [DatePicker](../bilesenler/date-picker.md) | 58,4 KB |
 | [DateRangePicker](../bilesenler/date-range-picker.md) | 58,4 KB |
 | [FilterBar](../bilesenler/filter-bar.md) | 58,4 KB |
-| [DatePicker](../bilesenler/date-picker.md) | 58,2 KB |
 | [Toolbar](../bilesenler/toolbar.md) | 53,3 KB |
 
 {% hint style="info" %}

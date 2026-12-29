@@ -72,7 +72,7 @@
       "$value": "{scrim}"
     },
     "handle": {
-      "$value": "{border.overlay}"
+      "$value": "{border.control}"
     }
   }
 }

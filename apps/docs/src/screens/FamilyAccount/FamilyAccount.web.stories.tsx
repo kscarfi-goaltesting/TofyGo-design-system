@@ -41,5 +41,5 @@ const meta = {
 } satisfies Meta<typeof FamilyAccount>;
 export default meta;
 
-/** Web sitesinde: ilk Tab durağı menüyü atlatır, sayfa Footer ile biter. */
+/** Web sitesinde: ilk Tab durağı menüyü atlatır. */
 export const WebPage: StoryObj<typeof meta> = { args: { saved: { step: 1, draft: {} } } };

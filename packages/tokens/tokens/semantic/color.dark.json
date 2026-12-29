@@ -360,12 +360,22 @@
   "border": {
     "control": {
       "$type": "color",
-      "$value": "{ref.soft.500}",
-      "$description": "Şık, giriş alanı, sessiz buton"
+      "$value": "{ref.soft.550}",
+      "$description": "Giriş alanı, onay kutusu, anahtar. Kendi dolgusundan en az 3:1 ayrılır"
     },
     "control-hover": {
       "$type": "color",
       "$value": "{ref.soft.400}"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "{ref.soft.700}",
+      "$description": "Yumuşak kenar: şık, kart, sessiz buton. Parçayı yazısı ve dolgusu tanıtır"
+    },
+    "soft-hover": {
+      "$type": "color",
+      "$value": "{ref.soft.500}",
+      "$description": "Fare yumuşak kenarlı parçanın üstündeyken"
     },
     "disabled": {
       "$type": "color",
@@ -378,7 +388,7 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": "{ref.soft.500}",
+      "$value": "{ref.soft.700}",
       "$description": "Açılır katmanın kenarı"
     },
     "selected": {
@@ -599,28 +609,6 @@
         "$type": "color",
         "$value": "{ref.accent.500}"
       }
-    }
-  },
-  "day": {
-    "morning": {
-      "$type": "color",
-      "$value": "{ref.accent.400}",
-      "$description": "Günün dört saati: sabah"
-    },
-    "noon": {
-      "$type": "color",
-      "$value": "{ref.soft.400}",
-      "$description": "Günün dört saati: öğle"
-    },
-    "afternoon": {
-      "$type": "color",
-      "$value": "{ref.play.200}",
-      "$description": "Günün dört saati: öğleden sonra"
-    },
-    "evening": {
-      "$type": "color",
-      "$value": "{ref.soft.600}",
-      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
     }
   },
   "person": {

@@ -10,7 +10,6 @@ import { ContainerScope, useBasisItem, useContainer } from '../internal/containe
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
-import { EmblemWindow } from '../internal/emblem-window.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { SurfaceContext } from '../internal/surface.ts';
 
@@ -19,11 +18,11 @@ export interface SurfaceProps extends CoreSurfaceProps, NativeProps {}
 /** Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. Logo da tek renk olur. */
 const solidTokens = fromTokens((t: Tokens) => {
   const ink = t.text.default;
-  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.first': ink, 'logo.second': ink });
+  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'border.soft': t.border.placeholder, 'logo.first': ink, 'logo.second': ink });
 });
 
 /** Zeminin kendisi koyu ya da canlıysa durum renkleri de okunmaz: hata, doğru ve seçim ana metnin rengindedir. Anlamı ikon ve kelime taşır. */
-const denseRoles = ['text.danger', 'icon.danger', 'icon.notYet', 'icon.correct', 'icon.info', 'icon.reward', 'border.danger', 'border.notYet', 'border.correct', 'border.info', 'border.selected', 'border.placeholder'] as const;
+const denseRoles = ['text.danger', 'icon.danger', 'icon.notYet', 'icon.correct', 'icon.info', 'icon.reward', 'border.danger', 'border.notYet', 'border.correct', 'border.info', 'border.selected', 'border.placeholder', 'border.soft'] as const;
 const denseTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), Object.fromEntries(denseRoles.map((role) => [role, t.text.default]))));
 
 /** Sakin zemin açık temada ikincil butonla aynı renktedir: buton orada zeminden ayrılan dolgusunu alır. */
@@ -45,7 +44,7 @@ function withArt(tokens: Tokens, fill: string): Tokens {
   return known;
 }
 
-export function Surface({ children, tone = 'page', emblem = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
+export function Surface({ children, tone = 'page', emblem = 'none', padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
   const outer = useApp();
   const outerTokens = useTokens();
   const device = useDevice();
@@ -67,11 +66,10 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
   const inked = tone === 'brand' ? brandTokens(themed) : tone === 'calm' ? calmTokens(themed) : denseTones.includes(tone) ? denseTokens(themed) : solid ? solidTokens(themed) : themed;
   const tokens = cardTones.includes(tone) ? underCard(inked) : inked;
   const colors = (lit ? tokens : outerTokens).tone[tone];
-  // Markanın amblemi yoksa köşeye iz basılmaz; şehir penceresi yine açılır.
-  const hasEmblem = emblem !== 'none' && !plain && (city !== undefined || emblemShape.own);
+  // Markanın amblemi yoksa köşeye iz basılmaz.
+  const hasEmblem = emblem !== 'none' && !plain && emblemShape.own;
   const radius = rounded && !plain ? outerTokens.surface.radius : 0;
-  // Dik ekranda pencereler alt yarıda kalır, ortada duran şıkların altına girmez.
-  const side = Math.min(box.width, box.height, city && box.height > box.width ? box.height * 0.66 : Infinity);
+  const side = Math.min(box.width, box.height);
   return (
     <View
       ref={ref}
@@ -85,7 +83,7 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
     >
       {hasEmblem && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
-          <Print corner={emblem} city={city} side={side} tilt={outerTokens.tilt.emblem} color={colors.emblem} base={tone === 'page' ? outerTokens.tone.calm.emblem : colors.emblem} least={outerTokens.cityWindow.width.lg} />
+          <Print corner={emblem} side={side} tilt={outerTokens.tilt.emblem} color={colors.emblem} />
         </View>
       )}
       <AppContext value={inner}>
@@ -104,13 +102,12 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
 }
 
 /** Dev amblem: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parça ve gövdenin yarısı görünür. */
-function Print({ corner, city, side, tilt, color, base, least }: { corner: Exclude<SurfaceEmblem, 'none'>; city: SurfaceProps['city']; side: number; tilt: number; color: string; base: string; least: number }) {
+function Print({ corner, side, tilt, color }: { corner: Exclude<SurfaceEmblem, 'none'>; side: number; tilt: number; color: string }) {
   const left = corner.endsWith('left');
   const place: ViewStyle = { [left ? 'left' : 'right']: side * -0.34, ...(corner.startsWith('top') ? { top: side * -0.22 } : { bottom: side * -0.28 }) };
   return (
     <View style={[styles.print, place, { transform: [{ rotate: `${left ? tilt : -tilt}deg` }] }]}>
-      {/* Parçalarında şehir olan iz biraz küçüktür, gövdesi bir ton koyudur. `least` genişlikten dar amblemde şehirler seçilmez. */}
-      {city ? <EmblemWindow city={city} width={Math.max(side * 0.96, least)} base={base} /> : <EmblemPrint size={side * 1.2} color={color} />}
+      <EmblemPrint size={side * 1.2} color={color} />
     </View>
   );
 }

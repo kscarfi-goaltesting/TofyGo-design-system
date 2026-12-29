@@ -1,4 +1,3 @@
-import type { CityName } from '@ds/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 import type { SurfaceEmblem, SurfaceTone } from './Surface.ts';
@@ -17,8 +16,6 @@ export interface SafeAreaScreenProps extends CommonProps {
   tone?: SurfaceTone | undefined;
   /** Köşeden taşan dev amblem. Ekranda bir tane bulunur. */
   emblem?: SurfaceEmblem | undefined;
-  /** Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. */
-  city?: CityName | undefined;
   /** Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. */
   scroll?: boolean | undefined;
   /** Ekranın tepesinde kenardan kenara duran haber: Banner. Güvenli payın altından başlar, sayfayla birlikte kayar. */

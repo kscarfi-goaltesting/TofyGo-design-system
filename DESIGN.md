@@ -83,13 +83,13 @@ Borders and icons:
 <!-- ds:begin color-border -->
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `border.control` | `#8066b4` | `#9c86cc` | Answer option, input, quiet button |
+| `border.control` | `#9c86cc` | `#876eba` | Answer option, input, quiet button |
 | `border.selected` | `#8350da` | `#b596e9` | Selected control |
 | `border.focus` | `#3a2462` | `#ffd966` | Focus ring |
 | `border.correct` | `#2f6b3b` | `#57b269` | Correct result |
 | `border.not-yet` | `#765e04` | `#ffd966` | Not-yet result |
 | `border.divider` | `#d7cbf7` | `#5b4386` | Decorative line only |
-| `border.overlay` | `#8066b4` | `#9c86cc` | Edge of an overlay |
+| `border.overlay` | `#d7cbf7` | `#5b4386` | Edge of an overlay |
 | `icon.default` | `#3a2462` | `#f7f5ff` | Icons beside text |
 | `icon.soft` | `#5f5180` | `#d7cbf7` | Icons beside helper text |
 | `icon.primary` | `#8350da` | `#b596e9` | Brand purple icon |

@@ -77,11 +77,14 @@ await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
     const { platform, story, theme, width } = shot;
     const name = `${platform}-${story}-${theme}-${width}.png`;
     const problem = (text: string) => problems.push(`${name}: ${text}`);
-    try {
-      await page.setViewportSize({ width, height: 900 });
+    const open = async () => {
       await page.goto(`${platform === 'web' ? values.base : values['native-base']}/iframe.html?id=${story}&viewMode=story&globals=theme:${theme};motion:reduce;a11y.manual:!true`);
       await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 20_000 });
       if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay'))) throw new Error('hikâye çöktü');
+    };
+    try {
+      await page.setViewportSize({ width, height: 900 });
+      await open();
       let png = await capture(page);
       const file = join(reference, name);
       if (values.update) {
@@ -96,8 +99,13 @@ await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
       }
       const before = PNG.sync.read(readFileSync(file));
       if (differs(before, PNG.sync.read(png))) {
-        // Şehir gibi ayrı dosyadan gelen çizim dolu makinede geç iner. Fark iki saniye sonra da duruyorsa gerçektir.
+        // Şehir gibi ayrı dosyadan gelen çizim dolu makinede geç iner, iki saniye sonra yeniden bakılır.
         await page.waitForTimeout(2000);
+        png = await capture(page);
+      }
+      if (differs(before, PNG.sync.read(png))) {
+        // Chromium, hareketi biten çizimi kimi açılışta yarım piksel kaydırıp boyar (24 açılışta 2). Yeniden açılınca da duran fark gerçektir.
+        await open();
         png = await capture(page);
       }
       const after = PNG.sync.read(png);
