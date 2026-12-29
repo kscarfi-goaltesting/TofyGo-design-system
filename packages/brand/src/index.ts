@@ -1,7 +1,7 @@
 import * as own from '../generated/index.js';
 import type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
-export type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
+export type { Brand, Character, EmblemShape, EmblemWindow, HeldPassport, LetterShape, LogoShape, Segment } from './types.ts';
 
 export const brand = own.brand as Brand;
 

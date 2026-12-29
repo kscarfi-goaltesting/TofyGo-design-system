@@ -58,6 +58,7 @@ export * from './report-prints.ts';
 export * from './roving.ts';
 export * from './scene-card.ts';
 export * from './scene-hit.ts';
+export * from './screen-source.ts';
 export * from './screens.ts';
 export * from './search.ts';
 export * from './sections.ts';

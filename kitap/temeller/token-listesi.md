@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 324 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 329 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -277,8 +277,8 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `type.control.md` | Atkinson Hyperlegible Next 700, 18/1.2 | 48 px yüksek kontrolün yazısı |
 | `type.control.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | 56 px yüksek kontrolün yazısı |
 | `type.control.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | 64 px yüksek kontrolün yazısı |
-| `type.display.narrow` | Baloo 2 700, 36/1.1 | Ekran başlığı, 840 px’ten dar kapta |
-| `type.display.wide` | çocuk Baloo 2 700, 64/1.1, yetişkin Baloo 2 700, 36/1.1 | Ekran başlığı, 840 px ve üstü kapta |
+| `type.display.narrow` | Baloo 2 700, 36/1.1 | Ekran başlığı, 600 px’ten dar kapta |
+| `type.display.wide` | çocuk Baloo 2 700, 64/1.1, yetişkin Baloo 2 700, 36/1.1 | Ekran başlığı, 600 px ve üstü kapta |
 | `type.field.xs` | Atkinson Hyperlegible Next 400, 16/1.2 | 32 px yüksek alanın yazısı |
 | `type.field.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | 40 px yüksek alanın yazısı |
 | `type.field.md` | Atkinson Hyperlegible Next 400, 18/1.2 | 48 px yüksek alanın yazısı |
@@ -467,6 +467,9 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.appear` | 280 ms flow | Balon, ipucu ve kart yerine kayar |
 | `motion.check` | 180 ms settle | Onay işareti, radyo noktası |
 | `motion.close` | 180 ms lift | Panel kapanır |
+| `motion.cover-grow` | 480 ms flow, 120 ms sonra | Pasaport büyüyüp ekranı kaplar. Kalkışın ardından başlar |
+| `motion.cover-lift` | 120 ms lift | Karakterin uzattığı pasaport elinden kalkar |
+| `motion.cover-open` | 480 ms flow, 180 ms sonra | Büyüyen pasaportun kapağı sol kenarından açılır |
 | `motion.emblem-lift` | 120 ms lift | Amblemin parçası basmadan önce kalkar |
 | `motion.emblem-press` | 80 ms press, 120 ms sonra | Amblemin parçası basar. Kalkışın ardından başlar |
 | `motion.emblem-settle` | 140 ms settle, 200 ms sonra | settle alt sınırının tek istisnası (karar 0011). CSS’te yok |
@@ -481,6 +484,8 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.launch-print` | 280 ms flow, 200 ms sonra | Basan amblem, zemindeki dev izine dönüşür |
 | `motion.lift` | 160 ms lift | Çizim, damla ya da nesne yerinden kalkar |
 | `motion.loading` | 2400 ms flow | Dört parça dolar, birlikte silinir, baştan başlar |
+| `motion.night-grow` | 360 ms flow, 60 ms sonra | Gece, ekrandaki izden büyüyüp ekranı kaplar |
+| `motion.night-reveal` | 150 ms lift, 276 ms sonra | Gece ekranı kaplayınca yeni ekran belirir |
 | `motion.notch` | 150 ms lift, 360 ms sonra | Çubuk ilerledikten sonra ucundaki amblem basar |
 | `motion.open` | 280 ms flow | Panel, liste, çubuk açılır |
 | `motion.place` | 240 ms settle | Kart ya da harf yerine oturur |
@@ -637,4 +642,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1683 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1687 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

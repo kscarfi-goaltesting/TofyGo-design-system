@@ -9,6 +9,8 @@ import { announce } from '../internal/announce.ts';
 import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, fadeOut, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useOrigin } from '../internal/origin.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface StampProps extends CoreStampProps, NativeProps {}
@@ -56,7 +58,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   const unit = stampBox / drawn;
   return (
     <View
-      ref={ref}
+      ref={useMergedRef(ref, useOrigin('stamp').ref)}
       testID={testID}
       onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setDrawn(layout.width || side)}
       style={[{ width: side, maxWidth: '100%' }, style]}

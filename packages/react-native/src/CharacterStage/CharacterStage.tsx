@@ -2,7 +2,7 @@ import { use, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useSt
 import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
-import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
+import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
 import { characterFrame as trim, characterMotions, standIn, widePoses } from '@ds/motion';
@@ -13,6 +13,7 @@ import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useOrigin } from '../internal/origin.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import { inScene, SceneContext } from '../internal/scene.ts';
 
@@ -57,7 +58,7 @@ function Nobody({ motion, playKey, delay = 0, onEnd }: CharacterStageProps) {
   return null;
 }
 
-function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: CharacterStageProps) {
+function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: CharacterStageProps) {
   const messages = useMessages(CharacterStageTexts);
   const moment = useMoment();
   const t = useTokens();
@@ -66,6 +67,9 @@ function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, d
   const window = useWindowDimensions();
   const wide = useAtLeast('md');
   const motion = wanted ?? 'breathe';
+  // Marka bu pozu çizmemişse karakter hareketiyle kalır, ekrandan kaybolmaz.
+  const pose = wantedPose && isCharacterPose(wantedPose) ? wantedPose : undefined;
+  const held = useOrigin(pose === 'welcome' ? 'passport' : null);
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
   const asked = `${motion}|${playKey ?? ''}`;
@@ -196,7 +200,7 @@ function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, d
         </Animated.View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.
-          <Animated.View style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>
+          <Animated.View ref={held.ref} style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>
             <Image source={poseSources[pose] as never} style={[styles.fill, inScene(scene)]} resizeMode="contain" accessible={false} />
           </Animated.View>
         )}

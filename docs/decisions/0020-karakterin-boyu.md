@@ -28,7 +28,7 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 
 **1. Tofy kalan yeri doldurur, işi itmez.** Soru, şık ve ana buton önce yerini alır. Tofy onlardan artan yere göre büyür. Bir butonu ilk ekranın dışına itiyorsa küçülür.
 
-**2. Tofy arayüzün üstünde durur.** Kutunun içine hapsedilmez: ayağı çubuğun, kartın ya da balonun kenarına basar, başı kenardan taşar.
+**2. Tofy arayüzün üstünde durur.** Kutunun içine hapsedilmez: ayağı çubuğun, kartın, butonun ya da balonun kenarına basar, başı kenardan taşar.
 
 **3. Aynı anda tek Tofy.** Büyümek çoğalmak değildir. Yetişkin ekranında ve cevap verilmeden önce soruların yanında yine görünmez.
 
@@ -45,7 +45,8 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 | `HiddenObject` | 96 | Telefonda 128, geniş kapta 200 |
 | `PageHeader` | Yok | `character`: çocuğun ana sayfasında başlığın yanında, ilk kartın üstünde |
 | Oyunlar | Yok | Telefonda 200, tablet ve masaüstünde 320. Oyun sürerken görünmez |
-| Karşılama, tablet | 326 piksel en | Kalan yer (`fill`) |
+| Karşılama | Telefonda ve tablette 326 piksel en | Kalan yer (`fill`), ayağı butonun kenarında |
+| Gün sonu, tablet ve masaüstü | Yok | Kalan yer (`fill`). Tablette butonun kenarına basar, masaüstünde sağ yarıda durur |
 | Konuşma | Yok | Çocuk konuşurken mikrofonun yanında dinler |
 
 ## Bakıldı, olduğu gibi kaldı

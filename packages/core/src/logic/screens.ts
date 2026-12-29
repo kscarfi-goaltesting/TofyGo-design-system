@@ -13,7 +13,7 @@ interface Screens {
   /** Kaçıncı geçiş. İlk ekranda 0'dır: hareket oynamaz, odak taşınmaz. */
   run: number;
   direction: 'forward' | 'back';
-  kind: 'page' | 'city';
+  kind: NonNullable<ScreenTransitionProps['kind']>;
   playing: boolean;
 }
 

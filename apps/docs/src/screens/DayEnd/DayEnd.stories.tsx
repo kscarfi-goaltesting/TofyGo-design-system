@@ -20,3 +20,5 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+/** Şehrin damgası o gün basıldı: izin yerinde damga durur, gece onun ortasından büyür. */
+export const Stamped: StoryObj<typeof meta> = { args: { stamped: true } };

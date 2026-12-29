@@ -143,7 +143,10 @@
   .ds-page-header {
     font: var(--ds-type-title-wide);
   }
+}
 
+/* Basamağı içindeki `Heading` ile aynıdır. */
+@container (min-width: token(breakpoint.md)) {
   .ds-page-header:where([data-size='lg']) {
     font: var(--ds-type-display-wide);
   }

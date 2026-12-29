@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.',
-  when: ['Soru sorudan sonra gelirken.', 'Uygulamada bir ekrandan öbürüne geçilirken.', 'Dar ekranda yeni bir şehre gidilirken.'],
+  when: ['Soru sorudan sonra gelirken.', 'Uygulamada bir ekrandan öbürüne geçilirken.', 'Dar ekranda yeni bir şehre gidilirken.', 'Uygulamanın ilk ekranından içeri girilirken: pasaport açılır.', 'Gün biterken: gece iner.'],
   whenNot: [
     { text: 'Aynı ekranda bölüm değişiyorsa', use: 'Tabs' },
     { text: 'Bir seçim ya da onay isteniyorsa', use: 'Sheet' },
@@ -18,12 +18,16 @@ export default {
     { id: 'whole-screen', do: 'Ekranın bütünü kayıyor.', dont: 'Yalnızca bir buton kayıyor.', why: 'Kayan sayfa "yeni bir yerdesin" der. Küçük parçaların kendi hareketi vardır.' },
   ],
   behavior: [
-    { topic: 'Dokunma', text: 'Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider.' },
+    { topic: 'Dokunma', text: 'Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. Kapakta ve gecede yeni ekran yerine oturmadan gelen dokunuş yalnızca hareketi keser, altından çıkan butona basmaz.' },
     { topic: 'Eski ekran', text: 'Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz.' },
     { topic: 'Kaydırılmış sayfa', text: 'Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.' },
     { topic: 'Alttaki menü', text: '`NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider.' },
     { topic: 'Yön', text: '`back` geri dönüştür, sayfa öbür yana kayar.' },
     { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
+    { topic: 'Kapak', text: '`kind="cover"` Tofy\'nin karşılama pozunda uzattığı pasaportu büyütür ve açar, 660 ms sürer. Yeni ekran pasaportun sayfasında durur. Yalnızca uygulamanın ilk ekranında kullanılır.' },
+    { topic: 'Gece', text: '`kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır.' },
+    { topic: 'Büyüyen parça', text: 'Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar.' },
+    { topic: 'Başka marka', text: 'Maskotu pasaport tutmayan markada kapak, kendi amblemi olmayan markada gece oynamaz. Yeni ekran 150 ms içinde belirir.' },
     { topic: 'Öbür karakterler', text: 'Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar.' },
     { topic: 'Boy', text: 'Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.' },
     { topic: 'Dar kap', text: 'Alanı ne kadarsa sayfa o kadar kayar.' },
@@ -36,6 +40,8 @@ export default {
     moments: [
       { when: 'Ekran değişince', what: 'İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir.', tokens: ['motion.screen', 'motion.fade'] },
       { when: 'Yeni şehre geçince', what: 'Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır.', tokens: ['motion.fade'] },
+      { when: 'Uygulamanın kapağı açılınca', what: 'Pasaport Tofy\'nin elinden kalkar, büyüyüp ekranı kaplar ve sol kenarından açılır.', tokens: ['motion.cover-lift', 'motion.cover-grow', 'motion.cover-open'] },
+      { when: 'Gün bitince', what: 'Günün izi gecenin rengine döner ve büyüyüp ekranı kaplar. Veda onun üstünde belirir.', tokens: ['motion.night-grow', 'motion.night-reveal'] },
     ],
   },
   writing: {
@@ -52,7 +58,7 @@ export default {
       'Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.',
       'Telefonda odak, geçiş bitip ekran yerine oturunca gider.',
       'Eski ekran geçiş sürerken okuyucuya kapalıdır.',
-      'Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.',
+      'Azaltılmış harekette hiçbir şey kaymaz ve büyümez, yeni ekran 150 ms içinde belirir. Tofy yürümez.',
     ],
   },
   related: ['QuestionHeader', 'CityWindow', 'Celebration', 'CharacterStage'],

@@ -57,3 +57,32 @@ for (const id of withMascot) {
     assert.deepEqual(errorsOf(changed(id, () => ({ poses: { ...own.character!.poses, hello: pose } }))), ['character/character.json → poses.hello']);
   });
 }
+
+test('elindeki pasaportun yeri çizimin payıdır ve karaktere geçer; başka pozda ya da çizimin dışında derleme durur', () => {
+  const held = { x: 0.7, y: 0.6, width: 0.3, height: 0.25, turn: -8, lean: 7, corner: 0.03 };
+  for (const id of withMascot) {
+    const holding = (name: string, passport: object) => changed(id, ({ poses }) => ({ poses: { ...poses, [name]: { ...poses[name]!, passport: passport as typeof held } } }));
+    const brand = holding('welcome', held);
+    assert.deepEqual(errorsOf(brand), []);
+    assert.match(String(runtimeFiles(brand).get('index.js')), /character = \{[\s\S]*passport: \{\s*aspectRatio/);
+    // Pasaportun ölçüsü çizim paketine sızmaz: pozun kendisi değişmemiştir.
+    assert.doesNotMatch(String(motionFiles(brand).get('index.js')), /passport/);
+    assert.deepEqual(errorsOf(holding('empty', held)), ['character/character.json → poses.empty.passport']);
+    assert.deepEqual(errorsOf(holding('welcome', { ...held, width: 290 })), ['character/character.json → poses.welcome.passport.width']);
+  }
+});
+
+test('gecenin büyüdüğü elips amblemin gövdesindedir; yazılmazsa ilk parçanın içine sığan dairedir', () => {
+  for (const id of brandIds()) {
+    const brand = readBrand(id);
+    if (!brand.emblem) continue;
+    const { core: _, ...rest } = brand.emblem;
+    const [first] = rest.segments;
+    const reach = Math.min(first!.rx, first!.ry);
+    const without = Object.assign(Object.create(brand) as Brand, { emblem: rest });
+    const written = String(runtimeFiles(without).get('index.js'));
+    assert.match(written.replace(/\s/g, ''), new RegExp(`core:\\{cx:${first!.cx},cy:${first!.cy},rx:${reach},ry:${reach},?\\}`));
+    const flat = Object.assign(Object.create(brand) as Brand, { emblem: { ...rest, core: { cx: 1, cy: 1, rx: 0, ry: 1 } } });
+    assert.deepEqual(errorsOf(flat), ['emblem/emblem.json → core.rx']);
+  }
+});

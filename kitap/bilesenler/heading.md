@@ -154,7 +154,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Boy** | Verilmezse düzeyden gelir: 1 `display`, 2 `title`, 3 ve sonrası `card`. |
-| **Dar kap** | Yazı kabının genişliğine göre iki basamaktan birini alır. Ekrana değil, içinde durduğu yere bakar. |
+| **Dar kap** | Yazı kabının genişliğine göre iki basamaktan birini alır. Ekranın başlığı (`display`) 600 px'te, öbür boylar 840 px'te büyür. Ekrana değil, içinde durduğu yere bakar. |
 | **Uzun ad** | Satırlar dengeli bölünür, son satırda tek kelime kalmaz. En çok iki satır, 60 karakter hedeflenir. |
 | **Boş hâl** | Yoktur: adı olmayan bölüme başlık konmaz. |
 | **Hata hâli** | Yoktur: başlık sonuç söylemez. Sonucu `Alert` ya da alanın kendi cümlesi söyler. |

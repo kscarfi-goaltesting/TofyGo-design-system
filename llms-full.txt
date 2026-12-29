@@ -355,7 +355,7 @@ The system has 143 components.
 - `CharacterStage`: The stage of Tofy: plays one of his motions once, in the right place.
 - `SpeechBubble`: The warm box, without a tail, that carries what Tofy says.
 - `Celebration`: A full-screen moment that plays once when a task or a city is finished.
-- `ScreenTransition`: Brings the new screen by sliding it like a passport page.
+- `ScreenTransition`: Brings the new screen by sliding it like a passport page. Also opens the app from its cover and ends the day.
 
 ### States
 
@@ -583,8 +583,8 @@ Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atki
 
 | Token | Child | Adult | Use |
 | --- | --- | --- | --- |
-| `type.display.narrow` | Baloo 2 700, 36/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container narrower than `breakpoint.lg` |
-| `type.display.wide` | Baloo 2 700, 64/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container of `breakpoint.lg` or more |
+| `type.display.narrow` | Baloo 2 700, 36/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container narrower than `breakpoint.md` |
+| `type.display.wide` | Baloo 2 700, 64/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container of `breakpoint.md` or more |
 | `type.title.narrow` | Baloo 2 700, 28/1.1 | Baloo 2 700, 28/1.1 | Section title in a narrow container |
 | `type.title.wide` | Baloo 2 700, 44/1.1 | Baloo 2 700, 28/1.1 | Section title in a wide container |
 | `type.card.narrow` | Baloo 2 700, 22/1.2 | Baloo 2 700, 22/1.2 | Card name in a narrow container |
@@ -902,7 +902,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boy: Verilmezse düzeyden gelir: 1 `display`, 2 `title`, 3 ve sonrası `card`.
-- Dar kap: Yazı kabının genişliğine göre iki basamaktan birini alır. Ekrana değil, içinde durduğu yere bakar.
+- Dar kap: Yazı kabının genişliğine göre iki basamaktan birini alır. Ekranın başlığı (`display`) 600 px'te, öbür boylar 840 px'te büyür. Ekrana değil, içinde durduğu yere bakar.
 - Uzun ad: Satırlar dengeli bölünür, son satırda tek kelime kalmaz. En çok iki satır, 60 karakter hedeflenir.
 - Boş hâl: Yoktur: adı olmayan bölüme başlık konmaz.
 - Hata hâli: Yoktur: başlık sonuç söylemez. Sonucu `Alert` ya da alanın kendi cümlesi söyler.
@@ -18064,7 +18064,7 @@ export default function Example() {
 
 ## ScreenTransition
 
-Brings the new screen by sliding it like a passport page.
+Brings the new screen by sliding it like a passport page. Also opens the app from its cover and ends the day.
 
 Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.
 
@@ -18075,6 +18075,8 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult.
 - Soru sorudan sonra gelirken.
 - Uygulamada bir ekrandan öbürüne geçilirken.
 - Dar ekranda yeni bir şehre gidilirken.
+- Uygulamanın ilk ekranından içeri girilirken: pasaport açılır.
+- Gün biterken: gece iner.
 
 ### When not to use
 
@@ -18091,7 +18093,7 @@ Related: QuestionHeader, CityWindow, Celebration, CharacterStage
 | screenKey (required) | `string` |  | Değişince geçiş oynar. |
 | children (required) | `ReactNode` |  | Şimdiki ekran. |
 | direction | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
-| kind | `'page' \| 'city'` |  | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. |
+| kind | `'page' \| 'city' \| 'cover' \| 'night'` | `'page'` | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. `cover`: karakterin uzattığı pasaport büyür ve açılır, yeni ekran altından çıkar. `night`: gün biterken gece ekrandaki izden büyür. Pasaport ya da amblem yoksa yeni ekran 150 ms'de belirir. |
 | onEnd | `() => void` |  | Geçiş bitince çalışır. |
 
 Also takes: testID, className, id, ref, style.
@@ -18104,12 +18106,16 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Dokunma: Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider.
+- Dokunma: Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. Kapakta ve gecede yeni ekran yerine oturmadan gelen dokunuş yalnızca hareketi keser, altından çıkan butona basmaz.
 - Eski ekran: Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz.
 - Kaydırılmış sayfa: Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.
 - Alttaki menü: `NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider.
 - Yön: `back` geri dönüştür, sayfa öbür yana kayar.
 - Yeni şehir: `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.
+- Kapak: `kind="cover"` Tofy'nin karşılama pozunda uzattığı pasaportu büyütür ve açar, 660 ms sürer. Yeni ekran pasaportun sayfasında durur. Yalnızca uygulamanın ilk ekranında kullanılır.
+- Gece: `kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır.
+- Büyüyen parça: Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar.
+- Başka marka: Maskotu pasaport tutmayan markada kapak, kendi amblemi olmayan markada gece oynamaz. Yeni ekran 150 ms içinde belirir.
 - Öbür karakterler: Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar.
 - Boy: Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.
 - Dar kap: Alanı ne kadarsa sayfa o kadar kayar.
@@ -18131,7 +18137,7 @@ Also takes: testID, className, id, ref, style.
 - Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.
 - Telefonda odak, geçiş bitip ekran yerine oturunca gider.
 - Eski ekran geçiş sürerken okuyucuya kapalıdır.
-- Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.
+- Azaltılmış harekette hiçbir şey kaymaz ve büyümez, yeni ekran 150 ms içinde belirir. Tofy yürümez.
 
 ### Example
 
@@ -21040,16 +21046,17 @@ export function ClassPage({ className, subject, members, tasks, library, history
 
 Günün izi ve veda. Kapatmak ödüldür.
 
-Uses: Heading, Text, Stack, SafeAreaScreen, Button, SkillProgress, Stamp, VisitedDays, InkCounter, ScreenTransition, DayDone.
+Uses: Heading, Text, Stack, SafeAreaScreen, Button, SkillProgress, Stamp, VisitedDays, InkCounter, CharacterStage, ScreenTransition, DayDone.
 
 - Bir tane daha denmez: Ekranda devam butonu yoktur. Tek ana buton günü bitirir, ikincisi uygulamayı kapatır.
 - Yalnızca olan söylenir: Bugün bitenler tek cümledir. Bitmeyen görev ve gelinmeyen gün anılmaz.
 - İz kalıcıdır: Dolan parmaklar, günler ve mürekkep eksilmez. Veda cümlesi de bunu söyler: “Your steps stay on the map.”
-- Renk günü kapatır: Sayfa kâğıttan geceye geçer. Çocuk okumadan da günün bittiğini anlar.
+- Renk günü kapatır: Gece, çocuğun o gün doldurduğu izden büyür. Çocuk okumadan da günün bittiğini anlar.
+- Tek iz, tek Tofy: Pati bu ekranda yalnızca günün izidir. Telefonda Tofy vedayı bekler. Tablette butonun üstünde, geniş ekranda sağ yarıda durur ve bir kez el sallar.
 
 ```tsx
 import { useState } from 'react';
-import { Button, DayDone, Heading, InkCounter, SafeAreaScreen, ScreenTransition, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
+import { Button, CharacterStage, DayDone, hasCharacter, Heading, InkCounter, SafeAreaScreen, ScreenTransition, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
 
 export interface DayEndProps {
   city: { id: CityName; name: string };
@@ -21070,48 +21077,99 @@ export interface DayEndProps {
 /** Günün sonu: önce bugünün izi, sonra veda. Kapatmak ödüldür. */
 export function DayEnd({ city, summary, skills, stamped = false, ink, days, today, totalDays, onClose }: DayEndProps) {
   const [isLeaving, setLeaving] = useState(false);
-  // Telefonda bugünün izi ortada durur. Geniş ekranda söz soldadır, dev izin parmakları şehrin penceresi olur.
   const wide = useAtLeast('lg');
+  const long = useAtLeast('sm');
+  const tall = useAtLeast('md', 'height');
+  const highest = useAtLeast('lg', 'height');
+  // Geniş ekranda sağ yarı Tofy'nindir; maskotu olmayan markada günün izi oraya geçer. Telefonda Tofy vedayı bekler.
+  const halves = wide && tall;
+  const beside = halves && hasCharacter;
+  // Tablette söz, iz ve günlerden artan yer de onundur.
+  const below = useAtLeast('md') && !wide && highest && hasCharacter;
+  // İz en büyük boyundadır. Buton ilk ekrandan çıkacaksa ya da günlerle yan yana duruyorsa küçülür.
+  const size = tall && !below && (!beside || highest) ? 'xl' : 'lg';
 
   const words = (
     <Stack gap="xs">
-      <Heading level={1} size="display">
+      <Heading level={1} size={long && !tall ? 'title' : 'display'}>
         {`Today in ${city.name}`}
       </Heading>
       <Text size="question">{summary}</Text>
     </Stack>
   );
-  const mark = stamped ? <Stamp city={city.id} size={wide ? 'lg' : 'xl'} /> : <SkillProgress size={wide ? 'lg' : 'xl'} skills={skills} city={city.name} />;
+  const mark = stamped ? <Stamp city={city.id} size={size} /> : <SkillProgress size={size} skills={skills} city={city.name} />;
   const kept = (
     <Stack gap="md">
-      <VisitedDays days={days} today={today} total={totalDays} size={wide ? 'lg' : 'md'} />
+      <VisitedDays days={days} today={today} total={totalDays} size={long && tall ? 'lg' : 'md'} />
       <InkCounter value={ink} />
     </Stack>
   );
   const finish = (
-    <Button size="xl" fullWidth={!wide} onPress={() => setLeaving(true)}>
+    <Button size="xl" fullWidth={!halves} onPress={() => setLeaving(true)}>
       Finish the day
     </Button>
   );
 
   return (
-    <ScreenTransition screenKey={isLeaving ? 'done' : 'day'}>
+    // Gece, günün izinden büyüyüp ekranı kaplar.
+    <ScreenTransition screenKey={isLeaving ? 'done' : 'day'} kind={isLeaving ? 'night' : 'page'}>
       {isLeaving ? (
         <DayDone description="Your steps stay on the map." onClose={onClose} />
       ) : (
-        <SafeAreaScreen tone="record" emblem={wide ? 'bottom-right' : 'top-right'} city={wide ? city.id : undefined} width={wide ? 'wide' : 'default'} scroll>
-          {wide ? (
-            <Stack grow justify="center" align="start" gap="lg">
+        <SafeAreaScreen tone="record" width={long && (wide || !tall) ? 'wide' : 'default'} scroll>
+          {halves ? (
+            <Stack direction="horizontal" align="stretch" gap="none" padding="xl" grow>
+              <Stack justify="center" align="start" gap="lg" grow>
+                {words}
+                {beside && mark}
+                {kept}
+                {finish}
+              </Stack>
+              <Stack justify="center" align={beside ? 'stretch' : 'center'} grow>
+                {/* Bir kez el sallar, sonra durur. */}
+                {beside ? <CharacterStage motion="hello" size="fill" /> : mark}
+              </Stack>
+            </Stack>
+          ) : long && !tall ? (
+            // Yatay telefon: iki sütun, buton ilk ekranda.
+            <Stack direction="horizontal" gap="lg" grow>
+              <Stack align="start" gap="md" grow>
+                {words}
+                {mark}
+              </Stack>
+              <Stack gap="md" grow>
+                {kept}
+                {finish}
+              </Stack>
+            </Stack>
+          ) : below ? (
+            <Stack gap="xl" grow>
               {words}
-              {mark}
-              {kept}
-              {finish}
+              <Stack direction="horizontal" align="center" gap="xl" wrap>
+                {mark}
+                {kept}
+              </Stack>
+              {/* Butonun kenarına basar. */}
+              <Stack gap="none" grow>
+                <CharacterStage motion="hello" size="fill" />
+                {finish}
+              </Stack>
             </Stack>
           ) : (
-            <Stack grow justify="between" gap="lg">
+            <Stack grow justify="between" gap={tall ? 'lg' : 'sm'}>
               {words}
-              <Stack align="center">{mark}</Stack>
-              {kept}
+              {long ? (
+                // Tablet: iz ve günler tek öbektir, sayfanın ortasında durur.
+                <Stack align="center" gap="xl">
+                  {mark}
+                  {kept}
+                </Stack>
+              ) : (
+                <>
+                  <Stack align="center">{mark}</Stack>
+                  {kept}
+                </>
+              )}
               {finish}
             </Stack>
           )}
@@ -23235,8 +23293,9 @@ Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, Character
 - Önce kazanç: İlk dakikada pasaportta bir damga vardır. Çocuktan ad, okul ya da hesap istenmez.
 - Adımda tek iş: Her adımda bir cümle ve bir ana buton bulunur. Çocuk iki saniyede ne yapacağını görür.
 - Seçmek ilerlemektir: Şehir kartına basınca sonraki adım açılır. Ayrı bir “Next” butonu yoktur.
-- Renk yol gösterir: Lila selam, açık zemin seçim, gece damga içindir. Dev pati izi ekranda bir kez durur.
-- Tofy sahnede: Önce el sallar, sonra pasaportu uzatır. Söz üstte, Tofy izin üstünde, buton altta durur. Geniş ekranda söz sola geçer.
+- Renk yol gösterir: Lila selam, krem pasaport sayfası seçim, gece damga içindir. Dev pati izi yalnızca ilk ekrandadır, çünkü orası uygulamanın kapağıdır.
+- Pasaport gerçekten açılır: Çocuk butona basınca açılan şey Tofy'nin elindeki pasaporttur. Şehirler onun sayfasında durur.
+- Tofy sahnede: Önce el sallar, sonra pasaportu uzatır. Söz ile butonun arasında kalan yeri doldurur, ilk ona bakılır. Geniş ekranda söz ve buton sola geçer.
 
 ```tsx
 import { useState, type ReactNode } from 'react';
@@ -23260,24 +23319,32 @@ export function Welcome({ onDone }: WelcomeProps) {
   const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
   const [stamped, setStamped] = useState(false);
   const wide = useAtLeast('lg');
+  const roomy = useAtLeast('md');
+  const tall = useAtLeast('md', 'height');
+  const short = !useAtLeast('sm', 'height');
+  // Tablette kartlar büyür ve sayfanın ortasında durur.
+  const page = roomy && tall;
   // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
-  const tall = useAtLeast(wide ? 'md' : 'lg', 'height');
+  const large = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
-    <ScreenTransition screenKey={step}>
+    // “Open it”: pasaport Tofy'nin elinden kalkıp açılır, altından ikinci ekran çıkar.
+    <ScreenTransition screenKey={step} kind={step === 'where' ? 'cover' : 'page'}>
       {step === 'hello' && (
-        <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+        <Scene cover tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <CharacterStage motion="hello" pose="welcome" size="xl" />
+          <CharacterStage motion="hello" pose="welcome" size="fill" />
         </Scene>
       )}
       {step === 'where' && (
-        <SafeAreaScreen emblem="bottom-right" scroll>
-          <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
+        // Açılan pasaportun sayfası: krem kâğıt.
+        <SafeAreaScreen tone="record" width={page && wide ? 'wide' : 'default'} scroll>
+          <Stack grow justify={page ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
-            <Grid itemWidth="xs" maxColumns={4} gap="sm">
+            {/* Dört kart yan yana ya da ikişer durur, biri alt satırda tek kalmaz. */}
+            <Grid itemWidth="xs" maxColumns={wide || !page ? 4 : 2} gap={page ? 'md' : 'sm'}>
               {cities.map((next) => (
                 <Card
                   key={next.id}
@@ -23288,8 +23355,8 @@ export function Welcome({ onDone }: WelcomeProps) {
                   }}
                 >
                   <Stack align="center">
-                    <Stamp city={next.id} decorative />
-                    <Heading level={2} size="card">
+                    <Stamp city={next.id} size={page ? 'lg' : 'md'} decorative />
+                    <Heading level={2} size="card" align="center">
                       {next.name}
                     </Heading>
                   </Stack>
@@ -23305,47 +23372,60 @@ export function Welcome({ onDone }: WelcomeProps) {
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
-          <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-          {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
-          <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          <Stack direction={short ? 'horizontal' : 'vertical'} align="center" justify="center" gap={large ? 'sm' : 'xs'} grow>
+            <Stamp city={city.id} size={large ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
+            {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. İkisi aynı boydadır. */}
+            <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={large ? 'lg' : 'md'} grounded alt="" />
+          </Stack>
         </Scene>
       )}
     </ScreenTransition>
   );
 }
 
-/** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
-function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'finale'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+interface SceneProps {
+  /** Uygulamanın kapağı: dev pati izinin durduğu tek ekran. */
+  cover?: boolean;
+  tone: 'welcome' | 'finale';
+  title: string;
+  text?: string;
+  action: ButtonProps;
+  children: ReactNode;
+}
+
+/** Tek renk ekran: söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
+function Scene({ cover, tone, title, text, action, children }: SceneProps) {
   const wide = useAtLeast('lg');
+  const long = useAtLeast('sm');
   const tall = useAtLeast('md', 'height');
+  const short = !useAtLeast('sm', 'height');
   const words = (
     <Stack gap="xs">
-      <Heading level={1} size="display">
+      <Heading level={1} size={short ? 'title' : 'display'}>
         {title}
       </Heading>
       {text && <Text size="question">{text}</Text>}
     </Stack>
   );
   return (
-    // Maskotu olmayan markada sahneyi şehir penceresi doldurur.
-    <SafeAreaScreen tone={tone} emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
-      {wide ? (
-        <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
-          <Stack align="start" gap="lg" grow>
+    // Maskotu olmayan markada kapağı şehir penceresi doldurur.
+    <SafeAreaScreen tone={tone} emblem={cover ? 'bottom-right' : undefined} city={cover && !hasCharacter ? 'istanbul' : undefined} width="wide" scroll>
+      {wide || (long && short) ? (
+        <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
+          <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>
             {words}
             <Button size="xl" {...action} />
           </Stack>
-          <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
-            {children}
-          </Stack>
+          <Stack grow>{children}</Stack>
         </Stack>
       ) : (
         <Stack gap="md" grow>
           {words}
-          <Stack align="center" justify="end" grow>
-            {children}
+          <Stack gap={cover ? 'none' : 'md'} grow>
+            {/* Maskotu olmayan markada da yer tutar: buton altta kalır. Kapakta Tofy butonun kenarına basar. */}
+            <Stack grow>{children}</Stack>
+            <Button size="xl" {...action} fullWidth />
           </Stack>
-          <Button size="xl" {...action} fullWidth />
         </Stack>
       )}
     </SafeAreaScreen>
@@ -23492,6 +23572,9 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - motion.appear: 280 ms flow. CSS var(--tg-motion-appear), native t.motion.appear. Balon, ipucu ve kart yerine kayar
 - motion.check: 180 ms settle. CSS var(--tg-motion-check), native t.motion.check. Onay işareti, radyo noktası
 - motion.close: 180 ms lift. CSS var(--tg-motion-close), native t.motion.close. Panel kapanır
+- motion.cover-grow: 480 ms flow, 120 ms sonra. CSS var(--tg-motion-cover-grow), native t.motion.coverGrow. Pasaport büyüyüp ekranı kaplar. Kalkışın ardından başlar
+- motion.cover-lift: 120 ms lift. CSS var(--tg-motion-cover-lift), native t.motion.coverLift. Karakterin uzattığı pasaport elinden kalkar
+- motion.cover-open: 480 ms flow, 180 ms sonra. CSS var(--tg-motion-cover-open), native t.motion.coverOpen. Büyüyen pasaportun kapağı sol kenarından açılır
 - motion.emblem-lift: 120 ms lift. CSS var(--tg-motion-emblem-lift), native t.motion.emblemLift. Amblemin parçası basmadan önce kalkar
 - motion.emblem-press: 80 ms press, 120 ms sonra. CSS var(--tg-motion-emblem-press), native t.motion.emblemPress. Amblemin parçası basar. Kalkışın ardından başlar
 - motion.emblem-settle: 140 ms settle, 200 ms sonra. not in CSS, native t.motion.emblemSettle. settle alt sınırının tek istisnası (karar 0011)
@@ -23506,6 +23589,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - motion.launch-print: 280 ms flow, 200 ms sonra. CSS var(--tg-motion-launch-print), native t.motion.launchPrint. Basan amblem, zemindeki dev izine dönüşür
 - motion.lift: 160 ms lift. CSS var(--tg-motion-lift), native t.motion.lift. Çizim, damla ya da nesne yerinden kalkar
 - motion.loading: 2400 ms flow. CSS var(--tg-motion-loading), native t.motion.loading. Dört parça dolar, birlikte silinir, baştan başlar
+- motion.night-grow: 360 ms flow, 60 ms sonra. CSS var(--tg-motion-night-grow), native t.motion.nightGrow. Gece, ekrandaki izden büyüyüp ekranı kaplar
+- motion.night-reveal: 150 ms lift, 276 ms sonra. CSS var(--tg-motion-night-reveal), native t.motion.nightReveal. Gece ekranı kaplayınca yeni ekran belirir
 - motion.notch: 150 ms lift, 360 ms sonra. CSS var(--tg-motion-notch), native t.motion.notch. Çubuk ilerledikten sonra ucundaki amblem basar
 - motion.open: 280 ms flow. CSS var(--tg-motion-open), native t.motion.open. Panel, liste, çubuk açılır
 - motion.place: 240 ms settle. CSS var(--tg-motion-place), native t.motion.place. Kart ya da harf yerine oturur
@@ -23662,8 +23747,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - type.control.sm: Atkinson Hyperlegible Next 700, 16/1.2. CSS var(--tg-type-control-sm), native t.type.control.sm. 40 px yüksek kontrolün yazısı
 - type.control.xl: Atkinson Hyperlegible Next 700, 20/1.2. CSS var(--tg-type-control-xl), native t.type.control.xl. 64 px yüksek kontrolün yazısı
 - type.control.xs: Atkinson Hyperlegible Next 700, 15/1.2. CSS var(--tg-type-control-xs), native t.type.control.xs. 32 px yüksek kontrolün yazısı
-- type.display.narrow: Baloo 2 700, 36/1.1. CSS var(--tg-type-display-narrow), native t.type.display.narrow. Ekran başlığı, 840 px’ten dar kapta
-- type.display.wide: child Baloo 2 700, 64/1.1, adult Baloo 2 700, 36/1.1. CSS var(--tg-type-display-wide), native t.type.display.wide. Ekran başlığı, 840 px ve üstü kapta
+- type.display.narrow: Baloo 2 700, 36/1.1. CSS var(--tg-type-display-narrow), native t.type.display.narrow. Ekran başlığı, 600 px’ten dar kapta
+- type.display.wide: child Baloo 2 700, 64/1.1, adult Baloo 2 700, 36/1.1. CSS var(--tg-type-display-wide), native t.type.display.wide. Ekran başlığı, 600 px ve üstü kapta
 - type.field.lg: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-lg), native t.type.field.lg. 56 px yüksek alanın yazısı
 - type.field.md: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-md), native t.type.field.md. 48 px yüksek alanın yazısı
 - type.field.sm: Atkinson Hyperlegible Next 400, 16/1.2. CSS var(--tg-type-field-sm), native t.type.field.sm. 40 px yüksek alanın yazısı

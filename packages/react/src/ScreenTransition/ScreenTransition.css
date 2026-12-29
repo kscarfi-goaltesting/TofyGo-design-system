@@ -143,3 +143,164 @@
 .ds-screen-transition:where([data-playing='walk']) .ds-screen-transition__screen:where(:not([data-leaving])) {
   opacity: 0;
 }
+
+/* Yeni ekranın kendi yeri değişmez: büyüyen parçanın üstünde, kapağın altındadır. */
+.ds-screen-transition:where([data-playing='cover'], [data-playing='night'], [data-playing='fade']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+  position: relative;
+  animation: ds-fade var(--ds-motion-reduced);
+}
+
+/* Pasaport: karakterin elinden kalkar, büyür ve sol kenarından açılır. Yeni ekran sayfasında durur, onunla birlikte büyür. */
+.ds-screen-transition:where([data-playing='cover']) .ds-screen-transition__screen:where(:not([data-leaving])),
+.ds-screen-transition__book {
+  transform-origin: var(--_middle);
+  animation:
+    ds-screen-transition-grow var(--ds-motion-cover-grow) backwards,
+    ds-screen-transition-lift var(--ds-motion-cover-lift),
+    var(--_seen) var(--_seen-time);
+  --_seen: ds-screen-transition-wait;
+  --_seen-time: var(--ds-motion-cover-lift);
+  /* Kalkarken alt kenarı yerinde durur: çizimdeki pasaport hep altında kalır, ekranda iki pasaport görünmez. */
+  --_lifted: var(--_held) translateY(calc(var(--_high) * (1 - var(--ds-scale-lifted)) / 2)) scale(calc(var(--_scale) * var(--ds-scale-lifted)));
+}
+
+/* Uzun sayfanın ekrana sığmayan altı, pasaportun altından sarkmaz. */
+.ds-screen-transition:where([data-playing='cover']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  clip-path: inset(0 0 calc(100% - var(--ds-screen-height, 100dvh)));
+}
+
+.ds-screen-transition__book {
+  position: absolute;
+  inset: var(--_top) auto auto var(--_left);
+  inline-size: var(--_wide);
+  block-size: var(--_tall);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  /* Karakterin parmakları tek karede kaybolmaz. */
+  --_seen: ds-fade;
+  --_seen-time: var(--ds-motion-state);
+}
+
+.ds-screen-transition__book :where(span, .ds-screen-transition__front) {
+  position: absolute;
+}
+
+.ds-screen-transition__back {
+  inset: 0;
+  border-radius: var(--_corner);
+  background-color: var(--ds-screen-transition-cover-fill);
+}
+
+.ds-screen-transition__pages {
+  border-end-start-radius: var(--_corner);
+  background-color: var(--ds-screen-transition-cover-paper);
+}
+
+/* Yeni ekranın zeminidir, bu yüzden uygulamanın temasını okur. Kapak daha belirirken altından görünmez: kapağın rengini açardı. */
+.ds-screen-transition__leaf {
+  background-color: var(--ds-screen-transition-cover-paper);
+  animation: ds-screen-transition-wait var(--ds-motion-cover-lift);
+}
+
+.ds-screen-transition__front {
+  border-start-start-radius: var(--_corner);
+  border-start-end-radius: var(--_corner);
+  background-color: var(--ds-screen-transition-cover-fill);
+  transform-origin: 0 50%;
+  animation: ds-screen-transition-open var(--ds-motion-cover-open) forwards;
+}
+
+/* Kapak döndükçe koyulaşır, amblem ve sırt çizgisi krem kalır. */
+.ds-screen-transition__front::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--ds-screen-transition-cover-shade);
+  opacity: 0;
+  content: '';
+  animation: ds-screen-transition-shade var(--ds-motion-cover-open) forwards;
+}
+
+.ds-screen-transition__spine {
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-screen-transition-cover-paper);
+}
+
+.ds-screen-transition__crest {
+  --_empty: var(--ds-screen-transition-cover-paper);
+}
+
+@keyframes ds-screen-transition-lift {
+  from {
+    transform: var(--_held) scale(var(--_scale));
+  }
+
+  to {
+    transform: var(--_lifted);
+  }
+}
+
+@keyframes ds-screen-transition-grow {
+  from {
+    transform: var(--_lifted);
+  }
+}
+
+@keyframes ds-screen-transition-open {
+  from {
+    transform: perspective(calc(var(--_wide) * 2.5)) rotateY(0deg);
+  }
+
+  to {
+    transform: perspective(calc(var(--_wide) * 2.5)) rotateY(-90deg);
+  }
+}
+
+@keyframes ds-screen-transition-shade {
+  to {
+    opacity: var(--ds-opacity-rest);
+  }
+}
+
+@keyframes ds-screen-transition-wait {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+/* Gece: ekrandaki izin üstünde belirir, oradan büyüyüp ekranı kaplar. Yeni ekran o zaman gelir. */
+.ds-screen-transition__night {
+  position: absolute;
+  inset: var(--_top) auto auto var(--_left);
+  inline-size: var(--_wide);
+  block-size: var(--_tall);
+  pointer-events: none;
+  transform: scale(var(--_full));
+  transform-origin: var(--_middle);
+  --_empty: var(--ds-screen-transition-night);
+  animation:
+    ds-screen-transition-spread var(--ds-motion-night-grow) backwards,
+    ds-fade var(--ds-motion-state);
+}
+
+/* Yerini gece alan iz söner: ekranda iki iz görünmez. */
+.ds-screen-transition:where([data-playing='night']) :where([data-leaving]) .ds-skill-progress__emblem {
+  animation: ds-fade-out var(--ds-motion-state) forwards;
+}
+
+@keyframes ds-screen-transition-spread {
+  from {
+    transform: scale(var(--_scale));
+  }
+}
+
+.ds-screen-transition:where([data-playing='night']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+  animation: ds-fade var(--ds-motion-night-reveal) backwards;
+}
+
+/* Gece her yeri örtünce giden ekran kalkar: iki ekranın karakteri aynı anda görünmez. */
+.ds-screen-transition:where([data-playing='night']) .ds-screen-transition__screen:where([data-leaving]) {
+  animation: ds-screen-transition-wait var(--ds-motion-night-reveal) forwards;
+}

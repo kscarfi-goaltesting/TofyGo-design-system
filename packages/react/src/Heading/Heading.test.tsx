@@ -32,6 +32,25 @@ describe('Heading', () => {
     expect(px(getByText('wide').element())).toBeGreaterThanOrEqual(px(getByText('narrow').element()));
   });
 
+  it('ekranın başlığı 600 px\'te, bölüm başlığı 840 px\'te büyür', async () => {
+    const at = (width: number) => (
+      <div style={{ inlineSize: width }}>
+        <Surface>
+          <Heading level={1}>screen</Heading>
+          <Heading level={2}>section</Heading>
+        </Surface>
+      </div>
+    );
+    const { getByText, update } = await render(at(590));
+    const sizes = () => ['screen', 'section'].map((name) => px(getByText(name).element()));
+    const [screen, section] = sizes() as [number, number];
+    await update(at(700));
+    expect(sizes()[0]).toBeGreaterThan(screen);
+    expect(sizes()[1]).toBe(section);
+    await update(at(900));
+    expect(sizes()[1]).toBeGreaterThan(section);
+  });
+
   it('uzun kelime dar kabı taşırmaz', async () => {
     const { getByTestId } = await render(
       <div style={{ inlineSize: 200 }}>

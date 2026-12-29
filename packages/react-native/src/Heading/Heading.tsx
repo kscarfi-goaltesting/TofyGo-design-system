@@ -15,7 +15,8 @@ const sizeOf = (level: HeadingLevel): HeadingSize => (level === 1 ? 'display' : 
 export function Heading({ children, level, size = sizeOf(level), align, lang, testID, style, ref }: HeadingProps) {
   const t = useTokens();
   const ink = useInk();
-  const wide = useAtLeast('lg');
+  // Ekranın başlığı tablette büyür: satırın bütün eni onundur. Bölüm ve kart başlığı daha geniş kabı bekler.
+  const wide = useAtLeast(size === 'display' ? 'md' : 'lg');
   const token = t.type[size][wide ? 'wide' : 'narrow'];
   const { type, lines } = useWholeWords(children, token);
   const displayType = useDisplayType(type);

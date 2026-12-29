@@ -1,14 +1,16 @@
 import { useEffect, useEffectEvent } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SkillProgressTexts, skillNames, timing, useMessages, useSkillProgress, useMoment, type SkillProgressProps as CoreSkillProgressProps, type Skill } from '@ds/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { InkContext } from '../internal/ink.ts';
 import { usePlaying } from '../internal/playing.ts';
-import { animate, curve, fade, type Keyframes } from '../internal/motion.ts';
+import { animate, curve, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
+import { useOrigin } from '../internal/origin.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface SkillProgressProps extends CoreSkillProgressProps, NativeProps {}
@@ -33,6 +35,7 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
   const token = t.skillProgress;
   const reduced = useReducedMotion();
   const { done, filling, duration, isDone, has } = useSkillProgress({ skills, cityId });
+  const print = useOrigin('print');
   // Gövde son parçadan sonra dolar.
   const { playing } = usePlaying(filling.length > 0 ? `${cityId}|${done.join()}` : null, duration + (isDone ? timing.emblemFill : 0));
 
@@ -54,22 +57,25 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
   const delayOf = (index: number) => (playing ? filling.find(({ skill }) => skill === skillNames[index])?.delay : undefined);
   return (
     <View ref={ref} testID={testID} role="img" accessible aria-label={messages.summary(done, city)} style={[styles.box, { gap: token.gap }, style]}>
-      <EmblemGlyph
-        size={token.size[size]}
-        empty={token.empty}
-        full={token.full}
-        waiting={next && { index: skillNames.indexOf(next), line: { color: token.next, width: token.line[size], dash: token.dash[size] } }}
-        segmentStyle={(index) => {
-          const delay = delayOf(index);
-          return delay === undefined ? null : pressing(delay);
-        }}
-        fullStyle={(index) => {
-          const delay = delayOf(index);
-          return [has(skillNames[index]!) && styles.full, delay !== undefined && coloring(delay)];
-        }}
-        baseStyle={[styles.pad, playing && isDone && pressing(duration)]}
-        baseFullStyle={[isDone && styles.full, playing && isDone && coloring(duration)]}
-      />
+      {/* Gün biterken gece bu izden büyür: geçiş yerini alınca iz söner, ekranda iki iz görünmez. */}
+      <Animated.View ref={print.ref} style={[styles.emblem, print.isTaken && animate([fadeOut, t.motion.state])]}>
+        <EmblemGlyph
+          size={token.size[size]}
+          empty={token.empty}
+          full={token.full}
+          waiting={next && { index: skillNames.indexOf(next), line: { color: token.next, width: token.line[size], dash: token.dash[size] } }}
+          segmentStyle={(index) => {
+            const delay = delayOf(index);
+            return delay === undefined ? null : pressing(delay);
+          }}
+          fullStyle={(index) => {
+            const delay = delayOf(index);
+            return [has(skillNames[index]!) && styles.full, delay !== undefined && coloring(delay)];
+          }}
+          baseStyle={[styles.pad, playing && isDone && pressing(duration)]}
+          baseFullStyle={[isDone && styles.full, playing && isDone && coloring(duration)]}
+        />
+      </Animated.View>
       {showLabels && (
         <View style={[styles.labels, { gap: token.namesGap }]}>
           {pairs.map((pair) => (
@@ -102,6 +108,7 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', maxWidth: '100%' },
+  emblem: { maxWidth: '100%' },
   labels: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' },
   label: { alignItems: 'center', maxWidth: '100%' },
   name: { maxWidth: '100%' },

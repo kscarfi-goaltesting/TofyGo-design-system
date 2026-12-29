@@ -226,6 +226,14 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(posed()).toBe(true);
   });
 
+  it('markanın çizmediği pozda hareketiyle kalır, kaybolmaz', async () => {
+    const { container, getByRole } = await render(<CharacterStage motion="breathe" pose={'atlantis' as never} paused />);
+    const stage = container.querySelector('.ds-character-stage')!;
+    expect(stage.hasAttribute('data-posed')).toBe(false);
+    await expect.poll(() => stage.querySelector('.ds-character-stage__still svg'), arrives).not.toBeNull();
+    await expect.element(getByRole('img')).toHaveAccessibleName(enMessages.CharacterStage.breathe);
+  });
+
   it('tam ekran boyu dar kaba sığar, kareyi kutuyla birlikte küçültür', async () => {
     const { container } = await render(
       <div style={{ width: 200 }}>

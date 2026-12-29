@@ -100,10 +100,13 @@ function messagesModule(brand: Brand): string {
 
 export function runtimeFiles(brand: Brand): Files {
   const { json, logo, emblem, character } = brand;
-  const { segments, window, view, viewBox, base } = { ...plainEmblem, window: plainWindow, view: plainView, base: undefined, ...emblem };
+  const { segments, window, view, viewBox, base, core } = { ...plainEmblem, window: plainWindow, view: plainView, base: undefined, core: undefined, ...emblem };
+  const first = segments[0];
+  const { aspectRatio, passport } = character?.poses['welcome'] ?? {};
   const own = {
     brand: { id: json.id, name: json.name, prefix: json.prefix, scope: json.scope, shape: json.shape },
-    emblem: { own: emblem !== undefined, viewBox, base, segments },
+    // Eğik duran parçada elipsin dar yarısı her yöne sığar.
+    emblem: { own: emblem !== undefined, viewBox, base, segments, core: core ?? (first && { cx: first.cx, cy: first.cy, rx: Math.min(first.rx, first.ry), ry: Math.min(first.rx, first.ry) }) },
     emblemWindow: { ...(window ?? plainWindow), view: view ?? plainView },
     logo: { viewBox: logo.viewBox, letters: Object.fromEntries(Object.entries(logo.letters).map(([part, d]) => [part, byLetter(d)])), width: logo.width, height: logo.height, gap: logo.gap, icon: logo.icon, ...(logo.fillRule && { fillRule: logo.fillRule }) },
     letters: lettersOf(brand),
@@ -112,7 +115,7 @@ export function runtimeFiles(brand: Brand): Files {
   const source = header(`brands/${brand.id}`);
   const messages = messagesModule(brand);
   return new Map([
-    ['index.js', `${source}${Object.entries(own).map(([name, value]) => `export const ${name} = ${literal(value)};\n`).join('')}export const character = ${character ? literal({ name: character.name }) : 'null'};\n`],
+    ['index.js', `${source}${Object.entries(own).map(([name, value]) => `export const ${name} = ${literal(value)};\n`).join('')}export const character = ${character ? literal({ name: character.name, ...(passport && { passport: { aspectRatio, ...passport } }) }) : 'null'};\n`],
     ['index.d.ts', `${source}${[...Object.keys(own), 'character'].map((name) => `export declare const ${name}: unknown;\n`).join('')}`],
     ['language.json', `${JSON.stringify({ name: json.name, about: json.about, ...(character && { character: character.name }), ...Object.fromEntries(Object.entries(brand.language).filter(([name]) => !name.startsWith('$'))) }, null, 2)}\n`],
     ['messages.js', messages],
