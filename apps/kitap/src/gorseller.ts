@@ -6,6 +6,7 @@
 //   --onizleme                                                derleme yerine açık önizleme (6006 ve 6007): yeni hikâyenin kapağı derleme beklemez
 //   --yalniz kapak|kural|parca|sahne|marka                    yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
+//   --denetle                                                 hiçbir şey yazmaz: açık temadaki kapaklar bugünkü hâlleriyle aynı mı, eskiyeni söyler
 // Gözle aynı kalan görsel yeniden yazılmaz: depo her çekimde büyümez. Hepsi çekilince artık yazılmayan eski görseller silinir.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -18,6 +19,7 @@ import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
+import { bookPath } from '../../docs/src/doc/urls.ts';
 import { stops, type Stop } from './canli/kurulum/adimlar.ts';
 import { brandsPage } from './markalar.ts';
 import { pictureLimit } from './gorsel-siniri.ts';
@@ -32,13 +34,16 @@ const { values: options, positionals: only } = parseArgs({
     onizleme: { type: 'boolean', default: false },
     yalniz: { type: 'string' },
     eksik: { type: 'boolean', default: false },
+    denetle: { type: 'boolean', default: false },
   },
 });
+if (options.denetle) options.yalniz = 'kapak';
 const served = await serve(resolve(root, options.site), 0, basePath);
 const books = options.onizleme ? { web: 'http://127.0.0.1:6006', native: 'http://127.0.0.1:6007' } : { web: `${served.url}/storybook`, native: `${served.url}/native` };
 const assets = `${root}kitap/.gitbook/assets/`;
-const themes = ['light', 'dark'] as const;
-type Theme = (typeof themes)[number];
+type Theme = 'light' | 'dark';
+/** Kapak bir temada eskidiyse öbüründe de eskimiştir: denetim yalnızca açık temaya bakar. */
+const themes: readonly Theme[] = options.denetle ? ['light'] : ['light', 'dark'];
 /** Koyu temanın görseli aynı adın sonuna `-koyu` alır. */
 const named = (name: string, theme: Theme) => `${name}${theme === 'dark' ? '-koyu' : ''}.png`;
 /** Çizimin çerçevesini site kendisi koyar; görselde kenar ve köşe kalmaz. Sayfanın yapışan içindekiler satırı uzun çizimin üstüne biner, çekerken gizlenir. */
@@ -51,14 +56,24 @@ let written = 0;
 /** Bu koşuda çekilen her görsel. Tam koşudan sonra burada olmayan dosya eskidir. */
 const taken = new Set<string>();
 
+/** Denetimde bugünkü hâlinden ayrılan görseller. */
+const stale: string[] = [];
+/** Başka makinede yazının kenarı bir iki nokta oynar. Taşınan, büyüyen ya da kalkan bir parça bundan çok yer tutar. */
+const staleFrom = 0.03;
+
+/** İki görselde ayrılan noktaların payı. Boyları başkaysa hepsi ayrıdır. */
+function difference(old: Buffer, next: Buffer): { count: number; share: number } {
+  if (old.equals(next)) return { count: 0, share: 0 };
+  const [a, b] = [PNG.sync.read(old), PNG.sync.read(next)];
+  if (a.width !== b.width || a.height !== b.height) return { count: a.width * a.height, share: 1 };
+  let count = 0;
+  for (let at = 0; at < a.data.length; at += 4) if ([0, 1, 2, 3].some((part) => Math.abs(a.data[at + part]! - b.data[at + part]!) > 12)) count++;
+  return { count, share: count / (a.width * a.height) };
+}
 /** İki görsel gözle aynı mı? Yazı kenarındaki küçük fark sayılmaz. */
 function looksSame(old: Buffer, next: Buffer): boolean {
-  if (old.equals(next)) return true;
-  const [a, b] = [PNG.sync.read(old), PNG.sync.read(next)];
-  if (a.width !== b.width || a.height !== b.height) return false;
-  let different = 0;
-  for (let at = 0; at < a.data.length; at += 4) if ([0, 1, 2, 3].some((part) => Math.abs(a.data[at + part]! - b.data[at + part]!) > 12)) different++;
-  return different <= Math.max(20, (a.width * a.height) / 5000);
+  const { count, share } = difference(old, next);
+  return count <= 20 || share <= 1 / 5000;
 }
 
 /** Sayfanın zemini, açık ve koyu. */
@@ -94,6 +109,13 @@ async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
   if (colorsIn(small) < 2) return false;
   if (error > worst.error) worst = { file, error };
   taken.add(file);
+  if (options.denetle) {
+    // Eşiyle aynı olduğu için saklanmayan kapağın yerinde eşi durur, ona ayrıca bakılır.
+    if (!existsSync(assets + file)) return true;
+    const { share } = difference(readFileSync(assets + file), small);
+    if (share > staleFrom) stale.push(`${file}: %${(share * 100).toFixed(0)} farklı`);
+    return true;
+  }
   if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return true;
   mkdirSync(dirname(assets + file), { recursive: true });
   writeFileSync(assets + file, small);
@@ -265,12 +287,22 @@ const foundations: Record<string, { selector: string; names: string[]; width: nu
   erisilebilirlik: [{ selector: '.doc-rule__stage', names: ['sonuc-yap', 'sonuc-yapma', 'ad-yap', 'ad-yapma'], width: 800 }],
 };
 
+/** Kitabın temel sayfasının Storybook'taki eşi. Eşlemeyi iki sitenin ortak kuralı bilir (`bookPath`). */
+async function twinPage(id: string): Promise<string> {
+  const { entries } = (await (await fetch(`${books.web}/index.json`)).json()) as { entries: Record<string, unknown> };
+  const twin = Object.keys(entries).find((page) => page.endsWith('--belge') && bookPath(page) === (id === 'baslangic' ? 'baslangic/' : `temeller/${id}/`));
+  if (!twin) throw new Error(`temel/${id}: Storybook'ta eşi yok`);
+  return twin;
+}
+
 async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
+  const story = await twinPage(id);
   for (const { selector, names, width, press } of foundations[id]!) {
     await page.setViewportSize({ width, height: 900 });
-    await open(page, books.web, id === 'baslangic' ? 'baslangic--belge' : `temel-${id}--belge`, 'docs', theme);
+    await open(page, books.web, story, 'docs', theme);
     await page.waitForSelector(selector, { timeout: 60_000 });
     await settle(page);
+    await healthy(page, story);
     // İki tema üst üste duran karşılaştırmada üstteki kırpılır; ikisi de tam görünsün.
     await page.addStyleTag({ content: '.doc-compare__top{position:static;clip-path:none}.doc-compare__line,.doc-compare__range{display:none}' });
     if (press) {
@@ -418,7 +450,7 @@ const size = (folder: string): number =>
 const browser = await chromium.launch(chromiumOptions);
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
-await dropTwins(await browser.newPage());
+if (!options.denetle) await dropTwins(await browser.newPage());
 if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
   for (const entry of readdirSync(assets, { withFileTypes: true, recursive: true })) {
     const file = `${entry.parentPath}/${entry.name}`.replaceAll('//', '/');
@@ -426,6 +458,10 @@ if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
   }
 await browser.close();
 served.close();
+if (options.denetle) {
+  console.log(stale.length ? `${stale.length} görsel eskimiş:\n${stale.map((what) => `✗ ${what}`).join('\n')}\nYeniden çekin: node apps/kitap/src/gorseller.ts --site ${options.site}` : `${taken.size} kapağın hepsi bugünkü hâliyle aynı.`);
+  process.exit(failed || stale.length ? 1 : 0);
+}
 const total = size(assets);
 console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${pictureLimit / 1e6} MB. En çok sapan renk ${worst.error.toFixed(2)}/255: ${worst.file}`);
 if (failed || total > pictureLimit) process.exitCode = 1;
