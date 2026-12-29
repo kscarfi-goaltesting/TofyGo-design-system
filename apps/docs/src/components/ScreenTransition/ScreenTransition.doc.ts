@@ -33,7 +33,7 @@ export default {
     { topic: 'Dar kap', text: 'Alanı ne kadarsa sayfa o kadar kayar.' },
     { topic: 'Uzun metin', text: 'Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır.' },
     { topic: 'Boş hâl', text: 'İlk ekran hareketsiz gelir, çünkü arkasında gidecek bir ekran yoktur.' },
-    { topic: 'Hata hâli', text: 'Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir. Bağlantı varken gelemeyen ekranda `reason="not-loaded"` yazılır.' },
   ],
   motion: {
     story: 'Default',

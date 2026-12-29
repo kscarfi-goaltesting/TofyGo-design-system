@@ -15,7 +15,7 @@ import { animate, curve, fade, fadeOut, type Keyframes } from '../internal/motio
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
 import { latestPress } from '../internal/opener.ts';
-import { boxOf, findOrigin, OriginArea, type Origins } from '../internal/origin.tsx';
+import { boxOf, findOrigin, hasOrigin, OriginArea, type Origins } from '../internal/origin.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import { RevealContext, SteadyContext } from '../internal/screen.ts';
 import { fromTokens } from '../internal/styles.ts';
@@ -82,6 +82,8 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   const look = !playing ? undefined : isWalk ? 'walk' : !isGrowing ? 'page' : reduced ? 'fade' : grown.run !== run ? 'wait' : grown.book ? 'cover' : grown.print ? 'night' : 'fade';
   const isPage = look === 'page';
   const left = useRef<Origins>(null);
+  /** Menü giden ekranda da var: gelen ekranınki yerinde durur. Yoksa sayfasıyla birlikte kayar, giden sayfanın butonunu örtmez. */
+  const [barred, setBarred] = useState(0);
   /** Karakter geçti, zemini açılıyor. Yeni ekran altında hazırdır, dokunuşu o alır. */
   const [isLifted, setLifted] = useState(false);
   const isLifting = isLifted && !playing;
@@ -92,6 +94,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   if (held.run !== run) setHeld({ run, tall });
   const { height } = useWindowDimensions();
   const measure = useEffectEvent(() => {
+    if (hasOrigin(left.current, 'bar')) setBarred(run);
     if (!isGrowing || reduced) return;
     const room = boxOf(box.current);
     if (!room) return setGrown({ run, tall: 0 });
@@ -175,7 +178,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             <View style={[styles.screen, styles.plain]}>
               <CharacterHoldContext value>
                 <Leaving>
-                  <OriginArea ref={left} isTaken={look === 'night'}>
+                  <OriginArea ref={left} taken={look === 'night' ? 'print' : isWalk ? 'character' : undefined}>
                     <SteadyContext value={isPage ? animate([against.leave, t.motion.screen]) : undefined}>{leaving.children}</SteadyContext>
                   </OriginArea>
                 </Leaving>
@@ -219,7 +222,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             <CharacterHoldContext value={isWalk}>
               <Leaving when={false}>
                 <OriginArea>
-                  <SteadyContext value={isPage ? animate([against.enter, t.motion.screen]) : undefined}>{now.children}</SteadyContext>
+                  <SteadyContext value={isPage && barred === run ? animate([against.enter, t.motion.screen]) : undefined}>{now.children}</SteadyContext>
                 </OriginArea>
               </Leaving>
             </CharacterHoldContext>

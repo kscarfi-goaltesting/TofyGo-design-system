@@ -7,6 +7,7 @@ import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
 import { SkillProgress } from '../SkillProgress/SkillProgress.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
@@ -150,6 +151,36 @@ describe('ScreenTransition', () => {
     expect(styleOf(getByTestId('two')).animationDuration).toEqual([(page.animationDuration as number[])[0]]);
     await wait(400);
     expect(styleOf(getByTestId('two')).animationName).toBeUndefined();
+  });
+
+  it('giden ekranda menü yoksa gelen menü sayfasıyla kayar: giden ekranın butonunu örtmez', async () => {
+    const items = ['Today', 'Passport', 'Journey'].map((label) => ({ id: label, label, icon: HomeIcon }));
+    const at = (key: string, menu: boolean) => (
+      <ScreenTransition screenKey={key}>
+        <Text>Screen {key}</Text>
+        {menu && <NavigationBar items={items} value="Today" onChange={() => {}} testID="menu" />}
+      </ScreenTransition>
+    );
+    const { getByTestId, getByText, update } = await render(at('one', false));
+    await update(at('two', true));
+    expect(JSON.stringify(styleOf(getByText('Screen two').parent!.parent!).animationName)).toContain('translateX');
+    expect(styleOf(getByTestId('menu')).animationName).toBeUndefined();
+  });
+
+  (hasCharacter ? it : it.skip)('yeni şehre yürürken giden sayfadaki karakter hemen çekilir, içteki bir geçişin içinde olsa da', async () => {
+    const at = (key: string) => (
+      <ScreenTransition screenKey={key} kind="city" testID="box">
+        <ScreenTransition screenKey="same">
+          <CharacterStage motion="breathe" alt="" testID={key} />
+        </ScreenTransition>
+      </ScreenTransition>
+    );
+    const { getByTestId, update } = await render(at('one'));
+    await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 640 } } });
+    expect(styleOf(getByTestId('one', hidden)).opacity).toBeUndefined();
+    await update(at('two'));
+    expect(styleOf(getByTestId('one', hidden)).opacity).toBe(0);
+    expect(styleOf(getByTestId('two', hidden)).opacity).toBeUndefined();
   });
 
   (hasCharacter ? it : it.skip)('yeni şehre yürürken karakter ekranın ortasındadır; geçince zemin yeni ekranın üstünden açılır', async () => {

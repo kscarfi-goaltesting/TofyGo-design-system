@@ -37,19 +37,19 @@
   overflow: clip;
 }
 
-.ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen {
+.ds-screen-transition:where([data-playing='page']) > .ds-screen-transition__screen {
   animation:
     ds-screen-transition-in var(--ds-motion-screen),
     ds-fade var(--ds-motion-fade);
 }
 
-.ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen:where([data-leaving]) {
+.ds-screen-transition:where([data-playing='page']) > .ds-screen-transition__screen:where([data-leaving]) {
   /* Giden sayfa solmaz: altından uygulamanın zemini parlar, krem ekrandan geceye geçerken beyaz bir şerit görünürdü. */
   animation: ds-screen-transition-out var(--ds-motion-screen) both;
 }
 
-/* Menü sayfanın değil uygulamanındır: iki ekranda da varsa sayfa kayar, çubuk aynı hızla karşı yöne gidip yerinde durur. */
-.ds-screen-transition:where([data-playing='page']) .ds-navigation-bar {
+/* Menü sayfanın değil uygulamanındır: giden ekranda da varsa sayfa kayar, çubuk aynı hızla karşı yöne gidip yerinde durur. Yoksa sayfasıyla gelir, giden ekranın butonunu örtmez. */
+.ds-screen-transition:where([data-playing='page']:has(> [data-leaving] .ds-navigation-bar)) .ds-navigation-bar {
   animation: ds-screen-transition-in var(--ds-motion-screen);
   --_side: -1;
 }
@@ -140,18 +140,23 @@
 }
 
 /* Yeni şehir, karakter geçene kadar görünmez; odağı alır ve okunur. */
-.ds-screen-transition:where([data-playing='walk']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+.ds-screen-transition:where([data-playing='walk']) > .ds-screen-transition__screen:where(:not([data-leaving])) {
   opacity: 0;
 }
 
+/* Karakter sayfadan kalkıp yola çıkar: giden sayfadaki eşi hemen çekilir, ekranda iki karakter görünmez. */
+.ds-screen-transition:where([data-playing='walk']) > :where([data-leaving]) .ds-character-stage {
+  visibility: hidden;
+}
+
 /* Yeni ekranın kendi yeri değişmez: büyüyen parçanın üstünde, kapağın altındadır. */
-.ds-screen-transition:where([data-playing='cover'], [data-playing='night'], [data-playing='fade']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+.ds-screen-transition:where([data-playing='cover'], [data-playing='night'], [data-playing='fade']) > .ds-screen-transition__screen:where(:not([data-leaving])) {
   position: relative;
   animation: ds-fade var(--ds-motion-reduced);
 }
 
 /* Pasaport: karakterin elinden kalkar, büyür ve sol kenarından açılır. Yeni ekran sayfasında durur, onunla birlikte büyür. */
-.ds-screen-transition:where([data-playing='cover']) .ds-screen-transition__screen:where(:not([data-leaving])),
+.ds-screen-transition:where([data-playing='cover']) > .ds-screen-transition__screen:where(:not([data-leaving])),
 .ds-screen-transition__book {
   transform-origin: var(--_middle);
   animation:
@@ -165,7 +170,7 @@
 }
 
 /* Uzun sayfanın ekrana sığmayan altı, pasaportun altından sarkmaz. */
-.ds-screen-transition:where([data-playing='cover']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+.ds-screen-transition:where([data-playing='cover']) > .ds-screen-transition__screen:where(:not([data-leaving])) {
   /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
   clip-path: inset(0 0 calc(100% - var(--ds-screen-height, 100dvh)));
 }
@@ -296,11 +301,11 @@
   }
 }
 
-.ds-screen-transition:where([data-playing='night']) .ds-screen-transition__screen:where(:not([data-leaving])) {
+.ds-screen-transition:where([data-playing='night']) > .ds-screen-transition__screen:where(:not([data-leaving])) {
   animation: ds-fade var(--ds-motion-night-reveal) backwards;
 }
 
 /* Gece her yeri örtünce giden ekran kalkar: iki ekranın karakteri aynı anda görünmez. */
-.ds-screen-transition:where([data-playing='night']) .ds-screen-transition__screen:where([data-leaving]) {
+.ds-screen-transition:where([data-playing='night']) > .ds-screen-transition__screen:where([data-leaving]) {
   animation: ds-screen-transition-wait var(--ds-motion-night-reveal) forwards;
 }
