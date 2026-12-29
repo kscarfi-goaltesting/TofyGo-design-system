@@ -85,8 +85,10 @@ export function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   return ink;
 }
 
+/** Saydamlığa yalnızca parçanın içinde bakılır: ölçerken sahnenin tamamı saydamdır. */
+const isClear = (inner: Element, part: Element): boolean => inner !== part && (getComputedStyle(inner).opacity === '0' || isClear(inner.parentElement!, part));
 /** Parça ve içindeki görünen zeminler: halka ve işaret parçanın kutusundan taşabilir. */
-const paintedIn = (part: Element | null) => (part ? [part, ...[...part.querySelectorAll('*')].filter((inner) => inner.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && filled(inner))] : []);
+const paintedIn = (part: Element | null) => (part ? [part, ...[...part.querySelectorAll('*')].filter((inner) => filled(inner) && inner.checkVisibility({ visibilityProperty: true }) && !isClear(inner, part))] : []);
 
 /** Yazısı okunur kalan en küçük oran. */
 const leastScale = (root: Element) => Math.max(0.5, ...inkOf(root).filter(({ element }) => !element.matches('svg, img')).map(({ element }) => readable / parseFloat(getComputedStyle(element).fontSize)));

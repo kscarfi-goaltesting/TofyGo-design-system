@@ -1236,22 +1236,22 @@
 }
 
 /* Farkı geniş kapta görünen kural: dar ekranda sahnenin içinde yana kayar. */
-.doc-rule[data-wide] .doc-rule__stage {
+.doc-rule[data-wide]:not([data-wide='fit']) .doc-rule__stage {
   overflow-x: auto;
 }
 
-.doc-rule[data-wide] .doc-live {
+.doc-rule[data-wide]:not([data-wide='fit']) .doc-live {
   /* token-dışı: içi, bileşenlerin geniş hâle geçtiği 600 px'i aşar */
   min-inline-size: 42rem;
 }
 
 /* Kenardan kesilen çizim yarım sanılmasın: kaydığı üstünde yazar. */
 @container doc not (min-width: 42.5rem) { /* token-dışı: yukarıdaki sahnenin eni ve iki kenarı */
-  .doc-rule[data-wide] > .doc-rule__side {
+  .doc-rule[data-wide]:not([data-wide='fit']) > .doc-rule__side {
     grid-template-rows: auto 1fr auto;
   }
 
-  .doc-rule[data-wide] > .doc-rule__side::before {
+  .doc-rule[data-wide]:not([data-wide='fit']) > .doc-rule__side::before {
     content: 'Çizim yana kayar.';
     padding: var(--ds-space-xs) var(--ds-space-sm) 0;
     background-color: var(--ds-surface-canvas);

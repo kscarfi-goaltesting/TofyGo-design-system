@@ -4,6 +4,7 @@
 // Okunan ad kurulan paketin adıdır. Kod satırı kesilmez, buton yazısı kelimenin ortasından bölünmez.
 // Sayfanın başlığı da kesilmez ve kelimesi bölünmez.
 // Tek bakışta ve Parçaları çizimlerinde parça hücresinden taşmaz, yazı kesilmez, odak halkası bütündür, numaralar görünür.
+// "Doğru" çizimin yazısı da kesilmez.
 // Örnekler sayfanın yapışkan çubuğunun altından geçer. Bölüm bağlantısıyla açılan sayfada canlı örnek aynı boydadır.
 // Sayfadaki canlı örnekler `audit.ts` ile hikâye olarak denetlenir; burada atlanır, çünkü "yanlış" örnekler bilerek bozuktur.
 //   node scripts/audit-docs.ts [kimlik…] --base http://127.0.0.1:6020/storybook [--jobs 4]
@@ -471,6 +472,9 @@ const drawings = (page: Page) =>
       const out = [...words.map(({ box }) => box), ...numbers].filter((own) => own.left < stage.left || own.right > stage.right || own.top < stage.top || own.bottom > stage.bottom);
       if (out.length) say('Ölçüler', `sahneden taşan ${words.length ? 'ad' : 'numara'}: ${out.length}`);
     }
+
+    // Doğru çizim yarım durmaz: açık panel dar kartta kesilmez. Yanlış örnek bilerek bozuk olabilir.
+    for (const side of document.querySelectorAll('.doc-rule__side[data-side="do"]')) for (const live of side.querySelectorAll('.doc-live')) say('Doğru çizimi', cut(side, linesOf(live)));
     return [...new Set(found)];
   });
 /** Çizim yeni enini birkaç denemede bulur: sorun görülürse yeniden bakılır. */

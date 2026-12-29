@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Doğru örnek yarım duruyordu.** Tarih aralığı seçicinin "Doğru" çizimi dar bir karttaydı. Açık panel geniş düzenini kurdu, takvimin yarısı kartın dışında kaldı. Sayfa denetimi parçaların ve ölçülerin çizimine bakıyor, kuralların çizimine bakmıyordu. İki çizim artık alt alta geniş durur, denetim "Doğru" çizimde kesik yazı da arar.
+
+**Halka düzeltmesi ölçerken işlemiyordu.** Belge, parçaların yerini bulurken bileşeni bir an saydam yapar. Yeni ölçü yalnızca görünen halkayı sayıyordu, o anda hiçbir halka görünmüyordu. Numara butonun halkasına 5 piksel bindi. Saydamlığa artık yalnızca parçanın kendi içinde bakılır.
+
 **İki platform aynı raporu ayrı çizdi.** 1024 piksellik tablette öğretmenin raporu web'de iki, telefon kütüphanesinde tek sütundu. "Ekran geniş mi?" sorusu web'de pencereye, native'de en yakın kaba bakar; kap menü kadar dardır. Kural: örnek ekran genişliği kökünde bir kez sorar, parçalarına prop olarak verir.
 
 **Belgedeki işaret yavaş cihazda gelmedi.** Bileşen sayfası, parçayı gerçek bir ekranın içinde halkayla gösterir. İki saniyede bulamazsa vazgeçiyordu. Yüklü makinede CoachMark işaretsiz kaldı, elle açınca işaret yerindeydi. Tek yolu olan parça artık on iki saniye beklenir.
