@@ -84,4 +84,10 @@ describe('Banner', () => {
     const { queryByTestId } = await render(<Banner title="Saved" closeAfter={9000} />);
     expect(queryByTestId('time-line', { includeHiddenElements: true })).toBeNull();
   });
+
+  it('süre 0 verilince çizgi de sayı da çizilmez', async () => {
+    const { queryByTestId, queryByText } = await render(<Banner title="Saved" closeAfter={0} />, { audience: 'adult' });
+    expect(queryByTestId('time-line', { includeHiddenElements: true })).toBeNull();
+    expect(queryByText('0')).toBeNull();
+  });
 });

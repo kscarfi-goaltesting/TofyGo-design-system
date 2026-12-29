@@ -8,7 +8,6 @@ export default spec({
   width: { narrow: 390, wide: 1400 },
   only: ({ width, kap }) => width === 'default' || kap === 'wide',
   height: () => 844,
-  slotIn: { banner: '.ds-safe-area-screen__banner', children: '.ds-safe-area-screen__content', footer: '.ds-safe-area-screen__footer' },
   draw: (props, slot) => (
     <SafeAreaScreen {...(props as Pick<SafeAreaScreenProps, 'tone'>)} banner={slot('banner')} footer={slot('footer')}>
       {slot('children')}

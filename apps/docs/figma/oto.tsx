@@ -1,0 +1,211 @@
+// Figma tanımı elle yazılmaz: prop tipleri ve hikâyenin örnek değerleri okunur, görünüşü değiştiren her prop sağ panele çıkar.
+import type { ComponentType, ReactNode } from 'react';
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { AppProvider, OverlayPreview } from '@ds/react';
+import * as library from '@ds/react';
+import * as iconSet from '@ds/icons';
+import api from 'virtual:ds/api';
+import { read, rootOf, type Raw } from './oku.ts';
+import { combosOf, type Combo, type FigmaSpec, type State, type Value } from './spec.ts';
+import { exceptions } from './istisna.tsx';
+
+type Props = Record<string, unknown>;
+interface Module { default: { args?: Props; parameters?: { center?: boolean; audience?: string }; component?: unknown }; [story: string]: { args?: Props } | undefined }
+const stories = import.meta.glob<Module>(['../src/components/*/*.stories.tsx', '!../src/components/*/*.native.stories.tsx']);
+export interface Exception {
+  args?: Props;
+  /** Sağ panele çıkmayan prop'lar */
+  skip?: string[];
+  /** Eksenin değerleri, ilki varsayılan */
+  axes?: Record<string, readonly Value[]>;
+  /** Çizimin okunacağı öğe */
+  root?: string;
+  target?: string | null;
+  width?: number | Record<string, number> | 'fit';
+  height?: number;
+  most?: number;
+  wrap?: (node: ReactNode) => ReactNode;
+  /** Katman yerinde ve açık çizilir: her zaman ya da `open` varyantında. */
+  preview?: 'on' | 'axis';
+}
+
+const never = /^(testID|className|id|ref|style|key|lang|headingLevel|level|name|form|autoComplete|enterKeyHint|inputMode|href|target|as)$|^on[A-Z]|^accessibility|^default[A-Z]|^auto[A-Z]|^animated$|^delayed$/;
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+const iconOf = (value: unknown): string | undefined => (value && typeof value === 'object' && 'paths' in value && 'name' in value ? String(value.name) : undefined);
+const isNode = (value: unknown) => typeof value === 'object' && value !== null && '$$typeof' in value;
+
+/** Prop'larla çizer, okur, siler. Çizilemeyen birleşim `undefined` döner. */
+async function shoot(list: { node: ReactNode; width: number | 'fit' }[], root?: string): Promise<(Raw | undefined)[]> {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const failed = new Map<number, unknown>();
+  const roots = list.map(({ node, width }, i) => {
+    const box = document.createElement('div');
+    box.style.cssText = `inline-size:${width === 'fit' ? 720 : width}px;${width === 'fit' ? 'display:flex;align-items:start;' : ''}position:relative`;
+    host.append(box);
+    const own = createRoot(box, { onUncaughtError: (error) => failed.set(i, error) });
+    own.render(<AppProvider theme="light" audience="child" contrast="normal" motion="reduce" locale="en"><div data-case="" style={{ display: width === 'fit' ? 'flex' : 'block', inlineSize: '100%' }}>{node}</div></AppProvider>);
+    return { own, box };
+  });
+  // Çok sayıda kök parça parça çizilir: hepsi yerini alana kadar beklenir.
+  const drawn = () => roots.every(({ box }, i) => failed.has(i) || box.querySelector('[data-case]')?.firstElementChild);
+  for (let i = 0; i < 160 && !drawn(); i++) await wait(50);
+  await wait(150);
+  for (let i = 0; i < 40 && host.querySelector('.ds-art:not([data-ready])'); i++) await wait(50);
+  const shots = roots.map(({ box }, i) => {
+    const frame = box.querySelector('[data-case]');
+    const el = rootOf(frame, root);
+    if (i === 0 && (failed.has(i) || !el)) throw failed.get(i) ?? new Error('ilk çizim boş');
+    return failed.has(i) || !el ? undefined : read(el);
+  });
+  for (const { own } of roots) own.unmount();
+  host.remove();
+  return shots;
+}
+const flat = (raw: Raw | undefined) => JSON.stringify(raw, (key, value: unknown) => (key === 'props' || key === 'data' ? undefined : typeof value === 'number' ? Math.round(value * 10) / 10 : value));
+/** Yerleşimin biçimi: parçalar, yönleri ve satırları. */
+const shape = (raw: Raw | undefined): string => (raw ? `${raw.t}${raw.name}${raw.s.dir}(${raw.kids.map((kid, i) => `${i && Math.abs(kid.box[1] - raw.kids[i - 1]!.box[1]) < 2 ? '|' : '/'}${shape(kid)}`).join('')})` : '');
+const texts = (raw: Raw | undefined): string[] => (raw ? [...(raw.text ? [raw.text] : []), ...raw.kids.flatMap(texts)] : []);
+
+export async function auto(name: string): Promise<FigmaSpec> {
+  const own = exceptions[name] ?? {};
+  const load = stories[`../src/components/${name}/${name}.stories.tsx`] ?? stories[`../src/components/${name}/${name}.web.stories.tsx`];
+  if (!load) throw new Error(`${name}: hikâye yok`);
+  const module = await load();
+  const Component = (library as unknown as Record<string, ComponentType<Props>>)[name]!;
+  const meta = module.default;
+  const others = Object.entries(module).filter(([key]) => key !== 'default').map(([, story]) => story?.args ?? {});
+  const props = api[name]!.parts[0]!.props.filter((prop) => prop.only !== 'native' && !never.test(prop.name) && !own.skip?.includes(prop.name));
+  const base: Props = { ...meta.args, ...own.args };
+  const fit = own.width === 'fit' || (own.width === undefined && Boolean(meta.parameters?.center));
+  const first = own.width === undefined || own.width === 'fit' ? 342 : typeof own.width === 'number' ? own.width : Object.values(own.width)[0]!;
+  const wide = fit ? ('fit' as const) : first;
+  // İkonu eksen olan bileşende `true` hikâyenin ikonudur.
+  const iconFor = (key: string) => others.map((args) => args[key]).find((x) => iconOf(x)) ?? iconSet.StarIcon;
+  const element = (given: Props) => {
+    const more = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, typeof value === 'boolean' && own.axes?.[key] && api[name]!.parts[0]!.props.find((prop) => prop.name === key)?.type === 'IconData' ? (value ? iconFor(key) : undefined) : value]));
+    const { open, ...rest } = more;
+    const drawn = createElement(Component, { ...base, ...(own.preview === 'axis' ? rest : more) });
+    const node = own.preview === 'on' || (own.preview === 'axis' && open === true) ? <OverlayPreview>{drawn}</OverlayPreview> : drawn;
+    return own.wrap ? own.wrap(node) : node;
+  };
+
+  // 1. Hikâyelerden seçmeli içerik: açıklama, ikon, düğme.
+  const extra: Props = {};
+  const candidates = props.filter((prop) => base[prop.name] === undefined && !prop.values && prop.type !== 'boolean').flatMap((prop) => {
+    const value = others.map((args) => args[prop.name]).find((x) => typeof x === 'string' || iconOf(x) || isNode(x));
+    if (value !== undefined) return [[prop.name, value] as const];
+    return prop.type === 'IconData' ? [[prop.name, iconSet.StarIcon] as const] : [];
+  });
+  const [plain, ...tried] = await shoot([{ node: element({}), width: wide }, ...candidates.map(([key, value]) => ({ node: element({ [key]: value }), width: wide }))], own.root);
+  if (!plain) throw new Error(`${name}: çizilemedi`);
+  candidates.forEach(([key, value], i) => {
+    if (tried[i] && flat(tried[i]) !== flat(plain) && (typeof value !== 'string' || texts(tried[i]).includes(value))) extra[key] = value;
+  });
+  // 2. Seçenekler: görünüşü değiştiren değer kalır.
+  const full = { ...base, ...extra };
+  const options = props.flatMap((prop): [string, Value[]][] => {
+    if (own.axes?.[prop.name]) return [[prop.name, [...own.axes[prop.name]!]]];
+    const now = base[prop.name];
+    if (prop.type === 'boolean') return [[prop.name, now === true ? [true, false] : [false, true]]];
+    if (!prop.values) return [];
+    const values = prop.values.filter((value) => /^'.*'$|^-?[\d.]+$|^(true|false)$/.test(value)).map((value): Value => (value.startsWith("'") ? value.slice(1, -1) : value === 'true' ? true : value === 'false' ? false : Number(value)));
+    const usual = now ?? /^'(.*)'$/.exec(prop.default ?? '')?.[1];
+    return values.length > 1 ? [[prop.name, usual !== undefined && values.includes(usual as Value) ? [usual as Value, ...values.filter((value) => value !== usual)] : values]] : [];
+  });
+  if (own.preview === 'axis') options.push(['open', [false, true]]);
+  const trials = options.flatMap(([key, values]) => values.map((value) => ({ key, value })));
+  const [start, ...shots] = await shoot([{ node: element(extra), width: wide }, ...trials.map(({ key, value }) => ({ node: element({ ...extra, [key]: value }), width: wide }))], own.root);
+  const axes: Record<string, Value[]> = {};
+  for (const [key, values] of options) {
+    const looks = values.map((value) => flat(shots[trials.findIndex((x) => x.key === key && x.value === value)]));
+    // Verilmeyen prop'un değeri: görünüşü onunla aynı olan.
+    const usual = base[key] === undefined && !own.axes?.[key] ? looks.indexOf(flat(start)) : 0;
+    const sorted = usual > 0 ? [values[usual]!, ...values.filter((_, i) => i !== usual)] : values;
+    const drawn = sorted.filter((value) => looks[values.indexOf(value)] !== undefined);
+    if (new Set(looks.filter(Boolean)).size > 1) axes[key] = drawn;
+  }
+  // 3. Yazılar, ikonlar, yuvalar
+  const spoken = texts(start);
+  const text: Record<string, string> = {};
+  const optionalText: string[] = [];
+  const icons: NonNullable<FigmaSpec['icons']> = {};
+  const slots: NonNullable<FigmaSpec['slots']> = {};
+  const arts: NonNullable<FigmaSpec['arts']> = {};
+  const nodes = props.filter((prop) => isNode(full[prop.name]));
+  for (const { name: key } of props) {
+    const value = full[key];
+    const icon = iconOf(value);
+    // Fotoğraf prop'u: Figma'da çizimler sayfasından değiştirilir.
+    const photo = typeof value === 'string' && /([\w-]+\.webp)(\?|$)/.exec(value)?.[1];
+    if (photo) arts[key] = { name: `foto:${photo}`, ...(key in extra ? { optional: true } : {}) };
+    if (icon) icons[key] = { name: icon, optional: !axes[key] && (base[key] === undefined || !props.find((prop) => prop.name === key)!.required) };
+    if (typeof value === 'string' && !axes[key] && spoken.filter((x) => x === value).length === 1) {
+      text[key] = value;
+      if (key in extra) optionalText.push(key);
+    }
+  }
+  if (nodes.length) {
+    const marks = Object.fromEntries(nodes.map(({ name: key }) => [key, <div key={key} data-figma-slot={key} style={{ inlineSize: '100%', blockSize: 48 }} />]));
+    const [marked] = await shoot([{ node: element({ ...extra, ...marks }), width: wide }], own.root);
+    const find = (raw: Raw | undefined, key: string): Raw | undefined => (raw?.t === 'slot' && raw.name === key ? raw : raw?.kids.map((kid) => find(kid, key)).find(Boolean));
+    for (const { name: key } of nodes) {
+      const mark = find(marked, key);
+      // Enini içeriğinden alan yuva örnek bir kareyle durur.
+      if (mark) slots[key] = { height: 48, ...(mark.box[2] < 1 || fit ? { width: 48, fill: false } : {}), ...(key in extra ? { optional: true } : {}) };
+    }
+  }
+  // 4. Genişlikle değişen yerleşim. Sınırlar kırılım token'larıdır.
+  let width: FigmaSpec['width'] = typeof own.width === 'object' ? own.width : first;
+  if (!fit && own.width === undefined) {
+    const steps = [600, 840, 1280];
+    const [narrow, ...wider] = await shoot([342, ...steps].map((size) => ({ node: element(extra), width: size })), own.root);
+    const found = wider.findIndex((raw) => shape(raw) !== shape(narrow));
+    if (found >= 0) width = { narrow: 342, wide: steps[found]! };
+  }
+  // 5. Etkileşim: bileşenin kendi basılan parçası
+  const target = own.target === undefined ? await pressable(element(extra), wide, own.root) : (own.target ?? undefined);
+  // Kendi `state` prop'u olan bileşende (Stamp) eksen odur, basılma durumu yoktur.
+  const ownState = 'state' in axes;
+  const states: State[] = own.target === null || target === undefined || ownState ? [] : ['hover', 'pressed', 'focus'];
+  const most = own.most ?? 120;
+  const draft: FigmaSpec = { axes, states, interactive: ({ disabled, loading }) => disabled !== true && loading !== true, width, draw: () => null };
+  const base0 = combosOf(draft)[0]!;
+  const far = (combo: Combo) => Object.entries(combo).filter(([key, value]) => value !== base0[key]).length;
+  const all = combosOf(draft);
+  let depth = Object.keys(base0).length;
+  while (depth > 1 && all.filter((combo) => far(combo) <= depth).length > most) depth--;
+  const extraCombos = new Set(new URLSearchParams(location.search).getAll('ek'));
+  return {
+    ...draft,
+    only: (combo) => far(combo) <= depth || extraCombos.has(Object.entries(combo).map(([key, value]) => `${key}=${value}`).join(', ')),
+    text,
+    optionalText,
+    icons,
+    arts,
+    slots,
+    fit,
+    ...(target ? { target } : {}),
+    ...(own.root ? { root: own.root } : {}),
+    ...(own.height ? { height: () => own.height } : {}),
+    draw: ({ state, kap: _, ...combo }, slot) => element({ ...extra, ...combo, ...(ownState ? { state } : {}), ...Object.fromEntries(Object.keys(slots).map((key) => [key, slot(key)])) }),
+  };
+}
+
+/** Basılan ilk parçanın seçicisi; kökün kendisiyse `:scope`. */
+async function pressable(node: ReactNode, width: number | 'fit', root?: string): Promise<string | undefined> {
+  const box = document.createElement('div');
+  box.style.inlineSize = `${width === 'fit' ? 720 : width}px`;
+  document.body.append(box);
+  const own = createRoot(box);
+  own.render(<AppProvider theme="light" audience="child" motion="reduce" locale="en"><div data-case="">{node}</div></AppProvider>);
+  await wait(80);
+  const top = rootOf(box.querySelector('[data-case]'), root);
+  const parts = 'button, a[href], input:not([type="hidden"]), textarea, select, [role="slider"], [role="tab"], [tabindex="0"]';
+  const found = top?.matches(parts) ? top : [...(top?.querySelectorAll(parts) ?? [])].find((el) => !el.matches('[data-disabled], :disabled'));
+  const answer = !found ? undefined : found === top ? ':scope' : [...found.classList].find((x) => x.startsWith('ds-')) ? `.${[...found.classList].find((x) => x.startsWith('ds-'))!}` : found.tagName.toLowerCase();
+  own.unmount();
+  box.remove();
+  return answer;
+}

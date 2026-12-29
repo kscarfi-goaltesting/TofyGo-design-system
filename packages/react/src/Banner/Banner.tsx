@@ -74,7 +74,7 @@ export function Banner({ title, description, tone = 'info', variant, icon, actio
               {description}
             </Notice>
           </div>
-          {closeAfter && time.left !== null && <TimeLine tone={tone} time={{ left: time.left, total: closeAfter, paused: time.paused }} />}
+          {closeAfter !== undefined && time.left !== null && <TimeLine tone={tone} time={{ left: time.left, total: closeAfter, paused: time.paused }} />}
         </div>
       </div>
     </section>

@@ -23,13 +23,24 @@ for (const name of names) {
     continue;
   }
   const { code, data } = JSON.parse(decodeURIComponent(escape(atob(parts.map((x) => x.body).join('')))));
-  const result = await new (Object.getPrototypeOf(async function () {}).constructor)('figma', 'data', code)(figma, data);
+  const result = await new (Object.getPrototypeOf(async function () {}).constructor)('figma', 'data', code)(figma, data).catch((error) => String(error.message ?? error));
+  if (typeof result === 'string') {
+    // Kurulamayan yük kenara çekilir, ötekiler sürer.
+    results[name] = `HATA ${result}`;
+    for (const { n } of all) n.name = n.name.replace('yuk.', 'bozuk.');
+    continue;
+  }
   results[name] = result;
   if (result.done === false) break;
   for (const { n } of all) {
-    let top = n;
-    while (top.parent && top.parent.type !== 'PAGE') top = top.parent;
-    if (!top.removed) top.remove();
+    // Bir paket birden çok yük taşır: boşalan kutu da gider, ötekiler kalır.
+    let box = n.parent;
+    n.remove();
+    while (box && box.type !== 'PAGE' && !box.children.length) {
+      const up = box.parent;
+      box.remove();
+      box = up;
+    }
   }
 }
 return results;

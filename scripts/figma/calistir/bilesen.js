@@ -9,6 +9,9 @@ let mark = temp.children.find((n) => n.name.startsWith(`ilerleme.${name}.${run}.
 if (!mark) {
   mark = figma.createFrame();
   temp.appendChild(mark);
+  // Büyük kümede var olanı yenilemek yeniden kurmaktan çok yavaştır. Küme yayımlandıktan sonra `keep` verilir, kimlikler korunur.
+  const before = data.keep ? undefined : (await pageOf(data.page)).findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).find((n) => n.name === name && n.parent.type !== 'COMPONENT_SET');
+  if (before && (before.type === 'COMPONENT' || before.children.every((c) => variants.some((v) => v.key === c.name)))) before.remove();
 }
 let [step, index] = mark.name.startsWith('ilerleme.') ? mark.name.split('.').slice(3).map(Number) : [0, 0];
 const save = () => (mark.name = `ilerleme.${name}.${run}.${step}.${index}`);
@@ -35,7 +38,10 @@ if (step === 0) {
     const { key, tree } = variants[index];
     let c = single ? set : known.get(key);
     const [near] = (samples.get(shape(tree)) ?? []).map((x) => ({ ...x, far: distance(tree, x.tree) })).sort((a, b) => a.far - b.far);
-    const fresh = !c;
+    // Slotlu varyantta her slot kümede özellik açıp kapatır: kopyalamak yeniden kurmaktan hızlıdır.
+    const old = near && c && !single && shape(tree).includes('S') ? c : undefined;
+    const fresh = !c || !!old;
+    if (old) old.remove();
     if (fresh && near) {
       c = near.c.clone();
       await patch(c, tree, near.tree, true);
@@ -68,13 +74,25 @@ if (step === 0) {
     const all = pairs(c, tree);
     // Kopyada seçmeli parça gizli gelir; ölçü onunla birlikte alınır.
     for (const [node, t] of all) {
-      if (t.prop && !node.visible) node.visible = true;
-      if (t.prop && node.parent !== c && !node.parent.visible) node.parent.visible = true;
+      if (t.t === 'S' && node.parent !== c && !node.parent.visible) node.parent.visible = true;
+      if ((t.prop || t.only) && !node.visible) node.visible = true;
+      if ((t.prop || t.only) && node.parent !== c && !node.parent.visible) node.parent.visible = true;
     }
-    place(c, tree);
+    await place(c, tree);
+    // Görünmeyen parça küçülmüş ya da dönmüş bekler: ölçüsü karşılaştırılmaz.
+    const unseen = new Set();
+    const veil = (t, on) => {
+      const off = on || t.op?.[0] === 0;
+      if (off) unseen.add(t);
+      t.k?.forEach((kid) => veil(kid, off));
+    };
+    veil(tree, false);
     for (const [node, t] of all) {
+      if (unseen.has(t)) continue;
       const d = [node.width - t.b[2], node.height - t.b[3]];
-      if (d.some((x) => Math.abs(x) > 1)) report.off.push(`${index} ${t.n} ${d.map((x) => x.toFixed(1)).join(' × ')}`);
+      // Figma yazının boyunu tam piksele yuvarlar: 23,4 olan satır 24 olur.
+      const rows = t.t === 'T' ? 1 : 'findAllWithCriteria' in node ? node.findAllWithCriteria({ types: ['TEXT'] }).length : 0;
+      if (Math.abs(d[0]) > 1.05 || Math.abs(d[1]) > Math.max(1.05, 0.65 * rows)) report.off.push(`${index} ${t.n} ${d.map((x) => x.toFixed(1)).join(' × ')}`);
     }
     // Önce ölçü karşılaştırıldı, şimdi seçmeli parça gizlenir.
     for (const [node, t] of all)
@@ -82,6 +100,15 @@ if (step === 0) {
         keys[`${t.of}?`] ??= keyOf(`${t.of}?`) ?? set.addComponentProperty(`${t.of}?`, 'BOOLEAN', false);
         node.parent.componentPropertyReferences = { visible: keys[`${t.of}?`] };
       }
+    // Seçmeli prop'la gelen parça bütünüyle ona bağlanır: ikonu, yazısı ve kutusu birlikte.
+    const tied = new Set();
+    for (const [node, t] of all) {
+      if (!t.only || !props[t.only]?.optional || t.t === 'S' || node === c) continue;
+      const shown = (keys[`${t.only}?`] ??= keyOf(`${t.only}?`) ?? set.addComponentProperty(`${t.only}?`, 'BOOLEAN', false));
+      const box = node.parent !== c && node.parent.children.length === 1 ? node.parent : node;
+      box.componentPropertyReferences = { ...box.componentPropertyReferences, visible: shown };
+      tied.add(t.only);
+    }
     for (const [node, t] of all) {
       const kind = t.prop && props[t.prop];
       if (!kind) continue;
@@ -90,17 +117,22 @@ if (step === 0) {
         keys[t.prop] ??= keyOf(t.prop) ?? set.addComponentProperty(t.prop, 'TEXT', kind.value);
         own.characters = keys[t.prop];
       } else {
-        keys[t.prop] ??= keyOf(t.prop) ?? set.addComponentProperty(t.prop, 'INSTANCE_SWAP', (kind.type === 'ART' ? arts : icons)[kind.value]);
+        // Aynı ad seçenek ekseniyse (Chip `icon`) değiştirici ayrı adla durur.
+        const swap = keyOf(t.prop) === t.prop ? `${t.prop} (seç)` : t.prop;
+        keys[t.prop] ??= keyOf(swap) ?? set.addComponentProperty(swap, 'INSTANCE_SWAP', (kind.type === 'ART' ? arts : icons)[kind.value]);
         own.mainComponent = keys[t.prop];
-        if (kind.optional) {
-          const shown = (keys[`${t.prop}?`] ??= keyOf(`${t.prop}?`) ?? set.addComponentProperty(`${t.prop}?`, 'BOOLEAN', false));
-          // Kutusunda tek başına duran çizim kutusuyla birlikte gizlenir.
-          if (node.parent !== c && node.parent.children.length === 1) node.parent.componentPropertyReferences = { visible: shown };
-          else own.visible = shown;
-        }
+      }
+      if (node.componentPropertyReferences?.visible) own.visible = node.componentPropertyReferences.visible;
+      if (kind.optional && !tied.has(t.prop)) {
+        const shown = (keys[`${t.prop}?`] ??= keyOf(`${t.prop}?`) ?? set.addComponentProperty(`${t.prop}?`, 'BOOLEAN', false));
+        // Kutusunda tek başına duran parça kutusuyla birlikte gizlenir.
+        if (node.parent !== c && node.parent.children.length === 1) node.parent.componentPropertyReferences = { visible: shown };
+        else own.visible = shown;
       }
       node.componentPropertyReferences = own;
     }
+    // Seçmeli parça gizlenince kap küçülür: gerilen parça ters dönmüş ya da kaymış olabilir.
+    upright(c, tree);
     remember(c, tree);
     report.made++;
   }

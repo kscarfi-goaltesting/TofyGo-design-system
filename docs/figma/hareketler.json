@@ -1,0 +1,2607 @@
+{
+ "Accordion": [
+  {
+   "when": "Bölüm açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "ActionBar": [
+  {
+   "when": "İş sonradan çıkınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "İş kalmayınca",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "İçerik kayınca",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "ActivityRow": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Alert": [
+  {
+   "when": "`live` ile sonradan gelince",
+   "tokens": [
+    "motion.open",
+    "motion.fade",
+    "motion.place",
+    "delay.answer"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kalkınca",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Altındakiler",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sayfayla birlikte gelince",
+   "tokens": [],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "AlertDialog": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "İş yapılamayınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "AnswerGroup": [
+  {
+   "when": "Soru gelince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Cevaptan sonra",
+   "tokens": [
+    "delay.answer",
+    "motion.check"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "AnswerOption": [
+  {
+   "when": "Doğruysa",
+   "tokens": [
+    "delay.answer",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Henüz değilse",
+   "tokens": [
+    "delay.answer",
+    "motion.icon"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "AppOpening": [
+  {
+   "when": "0 ile 200 ms",
+   "tokens": [
+    "motion.emblem-lift",
+    "motion.emblem-press",
+    "beat.launch"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "200 ile 480 ms",
+   "tokens": [
+    "motion.launch-print"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "400 ile 860 ms",
+   "tokens": [
+    "motion.launch-letter",
+    "beat.launch-word",
+    "beat.launch-end"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "1200 ms",
+   "tokens": [
+    "budget.launch"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "AspectRatio": [],
+ "AudioButton": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Ses başlayınca",
+   "tokens": [
+    "motion.icon",
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ses bitince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "AudioPlayer": [
+  {
+   "when": "Oynat ve durdur",
+   "tokens": [
+    "motion.check",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Çubuğu tutunca",
+   "tokens": [
+    "motion.press-out"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Metin açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade",
+    "motion.toggle"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Avatar": [
+  {
+   "when": "Damga resmi yüklenince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "AvatarGroup": [],
+ "Badge": [
+  {
+   "when": "Yazısı yerinde değişince",
+   "tokens": [
+    "motion.check"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Banner": [
+  {
+   "when": "Geliş",
+   "tokens": [],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "`closeAfter` verilince",
+   "tokens": [],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kapanış",
+   "tokens": [
+    "motion.open"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış hareket",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Breadcrumbs": [
+  {
+   "when": "Bağlantıya basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Button": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "offset.press"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.press-out"
+  },
+  {
+   "when": "İş başlayınca",
+   "tokens": [
+    "motion.fade",
+    "motion.loading"
+   ],
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "ButtonGroup": [],
+ "Card": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "offset.press"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Seçilince",
+   "tokens": [
+    "motion.check",
+    "tilt.mark"
+   ],
+   "figma": "geçiş: selected false ↔ true, motion.check"
+  }
+ ],
+ "Celebration": [
+  {
+   "when": "Görev bitince, 1900 ms",
+   "tokens": [
+    "delay.segment",
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Şehir bitince, 2800 ms",
+   "tokens": [
+    "motion.stamp-press",
+    "motion.stamp-ring",
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "En son",
+   "tokens": [
+    "motion.open"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "CharacterStage": [
+  {
+   "when": "Ekran açılınca",
+   "tokens": [
+    "delay.breath"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Poz verildiyse, hareket bitince",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "`playKey` değişince",
+   "tokens": [
+    "delay.breath"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Checkbox": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "offset.press"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "İşaretlenince",
+   "tokens": [
+    "motion.state",
+    "motion.check",
+    "tilt.mark"
+   ],
+   "figma": "geçiş: checked false ↔ true, motion.state"
+  },
+  {
+   "when": "İşaret kalkınca",
+   "tokens": [
+    "motion.fade",
+    "motion.state"
+   ],
+   "figma": "geçiş: checked false ↔ true, motion.fade"
+  },
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.press-out"
+  }
+ ],
+ "CheckboxGroup": [
+  {
+   "when": "Kutu işaretlenince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "ChildRow": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Seçilince",
+   "tokens": [
+    "motion.fade",
+    "motion.check"
+   ],
+   "figma": "geçiş: selected false ↔ true, motion.fade"
+  }
+ ],
+ "Chip": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Seçilince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "geçiş: selected false ↔ true, motion.state"
+  }
+ ],
+ "CoachMark": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.close"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Collapsible": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Combobox": [
+  {
+   "when": "Liste açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Bekleme bir saniyeyi geçince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Seçince",
+   "tokens": [
+    "motion.check",
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "CopyButton": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Kopyalanınca",
+   "tokens": [
+    "motion.fade",
+    "motion.check"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "1,5 saniye sonra",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kopyalanamayınca",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yeniden basınca",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "DatePicker": [
+  {
+   "when": "Takvim açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Gün seçilince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "DateRangePicker": [
+  {
+   "when": "Panel açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Ay değişince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Uç seçilince",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Hareket azaltılınca",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "DayDone": [
+  {
+   "when": "Ekran açılınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "DescriptionList": [],
+ "Divider": [],
+ "DropdownMenu": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.close"
+  },
+  {
+   "when": "Seçim değişince",
+   "tokens": [
+    "motion.check"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "EmptyState": [
+  {
+   "when": "Liste boşalınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Tofy bir hareketle açılınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "ErrorSummary": [
+  {
+   "when": "Liste gelir",
+   "tokens": [
+    "motion.slide",
+    "delay.answer",
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bir alan düzelir",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Satıra basılır",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "FeedbackBar": [
+  {
+   "when": "Gelirken",
+   "tokens": [
+    "delay.answer",
+    "motion.slide",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Çubuk durunca",
+   "tokens": [
+    "motion.open",
+    "budget.correct",
+    "budget.not-yet"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kapanırken",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "FieldMessage": [
+  {
+   "when": "Cümle gelir",
+   "tokens": [
+    "motion.slide",
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Cümle değişir",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Alan düzelir",
+   "tokens": [
+    "motion.close",
+    "motion.slide"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Fieldset": [
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Düzelince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "FileUpload": [
+  {
+   "when": "Dosya alanın üstüne gelince",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "geçiş: default → hover, MOUSE_ENTER"
+  },
+  {
+   "when": "Dosya eklenince",
+   "tokens": [
+    "motion.slide",
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Dosya kaldırılınca",
+   "tokens": [
+    "motion.close",
+    "motion.slide"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Yükleme ilerleyince",
+   "tokens": [
+    "motion.progress"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "FilterBar": [
+  {
+   "when": "Süzgece basılır",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.open"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Liste açılır",
+   "tokens": [
+    "motion.open",
+    "motion.close"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "İlk seçim yapılır",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "FlashCard": [
+  {
+   "when": "Dokununca",
+   "tokens": [
+    "motion.flip",
+    "motion.fade"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.flip"
+  },
+  {
+   "when": "Dönerken",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kelime çalarken",
+   "tokens": [
+    "motion.lift",
+    "motion.press-in"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "FoldCard": [
+  {
+   "when": "Katlanınca ve açılınca",
+   "tokens": [
+    "motion.fold",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.fold"
+  },
+  {
+   "when": "Alttaki değişince",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Form": [
+  {
+   "when": "Sonuç gelir",
+   "tokens": [
+    "motion.slide",
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sonuç değişir",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Yeniden yazılır",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "GameCard": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.place"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
+ "Grid": [],
+ "Heading": [],
+ "HiddenObject": [
+  {
+   "when": "Bulununca",
+   "tokens": [
+    "motion.place",
+    "motion.check",
+    "delay.answer"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Boş yere dokununca",
+   "tokens": [
+    "motion.icon"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "İpucunda",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "HintButton": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.appear",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.appear"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.close"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
+ "HintText": [],
+ "Icon": [
+  {
+   "when": "`playKey` değişince",
+   "tokens": [
+    "motion.icon"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "`playing` sürerken",
+   "tokens": [
+    "motion.icon"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "IconButton": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.icon"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.press-out"
+  },
+  {
+   "when": "`playing` sürerken",
+   "tokens": [
+    "motion.icon"
+   ],
+   "figma": "varyant: loading, Figma Motion ile döner"
+  }
+ ],
+ "Image": [
+  {
+   "when": "Yüklenince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Indicator": [
+  {
+   "when": "Yeni bir şey olunca ve okununca",
+   "tokens": [
+    "motion.check",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sayı değişince",
+   "tokens": [
+    "motion.check"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "InkCounter": [
+  {
+   "when": "Sayı artınca",
+   "tokens": [
+    "motion.icon",
+    "scale.lifted"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Aynı anda",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "JourneyMap": [
+  {
+   "when": "`current` değişince",
+   "tokens": [
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Varınca",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Geri dönerken",
+   "tokens": [
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ekrana dokununca",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Label": [],
+ "LanguageSwitch": [
+  {
+   "when": "Dil değişince",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Liste açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "LearningImage": [
+  {
+   "when": "Görsel yüklenince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "LessonProgress": [
+  {
+   "when": "Soru bitince",
+   "tokens": [
+    "motion.progress"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yerine varınca",
+   "tokens": [
+    "motion.notch"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "LetterTile": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Denetlenince",
+   "tokens": [
+    "motion.state",
+    "motion.check",
+    "delay.answer"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Link": [
+  {
+   "when": "Tek başına duran bağlantıya basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "ListItem": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.trace"
+   ],
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.trace"
+  },
+  {
+   "when": "Seçilince",
+   "tokens": [
+    "motion.fade",
+    "motion.check"
+   ],
+   "figma": "geçiş: selected false ↔ true, motion.fade"
+  }
+ ],
+ "LoadingState": [
+  {
+   "when": "Birinci saniyede",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Beklerken",
+   "tokens": [
+    "motion.loading",
+    "delay.loading-segment"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sekizinci saniyede",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Logo": [],
+ "MatchPair": [
+  {
+   "when": "Seçince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Çift bulununca",
+   "tokens": [
+    "motion.place",
+    "delay.pair",
+    "motion.lift"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "MemoryTile": [
+  {
+   "when": "Açılınca ve kapanınca",
+   "tokens": [
+    "motion.flip-small",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Eş bulununca",
+   "tokens": [
+    "motion.place",
+    "delay.pair",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "MultiSelect": [
+  {
+   "when": "Liste açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Dar pencerede",
+   "tokens": [
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Seçince",
+   "tokens": [
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Hareket azaltılınca",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "NavigationBar": [
+  {
+   "when": "Sayfa değişince",
+   "tokens": [
+    "motion.place",
+    "motion.fade",
+    "motion.icon"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "NumberInput": [
+  {
+   "when": "Butona basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
+ "NumberPad": [
+  {
+   "when": "Tuşa basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
+ "OfflineState": [
+  {
+   "when": "Bağlantı kesilince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yeniden denenirken",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bağlantı dönünce",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "PagePreview": [],
+ "PassportPage": [
+  {
+   "when": "Şehir bitince",
+   "tokens": [
+    "motion.stamp-press"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bastığı anda",
+   "tokens": [
+    "motion.stamp-ring",
+    "offset.press"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ekrana dokununca",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "PasswordField": [
+  {
+   "when": "Kural sağlanınca",
+   "tokens": [
+    "motion.fade",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "PinInput": [
+  {
+   "when": "Karakter yazılınca",
+   "tokens": [
+    "motion.check",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Popover": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.close"
+  },
+  {
+   "when": "Dar pencerede",
+   "tokens": [
+    "motion.sheet"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "ProcessFrames": [
+  {
+   "when": "Kare butonla taşınınca",
+   "tokens": [
+    "motion.lift",
+    "motion.slide",
+    "motion.land"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kare tutulunca",
+   "tokens": [
+    "motion.lift"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Sıra tamamlanınca",
+   "tokens": [
+    "motion.place",
+    "delay.segment"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "ProgressBar": [
+  {
+   "when": "Değer artınca",
+   "tokens": [
+    "motion.progress"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Dolunca",
+   "tokens": [
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "İş durunca",
+   "tokens": [],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Süre bilinmiyorsa",
+   "tokens": [
+    "motion.loading"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "QRCode": [],
+ "QuestionHeader": [
+  {
+   "when": "Yeni soru gelince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ekranla birlikte gelince",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "RadioGroup": [
+  {
+   "when": "Seçilince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "RangeSlider": [
+  {
+   "when": "Tutunca",
+   "tokens": [
+    "motion.press-in",
+    "scale.lifted"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "ReportBars": [
+  {
+   "when": "İlk açılışta",
+   "tokens": [
+    "motion.progress",
+    "motion.fade",
+    "delay.bar"
+   ],
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "`marks` ile açılışta",
+   "tokens": [
+    "motion.place",
+    "motion.fade",
+    "delay.bar"
+   ],
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Satır açılınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "ReportCard": [
+  {
+   "when": "İlk görünüşte",
+   "tokens": [
+    "motion.progress",
+    "delay.bar"
+   ],
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Rapor yüklenince",
+   "tokens": [
+    "motion.fade",
+    "motion.close"
+   ],
+   "figma": "varyant: loading, Figma Motion ile döner"
+  }
+ ],
+ "SafeAreaScreen": [],
+ "SceneCard": [
+  {
+   "when": "Ses başlayınca",
+   "tokens": [
+    "motion.lift",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ses durunca",
+   "tokens": [
+    "motion.press-in",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "ScreenTransition": [
+  {
+   "when": "Ekran değişince",
+   "tokens": [
+    "motion.screen",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yeni şehre geçince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Uygulamanın kapağı açılınca",
+   "tokens": [
+    "motion.cover-lift",
+    "motion.cover-grow",
+    "motion.cover-open"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Gün bitince",
+   "tokens": [
+    "motion.night-grow",
+    "motion.night-reveal"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "ScrollArea": [
+  {
+   "when": "Uca gelince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SearchField": [
+  {
+   "when": "Yazı gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yazı kalmayınca",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Sil butonuna basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SegmentedControl": [
+  {
+   "when": "Seçim değişince",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Select": [
+  {
+   "when": "Liste açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Dar pencerede",
+   "tokens": [
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Seçince",
+   "tokens": [
+    "motion.check",
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "SideNavigation": [
+  {
+   "when": "Sayfa değişince",
+   "tokens": [
+    "motion.place",
+    "motion.fade",
+    "motion.icon"
+   ],
+   "figma": "geçiş: collapsed false ↔ true, motion.place"
+  },
+  {
+   "when": "Menü genişleyince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "geçiş: collapsed false ↔ true, motion.open"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Skeleton": [
+  {
+   "when": "Bekleme bir saniyeyi geçince",
+   "tokens": [
+    "motion.loading",
+    "skeleton.breath"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "İçerik gelince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "SkillProgress": [
+  {
+   "when": "Beceri bitince",
+   "tokens": [
+    "motion.emblem-lift",
+    "motion.emblem-press",
+    "motion.emblem-settle"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Birden çok beceri birlikte gelince",
+   "tokens": [
+    "delay.segment"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Dördüncü parmaktan sonra",
+   "tokens": [
+    "motion.emblem-press"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ekrana dokununca",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SkipLink": [
+  {
+   "when": "Tab ile gelince ve gidince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Slider": [
+  {
+   "when": "Tutunca",
+   "tokens": [
+    "motion.press-in",
+    "scale.lifted"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.place",
+    "motion.press-out"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Şeride ya da tuşa basınca",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "SoundSettings": [
+  {
+   "when": "Örnek çalınca",
+   "tokens": [
+    "motion.fade",
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Anahtar açılıp kapanınca",
+   "tokens": [
+    "motion.toggle",
+    "motion.state"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Butona basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SoundWelcome": [
+  {
+   "when": "Ekran açılır",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Örnek çalar",
+   "tokens": [
+    "motion.fade",
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Cevaba basılır",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SpeakButton": [
+  {
+   "when": "Dinleme başlayınca",
+   "tokens": [
+    "motion.check",
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Konuşunca",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kayıt başlayınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Söz bitince",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Söz duyulunca",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kelime parçalanınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "varyant: phase. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "SpeechBubble": [
+  {
+   "when": "Söz gelince",
+   "tokens": [
+    "motion.appear",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "SpellRow": [
+  {
+   "when": "Harfe dokununca",
+   "tokens": [
+    "motion.slide",
+    "delay.land",
+    "motion.land"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kelime tamamlanınca",
+   "tokens": [
+    "delay.letter",
+    "motion.place",
+    "motion.state"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Henüz değilse",
+   "tokens": [
+    "delay.memory",
+    "motion.slide",
+    "motion.land"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Spinner": [
+  {
+   "when": "Beklerken",
+   "tokens": [
+    "motion.loading",
+    "delay.loading-segment"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Belirirken",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "SplitView": [
+  {
+   "when": "Dar kapta satıra basınca",
+   "tokens": [
+    "motion.slide",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Geri dönünce",
+   "tokens": [
+    "motion.slide",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Geniş kapta",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Stack": [],
+ "Stamp": [
+  {
+   "when": "Damga kazanılınca",
+   "tokens": [
+    "motion.stamp-press",
+    "scale.stamp"
+   ],
+   "figma": "varyant: state. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Bastıktan sonra",
+   "tokens": [
+    "motion.stamp-ring"
+   ],
+   "figma": "varyant: state. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Ekrana dokununca",
+   "tokens": [],
+   "figma": "varyant: state. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "StampPress": [
+  {
+   "when": "Sayfa yatışınca",
+   "tokens": [
+    "motion.fade",
+    "motion.loading",
+    "scale.lifted"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Taşınırken",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "delay.stamp-soak",
+    "ease.lift"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Bırakınca",
+   "tokens": [
+    "motion.icon",
+    "scale.stamp"
+   ],
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.icon"
+  }
+ ],
+ "Stepper": [
+  {
+   "when": "Adım bitince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "varyant: done. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sonraki adıma geçince",
+   "tokens": [
+    "motion.progress"
+   ],
+   "figma": "varyant: done. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Surface": [],
+ "Switch": [
+  {
+   "when": "Açılıp kapanınca",
+   "tokens": [
+    "motion.toggle",
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "geçiş: checked false ↔ true, motion.toggle"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
+ "Table": [
+  {
+   "when": "Sıralama değişince",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Satır eklenince",
+   "tokens": [
+    "motion.fade",
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Satırın durumu gelince",
+   "tokens": [
+    "motion.fade",
+    "motion.place"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yükleme bitince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Tabs": [
+  {
+   "when": "Sekme değişince",
+   "tokens": [
+    "motion.slide",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "TagInput": [
+  {
+   "when": "Etiket eklenince ya da geri gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Etiket kaldırılınca",
+   "tokens": [
+    "motion.close",
+    "motion.slide"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Etiketler yer değiştirince",
+   "tokens": [
+    "motion.slide",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Öneri çıkınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "TaskStars": [
+  {
+   "when": "Görev bitince",
+   "tokens": [
+    "motion.place",
+    "delay.segment"
+   ],
+   "figma": "varyant: value. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Ekrana dokununca",
+   "tokens": [],
+   "figma": "varyant: value. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Text": [],
+ "Textarea": [
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade",
+    "motion.state"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Düzelince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Yazı uzayınca",
+   "tokens": [],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "TextField": [
+  {
+   "when": "Sonuç gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade",
+    "motion.state"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Düzelince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Alana girince",
+   "tokens": [],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "ThemeSwitch": [
+  {
+   "when": "Tema seçilince",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "varyant: value. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Timeline": [
+  {
+   "when": "Yeni olay gelince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Yer açılırken",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "TimePicker": [
+  {
+   "when": "Liste açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "geçiş: open false ↔ true, motion.open"
+  },
+  {
+   "when": "Saat seçilince",
+   "tokens": [
+    "motion.close"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "Timestamp": [],
+ "Toast": [
+  {
+   "when": "Gelince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "`showTime` verilince",
+   "tokens": [],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Gidince",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Sırada haber varsa",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Parmakla itince",
+   "tokens": [
+    "motion.open"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "ToggleButton": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.state",
+    "motion.fade",
+    "motion.check"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.fade",
+    "motion.state"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Toolbar": [
+  {
+   "when": "Butona basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  },
+  {
+   "when": "Sığan buton sayısı değişince",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Tooltip": [
+  {
+   "when": "Açılınca ve kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "VideoPlayer": [
+  {
+   "when": "Kontroller gelip giderken",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Oynat ve durdur",
+   "tokens": [
+    "motion.check",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "VisitedDays": [
+  {
+   "when": "Günün ilk görevi bitince",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
+ "Waveform": [
+  {
+   "when": "Ses yükselince",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Çalarken",
+   "tokens": [
+    "motion.icon",
+    "delay.step"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Ses bitince",
+   "tokens": [
+    "motion.place"
+   ],
+   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "WordCard": [
+  {
+   "when": "Basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kelime çalarken",
+   "tokens": [
+    "motion.lift",
+    "motion.press-in"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Kelime parçalanınca",
+   "tokens": [
+    "motion.place",
+    "motion.fade"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Parça duyulunca",
+   "tokens": [
+    "motion.state"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  },
+  {
+   "when": "Durum değişince",
+   "tokens": [
+    "motion.state",
+    "motion.check"
+   ],
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ]
+}

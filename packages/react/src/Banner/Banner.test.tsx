@@ -160,4 +160,9 @@ describe('Banner', () => {
     await render(<Banner title="Saved" closeAfter={300} onClose={onClose} />);
     await expect.poll(() => onClose.mock.calls.length, { timeout: 3000 }).toBe(1);
   });
+
+  it('süre 0 verilince çizgi de sayı da çizilmez', async () => {
+    const { getByTestId } = await render(<Banner title="Saved" closeAfter={0} testID="banner" />, { audience: 'adult' });
+    expect(getByTestId('banner').element().textContent).not.toContain('0');
+  });
 });

@@ -64,7 +64,7 @@ export function Banner({ title, description, tone = 'info', variant, icon, actio
               </ContainerScope>
             </Leaving>
           </View>
-          {closeAfter && time.left !== null && <TimeLine {...line} time={{ left: time.left, total: closeAfter, paused: time.paused }} />}
+          {closeAfter !== undefined && time.left !== null && <TimeLine {...line} time={{ left: time.left, total: closeAfter, paused: time.paused }} />}
         </Animated.View>
       </View>
     </View>
