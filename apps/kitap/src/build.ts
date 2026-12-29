@@ -21,6 +21,7 @@ import { icon, missingPictures, render, type Page } from './markdown.ts';
 import { address } from './sayfalar.ts';
 import { valueOf } from './sema.ts';
 import { prune } from './token.ts';
+import { live } from './canli/derle.ts';
 
 const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname }, eksik: { type: 'boolean', default: false } } });
 /** Sitenin kökü. Sonundaki eğik çizgi unutulsa da 404 sayfası stilini bulur. */
@@ -49,11 +50,15 @@ const rendered = pages.map((page) => {
   return { page, up, ...drawn, html: page.path === wallPage ? withWall(drawn.html, up) : drawn.html };
 });
 
+// ─── Canlı parçalar ────────────────────────────────────────────────
+// Yalnızca kendi sayfalarında iner; stilleri ve sınırları `canli/derle.ts` içindedir.
+const alive = await live(rendered, write);
+
 // ─── Stil ve betik ─────────────────────────────────────────────────
 const art = `${root}packages/art/generated/assets/`;
 const inside = (text: string) => text.replace(/token\(([\w.-]+)\)/g, (_, id: string) => valueOf(id).replace(' ', ''));
 /** Kap koşulu yazı boyuyla ölçülür: yazısını iki katına çıkaran okurda 800 px'lik sütun dar sayılır, tablo karta döner. */
-const site = inside(readFileSync(new URL('./site.css', import.meta.url), 'utf8')).replace(/@container [^{]+/g, (rule) => rule.replace(/(\d+)px/g, (_, px: string) => `${Number(px) / 16}rem`));
+const site = inside(['./site.css', './canli/gecis.css'].map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('')).replace(/@container [^{]+/g, (rule) => rule.replace(/(\d+)px/g, (_, px: string) => `${Number(px) / 16}rem`));
 const fonts = readFileSync(`${art}font/fonts.css`, 'utf8').replaceAll('url("./', 'url("');
 const tokens = prune(readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8'), [site, ...rendered.map(({ html }) => html)].join('\n'));
 const small = async (code: string) => (await transform(code, { loader: 'css', minify: true, target: ['chrome120', 'safari17', 'firefox128'] })).code;
@@ -100,6 +105,7 @@ write('.nojekyll', '');
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 const zip = (text: string) => kb(gzipSync(text).length);
 sizes.sort((a, b) => a - b);
+console.log(`Canlı parçalar, sayfa başına gzip: ${alive}`);
 console.log(`${rendered.length + 1} sayfa, ${Math.round(performance.now() - started)} ms
 HTML ${kb(html)}, sayfa başına gzip ortanca ${kb(sizes[sizes.length >> 1]!)}, en büyük ${kb(sizes.at(-1)!)}
 JS ${zip(bundle.outputFiles[0]!.text)} gzip, CSS ${zip(own)} gzip + token ${zip(tokens)} gzip, arama ${zip(JSON.stringify(index))} gzip`);

@@ -220,6 +220,7 @@ Maskot bir harekette öbürlerinden küçük ya da kayık duruyorsa farkını `s
 | --- | --- |
 | `sounds/<ad>.m4a` | AAC, 48 kHz. Baştaki sessizlik kırpılmış olmalıdır |
 | `sounds/sounds.json` | Her anın dosyası ve sesin vurduğu milisaniyeler |
+| `sounds/peaks.json` | Ses sayfasındaki dalgalar. `pnpm marka` yazar, ses değişince yenilenir |
 | `haptics/haptics.json` | Hangi an nasıl titrer: iPhone, Android ve tarayıcı için |
 | `music/music.json` | Müzik dosyaları ve başa dönüş noktası |
 

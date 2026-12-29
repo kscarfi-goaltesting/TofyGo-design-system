@@ -1,0 +1,106 @@
+/* "Hangisini seçmeli": durum butonları, seçilen cevap ve onun açıldığı sınıf ekranı. */
+.cevaplar {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.cevaplar__durumlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); /* token-dışı: telefonda iki sütun, büyük yazıda bir */
+  gap: var(--ds-space-xs);
+}
+
+.cevaplar__durumlar > li {
+  display: grid;
+}
+
+/* İki sütunda tek kalan buton sırayı doldurur. */
+.cevaplar__durumlar > li:last-child {
+  grid-column: 1 / -1;
+}
+
+.cevaplar__durumlar button {
+  min-block-size: var(--ds-size-control-md);
+  padding: var(--ds-space-xs) var(--ds-space-sm);
+  border: var(--ds-line-width-selected) solid transparent;
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-text-default);
+  font: var(--ds-type-control-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--ds-motion-press-out);
+}
+
+.cevaplar__durumlar button:active {
+  transform: translateY(var(--ds-offset-press));
+  transition: transform var(--ds-motion-press-in);
+}
+
+.cevaplar__durumlar button[aria-pressed='true'] {
+  border-color: var(--ds-border-selected);
+  background-color: var(--ds-fill-primary-subtle);
+}
+
+.cevaplar__sahne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+}
+
+.cevaplar__cevap {
+  display: flow-root;
+  padding: var(--ds-space-xs);
+}
+
+/* Buton adın yanında, neden ikisinin altındadır: telefonda satırlar, cevap ve ekran birlikte görünür. */
+.cevaplar__cevap > .dugme {
+  float: inline-end;
+  margin-inline-start: var(--ds-space-sm);
+}
+
+/* Ad bölünmez: büyük yazıda butonun yanına sığmazsa altına iner. Satırı buton kadardır, neden onun yanından başlamaz. */
+.cevaplar__cevap strong {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ds-size-control-md);
+  font: var(--ds-type-card-narrow);
+  overflow-wrap: normal;
+}
+
+.cevaplar iframe {
+  inline-size: 100%;
+  block-size: 20rem; /* token-dışı: 320 px, en uzun pencere sığar */
+  border: 0;
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-canvas);
+}
+
+/* stylelint-disable-next-line media-query-no-invalid -- token() derlemede token değerine döner */
+@container govde (width >= token(breakpoint.md)) {
+  /* Yedi buton iki sırada durur ve sırayı doldurur, tek kalan olmaz. */
+  .cevaplar__durumlar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .cevaplar__durumlar > li {
+    flex: 1 1 auto;
+  }
+
+  .cevaplar__durumlar button {
+    padding-inline: calc(var(--ds-space-xs) * 1.5);
+  }
+
+  /* Tek satırlık neden butonun yanına sığar. */
+  .cevaplar__cevap strong {
+    min-block-size: 0;
+  }
+
+  .cevaplar iframe {
+    block-size: 22rem; /* token-dışı: 352 px, haber açıkken de iki çocuk tam sığar */
+  }
+}

@@ -47,6 +47,21 @@ Basılan her damga burada kalır.
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Başlangıç</strong></td><td>Kurun, ilk soru ekranını yarım saatte çizin.</td><td><a href="baslangic/README.md">baslangic/README.md</a></td><td><a href=".gitbook/assets/kapak/ekranlar-cevap--not-yet-dar.png">kapak/ekranlar-cevap--not-yet-dar.webp</a></td></tr><tr><td><strong>Temeller</strong></td><td>Renk, yazı, boşluk, Tofy ve ses. Bütün kararlar burada.</td><td><a href="temeller/README.md">temeller/README.md</a></td><td><a href=".gitbook/assets/cizim/scene/istanbul.svg">cizim/scene/istanbul.svg</a></td></tr><tr><td><strong>Hareket</strong></td><td>Ağır kalkar, hızlı basar, iz bırakır. Tarifleri koduyla.</td><td><a href="hareket/README.md">hareket/README.md</a></td><td><a href=".gitbook/assets/tofy/jump.svg">tofy/jump.svg</a></td></tr><tr><td><strong>Bileşenler</strong></td><td>React ve React Native için aynı ad, aynı davranış.</td><td><a href="bilesenler/README.md">bilesenler/README.md</a></td><td><a href=".gitbook/assets/kapak/flash-card--default-dar.png">kapak/flash-card--default-dar.webp</a><a href=".gitbook/assets/kapak/journey-map--default-dar.png">kapak/journey-map--default-dar.webp</a><a href=".gitbook/assets/kapak/passport-page--default-dar.png">kapak/passport-page--default-dar.webp</a></td></tr><tr><td><strong>Örnek ekranlar</strong></td><td>Karşılamadan öğretmen paneline, hazır ekranlar.</td><td><a href="ekranlar/README.md">ekranlar/README.md</a></td><td><a href=".gitbook/assets/kapak/ekranlar-ogretmen-paneli--default.png">kapak/ekranlar-ogretmen-paneli--default.webp</a></td></tr><tr><td><strong>Metin</strong></td><td>Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.</td><td><a href="metin/README.md">metin/README.md</a></td><td><a href=".gitbook/assets/bilesen/speech-bubble/next-to-character-yap.png">bilesen/speech-bubble/next-to-character-yap.webp</a></td></tr></tbody></table>
 
+## Kendiniz deneyin
+
+* [Ses](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge)\
+  Oynata basın, damga basılsın.
+* [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)\
+  Butona basın, marka değişsin.
+* [Token](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge)\
+  Renge basın, sıradaki gelsin.
+* [Harita](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge)\
+  Bir ada basın, bağları görün.
+* [İkon bul](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge)\
+  İkona basın, adı kopyalansın.
+* [Koyu mod](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-koyu-mod--belge)\
+  Çizgiyi sürükleyin.
+
 ## İçinde ne var
 
 <figure><img src=".gitbook/assets/sema/sayilar.svg" alt="Bileşen, token, ikon ve hareket sayıları"></figure>

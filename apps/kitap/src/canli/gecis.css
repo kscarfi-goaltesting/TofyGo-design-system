@@ -1,0 +1,77 @@
+
+/* ─── "Kitap, Atölye": iki sitenin kapısı. Geniş ekranda üst çubukta, darda menünün başında ─── */
+.gecis {
+  display: none;
+  flex: none;
+  padding-inline: calc(var(--ds-space-xs) / 2);
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-fill-neutral-default);
+  color: var(--ds-text-on-neutral);
+  font: var(--ds-type-control-sm);
+}
+
+.gecis > * {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--ds-size-control-md);
+  min-block-size: var(--ds-size-control-md);
+  padding: 0 var(--ds-space-sm);
+  border-radius: var(--ds-radius-control-xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Seçili olan yükselen zemindedir; zemin 40 px, satır 48 px. */
+.gecis > strong {
+  position: relative;
+  isolation: isolate;
+  color: var(--ds-text-default);
+  font: inherit;
+}
+
+.gecis > strong::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--ds-space-xs) / 2) 0;
+  border: var(--ds-line-width-control) solid var(--ds-segmented-control-ground-border);
+  border-radius: inherit;
+  background-color: var(--ds-segmented-control-ground);
+  content: '';
+}
+
+.menu__ust > .gecis {
+  display: flex;
+}
+
+.menu__ust > .gecis + strong {
+  display: none;
+}
+
+.menu .gecis > a {
+  min-block-size: var(--ds-size-control-md);
+  color: inherit;
+  font: inherit;
+}
+
+/* stylelint-disable-next-line media-query-no-invalid -- token() derlemede token değerine döner */
+@media (width < token(breakpoint.lg)) {
+  /* Menünün ilk satırı seçimin dibinden başlamaz. */
+  .menu__ust:has(> .gecis) {
+    margin-block-end: var(--ds-space-xs);
+  }
+}
+
+/* stylelint-disable-next-line media-query-no-invalid -- token() derlemede token değerine döner */
+@media (width >= token(breakpoint.lg)) {
+  .ust > .gecis {
+    display: flex;
+  }
+
+  .menu__ust > .gecis {
+    display: none;
+  }
+
+  .menu__ust > .gecis + strong {
+    display: revert;
+  }
+}

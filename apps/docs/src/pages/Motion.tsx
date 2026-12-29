@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { answerTimeline } from '@ds/core';
-import { EmblemTrailIcon, PlayIcon } from '@ds/icons';
+import { PlayIcon, ShoeIcon } from '@ds/icons';
 import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
@@ -200,7 +200,7 @@ export function MotionPage() {
   return (
     <Page
       hero={
-        <Hero tone="welcome" group="Temeller" title="Hareket" icon={EmblemTrailIcon}>
+        <Hero tone="welcome" group="Temeller" title="Hareket" icon={ShoeIcon}>
           <p className="doc-steps">
             {words.map((word, index) => (
               <span key={word} style={{ '--i': index } as React.CSSProperties}>

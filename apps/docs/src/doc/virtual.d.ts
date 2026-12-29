@@ -8,3 +8,8 @@ declare module 'virtual:ds/links' {
   const links: import('./links-types.ts').Links;
   export default links;
 }
+/** Seslerin tepe değerleri: `packages/brand/build/peaks.ts`. */
+declare module 'virtual:ds/waves' {
+  const waves: { span: number; steps: number; top: number; peaks: Record<string, string> };
+  export default waves;
+}

@@ -61,18 +61,29 @@
 .doc-hero__in {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ds-space-lg);
+  gap: var(--ds-space-sm) var(--ds-space-lg);
   align-items: end;
+  place-content: end space-between;
   max-inline-size: var(--ds-size-content-wide);
   min-block-size: var(--doc-w-xl);
   margin-inline: auto;
   padding: var(--ds-space-xl) var(--ds-space-md);
+  /* Şeridin içi ve başlığın sütunu. Başlığın boyu sütununa bağlıdır. */
+  --_inside: (min(100cqi, var(--ds-size-content-wide)) - 2 * var(--ds-space-md));
+  --_column: var(--_inside);
 }
 
 @container doc (min-width: token(breakpoint.xl)) {
   .doc-hero__in:not([data-compact]) {
     min-block-size: var(--doc-w-2xl);
     padding-block-end: calc(var(--ds-space-xl) + var(--ds-space-xl));
+  }
+}
+
+/* Kapağın sağ kenarı altındaki okuma sütununun kenarıdır: yanında içindekiler durur. Yazı büyüyünce yer başlığındır. */
+@container doc (min-width: token(breakpoint.xl)) and (min-width: 80rem) { /* token-dışı: breakpoint.xl, yazı boyuyla büyüyen birimde */
+  .doc-hero__in:not([data-compact]) {
+    padding-inline-end: calc(var(--ds-space-md) + var(--doc-contents) + var(--ds-space-2xl));
   }
 }
 
@@ -87,27 +98,30 @@
   --doc-title: clamp(2.25rem, 1.75rem + 2.5cqi, 3.75rem); /* token-dışı: belge ızgarası */
 }
 
-@container doc (min-width: token(breakpoint.lg)) {
+@container doc (min-width: token(breakpoint.lg)) and (min-width: 52.5rem) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde */
   .doc-hero__in[data-compact] {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: var(--ds-space-lg);
     padding-block: var(--ds-space-md);
+    --_column: (var(--_inside) - var(--ds-space-lg)) * 2 / 5;
   }
 }
 
-@container doc (min-width: token(breakpoint.xl)) {
+@container doc (min-width: token(breakpoint.xl)) and (min-width: 80rem) { /* token-dışı: breakpoint.xl, yazı boyuyla büyüyen birimde */
   .doc-hero__in[data-compact] {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: var(--ds-space-xl);
     padding-block: var(--ds-space-lg);
+    --_column: (var(--_inside) - var(--ds-space-xl)) * 5 / 11;
   }
 }
 
-/* Sayfanın kendi damgası, zeminin bir ton yanında ve elle basılmış gibi hafif eğik. Dar sayfada başlığa yer bırakır. */
+/* Sayfanın kendi damgası, zeminin bir ton yanında ve elle basılmış gibi hafif eğik. Telefonda başlığın üstünde, genişte yanındadır. */
 .doc-hero__stamp {
-  display: none;
+  display: grid;
   place-items: center;
-  align-self: center;
+  order: -1;
+  inline-size: var(--ds-space-2xl);
   rotate: calc(var(--ds-tilt-mark) * 1deg);
 }
 
@@ -125,10 +139,38 @@
   block-size: auto;
 }
 
-@container doc (min-width: token(breakpoint.lg)) {
-  .doc-hero__stamp {
-    display: grid;
+/* Küçük damga yazının üstündedir, satırı onunla paylaşmaz. */
+.doc-hero__in:has(> .doc-hero__stamp) > .doc-hero__text {
+  flex-basis: 100%;
+}
+
+@container doc (min-width: token(breakpoint.md)) and (min-width: 37.5rem) { /* token-dışı: breakpoint.md, yazı boyuyla büyüyen birimde */
+  .doc-hero__in > .doc-hero__stamp {
+    order: 0;
+    align-self: center;
+    inline-size: calc(var(--doc-w-xl) * 0.5);
+  }
+
+  .doc-hero__in:has(> .doc-hero__stamp) > .doc-hero__text {
+    flex-basis: var(--doc-w-xl);
+  }
+}
+
+@container doc (min-width: token(breakpoint.lg)) and (min-width: 52.5rem) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde */
+  .doc-hero__in > .doc-hero__stamp {
     inline-size: calc(var(--doc-w-xl) * 0.72);
+  }
+}
+
+/* Alçak kapakta grubun küçük damgası yazının üstündedir. Dar sayfada durmaz: canlı örnek ilk ekrana sığar. */
+.doc-hero__text > .doc-hero__stamp {
+  display: none;
+  margin-block-end: var(--ds-space-sm);
+}
+
+@container doc (min-width: token(breakpoint.lg)) and (min-width: 52.5rem) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde */
+  .doc-hero__text > .doc-hero__stamp {
+    display: grid;
   }
 }
 
@@ -147,7 +189,7 @@
 
 .doc-h1 {
   font: var(--ds-type-display-wide);
-  font-size: var(--doc-title);
+  font-size: min(var(--doc-title), calc(var(--_column) / 5.9)); /* token-dışı: en uzun bileşen adı 5,8 em, büyük yazıda da sütununa bölünmeden sığar */
   line-height: 1;
   letter-spacing: -0.02em; /* token-dışı: çok büyük başlığın optik ayarı */
   overflow-wrap: anywhere;
@@ -1971,16 +2013,37 @@
 }
 
 /* Örnek ekranlar: cihaz çerçevesi ve yan yana hâller */
+.doc-scene {
+  position: relative;
+  background-color: var(--doc-well);
+}
+
+/* Anahtar canlı ekranın üstündedir. Tek telefonun iki yanı boştur: orada satır açmaz, sağ üst köşede durur. */
+.doc-scene__switch {
+  display: grid;
+  justify-content: center;
+  padding: var(--ds-space-xs) var(--ds-space-md) 0;
+}
+
+@container doc (min-width: 52.5rem) { /* token-dışı: telefon ve yanındaki anahtar; yazı büyüyünce anahtar satırına döner */
+  .doc-scene[data-alone] > .doc-scene__switch {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+}
+
 .doc-screens {
   display: grid;
   gap: var(--ds-space-md);
   padding: var(--ds-space-md) var(--ds-space-sm);
-  background-color: var(--doc-well);
 }
 
 @container doc (min-width: token(breakpoint.md)) {
   .doc-screens[data-device='phone'] {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--doc-w-xl)), 1fr));
+    column-gap: var(--ds-space-xl);
   }
 }
 
@@ -1998,6 +2061,7 @@
 }
 
 .doc .doc-device__screen {
+  grid-area: 1 / 1;
   box-sizing: content-box;
   overflow: clip;
   border: 8px solid var(--ds-tone-finale-surface); /* token-dışı: tablet çerçevesi */

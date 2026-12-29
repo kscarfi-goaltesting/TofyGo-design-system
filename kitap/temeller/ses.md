@@ -126,4 +126,6 @@ Tarayıcılardan yalnızca Android'deki Chrome titrer. Öbürlerinde titreşimin
 
 Her nokta bir sestir. Sağa gittikçe ses yükselir.
 
+[Seslerin dalgalarını yan yana görün, dinleyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#dalga)
+
 Öğretilen kelimenin sesi ayrı kurulur: [Ses, video ve mikrofon](../baslangic/ses-ve-video.md).

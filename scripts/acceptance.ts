@@ -1177,7 +1177,131 @@ async function emblems(): Promise<Outcome> {
   return { summary: `${jobs.length} ekran hâli telefonda ve bilgisayarda (${seen} görünüm, iki platform): dev iz yalnızca kapakta, patinin ekranda tek işi var, yetişkin ekranında pati yok`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, cubuk: toolbar, uzun: stress };
+/** Ekran sayfalarında parçalar numaralanır: numaralar üst üste binmez, dokunuşu engellemez, adları bileşenin sayfasına gider. Kapalıyken sayfada izi yoktur. */
+async function numbered(): Promise<Outcome> {
+  const problems: string[] = [];
+  const { entries } = (await (await patientFetch(`${base}/storybook/index.json`)).json()) as { entries: Record<string, { id: string; type: string }> };
+  const screens = Object.values(entries).flatMap(({ id, type }) => (type === 'docs' && id.startsWith('ekranlar-') ? [id.replace(/--.*/, '')] : []));
+  const seen = { marks: 0, scenes: 0 };
+  await each([1280, 390].flatMap((width) => screens.map((id) => ({ id, width }))), async ({ id, width }, page) => {
+    const say = (what: string) => problems.push(`${id}, ${width} px: ${what}`);
+    // Sekme önceki sayfadan kalmış olabilir.
+    page.removeAllListeners();
+    await page.goto('about:blank');
+    const asked: string[] = [];
+    page.on('pageerror', (error) => say(error.message.split('\n')[0]!));
+    page.on('request', (request) => /screen-parts/.test(request.url()) && asked.push(request.url()));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(docs(id));
+    const toggle = page.getByRole('switch', { name: 'Parçaları göster' });
+    await toggle.waitFor({ timeout: 30_000 });
+    const frames = page.locator('.doc-device__screen > iframe');
+    for (const frame of await frames.all()) {
+      await frame.scrollIntoViewIfNeeded();
+      await frame.contentFrame().locator('#storybook-root > *').first().waitFor({ timeout: 30_000 });
+    }
+    if (asked.length || (await page.locator('.doc-parts').count())) say('anahtar kapalıyken numaraların kodu inmiş');
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    const lists = page.locator('.doc-parts__names');
+    const names = (index = 0) => lists.nth(index).locator('a').allTextContents();
+    for (let index = 0; index < (await frames.count()); index++) await lists.nth(index).waitFor({ timeout: 10_000 });
+    // Belirme bitince ölçülür.
+    await page.waitForTimeout(1200);
+    const scenes = await page.locator('.doc-device').evaluateAll((all) =>
+      all.map((scene) => {
+        const boxes = (selector: string) => [...scene.querySelectorAll(selector)].map((el) => el.getBoundingClientRect());
+        const pairs = (rows: DOMRect[]) => rows.flatMap((a, index) => rows.slice(index + 1).map((b) => [a, b] as const));
+        const numbers = boxes('.doc-parts__number');
+        return {
+          links: [...scene.querySelectorAll<HTMLAnchorElement>('ol.doc-parts__names > li > a')].map((link) => ({ name: link.textContent, to: link.href })),
+          numbers: numbers.length,
+          silent: [...scene.querySelectorAll('.doc-anatomy__number')].every((el) => el.getAttribute('aria-hidden') === 'true'),
+          near: pairs(numbers).some(([a, b]) => Math.hypot(a.x - b.x, a.y - b.y) < a.width),
+          stacked: pairs(boxes('.doc-parts__names > li')).some(([a, b]) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1),
+          blocking: numbers.some(({ x, y, width: size }) => document.elementFromPoint(x + size / 2, y + size / 2)?.closest('.doc-parts__number')),
+        };
+      }),
+    );
+    for (const { links, numbers, silent, near, stacked, blocking } of scenes) {
+      seen.scenes++;
+      seen.marks += numbers;
+      if (links.length < 2 || links.length > 7 || new Set(links.map(({ name }) => name)).size !== links.length) say(`numara alan parçalar: ${links.map(({ name }) => name).join(', ') || 'yok'}`);
+      if (numbers !== links.length) say(`${numbers} numara, ${links.length} ad var`);
+      for (const { name, to } of links) if (!components.some((component) => component.name === name) || !to.endsWith(`/docs/${kebab(name)}--belge`)) say(`${name} kendi sayfasına gitmiyor: ${to}`);
+      if (!silent) say('numara ekran okuyucuya da okunuyor');
+      if (near) say('iki numara üst üste');
+      if (stacked) say('iki ad üst üste');
+      if (blocking) say('numara dokunuşu engelliyor');
+    }
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (over > 0) say(`sayfa ${over} px yana taşıyor`);
+
+    if (id !== 'ekranlar-soru') return;
+    // Cevap gelince çubuğun da numarası olur, öbürleri yerinde kalır.
+    const before = await names();
+    await frames.first().contentFrame().getByText('A school trip', { exact: true }).click();
+    await lists.first().locator('a', { hasText: 'FeedbackBar' }).waitFor({ timeout: 8000 }).catch(() => say('cevap verildi, FeedbackBar numara almadı'));
+    const later = await names();
+    if (before.some((name) => !later.includes(name))) say(`cevaptan önce ${before.join(', ')}; sonra ${later.join(', ')}`);
+    await page.locator('.doc-stage label', { hasText: 'Native' }).first().click();
+    await toggle.waitFor({ state: 'detached', timeout: 8000 }).catch(() => say('native önizlemede anahtar duruyor'));
+  });
+  return { summary: `${screens.length} ekranın parçaları klavyeyle açıldı, 1280 ve 390 px'te ${seen.scenes} sahnede ${seen.marks} numara: hiçbiri öbürünün üstünde değil, adların hepsi bileşenin sayfasına gidiyor. Cevap gelince FeedbackBar da numara aldı; kapalıyken kodu inmiyor`, problems };
+}
+
+/** Ses sayfasında her sesin dalgası vardır: okunan süre ve vuruşlar sesin kendisiyle aynıdır, çalarken üstünde imleç yürür. */
+async function waves(): Promise<Outcome> {
+  const problems: string[] = [];
+  const { sounds } = JSON.parse(readFileSync(join(root, 'packages/player/generated/manifest.json'), 'utf8')) as { sounds: { name: string; audible: number; from?: number; beats?: number[] }[] };
+  const longest = sounds.reduce((a, b) => (b.audible > a.audible ? b : a)).name;
+  await each([{ width: 1280, still: false }, { width: 390, still: false }, { width: 1280, still: true }], async ({ width, still }, page) => {
+    const say = (what: string) => problems.push(`${width} px${still ? ', hareket azaltılmış' : ''}: ${what}`);
+    page.removeAllListeners();
+    page.on('pageerror', (error) => say(error.message.split('\n')[0]!));
+    await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('about:blank');
+    await page.goto(docs('temel-ses'));
+    const rows = page.locator('.doc-sounds > li');
+    await rows.first().waitFor({ timeout: 30_000 });
+    const drawn = await rows.evaluateAll((all) =>
+      all.map((row) => {
+        const wave = row.querySelector('.doc-wave')!;
+        const line = wave.getBoundingClientRect();
+        return { name: row.querySelector('code')!.textContent, says: `${wave.getAttribute('role')}: ${wave.getAttribute('aria-label')}`, line: line.width, shape: wave.querySelector('svg path') !== null, beats: [...wave.querySelectorAll('i')].map((mark) => mark.getBoundingClientRect().x - line.x) };
+      }),
+    );
+    if (drawn.length !== sounds.length) say(`${sounds.length} ses var, ${drawn.length} satır çizildi`);
+    if (new Set(drawn.map(({ line }) => Math.round(line))).size !== 1) say('dalgaların çizgisi aynı uzunlukta değil');
+    for (const { name, audible, from = 0, beats = [] } of sounds) {
+      const row = drawn.find((one) => one.name === name);
+      const said = `img: ${audible} milisaniye, ${beats.length ? `${beats.length} vuruş` : 'vuruşu yok'}`;
+      if (!row?.shape) say(`${name}: dalgası yok`);
+      else if (row.says !== said) say(`${name}: "${row.says}" okunuyor, "${said}" olmalı`);
+      else if (beats.some((beat, index) => Math.abs(row.beats[index]! - ((beat - from) / 1600) * row.line) > 3)) say(`${name}: vuruş işareti yerinde değil`);
+    }
+    await page.getByRole('button', { name: `Dinle: ${longest}`, exact: true }).click();
+    const playing = page.locator('.doc-sounds > li[data-playing]');
+    await playing.waitFor({ timeout: 8000 });
+    const cursor = playing.locator('.doc-wave > b');
+    if (still) {
+      if (await cursor.count()) say('imleç yürüyor');
+    } else {
+      const at = async () => (await cursor.boundingBox())?.x ?? 0;
+      const first = await at();
+      await page.waitForTimeout(300);
+      if (!first || (await at()) <= first) say('çalarken imleç yürümüyor');
+    }
+    await page.getByRole('button', { name: `Durdur: ${longest}`, exact: true }).click();
+    await playing.waitFor({ state: 'detached', timeout: 4000 }).catch(() => say('durunca satır çalıyor görünüyor'));
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (over > 0) say(`sayfa ${over} px yana taşıyor`);
+  });
+  return { summary: `${sounds.length} sesin dalgası aynı çizgide; okunan süre, vuruş sayısı ve işaretlerin yeri sesle aynı. Çalarken imleç yürüyor, hareket azaltılınca yalnızca satır belli`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

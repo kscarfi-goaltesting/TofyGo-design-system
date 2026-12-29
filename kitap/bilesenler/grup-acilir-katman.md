@@ -13,6 +13,10 @@ Bu grupta 11 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
 ## Hangisini seçmeli
 
+<details open>
+
+<summary>Bütün durumlar</summary>
+
 Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 
 | Şunun yerine | Durum buysa | Bunu alın |
@@ -61,6 +65,8 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [CoachMark](coach-mark.md) | Açıklama her gelişte gerekliyse | [Tooltip](tooltip.md) |
 | [CoachMark](coach-mark.md) | Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz | [Text](text.md) |
 | [CoachMark](coach-mark.md) | Karar ya da form gerekiyorsa | [Dialog](dialog.md) |
+
+</details>
 
 ## Kim için, nerede
 

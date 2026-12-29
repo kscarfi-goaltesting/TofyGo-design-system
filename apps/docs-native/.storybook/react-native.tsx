@@ -31,7 +31,7 @@ function grow(style: Style, scale: number): Style {
 
 type TextProps = ComponentProps<typeof web.Text>;
 type Tell = NonNullable<TextProps['onTextLayout']>;
-type Line = Parameters<Tell>[0]['nativeEvent']['lines'][number];
+type Line = { -readonly [Key in keyof Parameters<Tell>[0]['nativeEvent']['lines'][number]]: Parameters<Tell>[0]['nativeEvent']['lines'][number][Key] };
 
 /**
  * Aynı yükseklikte duran harfler bir satırdır. Satırın sonunda asılı kalan boşluk da o satırın yazısındadır, telefondaki gibi.

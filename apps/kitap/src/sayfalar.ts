@@ -257,14 +257,18 @@ const summaries = new Map<string, string>();
 function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
   const path = groupPath(group.name);
   const members = components.filter((component) => component.group === group.name);
+  // Yedi durumun cevabı kitapta canlı açılır (`canli/cevaplar`). Tablo onun altında kapanan satıra iner; betik yoksa açık durur.
+  const folded = path === groupPath('Açılır katman') ? ['<details open>', '<summary>Bütün durumlar</summary>', '</details>'] : [];
   const choices = members.flatMap(({ name }) => docs.get(name)!.whenNot.filter(({ use }) => use && use !== 'AppProvider').map(({ text, use }) => [link(path, name), text, link(path, use!)]));
   return page(
     front({ description: group.text, icon: group.icon, tone: group.tone }) + `\n# ${group.name}`,
     `Bu grupta ${members.length} bileşen var. Birini seçin, örneğini ve kurallarını görün.`,
     cards(path, members.map(({ name, id, web }) => ({ title: name, text: docs.get(name)!.summary, to: `bilesenler/${id}.md`, cover: `kapak/${id}--${firstStory(name)}-${web ? 'dar' : 'native'}.png` }))),
     '## Hangisini seçmeli',
+    ...folded.slice(0, 2),
     'Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.',
     table(['Şunun yerine', 'Durum buysa', 'Bunu alın'], choices),
+    ...folded.slice(2),
     '## Kim için, nerede',
     table(['Bileşen', 'Platform', 'Kitle', 'Boylar'], members.map((component) => [link(path, component.name), platformText(component), component.audience.map((kind) => audiences[kind]).join(' ve '), component.sizes.map((size) => `\`${size}\``).join(' ')])),
   );
@@ -631,10 +635,10 @@ function withRoots(source: string): string {
     .replace(/(\{% code title="metro\.config\.js" %\}\n```js\n)[\s\S]*?(\n```)/, (_, head: string, end: string) => `${head}${rootCode.metro}${end}`);
 }
 
-/** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */
+/** İlk ekranın sekmelerdeki tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */
 function withFirstScreen(source: string): string {
   const codes = (['web', 'native'] as const).map((side) => readFileSync(`${root}apps/docs/src/recipes/soru/${side}.tsx`, 'utf8').trim());
-  return source.replace(/(\{% code title="QuestionScreen\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+  return source.replace(/(\{% tab title="[^"]+" %\}\n\n\{% code title="QuestionScreen\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
 }
 
 /** Ses sayfasındaki dosyalar telefon uygulamasının kendi dosyalarıdır. */

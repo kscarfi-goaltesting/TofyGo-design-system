@@ -1,0 +1,358 @@
+/* Karttaki parçaların yerleşimi. Bileşenlerin kendi stili kitaplıktan gelir. Dar sahne sınırı `kartlar.tsx` ile aynıdır. */
+/* Kapsam ölçüsünü içinden almaz: sütun sahnenin enidir, içeriğinki değil. */
+.alet__sahne,
+.alet__oda {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.alet__sahne > .ds-scope,
+.alet__oda > .ds-scope {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+.alet__sahne p {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+  text-align: center;
+}
+
+.alet__oda {
+  display: grid;
+}
+
+/* ─── Ses ───────────────────────────────────────────────────────── */
+.alet__ses > .ds-scope {
+  display: flex;
+  gap: var(--ds-space-lg);
+  align-items: center;
+}
+
+/* ─── Markalar ──────────────────────────────────────────────────── */
+.alet__marka {
+  gap: var(--ds-space-md);
+}
+
+.alet__marka strong {
+  display: block;
+  color: var(--ds-text-default);
+  font: var(--ds-type-card-narrow);
+}
+
+/* ─── Token: renk, adı, onu okuyan bileşen ──────────────────────── */
+.alet__token {
+  gap: var(--ds-space-sm);
+}
+
+.alet__zincir {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: var(--ds-space-md);
+  align-items: center;
+}
+
+.alet__zincir > li {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.alet__zincir > li + li::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  inline-size: var(--ds-space-md);
+  block-size: var(--ds-line-width-selected);
+  background-color: var(--ds-border-selected);
+  content: '';
+}
+
+.alet__token code {
+  padding: 0;
+  background: none;
+  font: var(--ds-type-control-xs);
+}
+
+.alet__token button:has(> code) {
+  display: grid;
+  gap: calc(var(--ds-space-xs) / 2);
+  justify-items: center;
+  min-inline-size: var(--ds-size-control-md);
+  min-block-size: var(--ds-size-control-md);
+  padding: var(--ds-space-xs);
+  border: 0;
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+  color: inherit;
+  cursor: pointer;
+}
+
+.alet__token button > span:has(+ code) {
+  inline-size: var(--ds-size-control-md);
+  block-size: var(--ds-size-control-md);
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-control-md);
+  transition: transform var(--ds-motion-press-out);
+}
+
+.alet__token button:active > span:has(+ code) {
+  transform: translateY(var(--ds-offset-press));
+}
+
+.alet__zincir > li > code {
+  max-inline-size: 6.5rem; /* token-dışı: token adı noktasından iki satıra bölünür */
+  padding: var(--ds-space-xs);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+  text-align: center;
+}
+
+/* ─── Harita: ortada bileşen, iki yanında komşuları ─────────────── */
+.alet__harita {
+  gap: var(--ds-space-sm);
+}
+
+.alet__baglar {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--ds-space-md);
+  align-items: stretch;
+  animation: alet-belir var(--ds-motion-fade) backwards;
+}
+
+@keyframes alet-belir {
+  from {
+    opacity: var(--ds-opacity-hidden);
+  }
+}
+
+.alet__baglar > .alet__liste {
+  display: grid;
+  gap: var(--ds-space-xs);
+  align-content: center;
+}
+
+.alet__baglar li {
+  position: relative;
+}
+
+.alet__baglar :is(button, strong) {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--ds-size-control-md);
+  padding: 0 var(--ds-space-sm);
+  border: 0;
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-fill-neutral-default);
+  color: var(--ds-text-on-neutral);
+  font: var(--ds-type-control-xs);
+}
+
+.alet__baglar button {
+  inline-size: 100%;
+  cursor: pointer;
+}
+
+.alet__baglar strong {
+  position: relative;
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+}
+
+/* Ortadakinden komşulara giden çizgi. */
+.alet__baglar li::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: var(--ds-space-md);
+  block-size: var(--ds-line-width-selected);
+  background-color: var(--ds-border-selected);
+  content: '';
+}
+
+.alet__sol > li::after {
+  inset-inline-start: 100%;
+}
+
+.alet__sag > li::after {
+  inset-inline-end: 100%;
+}
+
+/* ─── İkonlar ───────────────────────────────────────────────────── */
+.alet__ikonlar {
+  gap: var(--ds-space-sm);
+}
+
+.alet__ikonlar > .alet__liste {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+}
+
+.alet__ikonlar button {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-size-control-md);
+  block-size: var(--ds-size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control-md);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform var(--ds-motion-press-out);
+}
+
+.alet__ikonlar button:active {
+  transform: translateY(var(--ds-offset-press));
+}
+
+/* ─── Koyu mod: aynı oda, iki tema ──────────────────────────────── */
+.alet__sahne > .alet__koyu {
+  position: relative;
+  display: block;
+}
+
+.alet__koyu > div,
+.alet__koyu > div > * {
+  position: absolute;
+  inset: 0;
+}
+
+.alet__koyu .ds-scope {
+  display: grid;
+  block-size: 100%;
+}
+
+.alet__koyu .alet__oda {
+  grid-template-columns: auto;
+  place-content: center;
+  background-color: var(--ds-surface-canvas);
+}
+
+/* Açık yarı çizginin solunda, koyu yarı sağında kalan yerden görünür. İkisi üst üste binmez: kenardan öbürünün rengi sızmaz. */
+.alet__gunduz {
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+}
+
+.alet__gece {
+  clip-path: inset(0 0 0 var(--at));
+}
+
+.alet__koyu .ds-answer-option {
+  inline-size: 10rem; /* token-dışı: şıkkın soru ekranındaki eni */
+}
+
+.alet__koyu input {
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.alet__koyu > div > .alet__cizgi {
+  inset-inline: var(--at) auto;
+  inline-size: 0;
+  border-inline-start: var(--ds-line-width-selected) solid var(--ds-border-selected);
+}
+
+.alet__cizgi::after {
+  position: absolute;
+  inset-block-end: var(--ds-space-xs);
+  inline-size: var(--ds-size-icon-md);
+  block-size: var(--ds-size-icon-md);
+  border-radius: 50%;
+  background-color: var(--ds-border-selected);
+  transform: translateX(-50%);
+  content: '';
+}
+
+.alet__koyu input:focus-visible + .alet__cizgi::after {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+/* ─── Dar sahne: telefondaki ve büyük yazıdaki kart ─────────────── */
+@container sahne (width < 21rem) { /* token-dışı: `kartlar.tsx` içindeki sınır, yazıyla büyür */
+  .alet__ses > .ds-scope {
+    gap: var(--ds-space-xs);
+  }
+
+  /* token-dışı: damganın en küçük boyu 96 px'tir; bu kartta butonun yanına üçte ikisi sığar. */
+  .alet__damga {
+    zoom: 0.66;
+  }
+
+  .alet__marka {
+    gap: var(--ds-space-xs);
+  }
+
+  .alet__marka p > span,
+  .alet__zincir > li:has(> code),
+  .alet__ikonlar li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .alet__zincir {
+    grid-template-columns: max-content max-content;
+    gap: var(--ds-space-xs);
+  }
+
+  /* Rengin değeri karonun altına iner; karo ile bileşen yan yana sığar. */
+  .alet__token button:has(> code) {
+    padding: 0;
+    background: none;
+  }
+
+  .alet__token button > code {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    white-space: nowrap;
+  }
+
+  .alet__zincir > li + li::before {
+    inline-size: var(--ds-space-xs);
+  }
+
+  /* Söz için yer yok: görünmez, ekran okuyucu yine duyar. */
+  .alet__sahne :is(.alet__token, .alet__harita, .alet__ikonlar) > p {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .alet__ikonlar > .alet__liste {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  /* Tek komşu sığar: kurulduğu parçaysa üstte, onu kullanansa altta durur. */
+  .alet__baglar {
+    grid-auto-flow: row;
+    gap: var(--ds-space-xs);
+    justify-items: center;
+  }
+
+  .alet__baglar > ul:not(:has([data-tek])),
+  .alet__baglar li:not([data-tek]) {
+    display: none;
+  }
+
+  .alet__baglar li::after {
+    inset-block: calc(var(--ds-space-xs) * -1) auto;
+    inset-inline: 50% auto;
+    inline-size: var(--ds-line-width-selected);
+    block-size: var(--ds-space-xs);
+  }
+
+  .alet__sol > li::after {
+    inset-block: 100% auto;
+  }
+}
+
+/* 360 px'lik telefonun sahnesi: zincir küçülür, uçları kesilmez. */
+@container sahne (width < 8.75rem) { /* token-dışı: karo, ara ve "Next" butonunun toplam eni */
+  .alet__zincir {
+    zoom: 0.88; /* token-dışı: iki yanda 6 px kalır */
+  }
+}

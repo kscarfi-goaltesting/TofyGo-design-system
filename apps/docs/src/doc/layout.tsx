@@ -5,22 +5,22 @@ import { Icon, Surface } from '@ds/react';
 import { site } from '../../../../docs/yayin.json';
 import { goTo, sectionUrl, useArrival } from './anchor.ts';
 import { plainCode } from './tables.tsx';
-import { bookPath, pageUrl } from './urls.ts';
+import { bookPath, bookRoot, pageUrl } from './urls.ts';
 
 /** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
 const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
 
-/** Açık sayfanın kitaptaki eşi. Site derlemesinde kitap bir üst klasördedir; geliştirirken yayındaki kitaba gider. */
+/** Açık sayfanın kitaptaki eşi. Site derlemesinde kitap yandadır; geliştirirken yayındaki kitaba gider. */
 const bookUrl = (): string | null => {
   const path = bookPath(new URLSearchParams(location.search).get('id') ?? '');
-  return path && `${import.meta.env.DEV ? `${site}/` : '../'}${path}`;
+  return path && `${import.meta.env.DEV ? `${site}/` : bookRoot(location.pathname)}${path}`;
 };
 
 export interface HeroProps {
   tone: SurfaceTone;
   group?: string | undefined;
   title: string;
-  /** Sayfanın kendi damgası. Kitaptaki eşinin kapağında da aynı ikon durur. */
+  /** Sayfanın kendi damgası; bileşende grubunun damgası. Kitaptaki eşinde de aynı ikon durur. */
   icon?: IconData;
   children?: ReactNode;
   aside?: ReactNode;
@@ -33,10 +33,19 @@ export interface HeroProps {
 /** Sayfanın büyük renkli başı: tek ton, kalın başlık ve sayfanın kendi damgası. */
 export function Hero({ tone, group, title, icon, children, aside, compact, cover }: HeroProps) {
   const book = bookUrl();
+  const stamp = icon && (
+    <div className="doc-hero__stamp" style={{ '--doc-stamp': `var(--ds-tone-${tone}-emblem)` } as CSSProperties} aria-hidden="true">
+      <svg viewBox={`0 0 ${stampBox} ${stampBox}`} focusable="false">
+        <path d={stampOutline} />
+      </svg>
+      <Icon icon={icon} tone="inherit" />
+    </div>
+  );
   return (
     <Surface tone={tone} emblem={cover ? 'bottom-right' : 'none'} padding="none" className="doc-hero">
       <header className="doc-hero__in" data-compact={compact || undefined}>
         <div className="doc-hero__text">
+          {compact && stamp}
           <p className="doc-hero__group">
             {group && <span>{group}</span>}
             {book && (
@@ -49,14 +58,7 @@ export function Hero({ tone, group, title, icon, children, aside, compact, cover
           <div className="doc-hero__lead">{children}</div>
         </div>
         {aside}
-        {icon && (
-          <div className="doc-hero__stamp" style={{ '--doc-stamp': `var(--ds-tone-${tone}-emblem)` } as CSSProperties} aria-hidden="true">
-            <svg viewBox={`0 0 ${stampBox} ${stampBox}`} focusable="false">
-              <path d={stampOutline} />
-            </svg>
-            <Icon icon={icon} tone="inherit" />
-          </div>
-        )}
+        {!compact && stamp}
       </header>
     </Surface>
   );

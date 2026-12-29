@@ -1,0 +1,148 @@
+/* Ana sayfadaki "Kendiniz deneyin" kartları ve uzun Metin kartı. Çalışan parçaların stili ayrı iner (`kartlar.css`). */
+.tezgah {
+  /* token-dışı: sütun yazıyla ölçülür. Telefonda iki sütun, yazı iki kat büyüyünce tek sütun olur. */
+  --en: 9rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--en), 100%), 1fr));
+  gap: var(--ds-space-sm);
+}
+
+.alet {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-text-default);
+}
+
+.js .alet {
+  min-block-size: 12rem; /* token-dışı: telefonda iki sütunun kartı */
+}
+
+.alet h3 {
+  font: var(--ds-type-card-narrow);
+}
+
+.alet h3 > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--ds-size-control-md);
+  padding: var(--ds-space-xs) calc(var(--ds-space-xs) * 1.5) 0;
+  border-radius: var(--ds-radius-card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.alet h3 .ikon {
+  color: var(--ds-text-link);
+  transition: transform var(--ds-motion-slide);
+}
+
+/* Telefonda söz yerini çalışan parçaya bırakır. Betik yoksa kartın içi sözdür. */
+.alet > p {
+  padding: 0 calc(var(--ds-space-xs) * 1.5) var(--ds-space-sm);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-field-sm);
+}
+
+.js .alet > p {
+  display: none;
+}
+
+.alet__sahne {
+  container: sahne / inline-size;
+  display: grid;
+  flex: 1;
+  overflow: clip;
+  margin: var(--ds-space-xs);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-canvas);
+}
+
+@media (hover: hover) {
+  .alet h3 > a:hover .ikon {
+    transform: translateX(calc(var(--ds-space-xs) / 2));
+  }
+}
+
+/* stylelint-disable-next-line media-query-no-invalid -- token() derlemede token değerine döner */
+@container govde (width >= token(breakpoint.md)) {
+  .tezgah {
+    /* token-dışı: geniş sahnenin parçaları 21rem ister. Yer varsa üç sütun olur, yoksa iki; altı kart hiçbir ende eksik sıra bırakmaz. */
+    --en: min(22rem, calc(50% - var(--ds-space-md) / 2));
+  }
+
+  .js .alet {
+    min-block-size: 17.5rem; /* token-dışı: başlık, söz ve parçanın birlikte rahat durduğu boy */
+  }
+
+  .alet h3 > a {
+    padding-inline: var(--ds-space-md);
+  }
+
+  .alet > p {
+    padding-inline: var(--ds-space-md);
+  }
+
+  .js .alet > p {
+    display: block;
+    padding-block-end: 0;
+  }
+}
+
+/* ─── Bölümler'in son sırası ────────────────────────────────────── */
+.kart__soz {
+  display: none;
+}
+
+@container govde (width >= token(breakpoint.lg)) {
+  .tezgah {
+    gap: var(--ds-space-md);
+  }
+
+  /* Örnek ekranlar dört sütun alır, Metin iki. */
+  .govde--genis .kartlar > :nth-child(5) {
+    grid-column: span 4;
+  }
+
+  .govde--genis .kartlar > :nth-child(6) {
+    grid-column: span 2;
+  }
+
+  .govde--genis .kartlar > :nth-child(n + 5) > .kart {
+    min-block-size: 32rem; /* token-dışı: sınıf tablosunun ilk satırları görünür */
+  }
+
+  .kart:has(> .kart__soz) > .kart__resim {
+    display: none;
+  }
+
+  .kart > .kart__soz {
+    display: grid;
+    flex: 1;
+    align-content: end;
+    justify-items: center;
+    padding-inline: var(--ds-space-lg);
+  }
+}
+
+/* SpeechBubble'ın ölçüleri ve kâğıt rengi. Kart hep açık temadadır, balon da. */
+.kart__soz > span {
+  zoom: 1.3; /* token-dışı: yazısı, payı ve köşesi birlikte büyür, balon kartın enini doldurur */
+  max-inline-size: 100%;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  border-radius: var(--ds-radius-control-lg);
+  background-color: var(--ds-tone-record-surface);
+  color: var(--ds-text-default);
+  font: var(--ds-type-question);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.kart__soz > img {
+  inline-size: min(19rem, 100%); /* token-dışı: Tofy'nin karttaki boyu */
+  block-size: auto;
+  margin-block-start: -10%; /* token-dışı: çizimin üstündeki saydam pay, balonla arası 16 px kalır */
+}

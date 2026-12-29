@@ -1,0 +1,114 @@
+/* Parçaları göster: canlı ekranın üstündeki numaralar, çizgiler ve bileşen adları. Dokunuş hepsinin altından ekrana geçer. */
+.doc-parts {
+  position: relative;
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.doc-parts__screen {
+  position: absolute;
+  inset: 8px; /* token-dışı: tablet çerçevesi */
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 24px; /* token-dışı: tablet çerçevesinin iç köşesi */
+}
+
+.doc-parts__lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  stroke: var(--ds-text-default);
+  stroke-width: 2;
+}
+
+/* Cihaz küçültülmüş bir resimdir: üstündeki numara yazıyla büyümez, listedeki büyür. */
+.doc-parts__number {
+  position: absolute;
+  inline-size: var(--ds-space-lg);
+  font-size: min(0.9375rem, var(--ds-space-lg) * 0.55); /* token-dışı: rakam dairenin içinde kalır */
+  transform: translate(-50%, -50%);
+}
+
+.doc .doc-parts__names {
+  display: grid;
+  gap: var(--ds-space-xs);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-md)), 1fr));
+  inline-size: 100%;
+  margin-block-start: var(--ds-space-md);
+}
+
+.doc .doc-parts__names[data-beside] {
+  display: contents;
+}
+
+.doc-parts__names > li {
+  position: relative;
+  display: flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  min-block-size: var(--ds-size-touch);
+  padding-inline: var(--ds-space-xs);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-lifted);
+  pointer-events: auto;
+}
+
+.doc-parts__names[data-beside] > li {
+  position: absolute;
+  padding-inline: var(--ds-space-sm);
+}
+
+.doc-parts__names a {
+  border-radius: inherit;
+  color: var(--ds-text-default);
+  font: var(--ds-type-control-md);
+  text-decoration: none;
+}
+
+/* Satırın tamamı basılır. */
+.doc-parts__names a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.doc-parts__names > li[data-active] a {
+  color: var(--ds-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em; /* token-dışı: yazıyla büyür */
+}
+
+.doc-parts__names a:focus-visible {
+  outline: none;
+}
+
+.doc-parts__names a:focus-visible::after {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+/* Açılınca hepsi birlikte belirir. */
+.doc-parts__number,
+.doc-parts__lines,
+.doc-parts__names > li {
+  transition: opacity var(--ds-motion-appear);
+}
+
+@starting-style {
+  .doc-parts__number,
+  .doc-parts__lines,
+  .doc-parts__names > li {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .doc-parts__number,
+  .doc-parts__names .doc-anatomy__number,
+  .doc-parts__names > li {
+    border: var(--ds-line-width-control) solid;
+  }
+}

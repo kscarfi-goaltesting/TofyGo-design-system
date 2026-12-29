@@ -1,6 +1,7 @@
-import { addons } from 'storybook/manager-api';
+import { addons, types } from 'storybook/manager-api';
 import { create } from 'storybook/theming/create';
 import type { Shell } from './dress.ts';
+import { BookLink } from './manager-kitap.tsx';
 import { dressShell } from './shell.ts';
 
 const shell = (window as unknown as { __DS_SHELL__: Shell }).__DS_SHELL__;
@@ -24,3 +25,4 @@ addons.register('ds-docs/tema', (api) => {
   api.on('globalsUpdated', ({ globals }: { globals: { theme?: string } }) => wear(globals.theme));
 });
 addons.register('ds-docs/kabuk', (api) => dressShell(api, shell));
+addons.register('ds-docs/kitap', () => addons.add('ds-docs/kitap', { type: types.TOOL, title: 'Kitap', render: BookLink }));

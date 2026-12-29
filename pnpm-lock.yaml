@@ -676,9 +676,21 @@ importers:
       '@ds/motion':
         specifier: workspace:*
         version: link:../../packages/motion
+      '@ds/player':
+        specifier: workspace:*
+        version: link:../../packages/player
+      '@ds/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       '@ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
+      react:
+        specifier: 'catalog:'
+        version: 19.3.0
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.0(react@19.3.0)
     devDependencies:
       '@types/markdown-it':
         specifier: 'catalog:'
@@ -686,12 +698,21 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.4)
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
       markdown-it:
         specifier: 'catalog:'
         version: 15.2.0
+      postcss:
+        specifier: 'catalog:'
+        version: 8.5.35
       shiki:
         specifier: 'catalog:'
         version: 4.8.2
