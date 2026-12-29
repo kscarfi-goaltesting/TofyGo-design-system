@@ -127,6 +127,30 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/icon-says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/icon-says-what-yap.png" alt="Doğru: Neyin yeni olduğunu ikon söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Doğru.** Neyin yeni olduğunu ikon söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/icon-says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/icon-says-what-yapma.png" alt="Yanlış: Aynı iki ikonu yalnızca noktanın rengi ayırıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yanlış.** Aynı iki ikonu yalnızca noktanın rengi ayırıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Rengi ayırt edemeyen biri iki noktayı aynı görür. Farkı ikon ya da ad taşır, renk ona yalnızca eşlik eder.
+
+{% columns %}
+{% column width="50%" %}
+
 <figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.png" alt="Doğru: Yalnızca yeni şehirde nokta var."></picture></figure>
 
 {% hint style="success" %}

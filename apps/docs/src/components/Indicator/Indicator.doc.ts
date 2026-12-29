@@ -18,6 +18,7 @@ export default {
     { id: 'visible-edge', do: 'Nokta, zemini görünen butonun kenarında.', dont: 'Nokta, zemini olmayan butonun köşesinde havada.', why: 'Sessiz butonun kenarı görünmez. Nokta ikondan kopar ve ayrı bir şey sanılır.' },
     { id: 'by-the-name', do: 'Nokta, yeni olanın adının başında.', dont: 'Nokta, yazılı butonun uzak köşesinde.', why: 'Yazılı butonun köşesi yazısından uzaktır. Nokta neyin yeni olduğunu söylemez.' },
     { id: 'no-number', do: 'Çocuk ekranında yalnızca nokta var.', dont: 'Çocuk ekranında okunmamış sayısı var.', why: 'Sayı biriken bir iş gibi durur ve baskı kurar. Nokta yalnızca "burada yeni bir şey var" der.' },
+    { id: 'icon-says-what', do: 'Neyin yeni olduğunu ikon söylüyor.', dont: 'Aynı iki ikonu yalnızca noktanın rengi ayırıyor.', why: 'Rengi ayırt edemeyen biri iki noktayı aynı görür. Farkı ikon ya da ad taşır, renk ona yalnızca eşlik eder.' },
     { id: 'few-dots', do: 'Yalnızca yeni şehirde nokta var.', dont: 'Her şehirde nokta var.', why: 'Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.' },
   ],
   behavior: [

@@ -101,11 +101,10 @@ describe('Avatar', () => {
         <Avatar name="Ada" testID="rounded" />
       </>,
     );
-    const share = (id: string) => {
-      const box = screen.getByTestId(id).element();
-      return parseFloat(getComputedStyle(box).borderTopLeftRadius) / box.getBoundingClientRect().width;
-    };
+    const corner = (id: string) => getComputedStyle(screen.getByTestId(id).element()).borderTopLeftRadius;
+    const share = (id: string) => parseFloat(corner(id)) / screen.getByTestId(id).element().getBoundingClientRect().width;
     for (const id of [...avatarSizes, 'item']) expect(share(id), id).toBeGreaterThanOrEqual(0.5);
-    expect(share('rounded')).toBeLessThan(0.5);
+    // Varsayılan köşe markanındır: kimi marka avatarı zaten yuvarlak çizer.
+    expect(corner('rounded')).not.toBe(corner('md'));
   });
 });

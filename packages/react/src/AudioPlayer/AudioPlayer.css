@@ -2,6 +2,8 @@
   position: relative;
   inline-size: 100%;
   max-inline-size: var(--ds-audio-player-max-width-md);
+  --_chip: var(--ds-audio-player-chip-fill);
+  --_words: var(--ds-audio-player-words-fill);
 }
 
 .ds-audio-player:where([data-size='lg']) {
@@ -51,7 +53,7 @@
   padding: 0 var(--ds-audio-player-chip-padding);
   border: 0 solid transparent;
   border-radius: var(--_radius);
-  background-color: var(--_chip, var(--ds-audio-player-chip-fill));
+  background-color: var(--_chip);
   color: var(--ds-audio-player-chip-text);
   font: var(--ds-audio-player-chip-type);
   font-variant-numeric: tabular-nums;
@@ -74,7 +76,7 @@
   margin: 0;
   padding: var(--ds-audio-player-words-padding);
   border-radius: var(--ds-audio-player-words-radius);
-  background-color: var(--_words, var(--ds-audio-player-words-fill));
+  background-color: var(--_words);
   color: var(--ds-audio-player-words-text);
   font: var(--ds-audio-player-words-type);
   overflow-wrap: break-word;

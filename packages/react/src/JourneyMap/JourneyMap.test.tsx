@@ -92,13 +92,16 @@ describe('JourneyMap', () => {
         </div>,
       );
       const road = container.querySelector('.ds-journey-map__road')!.getBoundingClientRect();
-      const found = [...container.querySelectorAll('.ds-journey-map__stop, .ds-journey-map__character, .ds-journey-map__print')].map((el) => Math.round(el.getBoundingClientRect().left - road.left));
+      const found = [...container.querySelectorAll('.ds-journey-map__stop, .ds-journey-map__character, .ds-journey-map__print')].map((el) => el.getBoundingClientRect().left - road.left);
       await unmount();
       return found;
     };
     const drawn = await places('ltr');
     expect(drawn.length).toBeGreaterThan(more.length);
-    expect(await places('rtl')).toEqual(drawn);
+    const turned = await places('rtl');
+    expect(turned).toHaveLength(drawn.length);
+    // Yuvarlanmaz: 51,49 ile 51,51 aynı yerdir ama 51 ve 52 olur. Yarım pikselden büyük fark kaymadır.
+    expect(Math.max(...turned.map((left, at) => Math.abs(left - drawn[at]!)))).toBeLessThan(0.5);
   });
 
   it('gezilen ve bulunulan durak butondur; eski şehre dönünce gezilenler kalır', async () => {

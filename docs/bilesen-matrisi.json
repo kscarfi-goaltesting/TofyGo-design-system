@@ -1257,6 +1257,10 @@
         "md",
         "lg"
       ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
       "states": [
         "hover",
         "focus",
@@ -1281,6 +1285,10 @@
         "sm",
         "md",
         "lg"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
       ],
       "states": [
         "hover",

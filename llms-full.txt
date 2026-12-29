@@ -2046,6 +2046,7 @@ Also takes: testID, className, id, ref, style.
 - Do: Nokta, zemini görünen butonun kenarında. Don't: Nokta, zemini olmayan butonun köşesinde havada. Why: Sessiz butonun kenarı görünmez. Nokta ikondan kopar ve ayrı bir şey sanılır.
 - Do: Nokta, yeni olanın adının başında. Don't: Nokta, yazılı butonun uzak köşesinde. Why: Yazılı butonun köşesi yazısından uzaktır. Nokta neyin yeni olduğunu söylemez.
 - Do: Çocuk ekranında yalnızca nokta var. Don't: Çocuk ekranında okunmamış sayısı var. Why: Sayı biriken bir iş gibi durur ve baskı kurar. Nokta yalnızca "burada yeni bir şey var" der.
+- Do: Neyin yeni olduğunu ikon söylüyor. Don't: Aynı iki ikonu yalnızca noktanın rengi ayırıyor. Why: Rengi ayırt edemeyen biri iki noktayı aynı görür. Farkı ikon ya da ad taşır, renk ona yalnızca eşlik eder.
 - Do: Yalnızca yeni şehirde nokta var. Don't: Her şehirde nokta var. Why: Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.
 
 ### Behavior

@@ -97,8 +97,15 @@ const leastScale = (root: Element) => Math.max(0.5, ...inkOf(root).filter(({ ele
 export function shownOf(element: Element, root: Element, line?: DOMRect): DOMRect {
   let box = line ?? element.getBoundingClientRect();
   const above = (from: Element) => (from === root ? null : from.parentElement);
-  for (let up = line ? element : above(element); up; up = above(up)) {
-    if (getComputedStyle(up).overflowX === 'visible') continue;
+  for (let up: Element | null = element; up; up = above(up)) {
+    // Alttan kesilen parçanın (çubuğun arkasındaki karakter) yalnızca görünen kısmı gösterilir.
+    const cut = Number(/^inset\((?:-?[\d.]+px ){2}([\d.]+)px/.exec(getComputedStyle(up).clipPath)?.[1] ?? 0);
+    if (cut) {
+      const own = up.getBoundingClientRect();
+      const end = own.bottom - cut * (own.height / ((up as HTMLElement).offsetHeight || own.height));
+      box = new DOMRect(box.left, box.top, box.width, Math.max(0, Math.min(box.bottom, end) - box.top));
+    }
+    if ((up === element && !line) || getComputedStyle(up).overflowX === 'visible') continue;
     const edge = up.getBoundingClientRect();
     const [left, top] = [Math.max(box.left, edge.left), Math.max(box.top, edge.top)];
     box = new DOMRect(left, top, Math.max(0, Math.min(box.right, edge.right) - left), Math.max(0, Math.min(box.bottom, edge.bottom) - top));
@@ -311,7 +318,7 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
     const drawn = only && drawnIn(only.element, move(only.box));
     const pieces = inside.filter((own) => own.width > 1);
     const reach = drawn?.reach ?? (pieces.length > 1 ? ontoOf(pieces.map((own) => within(move(own), body))) : filled(part) ? edgeOf(within(move(box), body), radiusOf(part)) : undefined);
-    return { ...(reach && { reach }), box: move(box), target: within(drawn?.seen ?? move(around(pieces) ?? box), body), avoid, over };
+    return { ...(reach && { reach }), box: move(box), target: within(drawn ? within(drawn.seen, move(box)) : move(around(pieces) ?? box), body), avoid, over };
   });
 }
 

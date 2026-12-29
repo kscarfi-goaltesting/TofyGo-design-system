@@ -1,4 +1,4 @@
-import { InboxIcon, PassportIcon } from '@ds/icons';
+import { BellIcon, InboxIcon, PassportIcon } from '@ds/icons';
 import { Button, IconButton, Indicator, Stack, Text, AppProvider } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
@@ -43,6 +43,28 @@ export default {
           <IconButton icon={InboxIcon} label="Inbox" variant="secondary" size="lg" />
         </Indicator>
       </AppProvider>
+    ),
+  },
+  'icon-says-what': {
+    do: (
+      <Stack direction="horizontal" gap="md">
+        <Indicator label="New message" tone="correct">
+          <IconButton icon={InboxIcon} label="Inbox" variant="secondary" />
+        </Indicator>
+        <Indicator label="New reminder" tone="accent">
+          <IconButton icon={BellIcon} label="Reminders" variant="secondary" />
+        </Indicator>
+      </Stack>
+    ),
+    dont: (
+      <Stack direction="horizontal" gap="md">
+        <Indicator label="New message" tone="correct">
+          <IconButton icon={InboxIcon} label="Inbox" variant="secondary" />
+        </Indicator>
+        <Indicator label="New reminder" tone="accent">
+          <IconButton icon={InboxIcon} label="Reminders" variant="secondary" />
+        </Indicator>
+      </Stack>
     ),
   },
   'few-dots': {

@@ -22,6 +22,7 @@ export const spared: { component: string; prop: string; why: string }[] = [
   { component: 'Button', prop: 'variant', why: 'Ne yapacağını butonun kelimesi söyler' },
   { component: 'IconButton', prop: 'variant', why: 'Ne yapacağını ikonun biçimi söyler' },
   { component: 'Link', prop: 'tone', why: 'Silmeye götüren bağlantının ikonu zorunludur: ikonsuzu geliştirme modunda uyarır (`useDanger`). Ne olacağını yazısı söyler' },
+  { component: 'Indicator', prop: 'tone', why: 'Nokta her renkte aynı şeyi söyler: burada yeni bir şey var. Neyin yeni olduğunu altındaki ikon ya da yanındaki ad gösterir; rengin anlam taşıması belgede yanlış örnektir' },
   { component: 'IconButton', prop: 'selected', why: 'Seçilince ikonu `selectedIcon` değiştirir; belgede ikonsuz seçim yanlış örnektir' },
   { component: 'Icon', prop: 'tone', why: 'Anlam ikonun biçimindedir, rengi seçen yanındaki bileşendir' },
   { component: 'EmptyState', prop: 'character', why: 'Karakterin hareketinin adıdır, bir durum söylemez' },

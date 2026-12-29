@@ -1366,7 +1366,7 @@ tr:target {
 }
 
 .k-n {
-  color: var(--ds-border-control);
+  color: var(--ds-text-soft);
   font-style: italic;
 }
 
