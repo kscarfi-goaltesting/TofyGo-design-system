@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kitabın resimleri yalnızca çekildikleri makinede aynı çıkıyordu.** Yeni denetim burada 1.625 görselin hepsine "aynı" dedi, GitHub'da 36'sı düştü. Ayrılan yalnızca yazıların kenarıydı: GitHub'ın makinesi harfin kenarını renkli alt piksellerle çiziyor, buradaki gri çiziyor. Aynı yazı ayarı burada açılınca aynı görseller aynı oranla düştü. Alt piksel çizimi resim çekilirken kapatıldı; eşik değişmedi, resimler yenilenmedi. Ders: bir makinede geçen resim denetimi, öbür makinenin yazı ayarıyla da denenmeden bitmiş sayılmaz.
+
 **Kalite kapısı ikinci koşuda kendi çıktısına takıldı.** `pnpm verify` siteyi `dist-site` içine derler. Lint bu klasörü kaynak sanıp 19.901 hata saydı. İlk koşu geçer, aynı klasördeki ikincisi düşerdi. GitHub her koşuya boş klasörle başladığı için orada görünmedi. Lint artık `dist-*` klasörlerine bakmıyor. Ders: kapı, geliştiricinin bilgisayarında olduğu gibi iki kez üst üste de koşulmalı.
 
 **Görsel karşılaştırma boşuna düşebilirdi.** Chromium, hareketi biten çizimi 24 açılışın ikisinde yarım piksel kaydırıp boyuyor. Çevrimdışı ekranındaki Tofy bu yüzden iki referans çekiminde iki ayrı boyda çıktı; bileşenin ölçüsü her seferinde aynıydı. Eşik büyütülmedi. Fark çıkınca sayfa bir kez daha açılır, orada da duran fark gerçektir. Bilerek yanlış konan referans yine yakalandı.

@@ -497,7 +497,8 @@ const size = (folder: string): number =>
   existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.png') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
 
 // Tarayıcı harfi tam piksele oturtunca yazının eni makineye göre değişir: aynı kapak iki makinede başka çıkar, sığan satır taşar.
-const browser = await chromium.launch({ ...chromiumOptions, args: [...(chromiumOptions.args ?? []), '--font-render-hinting=none'] });
+// Yazının kenarını renkli alt piksellerle çizmek de makinenin ayarına bağlıdır; ikisi de kapalıdır.
+const browser = await chromium.launch({ ...chromiumOptions, args: [...(chromiumOptions.args ?? []), '--font-render-hinting=none', '--disable-lcd-text'] });
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 if (!options.denetle) await dropTwins(await browser.newPage());
