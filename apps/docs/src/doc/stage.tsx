@@ -22,8 +22,16 @@ export const nativeUrl = (id: string, globals: DocGlobals, args: Record<string, 
 export function OtherBrand({ id, args, theme, audience, title, whole }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string; whole?: boolean }) {
   const globals = useDocGlobals();
   const [height, setHeight] = useState(240);
+  const [opened, setOpened] = useState(false);
   const watch = useRef<ResizeObserver>(undefined);
-  useEffect(() => () => watch.current?.disconnect(), []);
+  const layers = useRef<MutationObserver>(undefined);
+  useEffect(
+    () => () => {
+      watch.current?.disconnect();
+      layers.current?.disconnect();
+    },
+    [],
+  );
   const fit = (frame: HTMLIFrameElement) => {
     // Hikâye çerçeve yüklendikten sonra çizilir; boyu değiştikçe çerçeve de değişir.
     const root = frame.contentDocument?.querySelector('#storybook-root');
@@ -33,6 +41,10 @@ export function OtherBrand({ id, args, theme, audience, title, whole }: { id: st
     watch.current?.disconnect();
     watch.current = new ResizeObserver(() => setHeight(Math.ceil(root.getBoundingClientRect().height) || 240));
     watch.current.observe(root);
+    // Açılan liste ve pencere boyunu çerçeveden alır, alçak çerçevede kesilir: ilk açılışta çerçeve uzar ve öyle kalır.
+    layers.current?.disconnect();
+    layers.current = new MutationObserver(() => frame.contentDocument?.querySelector('body > :not(#storybook-root) :is([role=dialog], [role=alertdialog], [role=listbox], [role=menu])') && setOpened(true));
+    layers.current.observe(frame.contentDocument!.body, { childList: true, subtree: true });
   };
   if (import.meta.env.DEV)
     return (
@@ -40,7 +52,7 @@ export function OtherBrand({ id, args, theme, audience, title, whole }: { id: st
         Geliştirirken her marka ayrı açılır: <code className="doc-code">BRAND={globals.brand} pnpm storybook</code>
       </p>
     );
-  return <iframe className="doc-brand-frame" data-whole={whole || undefined} style={whole ? undefined : ({ blockSize: `${height}px` } as CSSProperties)} src={webUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" onLoad={(event) => fit(event.currentTarget)} />;
+  return <iframe className="doc-brand-frame" data-whole={whole || undefined} data-opened={opened || undefined} style={whole ? undefined : ({ blockSize: `${height}px` } as CSSProperties)} src={webUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" onLoad={(event) => fit(event.currentTarget)} />;
 }
 
 /** React Native bileşeninin önizlemesi, telefon genişliğinde. Görünüşü gösterir; kanıt cihaz görüntüsüdür. */
@@ -184,9 +196,10 @@ function Resizable({ width, onWidth, children }: { width: number | null; onWidth
   const [room, setRoom] = useState(0);
   useEffect(() => {
     const parent = box.current?.parentElement;
-    if (!parent) return;
-    // Tutamak örneğin yanındadır: "390" seçilince 390 piksel örneğindir.
-    const observer = new ResizeObserver(([entry]) => setRoom(Math.floor(entry!.contentRect.width) - grip.current!.offsetWidth));
+    const handle = grip.current;
+    if (!parent || !handle) return;
+    // Tutamak örneğin yanındadır: "390" seçilince 390 piksel örneğindir. Sayfa değişirken gözlemci bir kez daha çalışabilir, `grip` o an boştur.
+    const observer = new ResizeObserver(([entry]) => setRoom(Math.floor(entry!.contentRect.width) - handle.offsetWidth));
     observer.observe(parent);
     return () => observer.disconnect();
   }, []);
