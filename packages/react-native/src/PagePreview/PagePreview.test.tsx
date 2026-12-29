@@ -23,15 +23,18 @@ describe('PagePreview', () => {
   });
 
   it('kâğıt 240 px boyda 170 px endedir; dar yerde içindeki yazıyla birlikte küçülür', async () => {
-    const { getByRole, getByText } = await render(<PagePreview label="Cards" face={cards} />, adult);
+    const { getByRole, getByText, update } = await render(<PagePreview label="Cards" face={cards} />, adult);
     const paper = getByRole('img');
-    expect(Math.round(StyleSheet.flatten(paper.props.style).width as number)).toBe(170);
+    const wide = () => Math.round(StyleSheet.flatten(getByRole('img').props.style).width as number);
+    expect(wide()).toBe(170);
     const size = () => StyleSheet.flatten(getByText('island', hidden).props.style).fontSize as number;
     const full = size();
     await fireEvent(paper, 'layout', layout(87));
     expect(size() / full).toBeCloseTo(83 / (170 - 4), 1);
     // Baskı, telefonun yazı ayarıyla büyümez.
     expect(getByText('island', hidden)).toHaveProp('allowFontScaling', false);
+    await update(<PagePreview label="Cards" face={cards} size="sm" />);
+    expect(wide()).toBe(85);
   });
 
   it('çizimi olan kelime resimlidir, olmayanın kartında yalnızca yazı durur', async () => {
