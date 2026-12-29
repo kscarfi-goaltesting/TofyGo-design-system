@@ -68,4 +68,4 @@ Ekran değişirken iki Tofy görünmez: gelen sayfanınki geçiş bitince beliri
 
 `StampPress` kütüphanede tek başına 2,4 KB tutar, payından 0,8 KB fazla. Kalan artış, iki bileşenin ortak kâğıdı ve açılmayan sayfadır.
 
-Kod iki turda küçüldü. Yine de toplam, [0018](0018-boyut-butcesi.md) sınırının kütüphanede 1,1 KB, stillerde 0,8 KB üstündedir. Sınır bu kararla değişmedi.
+Kod iki turda küçüldü. Bu bileşen girdiğinde toplam, [0018](0018-boyut-butcesi.md) sınırının kütüphanede 1,1 KB, stillerde 0,8 KB üstündeydi. Kütüphane sonraki küçültmelerle sınırın altına indi. Stillerin payı ölçümüyle 0,47 KB oldu, nedeni 0018'dedir.
