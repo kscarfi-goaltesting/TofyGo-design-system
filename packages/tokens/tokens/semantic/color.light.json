@@ -386,13 +386,23 @@
   "border": {
     "control": {
       "$type": "color",
-      "$value": "{ref.soft.600}",
-      "$description": "Şık, giriş alanı, sessiz buton"
+      "$value": "{ref.soft.500}",
+      "$description": "Giriş alanı, onay kutusu, anahtar. Kendi dolgusundan en az 3:1 ayrılır"
     },
     "control-hover": {
       "$type": "color",
       "$value": "{ref.brand.600}",
       "$description": "Fare kontrolün üstündeyken"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "{ref.soft.300}",
+      "$description": "Yumuşak kenar: şık, kart, sessiz buton. Parçayı yazısı ve dolgusu tanıtır"
+    },
+    "soft-hover": {
+      "$type": "color",
+      "$value": "{ref.soft.500}",
+      "$description": "Fare yumuşak kenarlı parçanın üstündeyken"
     },
     "disabled": {
       "$type": "color",
@@ -406,7 +416,7 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": "{ref.soft.600}",
+      "$value": "{ref.soft.300}",
       "$description": "Açılır katmanın kenarı"
     },
     "selected": {
@@ -436,7 +446,7 @@
     },
     "placeholder": {
       "$type": "color",
-      "$value": "{ref.soft.600}",
+      "$value": "{ref.soft.550}",
       "$description": "Boş damga yerinin kesik çizgisi"
     },
     "focus": {
@@ -646,28 +656,6 @@
         "$value": "{ref.accent.500}",
         "$description": "Vurgu zemininin dev izi"
       }
-    }
-  },
-  "day": {
-    "morning": {
-      "$type": "color",
-      "$value": "{ref.accent.400}",
-      "$description": "Günün dört saati: sabah"
-    },
-    "noon": {
-      "$type": "color",
-      "$value": "{ref.soft.400}",
-      "$description": "Günün dört saati: öğle"
-    },
-    "afternoon": {
-      "$type": "color",
-      "$value": "{ref.play.200}",
-      "$description": "Günün dört saati: öğleden sonra"
-    },
-    "evening": {
-      "$type": "color",
-      "$value": "{ref.ink.600}",
-      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
     }
   },
   "person": {

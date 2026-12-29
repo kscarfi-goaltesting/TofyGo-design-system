@@ -42,11 +42,12 @@ describe('WordCard', () => {
   });
 
   (wordNames.length ? it : it.skip)('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
-    const { surface } = getTokens();
+    /** Kartın yumuşak kenarı da aynı renktedir: yalnızca dolgulara bakılır. */
+    const spot = `"backgroundColor":"${getTokens().surface.picture}"`;
     const { toJSON, update } = await render(<WordCard text="key" word="key" />);
-    expect(JSON.stringify(toJSON())).toContain(surface.picture);
+    expect(JSON.stringify(toJSON())).toContain(spot);
     await update(<WordCard text="key" word="key" status="correct" />);
-    expect(JSON.stringify(toJSON())).not.toContain(surface.picture);
+    expect(JSON.stringify(toJSON())).not.toContain(spot);
   });
 
   it('kartın tamamına basılır', async () => {

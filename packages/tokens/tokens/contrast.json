@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1430,
+  "expected": 1500,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -404,10 +404,21 @@
       ]
     },
     {
-      "what": "Kontrol kenarı",
+      "what": "Kontrolün kenarı kendi dolgusundan ayrılır: alan, onay kutusu ve anahtar",
       "kind": "ui",
       "fg": [
-        "border.control",
+        "border.control"
+      ],
+      "on": [
+        "surface.default",
+        "surface.raised",
+        "surface.overlay"
+      ]
+    },
+    {
+      "what": "Farenin altındaki kontrolün kenarı",
+      "kind": "ui",
+      "fg": [
         "border.control-hover"
       ],
       "on": [
@@ -427,15 +438,21 @@
       ]
     },
     {
-      "what": "Açılır katmanın kenarı",
+      "what": "Yüksek kontrastta yumuşak kenar da belirgindir",
       "kind": "ui",
+      "only": [
+        "light-high",
+        "dark-high"
+      ],
       "fg": [
+        "border.soft",
         "border.overlay"
       ],
       "on": [
-        "surface.overlay",
+        "surface.canvas",
         "surface.default",
-        "surface.canvas"
+        "surface.raised",
+        "surface.overlay"
       ]
     },
     {
@@ -697,23 +714,6 @@
       ]
     },
     {
-      "what": "Şehir penceresinin küçük hâlinde dört parça zeminden ayrılır",
-      "kind": "ui",
-      "only": [
-        "dark",
-        "dark-high"
-      ],
-      "fg": [
-        "day.morning",
-        "day.noon",
-        "day.afternoon",
-        "day.evening"
-      ],
-      "on": [
-        "surface.canvas"
-      ]
-    },
-    {
       "what": "Rapor çubuğu",
       "kind": "ui",
       "fg": [
@@ -914,6 +914,97 @@
       ],
       "on": [
         "qrcode.fill"
+      ]
+    },
+    {
+      "what": "Haber noktası zeminden ayrılır: açık tonu ince kenarı ayırır",
+      "kind": "ui",
+      "fg": [
+        "fill.neutral.strong",
+        "fill.primary.default",
+        "fill.info.default",
+        "fill.danger.default",
+        "fill.inverse.default",
+        "border.correct",
+        "border.not-yet",
+        "border.placeholder"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised"
+      ]
+    },
+    {
+      "what": "Renkli haberin yastığındaki ikon",
+      "kind": "ui",
+      "fg": [
+        "fill.correct.subtle"
+      ],
+      "on": [
+        "border.correct"
+      ],
+      "only": [
+        "light",
+        "light-high"
+      ]
+    },
+    {
+      "what": "Renkli haberin kenarı ve süre çizgisi kendi zemininden ayrılır",
+      "kind": "ui",
+      "fg": [
+        "border.correct"
+      ],
+      "on": [
+        "fill.correct.subtle"
+      ],
+      "only": [
+        "light",
+        "light-high"
+      ]
+    },
+    {
+      "what": "Renkli haberin kenarı ve süre çizgisi kendi zemininden ayrılır",
+      "kind": "ui",
+      "fg": [
+        "border.not-yet"
+      ],
+      "on": [
+        "fill.not-yet.subtle"
+      ],
+      "only": [
+        "light",
+        "light-high"
+      ]
+    },
+    {
+      "what": "Renkli haberin kenarı ve süre çizgisi kendi zemininden ayrılır",
+      "kind": "ui",
+      "fg": [
+        "border.info"
+      ],
+      "on": [
+        "fill.info.subtle"
+      ]
+    },
+    {
+      "what": "Renkli haberin kenarı ve süre çizgisi kendi zemininden ayrılır",
+      "kind": "ui",
+      "fg": [
+        "border.danger"
+      ],
+      "on": [
+        "fill.danger.subtle"
+      ]
+    },
+    {
+      "what": "Tonu olmayan haberin süre çizgisi",
+      "kind": "ui",
+      "fg": [
+        "icon.soft"
+      ],
+      "on": [
+        "surface.overlay"
       ]
     }
   ]

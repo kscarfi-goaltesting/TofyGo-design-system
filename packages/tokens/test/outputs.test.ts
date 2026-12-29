@@ -48,7 +48,7 @@ test('web: adlar CSS değişkenini gösterir', () => {
 test('native: anlamsal rengi ezmek ona bağlı bileşen renklerini de değiştirir', async () => {
   const { getTokens, overrideColors } = await import('../dist/native.js');
   const before = getTokens({ theme: 'dark' });
-  const after = overrideColors(before, { 'text.link': '#ffffff', 'border.control': '#eeeeee' });
+  const after = overrideColors(before, { 'text.link': '#ffffff', 'border.soft': '#eeeeee' });
   assert.equal(after.text.link, '#ffffff');
   assert.equal(after.button.quiet.text, '#ffffff');
   assert.equal(after.answerOption.border.default, '#eeeeee');
