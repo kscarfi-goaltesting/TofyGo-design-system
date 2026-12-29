@@ -26,7 +26,7 @@ export default {
   behavior: [
     { topic: 'Boş hâl', text: '`resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz.' },
     { topic: 'Ararken', text: 'İlk bir saniye büyüteç kalır. Daha uzun sürerse yerine pati gelir ve "Searching…" söylenir.' },
-    { topic: 'Türkçe harfler', text: 'Süzmek için `searchItems` kullan. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur.' },
+    { topic: 'Türkçe harfler', text: 'Süzmek için `searchItems` kullanın. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur.' },
     { topic: 'Uzun yazı', text: 'Tek satırda kalır, yazdıkça kayar. Silme butonu hep görünür.' },
     { topic: 'Klavyedeki Ara tuşu', text: '`onSubmit` ile gelen iş yapılır. Yazdıkça sonuç geliyorsa vermek gerekmez.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır.' },
@@ -55,7 +55,7 @@ export default {
       { keys: 'Enter', does: '`onSubmit` verildiyse aratır.' },
     ],
     says: ['Search words, search field', 'Clear search, button', '2 results', 'No match. Try a shorter word.'],
-    notes: ['`resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde ver.', 'Tarayıcı ve klavye aranan adı düzeltmez.'],
+    notes: ['`resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde verin.', 'Tarayıcı ve klavye aranan adı düzeltmez.'],
   },
   related: ['TextField', 'Combobox', 'ListItem', 'EmptyState'],
 } satisfies ComponentDoc;

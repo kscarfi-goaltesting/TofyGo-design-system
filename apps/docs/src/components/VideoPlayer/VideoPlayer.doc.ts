@@ -27,7 +27,7 @@ export default {
     { topic: 'Altyazı', text: 'En az bir dil zorunludur ve açık gelir. Buton sırayla dilleri, en sonda kapalıyı seçer.' },
     { topic: 'Altyazı dosyası', text: 'WebVTT biçimindedir ve sayfayla aynı adresten gelir. Yer ve renk bilgisi kullanılmaz.' },
     { topic: 'Hata hâli', text: 'Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener.' },
-    { topic: '`full`', text: 'Kabını doldurur. Kabın yüksekliğini sen verirsin.' },
+    { topic: '`full`', text: 'Kabını doldurur. Kabın yüksekliğini siz verirsiniz.' },
     { topic: 'Tam ekran', text: 'Web\'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone\'daki Safari buna izin vermez; orada buton görünmez.' },
     { topic: 'Native', text: 'Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require(\'./film.mp4\')` ile, sunucudaki adresiyle yazılır.' },
     { topic: 'Tam ekran, native', text: 'Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür.' },
@@ -57,7 +57,7 @@ export default {
       { keys: 'Esc', does: 'Tam ekrandan çıkar.' },
     ],
     says: ['A morning in Istanbul, group', 'Play, button', 'Position, slider, 0:04 of 0:12', 'Captions: English, button', 'Turn the sound off, button'],
-    notes: ['Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.', 'Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.', 'Native\'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.', 'Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.'],
+    notes: ['Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.', 'Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.', 'Native\'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.', 'Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlatın.'],
   },
   related: ['AudioPlayer', 'LearningImage', 'Image', 'CharacterStage'],
 } satisfies ComponentDoc;

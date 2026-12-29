@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır.',
-  when: ['Ekranda bir ana iş varsa: "Check", "Continue", "Save".', 'İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.', 'Bir soru ya da form ekranında.'],
+  when: ['Ekranda bir ana iş varsa: "Check", "Continue", "Save".', 'İçerik uzunsa ve buton hep elin altında kalsın istiyorsanız.', 'Bir soru ya da form ekranında.'],
   whenNot: [
     { text: 'Cevabın sonucu gösterilecekse', use: 'FeedbackBar' },
     { text: 'Uygulamanın bölümleri arasında geçilecekse', use: 'NavigationBar' },
@@ -28,7 +28,7 @@ export default {
     { topic: 'Cevaptan sonra', text: 'FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Ortalanmış içerik de oynamasın diye iki çubuğa da `keepSpace` verilir.' },
     { topic: 'Web’de altta kalma', text: 'Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar.' },
     { topic: 'Büyük yazı', text: 'Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur.' },
-    { topic: 'Native’de altta kalma', text: 'SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar.' },
+    { topic: 'Native’de altta kalma', text: 'SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koyun. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar.' },
     { topic: 'Uzun metin', text: 'Butonun yazısı alt satıra iner ve çubuk uzar. İkincil buton üst satıra geçer.' },
     { topic: 'Boş hâl', text: 'Yoktur: ana iş yoksa çubuk da konmaz.' },
     { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Eksik alan kendi mesajını taşır, buton yeniden basılır kalır.' },

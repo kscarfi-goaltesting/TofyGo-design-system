@@ -27,7 +27,7 @@ export default {
     { topic: 'Genişlik', text: 'İki sözün uzun olanına göre baştan ayrılır. Söz değişince buton da komşuları da kaymaz.' },
     { topic: 'Dar kap', text: 'Genişliği yazısı kadardır ve kabını aşmaz. Yazısız butonda cümle ikonun yanına sığmazsa altına iner, yandaki kod bölünmez.' },
     { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Kopyalanamayan uzun bağlantı kutusunda satırlara bölünür.' },
-    { topic: 'Boş hâl', text: 'Yoktur. Kod daha gelmediyse butonu `disabled` yap.' },
+    { topic: 'Boş hâl', text: 'Yoktur. Kod daha gelmediyse butonu `disabled` yapın.' },
     { topic: 'Hata hâli', text: 'Pano kapalıysa cümle ve metin altta durur, yeniden basılana kadar kalkmaz. Metin web\'de seçili gelir, telefonda uzun basınca seçilir. `iconOnly` verilmişse metin zaten yanındadır: yalnızca cümle, ikonun yanına gelir.' },
     { topic: 'Pano', text: 'Web\'de tarayıcının panosu kullanılır. Telefonda `expo-clipboard` kurulur ve `AppProvider clipboard={Clipboard.setStringAsync}` ile verilir.' },
     { topic: 'Kitle', text: 'Yalnızca yetişkin ekranında durur. Çocuk ekranında geliştiriciyi uyarır.' },

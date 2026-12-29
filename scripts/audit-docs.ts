@@ -3,6 +3,7 @@
 // Prop açıklaması adını tekrar ediyorsa o da sorundur: `align`, "Yazının hizası." okura bir şey söylemez.
 // Okunan ad kurulan paketin adıdır. Kod satırı kesilmez, buton yazısı kelimenin ortasından bölünmez.
 // Sayfanın başlığı da kesilmez ve kelimesi bölünmez.
+// Örneğin içindeki parça çizgiye inmez. Örnek ekranda numarayı ekrana adını veren parça alır.
 // Tek bakışta ve Parçaları çizimlerinde parça hücresinden taşmaz, yazı kesilmez, odak halkası bütündür, numaralar görünür.
 // "Doğru" çizimin yazısı da kesilmez.
 // Örnekler sayfanın yapışkan çubuğunun altından geçer. Bölüm bağlantısıyla açılan sayfada canlı örnek aynı boydadır.
@@ -487,7 +488,36 @@ async function settledDrawings(page: Page): Promise<string[]> {
   return found;
 }
 
-const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples), await heroWords(page)];
+/** Örnekte içi dolu bir kutu çizgiye inmez. Enini içeriğinden almayan parça (`container-type`), içeriği kadar yer tutan satırda böyle kapanır. */
+const collapsed = (page: Page) =>
+  page.evaluate(() => {
+    const flat = [...document.querySelectorAll('.doc-live *')].filter((el) => el.clientWidth < 16 && getComputedStyle(el).containerType !== 'normal' && el.textContent?.trim() && !el.closest('.ds-hidden, [inert]') && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    return flat.length ? `örnekte eni kapanan parça: ${[...new Set(flat.map((el) => `.${el.classList[0]}`))].join(', ')}` : null;
+  });
+
+const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples), await heroWords(page), examples ? await collapsed(page) : null];
+
+/** "Parçaları göster": kutusu aynı olan iki addan özel olanı numara alır, bileşenin kendi çizdiği başlık ayrı numara almaz. */
+const numbered: Record<string, { with: string; without: string[] }> = {
+  'ekranlar-pasaport--belge': { with: 'StampPress', without: ['PassportPage', 'Heading'] },
+  'ekranlar-sinif--belge': { with: 'ChildRow', without: ['ListItem'] },
+  'ekranlar-oyunlar--belge': { with: 'PageHeader', without: ['Heading'] },
+};
+async function misnumbered(page: Page, id: string) {
+  const wanted = numbered[id];
+  if (!wanted) return null;
+  await page.getByRole('switch', { name: 'Parçaları göster' }).first().press('Space');
+  const names = page.locator('.doc-parts__names').first().locator('a');
+  await names.first().waitFor({ timeout: 20_000 });
+  const read = async () => (await names.allTextContents()).map((name) => name.trim());
+  const wrong = (seen: string[]) => !seen.includes(wanted.with) || wanted.without.some((name) => seen.includes(name));
+  let seen = await read();
+  for (let waited = 0; waited < 15 && wrong(seen); waited++) {
+    await page.waitForTimeout(200);
+    seen = await read();
+  }
+  return wrong(seen) ? `"Parçaları göster" ${wanted.with} demeli, ${wanted.without.join(' ve ')} dememeli: ${seen.join(', ')}` : null;
+}
 
 /** Sayfanın yapışkan çubuğu her örneğin üstünde kalır: örneklerin başı, ortası ve sonu çubuğun altından geçirilir. */
 const underBar = (page: Page) =>
@@ -564,6 +594,7 @@ await Promise.all(
         add('', await bullets(page));
         for (const found of await leaking(page)) add('', found);
         add('', await detail(page));
+        add('', await misnumbered(page, entry.id));
         const own = await page.evaluate(() => [...document.querySelectorAll('.doc-section[id]')].map(({ id }) => id));
         places.set(entry.id, new Set([...(places.get(entry.id) ?? []), ...own]));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {

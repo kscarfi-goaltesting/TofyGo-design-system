@@ -1,4 +1,5 @@
 import { Fragment, useRef, type ReactNode } from 'react';
+import type { ComponentDoc } from '../doc.ts';
 import { branded } from './branded.ts';
 import { pageId, setHash } from './anchor.ts';
 import { defaultOf, type ComponentApi, type PropApi, type TokenMeta } from './data.ts';
@@ -12,8 +13,10 @@ const onlyIn = { web: 'web', native: 'native' };
 /** Hücrede yan yana duran seçenek sayısı. Kalanı (yirmi kelime, otuz an) açılır. */
 const few = 9;
 
-function Values({ prop, fallback }: { prop: PropApi; fallback: string | undefined }) {
-  const values = prop.values ?? [prop.type];
+type Retired = ComponentDoc['retired'];
+
+function Values({ prop, fallback, retired = {} }: { prop: PropApi; fallback: string | undefined; retired: Record<string, string> | undefined }) {
+  const values = (prop.values ?? [prop.type]).filter((value) => !(value.replaceAll("'", '') in retired));
   const chip = (value: string) => (
     <code key={value} className="doc-code" data-default={value === fallback || undefined}>
       {value}
@@ -29,11 +32,16 @@ function Values({ prop, fallback }: { prop: PropApi; fallback: string | undefine
         </details>
       )}
       {prop.default && <span className="doc-default">Verilmezse {plainCode(`\`${prop.default}\``)}</span>}
+      {Object.entries(retired).map(([old, now]) => (
+        <span key={old} className="doc-default">
+          {plainCode(`\`${old}\` eskidir, yerine \`${now}\` yazın.`)}
+        </span>
+      ))}
     </>
   );
 }
 
-function PropRow({ prop }: { prop: PropApi }) {
+function PropRow({ prop, retired }: { prop: PropApi; retired: Retired }) {
   const fallback = defaultOf(prop, useDocGlobals().audience);
   return (
     <tr>
@@ -45,7 +53,7 @@ function PropRow({ prop }: { prop: PropApi }) {
       </th>
       <td>{prop.text && plainCode(prop.text)}</td>
       <td data-one={(!prop.values && !prop.default) || undefined}>
-        <Values prop={prop} fallback={fallback} />
+        <Values prop={prop} fallback={fallback} retired={retired?.[prop.name]} />
       </td>
     </tr>
   );
@@ -88,7 +96,7 @@ export function TokenLink({ id, children }: { id: string; children?: ReactNode }
   );
 }
 
-function TypeTable({ name, text, props }: { name: string; text: string; props: PropApi[] }) {
+function TypeTable({ name, text, props, retired }: { name: string; text: string; props: PropApi[]; retired?: Retired }) {
   return (
     <div className="doc-table doc-props">
       <table>
@@ -104,7 +112,7 @@ function TypeTable({ name, text, props }: { name: string; text: string; props: P
         </thead>
         <tbody>
           {props.map((prop) => (
-            <PropRow key={`${prop.name}-${prop.only ?? ''}`} prop={prop} />
+            <PropRow key={`${prop.name}-${prop.only ?? ''}`} prop={prop} retired={retired} />
           ))}
         </tbody>
       </table>
@@ -121,7 +129,7 @@ const threeColumns = 480;
 const first = 8;
 
 /** Bileşenin prop'ları. `common`: her bileşende aynı olanlar (`testID`, `ref`…); açılır bir satırda durur, bileşenin kendi prop'ları öne çıkar. */
-export function PropTables({ api, common }: { api: ComponentApi; common: (prop: PropApi) => boolean }) {
+export function PropTables({ api, common, retired }: { api: ComponentApi; common: (prop: PropApi) => boolean; retired: Retired }) {
   const box = useRef<HTMLDivElement>(null);
   const wide = useWide(box, threeColumns);
   return (
@@ -132,10 +140,10 @@ export function PropTables({ api, common }: { api: ComponentApi; common: (prop: 
         const shown = wide || own.length <= first + 2 ? own : own.slice(0, first);
         return (
           <Fragment key={name}>
-            <TypeTable name={name} text={text} props={shown} />
+            <TypeTable name={name} text={text} props={shown} retired={retired} />
             {shown.length < own.length && (
               <More title={`${name}: kalan ${own.length - shown.length} prop`}>
-                <TypeTable name={name} text="kalan prop’lar" props={own.slice(shown.length)} />
+                <TypeTable name={name} text="kalan prop’lar" props={own.slice(shown.length)} retired={retired} />
               </More>
             )}
             {mine.length > 0 && usual.length > 0 && (

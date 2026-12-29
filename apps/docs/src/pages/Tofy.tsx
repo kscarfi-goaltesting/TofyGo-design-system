@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { characterPoseNames, type CharacterMotion } from '@ds/core';
-import { DownloadIcon, PlayIcon } from '@ds/icons';
+import { DownloadIcon, PlayIcon, SmileIcon } from '@ds/icons';
 import { Button, CharacterStage, Icon, Surface } from '@ds/react';
 import manifest from '@ds/motion/manifest.json';
 import type { MotionManifestEntry } from '@ds/motion';
@@ -49,9 +49,9 @@ function Gallery() {
     <div className="doc-gallery">
       <div className="doc-gallery__stage">
         <Live audience="child" bleed>
-          <Surface tone="calm" padding="lg">
+          <Surface tone="calm" padding="none">
             <div className="doc-gallery__bear">
-              <CharacterStage motion={name} size="lg" playKey={turn} />
+              <CharacterStage motion={name} size="fill" playKey={turn} />
             </div>
           </Surface>
         </Live>
@@ -162,8 +162,8 @@ export function CharacterPage() {
   return (
     <Page
       hero={
-        // Tofy'nin kendisi hemen alttaki sahnededir: kapakta ikincisi durmaz.
-        <Hero compact tone="calm" group="Temeller" title="Tofy">
+        // Tofy'nin kendisi hemen alttaki sahnededir: kapakta ikincisi değil, sayfanın damgası durur.
+        <Hero compact tone="calm" group="Temeller" title="Tofy" icon={SmileIcon}>
           <p>Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.</p>
         </Hero>
       }

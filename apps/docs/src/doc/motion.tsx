@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Button, SegmentedControl } from '@ds/react';
 import { RetryIcon } from '@ds/icons';
 import { getTokens, type Bezier, type Motion } from '@ds/tokens/native';
@@ -69,11 +69,28 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
 /** Zaman çizgilerinin açık geldiği en dar yer. Telefonda anlar alt alta kısa okunur, süreleri açılır. */
 const timelines = 560;
 
-/** Hareket bölümü: oynat, yavaşlat, eğriyi ve süreyi gör, kodu kopyala. */
-export function MotionLab({ component, doc, story, audience, tokens, phone, native = true }: { component: string; doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined; native?: boolean | undefined }) {
+/** Geçişten önce ilk ekranın göründüğü süre, ms. */
+const lead = 600;
+
+/** Hareket bölümü: oynat, yavaşlat, eğriyi ve süreyi gör, kodu kopyala. Anların kendi hikâyesi varsa oynayacak an seçilir. */
+export function MotionLab({ component, doc, find, audience, tokens, phone, native = true }: { component: string; doc: ComponentDoc['motion']; find: (story: string | undefined) => LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined; native?: boolean | undefined }) {
   const [turn, setTurn] = useState(0);
   const [speed, setSpeed] = useState('1');
+  const scenes = doc.moments.filter((moment) => moment.story);
+  const [picked, setPicked] = useState(0);
+  const story = find(scenes[picked]?.story ?? doc.story);
+  const group = useId();
   const stage = useRef<HTMLDivElement>(null);
+  // Geçişi sahnedeki dolu buton başlatır, okurun yerine ona basılır. Sahne o an kapalıdır: odak okurun bastığı yerde kalır.
+  const acts = scenes.length > 0;
+  useEffect(() => {
+    const view = stage.current!;
+    if (!acts || turn === 0) return;
+    view.inert = true;
+    const press = window.setTimeout(() => view.querySelector<HTMLElement>('.ds-button[data-variant="primary"]:not(:disabled)')?.click(), lead);
+    const open = window.setTimeout(() => (view.inert = false), lead + 200);
+    return () => [press, open].forEach((timer) => window.clearTimeout(timer));
+  }, [acts, turn]);
   const wide = useWide(stage, timelines);
   useSlowMotion(stage, Number(speed));
   const meta = useMemo(() => new Map(tokens.map((token) => [token.id, token])), [tokens]);
@@ -85,12 +102,30 @@ export function MotionLab({ component, doc, story, audience, tokens, phone, nati
     <div className="doc-motion">
       <div className="doc-motion__stage">
         <div className="doc-stage__bar">
+          {acts && (
+            <fieldset className="doc-chips" aria-label="Oynayacak an">
+              {scenes.map(({ when }, index) => (
+                <label key={when}>
+                  <input
+                    type="radio"
+                    name={group}
+                    checked={picked === index}
+                    onChange={() => {
+                      setPicked(index);
+                      setTurn((count) => count + 1);
+                    }}
+                  />
+                  <span>{plainCode(when)}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
           <Button size="sm" variant="secondary" icon={RetryIcon} onPress={() => setTurn((count) => count + 1)}>
             Yeniden oynat
           </Button>
           {!phone && <SegmentedControl label="Hız" hideLabel size="sm" value={speed} onChange={setSpeed} options={speeds} />}
         </div>
-        <div className="doc-motion__view" ref={stage} key={turn}>
+        <div className="doc-motion__view" ref={stage} key={turn} style={{ maxInlineSize: story.width }}>
           {phone ? <Phone id={story.id} audience={audience} title={story.key} /> : <LiveView story={story} audience={audience} />}
         </div>
       </div>

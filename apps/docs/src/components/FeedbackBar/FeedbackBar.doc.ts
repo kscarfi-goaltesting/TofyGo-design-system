@@ -49,7 +49,7 @@ export default {
     ],
   },
   writing: {
-    rules: ['Hazır cümleler yeter. Değiştirirsen en çok sekiz kelime.', '"Wrong", "fail" ve "lost" yazılmaz.', 'Ünlem yalnızca doğruda ve bir tanedir.'],
+    rules: ['Hazır cümleler yeter. Değiştirirseniz en çok sekiz kelime.', '"Wrong", "fail" ve "lost" yazılmaz.', 'Ünlem yalnızca doğruda ve bir tanedir.'],
     examples: [
       { audience: 'child', good: 'Not yet. Listen once more.', bad: 'Wrong answer! Try harder.' },
       { audience: 'child', good: 'Yes! That’s the one.', bad: 'Perfect! You are a genius!!!' },

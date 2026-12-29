@@ -6,7 +6,7 @@ export default {
   whenNot: [
     { text: 'Soru cevaplanmadan önce sorunun ya da şıkların yanında: cevabı gösterdiği sanılır', use: 'HintButton' },
     { text: 'Açıklama her gelişte gerekliyse', use: 'Tooltip' },
-    { text: 'Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz', use: 'Text' },
+    { text: 'Bilgi okunmadan devam edilemiyorsa, onu ekrana yazın', use: 'Text' },
     { text: 'Karar ya da form gerekiyorsa', use: 'Dialog' },
   ],
   anatomy: {
@@ -23,7 +23,7 @@ export default {
     { id: 'one-thing', do: 'Ekranda tek balon, tek öğe.', dont: 'Bir ekranda iki balon birden açık.', why: 'Balon "buraya bak" der. İki yere birden bakılmaz.' },
     { id: 'not-the-answer', do: 'Balon dinleme butonunu gösteriyor.', dont: 'Cevaplanmamış soruda bir şıkkı gösteriyor.', why: 'Gösterilen şık doğru cevap sanılır. Yardım gerekiyorsa sırası bellidir: dinle, ipucu, cevap.' },
     { id: 'say-what-to-do', do: 'Cümle ne yapılacağını söylüyor.', dont: 'Cümle öğenin ne olduğunu anlatıyor.', why: 'Çocuk tanımı değil işi hatırlar. Cümle en çok sekiz kelimedir.' },
-    { id: 'three-steps', do: 'Gezi iki adım.', dont: 'Gezi dokuz adım.', why: 'Üçüncüden sonra okunmaz. Kalan adımı, kişi o ekrana ilk geldiğinde göster.' },
+    { id: 'three-steps', do: 'Gezi iki adım.', dont: 'Gezi dokuz adım.', why: 'Üçüncüden sonra okunmaz. Kalan adımı, kişi o ekrana ilk geldiğinde gösterin.' },
   ],
   behavior: [
     { topic: 'Öğeye dokunma', text: 'Perde yoktur, öğe kullanılabilir kalır. Dokununca öğenin işi yapılır ve balon kapanır.' },

@@ -24,8 +24,11 @@ export interface ComponentDoc {
   rules: { id: string; audience?: 'child' | 'adult'; wide?: true | 'end' | 'fit'; do: string; dont: string; why: string }[];
   /** Dar kap, uzun metin, boş hâl, sonuç hâli gibi durumlarda ne olur. */
   behavior: { topic: string; text: string }[];
-  /** Hareketler. Kıpırdamayan bileşende boş dizi. `story` hareketi gösteren hikâyedir. `tokens` token adıdır: `motion.press-in`. */
-  motion: { story?: string; moments: { when: string; what: string; tokens: string[] }[] };
+  /**
+   * Hareketler. Kıpırdamayan bileşende boş dizi. `story` hareketi gösteren hikâyedir. `tokens` token adıdır: `motion.press-in`.
+   * Anın kendi hikâyesi varsa sahnede seçilir ve oynar: ilk dolu butonuna okurun yerine basılır.
+   */
+  motion: { story?: string; moments: { when: string; what: string; tokens: string[]; story?: string }[] };
   /** Metin kuralları. Örneklerden `good` olan ekranda yazılır, `bad` olan yazılmaz. */
   writing: { rules: string[]; examples: { audience: 'child' | 'adult'; good: string; bad: string }[] };
   accessibility: {
@@ -37,6 +40,8 @@ export interface ComponentDoc {
   };
   /** Yakın bileşenler. */
   related: string[];
+  /** Eski seçenekler, prop adıyla: `{ marks: { emblem: 'count' } }`. Kod çalışmaya devam eder. Canlı örnekte seçilmez, prop tablosunda yerine ne yazılacağı durur. */
+  retired?: Record<string, Record<string, string>>;
 }
 
 /** Bir örnek ekranın belgesi. Bileşen listesi ve kod, ekranın dosyasından okunur. */

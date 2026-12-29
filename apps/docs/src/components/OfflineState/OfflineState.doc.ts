@@ -55,7 +55,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'Butona gelir. Denerken de odak butonda kalır.' }, { keys: 'Enter, Boşluk', does: 'Yeniden dener.' }],
     says: ['No internet right now.', 'This page did not open.', 'Try again, button', 'Looking…'],
-    notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.', 'Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsan uygulama taşır.'],
+    notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.', 'Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsanız uygulama taşır.'],
   },
   related: ['EmptyState', 'LoadingState', 'Banner', 'Toast'],
 } satisfies ComponentDoc;

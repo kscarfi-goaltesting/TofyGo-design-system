@@ -5,9 +5,9 @@ export default {
   when: ['Sayfadan ayrılmadan kısa bir form doldurulacaksa: sınıfın adını değiştirmek.', 'Yetişkine kısa bir bilgi gösterilecek ve tek işle kapanacaksa: sınıfın kodu.'],
   whenNot: [
     { text: 'Geri alınamayan bir iş onaylanacaksa', use: 'AlertDialog' },
-    { text: 'Yalnızca bir şeyin olduğunu söylüyorsan', use: 'Toast' },
+    { text: 'Yalnızca bir şeyin olduğunu söylüyorsanız', use: 'Toast' },
     { text: 'Uzun bir liste ya da seçim gösterilecekse', use: 'Sheet' },
-    { text: 'Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın', use: 'IconButton' },
+    { text: 'Çocuk bir ekrandan çıkıyorsa pencere açmayın, doğrudan çıksın', use: 'IconButton' },
     { text: 'Ayarlar ya da mağaza çocuk ekranından açılacaksa', use: 'ParentGate' },
   ],
   anatomy: {
@@ -21,12 +21,12 @@ export default {
   },
   rules: [
     { id: 'say-what', audience: 'adult', do: 'Başlık ve buton işi söylüyor: "New name for Class 4B", "Save name".', dont: '"Edit" ve altında "OK".', why: 'Çoğu kişi yalnızca butonu okur. "OK" neyin değişeceğini söylemez.' },
-    { id: 'two-actions', audience: 'adult', do: 'En çok iki buton.', dont: 'Yan yana üç dört seçenek.', why: 'Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullan.' },
+    { id: 'two-actions', audience: 'adult', do: 'En çok iki buton.', dont: 'Yan yana üç dört seçenek.', why: 'Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullanın.' },
     { id: 'child-leaves', do: 'Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor.', dont: 'Çocuğa çıkarken "Are you sure?" diye soruluyor.', why: 'Çıkmak yanlış bir şey değildir. Soru, çocuğa suçluluk hissettirir ve onu ekranda tutmaya çalışır.' },
   ],
   behavior: [
     { topic: 'Dar pencere', text: '600 px altında alta yaslanır ve ekranın genişliğini alır.' },
-    { topic: 'Dışarı dokunma', text: 'Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver.' },
+    { topic: 'Dışarı dokunma', text: 'Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` verin.' },
     { topic: 'Uzun içerik', text: 'İçerik kayar, başlık ve butonlar yerinde kalır.' },
     { topic: 'Kapanırken', text: 'Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez.' },
     { topic: 'Ekran klavyesi', text: 'Pencere klavyenin üstüne çıkar, yazılan alan görünür.' },

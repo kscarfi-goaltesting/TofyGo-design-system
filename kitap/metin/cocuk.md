@@ -22,20 +22,20 @@ tone: brand
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Doğru: Ne yapacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne yapacağını söylüyor.
+**Doğru.** Ne yapacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yanlış: Yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlış olduğunu söylüyor.
+**Yanlış.** Yanlış olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -59,20 +59,20 @@ tone: brand
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.png" alt="Yap: Tek ana iş, sakin bir çıkış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.png" alt="Doğru: Tek ana iş, sakin bir çıkış."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek ana iş, sakin bir çıkış.
+**Doğru.** Tek ana iş, sakin bir çıkış.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.png" alt="Yapma: Çıkarken suçlayan soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.png" alt="Yanlış: Çıkarken suçlayan soru."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çıkarken suçlayan soru.
+**Yanlış.** Çıkarken suçlayan soru.
 {% endhint %}
 
 {% endcolumn %}

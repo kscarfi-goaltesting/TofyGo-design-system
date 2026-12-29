@@ -6,7 +6,7 @@ export default {
   whenNot: [
     { text: 'Her kişiye ayrı ayrı dokunulacaksa', use: 'ChildRow' },
     { text: 'Tek kişi varsa', use: 'Avatar' },
-    { text: 'Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz', use: 'Text' },
+    { text: 'Yalnızca kaç kişi olduğu önemliyse: "24 children" yazın', use: 'Text' },
   ],
   anatomy: {
     story: 'Default',

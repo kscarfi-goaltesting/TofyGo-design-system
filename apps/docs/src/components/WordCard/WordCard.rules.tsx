@@ -27,7 +27,7 @@ export default {
       <Card size="md">
         <Stack direction="horizontal" gap="sm" align="center">
           <Text>clock</Text>
-          <Image source={words.clock} alt="" />
+          <Image source={words.clock} alt="" width="xs" />
         </Stack>
       </Card>
     ),

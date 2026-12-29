@@ -16,6 +16,7 @@ const meta = {
   title: 'Bileşenler/Rapor/ReportBars',
   component: ReportBars,
   args: { caption: 'Question types to look at again, Class 4B', items: looksAgain },
+  argTypes: { marks: { options: ['bar', 'count'] } },
   parameters: { audience: 'adult' },
   decorators: [
     (Story) => (

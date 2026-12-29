@@ -33,7 +33,7 @@ export default {
     { topic: 'Kısa ekran', text: '600 px’ten kısa ekranda hiçbir şey yapışmaz: yan yatmış telefonda satırlara yer kalmalıdır.' },
     { topic: 'Durum', text: 'Sütunun `mark` işlevi değerin yanına kısa bir etiket koyar: “On its way”. Sıkı satırda etiket adın yanında durur, satır uzamaz.' },
     { topic: 'Boş bilgi', text: '`none` boş hücrede yazacak kelimedir: “None”. Sıkı satırda boş bilgi hiç yazılmaz ve okunmaz.' },
-    { topic: 'Sütunların eni', text: '`primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz.' },
+    { topic: 'Sütunların eni', text: '`primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` verin. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz.' },
     { topic: 'Boylar', text: 'Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.' },
     { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Sıralanan tek sütun varsa yerlerinde başlığın kendi butonu durur. Satırları uygulama sıralar.' },
     { topic: 'Seçme', text: '`selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.' },

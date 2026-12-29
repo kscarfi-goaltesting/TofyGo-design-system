@@ -55,7 +55,7 @@ export default {
       { keys: 'Enter, Boşluk', does: 'Basar. Dokunuşla aynı hareket ve aynı ses.' },
     ],
     says: ['Continue, button', 'Continue, button, dimmed', 'Saving…, button, busy'],
-    notes: ['Sadece `icon` ile çizilen buton yoktur, onun için IconButton kullanılır.', 'Görünen yazı yetmiyorsa `accessibilityLabel` ver. Görünen yazı bu adın içinde geçmeli.'],
+    notes: ['Sadece `icon` ile çizilen buton yoktur, onun için IconButton kullanılır.', 'Görünen yazı yetmiyorsa `accessibilityLabel` verin. Görünen yazı bu adın içinde geçmeli.'],
   },
   related: ['IconButton', 'Link', 'ActionBar', 'AnswerOption'],
 } satisfies ComponentDoc;

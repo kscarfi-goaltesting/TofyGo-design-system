@@ -338,7 +338,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
       }
       case 'columns': {
         const parts = children.filter((child): child is Block => typeof child !== 'string');
-        const isRule = parts.length === 2 && /\*\*Yap\.\*\*/.test(raw(parts[0]!)) && /\*\*Yapma\.\*\*/.test(raw(parts[1]!));
+        const isRule = parts.length === 2 && /\*\*Doğru\.\*\*/.test(raw(parts[0]!)) && /\*\*Yanlış\.\*\*/.test(raw(parts[1]!));
         const sides = isRule ? parts.map((part, index) => ruleSide(part, index === 0)).join('') : '';
         // Farkı geniş kapta görünen kural alt alta durur; dar ekranda çizimi kendi içinde kayar.
         const isWide = Number(/ width="(\d+)"/.exec(sides)?.[1]) > 500;
@@ -364,8 +364,8 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   const ruleSide = (part: Block, good: boolean) => {
     const pictures = part.children.filter((child): child is string => typeof child === 'string');
     const hint = part.children.find((child): child is Block => typeof child !== 'string')!;
-    const words = raw(hint).replace(/\*\*(Yap|Yapma)\.\*\*/, '').trim();
-    return `<div class="cift__yan" data-yan="${good ? 'yap' : 'yapma'}">${pictures.map((picture) => `<div class="cift__sahne">${text(picture)}</div>`).join('')}<div class="cift__soz"><p class="cift__ad">${icon(good ? 'check-circle' : 'close-circle')} ${good ? 'Yap' : 'Yapma'}</p>${text(words)}</div></div>`;
+    const words = raw(hint).replace(/\*\*(Doğru|Yanlış)\.\*\*/, '').trim();
+    return `<div class="cift__yan" data-yan="${good ? 'yap' : 'yapma'}">${pictures.map((picture) => `<div class="cift__sahne">${text(picture)}</div>`).join('')}<div class="cift__soz"><p class="cift__ad">${icon(good ? 'check-circle' : 'close-circle')} ${good ? 'Doğru' : 'Yanlış'}</p>${text(words)}</div></div>`;
   };
   let groups = 0;
   const tabs = (parts: Block[]) => {

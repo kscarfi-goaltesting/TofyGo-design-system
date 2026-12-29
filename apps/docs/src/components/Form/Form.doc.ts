@@ -27,8 +27,8 @@ export default {
   behavior: [
     { topic: 'Ne zaman denetler', text: 'Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner.' },
     { topic: 'Odak', text: 'Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur.' },
-    { topic: 'Alanın bağı', text: 'Alana `name` ver: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur.' },
-    { topic: 'Kendi kurduğun alan', text: '`useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.' },
+    { topic: 'Alanın bağı', text: 'Alana `name` verin: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur.' },
+    { topic: 'Kendi kurduğunuz alan', text: '`useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.' },
     { topic: 'Kayıt sürerken', text: '`onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz.' },
     { topic: 'Kaydederken yazan söz', text: '"Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…".' },
     { topic: 'Sonucu ekran söylüyorsa', text: 'Kaydedilen form katlanıyor ya da yerini başka bir ekrana bırakıyorsa `savedMessage=""` verilir. Sonucu gelen parça duyurur.' },
@@ -65,7 +65,7 @@ export default {
     notes: [
       'Formun adı `label` ile verilir. Ekran okuyucu formu bu adla listeler.',
       'Sonuç cümlesi sürekli duran bir `status` bölgesidir: gelince okunur, odak butonda kalır.',
-      'Sayfa hatayla açıldıysa odak yerinden oynamaz. Sayfanın başlığına da hata olduğunu yaz.',
+      'Sayfa hatayla açıldıysa odak yerinden oynamaz. Sayfanın başlığına da hata olduğunu yazın.',
     ],
   },
   related: ['ErrorSummary', 'FieldMessage', 'Fieldset', 'KeyboardAwareForm', 'TextField'],

@@ -162,15 +162,14 @@
   }
 }
 
-/* Alçak kapakta grubun küçük damgası yazının üstündedir. Dar sayfada durmaz: canlı örnek ilk ekrana sığar. */
+/* Alçak kapakta küçük damga yazının üstündedir. "Ne zaman" kartı alta inince durmaz: canlı örnek ilk ekrana sığar. */
 .doc-hero__text > .doc-hero__stamp {
-  display: none;
   margin-block-end: var(--ds-space-sm);
 }
 
-@container doc (min-width: token(breakpoint.lg)) and (min-width: 52.5rem) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde */
-  .doc-hero__text > .doc-hero__stamp {
-    display: grid;
+@container doc not ((min-width: token(breakpoint.lg)) and (min-width: 52.5rem)) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde */
+  .doc-hero__text:has(~ .doc-when) > .doc-hero__stamp {
+    display: none;
   }
 }
 
@@ -646,6 +645,7 @@
 }
 
 .doc-live[data-fluid] > .ds-stack {
+  justify-content: center;
   inline-size: 100%;
 }
 
@@ -688,8 +688,15 @@
   }
 }
 
+/* Dar açılan ya da daraltılan örnek ortada durur, iki yanı çukurdur. */
+.doc-stage__views,
+.doc-motion__stage {
+  background-color: var(--doc-well);
+}
+
 .doc-stage__views {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @container doc (min-width: token(breakpoint.lg)) {
@@ -704,6 +711,7 @@
 
 .doc-resize {
   max-inline-size: 100%;
+  margin-inline: auto;
 }
 
 @container doc (min-width: token(breakpoint.md)) {
@@ -1751,6 +1759,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-md);
+}
+
+/* Telefon eninde oynayan geçiş sahnenin ortasında durur. */
+.doc-motion__view {
+  margin-inline: auto;
 }
 
 .doc-motion__moments {

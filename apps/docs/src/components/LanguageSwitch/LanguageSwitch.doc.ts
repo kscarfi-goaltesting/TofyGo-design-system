@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Kaç dil', text: 'İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.' },
-    { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak sen verirsin.' },
+    { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak siz verirsiniz.' },
     { topic: 'Çocuk ekranı', text: 'Çocuk ekranında ParentGate’in arkasında durur.' },
     { topic: 'Dar kap', text: 'İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez.' },
     { topic: 'Uzun metin', text: 'Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner.' },

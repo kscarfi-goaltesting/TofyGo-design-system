@@ -27,12 +27,15 @@ function editable(props: PropApi[], args: Args): PropApi[] {
 const few = 4;
 
 /** Canlı örnek ve altındaki panel: prop'lar ya da token izi. Prop'lar hem örneği hem altındaki kodu değiştirir. */
-export function Playground({ part, anatomy, ...stage }: Omit<StageProps, 'args' | 'children' | 'cover'> & { part: TypeApi; /** Token izinde parçaların adları. İlk örnekte görünmüyorlarsa (kapalı pencere) parça çiziminin örneği açılır. */ anatomy: ComponentDoc['anatomy'] & { live: LiveStory } }) {
+export function Playground({ part, anatomy, retired, ...stage }: Omit<StageProps, 'args' | 'children' | 'cover'> & { part: TypeApi; retired: ComponentDoc['retired']; /** Token izinde parçaların adları. İlk örnekte görünmüyorlarsa (kapalı pencere) parça çiziminin örneği açılır. */ anatomy: ComponentDoc['anatomy'] & { live: LiveStory } }) {
   const { story } = stage;
   const box = useRef<HTMLDivElement>(null);
   const [changes, setChanges] = useState<Args>({});
   const args = { ...story.args, ...changes };
-  const props = story.fixed ? [] : editable(part.props, story.args);
+  // Kendi çizimi olan hikâyede yalnızca çizimin okuduğu prop'lar değişir. Eski seçenek seçilmez.
+  const props = editable(part.props, story.args)
+    .filter(({ name }) => !story.fixed || story.reads.includes(name))
+    .map((prop) => ({ ...prop, values: prop.values?.filter((value) => !retired?.[prop.name]?.[unquote(value)]) }));
   const set = (key: string, value: unknown) => setChanges((current) => ({ ...current, [key]: value }));
   const globals = useDocGlobals();
   const audience = story.audience ?? stage.audience ?? globals.audience;

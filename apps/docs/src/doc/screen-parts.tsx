@@ -2,8 +2,9 @@ import { useEffect, useEffectEvent, useMemo, useState, type CSSProperties } from
 import { kebab } from '../kebab.ts';
 import type { LiveScreen } from './screen.tsx';
 import { fitsBeside, placeParts, rim } from './screen-parts-place.ts';
-import { watchParts, type SeenScreen } from './screen-parts-read.ts';
+import { builtOf, watchParts, type SeenScreen } from './screen-parts-read.ts';
 import { Ring } from './threads.tsx';
+import { useLinks } from './token-table.ts';
 import { pageUrl } from './urls.ts';
 import './screen-parts.css';
 
@@ -23,7 +24,9 @@ export default function ScreenParts({ screen: { frame, width, height, scale, roo
     const over = parts.flatMap(({ name, elements }) => elements.filter((part) => part.contains(element)).map((part) => ({ name, part })));
     setActive(element ? over.find(({ part }) => !over.some((other) => other.part !== part && part.contains(other.part)))?.name : undefined);
   });
-  useEffect(() => watchParts(frame, uses, setSeen, (element) => point(element)), [frame, uses]);
+  const links = useLinks();
+  const built = useMemo(() => builtOf(links), [links]);
+  useEffect(() => watchParts(frame, uses, built, setSeen, (element) => point(element)), [frame, uses, built]);
 
   const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
   const [wide, tall] = [rim * 2 + width * scale, rim * 2 + height * scale];

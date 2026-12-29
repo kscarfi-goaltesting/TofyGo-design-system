@@ -145,8 +145,8 @@ export function LanguagePage() {
 
       <Section id="kod" title="Kod">
         <div className="doc-pair">
-          <Snippet title="Dili seç" text={`<AppProvider locale="tr">\n  <App />\n</AppProvider>`} />
-          <Snippet title="Bir sözü değiştir" text={`<AppProvider\n  locale="en"\n  messages={{ common: { retry: 'One more time' } }}\n>`} />
+          <Snippet title="Dili seçin" text={`<AppProvider locale="tr">\n  <App />\n</AppProvider>`} />
+          <Snippet title="Bir sözü değiştirin" text={`<AppProvider\n  locale="en"\n  messages={{ common: { retry: 'One more time' } }}\n>`} />
         </div>
         <List
           items={[

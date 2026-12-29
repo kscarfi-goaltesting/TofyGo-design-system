@@ -36,7 +36,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['Listen and pick the picture.'],
-    notes: ['En küçük yazı 15 px, metin 18 px’tir.', 'Türkçe ekrandaki İngilizce kelimeye `lang="en"` ver. Yoksa okuyucu onu Türkçe gibi söyler.'],
+    notes: ['En küçük yazı 15 px, metin 18 px’tir.', 'Türkçe ekrandaki İngilizce kelimeye `lang="en"` verin. Yoksa okuyucu onu Türkçe gibi söyler.'],
   },
   related: ['Heading', 'Link', 'DescriptionList', 'SpeechBubble'],
 } satisfies ComponentDoc;

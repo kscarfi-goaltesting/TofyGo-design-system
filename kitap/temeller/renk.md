@@ -81,20 +81,20 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yap.png" alt="Yap: Bir ekranda tek ana buton ve tek vurgu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yap.png" alt="Doğru: Bir ekranda tek ana buton ve tek vurgu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir ekranda tek ana buton ve tek vurgu var.
+**Doğru.** Bir ekranda tek ana buton ve tek vurgu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yapma.png" alt="Yapma: Üç dolu buton aynı anda sesleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yapma.png" alt="Yanlış: Üç dolu buton aynı anda sesleniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç dolu buton aynı anda sesleniyor.
+**Yanlış.** Üç dolu buton aynı anda sesleniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -105,20 +105,20 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yap.png" alt="Yap: Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yap.png" alt="Doğru: Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor.
+**Doğru.** Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yapma.png" alt="Yapma: Yalnızca renk değişiyor, neden belli değil."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yapma.png" alt="Yanlış: Yalnızca renk değişiyor, neden belli değil."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca renk değişiyor, neden belli değil.
+**Yanlış.** Yalnızca renk değişiyor, neden belli değil.
 {% endhint %}
 
 {% endcolumn %}
@@ -129,20 +129,20 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yap.png" alt="Yap: Sarı zeminde koyu mor yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yap.png" alt="Doğru: Sarı zeminde koyu mor yazı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sarı zeminde koyu mor yazı.
+**Doğru.** Sarı zeminde koyu mor yazı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yapma.png" alt="Yapma: Sarı zeminde beyaz yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yapma.png" alt="Yanlış: Sarı zeminde beyaz yazı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sarı zeminde beyaz yazı.
+**Yanlış.** Sarı zeminde beyaz yazı.
 {% endhint %}
 
 {% endcolumn %}

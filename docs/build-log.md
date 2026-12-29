@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kelime kartı örnekte sıfıra büzüldü.** WordCard'ın "Doğru" çiziminde kartlar 40 piksel kalmış, kelime ve resim görünmüyordu. Kartın içi genişliğini kabından alır; örneğin sırası da genişliğini karttan bekliyordu. Kartın artık kendi en küçük eni var, sahne satırın enini ölçüyor, belge denetimi eni kapanan parçada düşüyor.
+
+**Belge okura iki türlü seslendi.** Bileşen sayfalarında 68, temel sayfalarda 19 cümle "sen" diyordu, kalanı "siz". Kural yazılıydı ama kimse saymıyordu. Metin denetimi artık "sen" biçimlerini arıyor.
+
 **Safari harfin rengini beklemeden açtı.** Sonucun rengi, harf yuvasına inince gelen gecikmeli bir harekettir. Aynı katmanda ortak bir geçiş de vardı. Safari geçişi hareketin önüne koyar, Chromium koymaz: renk Safari'de harf daha yoldayken geliyordu. Geçiş o anda artık kapalı. Bütün stiller aynı kalıp için tarandı: bir de ses dalgasında var, orada beklenen bir an yok.
 
 **Doğru örnek yarım duruyordu.** Tarih aralığı seçicinin "Doğru" çizimi dar bir karttaydı. Açık panel geniş düzenini kurdu, takvimin yarısı kartın dışında kaldı. Sayfa denetimi parçaların ve ölçülerin çizimine bakıyor, kuralların çizimine bakmıyordu. İki çizim artık alt alta geniş durur, denetim "Doğru" çizimde kesik yazı da arar.

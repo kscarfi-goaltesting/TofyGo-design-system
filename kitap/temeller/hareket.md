@@ -56,20 +56,20 @@ Her anın bir üst sınırı var. Kutlama büyüdükçe seyrekleşir.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yap.png" alt="Yap: Tek şey kıpırdıyor: işaret basıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yap.png" alt="Doğru: Tek şey kıpırdıyor: işaret basıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek şey kıpırdıyor: işaret basıyor.
+**Doğru.** Tek şey kıpırdıyor: işaret basıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yapma.png" alt="Yapma: Her şey aynı anda kıpırdıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yapma.png" alt="Yanlış: Her şey aynı anda kıpırdıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her şey aynı anda kıpırdıyor.
+**Yanlış.** Her şey aynı anda kıpırdıyor.
 {% endhint %}
 
 {% endcolumn %}

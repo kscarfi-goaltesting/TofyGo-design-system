@@ -74,20 +74,20 @@ Tofy kalan yeri doldurur. Soruyu, şıkkı ve butonu itmez.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/tofy/oran-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/tofy/oran-yap.png" alt="Yap: Tofy kendi oranında, sakin bir zeminde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/tofy/oran-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/tofy/oran-yap.png" alt="Doğru: Tofy kendi oranında, sakin bir zeminde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tofy kendi oranında, sakin bir zeminde.
+**Doğru.** Tofy kendi oranında, sakin bir zeminde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/tofy/oran-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/tofy/oran-yapma.png" alt="Yapma: Tofy yassılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/tofy/oran-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/tofy/oran-yapma.png" alt="Yanlış: Tofy yassılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tofy yassılmış.
+**Yanlış.** Tofy yassılmış.
 {% endhint %}
 
 {% endcolumn %}

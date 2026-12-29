@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { checkDocs, checkGuide, checkOldNames, checkPaths, checkScreens } from './lib/docs-check.ts';
+import { checkAddress, checkDocs, checkGuide, checkOldNames, checkPaths, checkScreens } from './lib/docs-check.ts';
 import { pick, root, type Component } from './lib/components.ts';
 import { previewOf } from './lib/preview.ts';
 import { rawValues } from './lib/raw-values.ts';
@@ -95,7 +95,7 @@ if (wants('docs')) jobs.push(checkDocs(targets).then((problems) => ({ step: 'doc
 // Ad verilince de kalkmış adlar aranır, yalnızca o bileşenin belgesinde.
 if (wants('docs') && positionals.length > 0) jobs.push(Promise.resolve({ step: 'eski adlar', problems: checkOldNames().filter((line) => names.some((name) => line.includes(`/${name}/`))) }));
 // Ad verilmeden koşunca örnek ekranlar ve yazım kılavuzu da denetlenir.
-if (wants('docs') && positionals.length === 0) jobs.push(checkScreens().then((problems) => ({ step: 'ekranlar', problems })), Promise.resolve({ step: 'kılavuz', problems: [...checkGuide(), ...checkPaths(), ...checkOldNames()] }));
+if (wants('docs') && positionals.length === 0) jobs.push(checkScreens().then((problems) => ({ step: 'ekranlar', problems })), Promise.resolve({ step: 'kılavuz', problems: [...checkGuide(), ...checkPaths(), ...checkOldNames(), ...checkAddress()] }));
 if (wants('types')) jobs.push(types());
 if (wants('web')) jobs.push(tests('web'));
 if (wants('native')) jobs.push(tests('native'));

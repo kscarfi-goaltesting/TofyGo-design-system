@@ -54,7 +54,7 @@ export default {
       { keys: 'Enter, Boşluk', does: 'Açar ya da kapatır.' },
     ],
     says: ['Captions, toggle button, not pressed', 'Captions, toggle button, pressed', 'Telefonda: Captions, selected, button'],
-    notes: ['Okuyucu adı ve durumu ayrı söyler. İkisi birlikte değişirse anlam ters döner; bu yüzden ad yerinde kalır.', 'Görünen yazı yetmiyorsa `accessibilityLabel` ver: "Captions for the film". Görünen yazı bu adın içinde geçmeli.'],
+    notes: ['Okuyucu adı ve durumu ayrı söyler. İkisi birlikte değişirse anlam ters döner; bu yüzden ad yerinde kalır.', 'Görünen yazı yetmiyorsa `accessibilityLabel` verin: "Captions for the film". Görünen yazı bu adın içinde geçmeli.'],
   },
   related: ['Switch', 'SegmentedControl', 'ButtonGroup', 'IconButton', 'Chip'],
 } satisfies ComponentDoc;

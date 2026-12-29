@@ -27,7 +27,7 @@ export default {
     { topic: 'Çizimli şıklar', text: '`layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez.' },
     { topic: 'Dil', text: '`lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.' },
     { topic: 'Sonuç sunucudaysa', text: '`answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.' },
-    { topic: 'Birlikte çalışma', text: '`useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar.' },
+    { topic: 'Birlikte çalışma', text: '`useAnswerFlow` sonucunu hem buna hem FeedbackBar’a verin. İkisi aynı anda, doğru sırayla oynar.' },
     { topic: 'İpucu', text: 'Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar.' },
     { topic: 'Acele yok', text: 'Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler.' },
     { topic: 'Dar kap', text: 'Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner.' },

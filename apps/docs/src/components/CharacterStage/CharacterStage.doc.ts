@@ -56,7 +56,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Enter, Boşluk', does: '`interactive` ise Tofy’ye selam verdirir.' }],
     says: ['Tofy smiles and waves, image', 'Tofy holds out a purple passport, image', 'Say hi to Tofy, button'],
-    notes: ['Süs olan yerde `alt=""` ver, okuyucu atlasın.', 'Kendiliğinden başlayan hareket beş saniyeyi geçmez.', 'Saniyede üçten fazla parlama yoktur.'],
+    notes: ['Süs olan yerde `alt=""` verin, okuyucu atlasın.', 'Kendiliğinden başlayan hareket beş saniyeyi geçmez.', 'Saniyede üçten fazla parlama yoktur.'],
   },
   related: ['SpeechBubble', 'FeedbackBar', 'SpeakButton', 'Celebration', 'HintButton'],
 } satisfies ComponentDoc;

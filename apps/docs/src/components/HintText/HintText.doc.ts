@@ -1,8 +1,8 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.',
-  when: ['Sistemde hazırı olmayan bir kontrol kurduysan ve adı tek başına yetmiyorsa.', 'Seçimin nerede görüneceği ya da kimin göreceği baştan bilinmeliyse.'],
+  summary: 'Kendi kurduğunuz alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.',
+  when: ['Sistemde hazırı olmayan bir kontrol kurduysanız ve adı tek başına yetmiyorsa.', 'Seçimin nerede görüneceği ya da kimin göreceği baştan bilinmeliyse.'],
   whenNot: [
     { text: 'Alan hazırsa: `description` aynı işi yapar', use: 'TextField' },
     { text: 'Sonuç ya da hata söylenecekse', use: 'FieldMessage' },
@@ -33,7 +33,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['Class badge, group, It stands next to the class name.'],
-    notes: ['Web’de gerçek bir paragraftır.', 'Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile ver; vermezsen okuyucu yazıyı sırası gelince okur.'],
+    notes: ['Web’de gerçek bir paragraftır.', 'Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile verin; vermezseniz okuyucu yazıyı sırası gelince okur.'],
   },
   related: ['Label', 'FieldMessage', 'TextField', 'Text'],
 } satisfies ComponentDoc;

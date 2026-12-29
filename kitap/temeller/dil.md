@@ -29,20 +29,20 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Doğru: Ne yapacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne yapacağını söylüyor.
+**Doğru.** Ne yapacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yanlış: Yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlış olduğunu söylüyor.
+**Yanlış.** Yanlış olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -53,20 +53,20 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yap.png" alt="Yap: Buton ne olacağını yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yap.png" alt="Doğru: Buton ne olacağını yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton ne olacağını yazıyor.
+**Doğru.** Buton ne olacağını yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yapma.png" alt="Yapma: Buton yalnızca onay istiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yapma.png" alt="Yanlış: Buton yalnızca onay istiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton yalnızca onay istiyor.
+**Yanlış.** Buton yalnızca onay istiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yap.png" alt="Yap: Mesaj nasıl düzeltileceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yap.png" alt="Doğru: Mesaj nasıl düzeltileceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Mesaj nasıl düzeltileceğini söylüyor.
+**Doğru.** Mesaj nasıl düzeltileceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yapma.png" alt="Yapma: Mesaj yalnızca hatayı bildiriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yapma.png" alt="Yanlış: Mesaj yalnızca hatayı bildiriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Mesaj yalnızca hatayı bildiriyor.
+**Yanlış.** Mesaj yalnızca hatayı bildiriyor.
 {% endhint %}
 
 {% endcolumn %}

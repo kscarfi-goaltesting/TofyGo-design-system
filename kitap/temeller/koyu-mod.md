@@ -69,20 +69,20 @@ Açık ekranın içinde koyu bir yüzey olabilir. İçindeki bileşen kendiliği
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yap.png" alt="Yap: Koyu yüzeyin içi temaya bırakılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yap.png" alt="Doğru: Koyu yüzeyin içi temaya bırakılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Koyu yüzeyin içi temaya bırakılıyor.
+**Doğru.** Koyu yüzeyin içi temaya bırakılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma.png" alt="Yapma: Koyu yüzeye elle renk verilmiş, yazı kayboluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma.png" alt="Yanlış: Koyu yüzeye elle renk verilmiş, yazı kayboluyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Koyu yüzeye elle renk verilmiş, yazı kayboluyor.
+**Yanlış.** Koyu yüzeye elle renk verilmiş, yazı kayboluyor.
 {% endhint %}
 
 {% endcolumn %}

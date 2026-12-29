@@ -25,7 +25,7 @@ export default {
     { topic: 'Yapıştırma', text: 'Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir.' },
     { topic: 'Göster', text: 'Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler.' },
     { topic: 'Kurallar', text: 'Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez.' },
-    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada gösterin; yazarken çıkan uyarı kişiyi böler.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner.' },
     { topic: 'Uzun metin', text: 'Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür.' },
     { topic: 'Boş hâl', text: 'Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir.' },
