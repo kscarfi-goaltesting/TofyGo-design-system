@@ -501,7 +501,7 @@ const fits = async (page: Page, examples: boolean) => [await overflow(page), awa
 const numbered: Record<string, { with: string; without: string[] }> = {
   'ekranlar-pasaport--belge': { with: 'StampPress', without: ['PassportPage', 'Heading'] },
   'ekranlar-sinif--belge': { with: 'ChildRow', without: ['ListItem'] },
-  'ekranlar-oyunlar--belge': { with: 'PageHeader', without: ['Heading'] },
+  'ekranlar-sinif-formu--belge': { with: 'PageHeader', without: ['Heading'] },
 };
 async function misnumbered(page: Page, id: string) {
   const wanted = numbered[id];

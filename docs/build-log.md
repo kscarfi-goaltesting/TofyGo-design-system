@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Sıfır deneme "geçti" yazdı.** Bütün bileşenlere aynı soruları soran denetim, tanımadığı adı sessizce geçiyordu. Adı yanlış yazınca hiçbir şey denemedi ve yeşil yandı; sonundaki "0 deneme" okununca anlaşıldı. Artık tanımadığı adda durur, öbür iki denetim zaten böyleydi. Kural: denetimin yalnız sonucuna değil, kaç şeye baktığına da bakılır.
+
+**Örnek yeniden yazılınca bileşenin kimliği düştü.** ScreenTransition'ın ilk örneği dört geçişi oynatır oldu. Kendisine verilen `testID`, `id` ve `className` değerlerini geçişe iletmiyordu. Bileşen doğruydu, okur örnekte onları deneyemezdi. Ortak soruları soran denetim iki platformda da söyledi.
+
+**Parça taşındı, belgedeki işareti yerinde kaldı.** Öğretmenin yeni sınıfı artık katılma kodunu gösteriyor. Oradaki `EmptyState` rapor sekmesine geçti, belgesi onu eski yerinde aradı ve halkasız ekran gösterdi. Yolu artık yazılı. Kural: örnek ekrandan parça kalkınca `screen-ways.ts` de okunur.
+
+**Aynı sayfa iki makinede iki ağırlıkta çıktı.** Kitabın bileşen duvarı yerelde 164, GitHub'da 350 KB ölçüldü. Chromium sıradaki resimleri bağlantının hızına göre 1250 ya da 2500 piksel önceden ister. Denetim artık her makinede ilk ekranı ve altındaki 1250 pikseli sayar, sınır aynı kaldı.
+
 **Raf kendi ölçüsünü kovaladı.** Carousel kartın enini artık kabına göre hesaplıyor. Eni hemen yazınca sıranın boyu da değişti, onu izleyen gözlemci yeniden uyandı. Safari bunu döngü hatası diye bildirdi; yerel denetim yalnızca Chromium'da koşuyor ve orada kap hiç değişmiyordu. Ölçü artık bir sonraki çizimde yazılır. Kabı değiştiren test eski kodda düşüyor.
 
 **Oyun, başka markada TofyGo'nun resmini gösterdi.** Hidden Objects ve raftaki film kartı çizimi doğrudan adıyla çağırıyordu. Kerte ve Pırpır kendi İstanbul'unu gösterebilirdi. Örnekler artık markanın kendi sahnesinden ve o sahnede gerçekten duran nesnelerden seçer.
