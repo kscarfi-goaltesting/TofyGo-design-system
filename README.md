@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-react-2.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-icons-2.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-art-2.0.1.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-react-2.1.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-icons-2.1.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-art-2.1.0.tgz
 ```
 
 `src/App.tsx`:
@@ -54,10 +54,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-react-native-2.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-icons-2.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-art-2.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-motion-2.0.1.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-react-native-2.1.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-icons-2.1.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-art-2.1.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0/tofygo-motion-2.1.0.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \

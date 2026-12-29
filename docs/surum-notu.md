@@ -1,17 +1,10 @@
-**2.0.1, 2.0.0'ın yerine geçer.** Web'de 2.0.0 kurmayın, stil dosyası hatalıydı:
+**2.1.0: Tofy büyüdü, pati izi zeminlerden kalktı, seçilen 23 öneri sisteme girdi.**
 
-- Bileşenlerin iç payı genişliğe ekleniyordu, dar ekranda taşanlar vardı.
-- Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
-- Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
+Hiçbir ad kalkmadı, 2.0.1 ile yazdığınız kod çalışır. Ekranda üç şey kendiliğinden değişir:
 
-Ekrandan giden parçalarda iki hata daha kapandı:
-
-- Dokunmatik ekranda açılır açılmaz kapanan pencere, görünmeden sayfada kalıyordu.
-- Arka arkaya iki Enter işi iki kez yapabiliyordu, sonuç çubuğunda bir soru atlanabilirdi. Bu hata React Native'de de vardı.
-
-README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
-
-Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
+- **Tofy büyüdü.** Dört boyu da daha geniş yer tutar. Dar bir kutuya koyduysanız oraya bir bakın.
+- **Konuşurken Tofy gelir.** `SpeakButton` kayıttayken yanında dinler. İstemezseniz `character={false}` verin.
+- **Yetişkin ekranındaki tanıtım balonunda Tofy yok.** Balon tek başına durur.
 
 <!-- ds:begin sayilar -->
 |  | Kaç | Ne işe yarar |
@@ -29,15 +22,40 @@ Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü gel
 
 ## Yeni ne var
 
-- **Ses ve titreşim:** `@tofygo/player` paketi görüntüyü, sesi ve titreşimi aynı karede başlatır. Efekt, müzik ve titreşim kapalı başlar.
-- **Marka klasörü:** renk, yazı, logo, karakter ve ses tek klasördedir. Bileşen koduna dokunmadan yeni marka çıkar.
-- **`danger`:** silme ve hata yetişkin ekranında kırmızıdır, yanında hep ikon ve kelime vardır. Çocuğun yanlış cevabı yine sarıdır.
-- **Hap biçim:** butonda, alanda, sekmede ve seçim gruplarında `shape="pill"`.
-- **Formlar:** `Form` gönderimi, hata özetini ve odağı yönetir.
-- **Yeni bileşenler:** `AlertDialog`, `AppOpening`, `ButtonGroup`, `CoachMark`, `CopyButton`, `DateRangePicker`, `ErrorSummary`, `FieldMessage`, `FilterBar`, `Footer`, `Form`, `HintText`, `Label`, `MultiSelect`, `QRCode`, `SoundSettings`, `SoundWelcome`, `Timeline`, `Timestamp`, `ToggleButton`.
-- **Yeni ekranlar:** Sınıf formu, Sınıf sayfası, Oyunlar ve Aile hesabı. Kodları belgeden kopyalanır.
-- **Yan yana dizi:** yer daralınca geniş parçalar kalan yeri alır, butonun yazısı en son bölünür.
-- **Küçük eklemeler:** `SafeAreaScreen` içinde `banner`, `ActionBar` içinde `keepSpace`, çalarlarda `level`. `VideoPlayer` telefonda `require('./film.mp4')` da alır.
+**Çocuk ekranlarında**
+
+- **Damgayı çocuk basar:** `StampPress`. Yerini seçer, bastırır, bırakır. Kısa basış dokulu, uzun basış dolu iz bırakır.
+- **Sorunun geçtiği yer görünür:** `SceneCard` konuşanı ve bulunduğu şehri gösterir. Ses çalarken konuşan büyür.
+- **Kelime yerinde hecelenir:** `WordCard` içinde `parts` ve `spokenPart`. Duyulan heceyi `useSpokenPart` sesin yerinden bulur.
+- **Uzağa giden harf ve kart görünür:** ötekilerin üstünden geçer, sesi yerine varınca gelir.
+- **Kapak ve veda:** pasaport açılarak büyür, gece çocuğun patisinden iner. İkisi de `ScreenTransition` içindedir.
+- **Açılmayan sayfa:** `OfflineState` içinde `reason="not-loaded"`. Boş bir bank çizer, damgaların güvende olduğunu söyler.
+
+**Yetişkin ekranlarında**
+
+- **`Table`:** `stickyHeader` sütun adlarını ekranın üstünde tutar. `narrow="rows"` telefonda satırı kısaltır, `mark` değerin yanına durum yazar.
+- **`ReportBars`:** satıra basılır, ayrıntı altında açılır (`selected`, `detail`). `marks="count"` tek tek sayılır.
+- **`PageHeader`:** `sticky` ile üstte kalır, `note` kısa bilgiyi yanına yazar.
+- **`PagePreview`:** yazdırılacak kâğıdın küçüğü. Kaç kâğıt gerektiğini `sheetsFor` hesaplar.
+- **`FoldCard`:** işi biten kart tek satıra katlanır, "Change" geri açar.
+
+**Tofy ve pati izi**
+
+- **`CharacterStage`:** `size="fill"` başlık ve butondan kalan yeri alır. `grounded` ayağını altındaki kartın kenarına bastırır.
+- **`PageHeader` içinde `character`:** Tofy başlığın yanında durur.
+- **Pati izi:** dev iz yalnızca kapaktadır, bir ekranda tek işte görünür. Bunu `one-emblem` lint kuralı da söyler.
+
+**Belgede**
+
+- **Kitap:** bileşen görerek bulunur, arama cevabı gösterir, altı kart sayfada denenir. Soru ekranı okudukça yanınızda kurulur.
+- **Storybook:** "Parçaları göster" bileşenin parçalarını yerinde numaralar. Ses sayfasında her sesin dalgası görünür.
+
+## Düzelenler
+
+- Sağdan sola yazıda yolculuk haritası ve küçük butonların dokunma alanı yerinde duruyor.
+- Uyarı penceresindeki liste açıklamayla birlikte okunuyor: ekran okuyucu ne silineceğini tek tek söylüyor.
+- Kare kodun altındaki kısa kod 320 piksellik telefonda bölünmüyor.
+- `SpellRow` sonucu, son harf yerine değince söylüyor.
 
 ## 1.0.0'dan geçiş
 
