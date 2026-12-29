@@ -147,9 +147,10 @@
 
 .ds-answer-option:where([data-size='fill'][data-layout='grid']) .ds-answer-option__art {
   flex: 1 0 var(--ds-answer-option-picture-least);
-  inline-size: 100%;
+  inline-size: auto;
   min-block-size: 0;
   max-block-size: min(100cqi, var(--ds-answer-option-picture-wide));
+  aspect-ratio: 1;
 }
 
 /* Yatay telefon: çizim kelimenin yanına geçer, iki sıra kart ilk ekrana sığar. Uzun kelime altına iner, bölünmez. */
@@ -164,7 +165,6 @@
 
   .ds-answer-option:where([data-layout='grid']) .ds-answer-option__art {
     flex: none;
-    inline-size: var(--_picture);
     --_picture: var(--ds-answer-option-picture-least);
   }
 }
