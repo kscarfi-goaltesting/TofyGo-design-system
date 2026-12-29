@@ -18,6 +18,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **İki özel değişken dışarıdan sızabiliyordu.** Ses çaların buton zemini ve süre çizgisinin rengi varsayılanını kullanıldığı yerde yazıyordu (`var(--_chip, …)`). Aynı adı taşıyan bir kabın içinde onun rengini alırdı. "Her bileşene aynı sorular" denetimi buldu; varsayılan artık bileşenin kökünde.
 
+**İki test yavaş makinede bazen düşüyordu.** `WordCard` ölçümü WebKit'te bir kare erkendi: aynı commit'te 40 ölçümün 6'sı 4,7, bir kare sonra 40'ı da 4,00. `AudioPlayer` hız testi sesi hiç "hazır" saymıyordu, bir saniyeyi aşınca bileşen doğru olarak "The sound is coming…" dedi. İkisi de testte düzeldi, eşikler aynı.
+
 **Dikey `Stepper` telefonda ekran boyu uzuyordu.** Çizginin dolgusu `height: '100%'` yazıyordu. Tarayıcı bunu yok saydı, telefon ekranın boyu saydı; önizleme ve testler temizdi, 3.0.0 böyle çıktı. Emülatör görüntüsüne bakınca görüldü. Dolgu artık kenarlarıyla yerleşir, testi var. Ders: telefonda yeni bir düzen, sürümden önce emülatörde görülür.
 
 **Köke taşımak krem ses çaları koyu temada bozdu.** Krem zemin koyu temada da açık temadadır. Kökte okunan renk ise dıştaki koyu temadan geldi: butonun karşıtlığı 1,13'e indi. Safari'nin motorundaki hikâye denetimi buldu. Renk artık zeminin içinde okunuyor, testi de var.

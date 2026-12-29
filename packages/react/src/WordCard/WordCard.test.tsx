@@ -283,6 +283,8 @@ describe('parçalarına ayrılan kelime', () => {
     for (const [text, split] of [['umbrella', parts], ['watermelon', ['wa', 'ter', 'mel', 'on']], ['hippopotamus', ['hip', 'po', 'pot', 'a', 'mus']]] as const) {
       const { container, unmount } = await render(<Card text={text} parts={split} />);
       await vi.waitFor(() => expect(container.getAnimations({ subtree: true }).filter((one) => one instanceof CSSAnimation && one.playState === 'running')).toEqual([]));
+      // WebKit hareketi bitti saydığı anda kutu bazen son kareden önceki yerindedir: ölçüm bir kare sonra yapılır.
+      await new Promise((done) => requestAnimationFrame(done));
       const card = rect(container, '.ds-word-card');
       const boxes = all(container).map((part) => part.getBoundingClientRect());
       expect(boxes[0]!.left, text).toBeGreaterThanOrEqual(card.left + 24);

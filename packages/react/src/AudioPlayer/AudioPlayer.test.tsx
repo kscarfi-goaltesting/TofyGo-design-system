@@ -123,6 +123,8 @@ describe('AudioPlayer', () => {
   it('hız sırayla değişir ve söylenir; tek hız varsa buton yoktur', async () => {
     const { audio, getByRole, update } = await setUp();
     await getByRole('button', { name: 'Play' }).click();
+    // Ses çalıyor: gelmeyen sesin sözü ("The sound is coming…") yavaş makinede hızın sözünün önüne geçmez.
+    await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' });
     await getByRole('button', { name: 'Speed, 1×' }).click();
     expect(audio.calls.at(-1)).toBe('rate 1.25');
     await expect.element(getByRole('status')).toHaveTextContent('1.25×');
