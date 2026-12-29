@@ -41,6 +41,8 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 - **Vurgu:** Ekranda en fazla bir Street Light alanı, tek ana buton ve o da altta.
 - **Yazı:** Başlıkta Baloo 2. Soru, buton, öğretilen kelime ve kalan her şeyde Atkinson Hyperlegible Next.
 - **Dosyadan gelir:** Logo ve Tofy yeniden çizilmez, rengi ve oranı değişmez. `#CF8B5C` yalnızca Tofy'nindir.
+- **Pati dengesi:** Dev iz yalnızca uygulamanın ve kitabın kapağında durur. Başka yerde pati bir iş görür ve ekranda tek işi olur. Kart, liste ve yetişkin ekranı pati taşımaz ([0019](docs/decisions/0019-amblemin-yeri.md)).
+- **Tofy büyüktür:** Kalan yeri doldurur ama işi itmez, ayağı kartın ya da çubuğun kenarına basar ([0020](docs/decisions/0020-karakterin-boyu.md)).
 - **Tofy nerede durmaz:** Cevap verilmeden önce soru ve şıkların yanında, raporda, hata ve silme uyarısında, hukuk metninde.
 - **İkon:** Solar yalnızca Bold, ayrıca TofyGo'nun 19 ikonu. Emoji ikon yerine geçmez.
 - Leeward'ın ve Duolingo'nun rengi, fontu, çizimi alınmaz.
