@@ -29,7 +29,7 @@ export default {
     { topic: 'Ses', text: '`audio` dosyanın yeridir, kart kendisi çalar. Telefonda `require` de olur.' },
     { topic: 'Çubukla aynı ses', text: 'Çubuktaki “Listen” aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. Hangi butona basılırsa basılsın komşu konuşur.' },
     { topic: 'Kendi çalıcınız', text: 'Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.' },
-    { topic: 'Üç boy', text: '`lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Yer iyice azalınca resim dinle butonunun yanına geçer.' },
+    { topic: 'Üç boy', text: '`lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Uzun telefonda 4:3’e kadar uzar, yanları kırpılır. Yer iyice azalınca resim dinle butonunun yanına geçer.' },
     { topic: 'Yeni soru', text: 'Kartı ScreenTransition’ın dışına koyun. Soru değişirken sahne ve konuşan yerinde kalır.' },
     { topic: 'Dar kap', text: 'Kart 240 px’ten darsa resim çekilir, dinle butonu kalır. Sınır yazıyla büyür: %200 yazıda telefonda yer şıklara kalır.' },
     { topic: 'Uzun metin', text: 'Kartta yazı durmaz. Tek cümlesi ses hatasıdır, o da kartın altında alt satıra iner.' },

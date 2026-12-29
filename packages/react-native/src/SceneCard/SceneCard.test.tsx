@@ -55,12 +55,12 @@ describe('SceneCard', () => {
     expect(turkish.getByRole('button', { name: 'Konuşmayı dinle' })).toBeOnTheScreen();
   });
 
-  drawn('kalan yeri dolduran kart en çok sahnenin tamamı, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
+  drawn('kalan yeri dolduran kart uzadıkça büyür, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
     const screen = await render(<SceneCard city="cairo" size="fill" onListen={noop} testID="card" />);
     await resize(screen, 342);
     const place = () => screen.getByRole('img', { name: 'Cairo' });
     expect(screen.getByTestId('card')).toHaveStyle({ flexGrow: 1 });
-    expect(place()).toHaveStyle({ flexGrow: 1, minHeight: button, maxHeight: 342 / sceneAspectRatio });
+    expect(place()).toHaveStyle({ flexGrow: 1, minHeight: button, maxHeight: 342 / token.ratio.fill });
     const tall = (height: number) => fireEvent(place(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 342, height } } });
     await tall(150);
     expect(notchIn(screen)).toBeDefined();

@@ -56,8 +56,8 @@ export function SceneCard({ city, speaker, audio, onListen, playing, alt, size =
           style={[
             styles.picture,
             { borderRadius: t.image.radius.card, backgroundColor: t.image.fill },
-            // En çok sahnenin tamamı, en az buton kadardır; artan yer kartın altında kalır.
-            fills ? [styles.grown, { minHeight: buttons.lg, maxHeight: width / sceneAspectRatio }] : [styles.wide, { aspectRatio: size === 'md' ? token.ratio.md : sceneAspectRatio }],
+            // En uzun hâlinin oranı token'dan gelir, en az buton kadardır; artan yer kartın altında kalır.
+            fills ? [styles.grown, { minHeight: buttons.lg, maxHeight: width / token.ratio.fill }] : [styles.wide, { aspectRatio: size === 'md' ? token.ratio.md : sceneAspectRatio }],
             low ? { marginStart: buttons.lg + halos.lg } : listens && styles.notched,
           ]}
         >

@@ -28,7 +28,7 @@ Yeni oturum buradan devam eder.
 - `node scripts/index.ts` dizin dosyalarını yeniler; bitmemiş bileşen dışa aktarılmaz.
 - Belge, prop ya da token değişince `node scripts/kitap.ts` ve ardından `node scripts/ai.ts` koşulur. Kitabın görselleri `node apps/kitap/src/gorseller.ts` ile yeniden çekilir.
 - Görünüş bilerek değişince görsel karşılaştırma düşer. Yeni referansı "Görsel referans" iş akışı alır.
-- Kütüphanenin ve stillerin toplam sınırı bileşen sayısıyla büyür, bileşen başına pay büyümez ([0018](decisions/0018-boyut-butcesi.md)).
+- Kütüphanenin ve stillerin toplam sınırı bileşen sayısıyla büyür. Bileşen başına pay ancak ölçümü yazılınca değişir ([0018](decisions/0018-boyut-butcesi.md)).
 - Paketleri "Sürüm" iş akışı yayımlar. Aynı numaranın dosyalarını yenilemek için `yenile` seçilir.
 
 ## Bu ortamda denenemeyenler

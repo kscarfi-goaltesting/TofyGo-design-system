@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Uzun telefonda soru sahnesinden koptu.** Sahne kalan yeri alıyordu ama en çok kendi boyu kadar uzuyordu. 430 piksellik telefonda artan 110 piksel sahne ile sorunun arasında kaldı. 390 pikselde fark edilmiyordu. Sahne artık 4:3'e kadar uzuyor, on sahnenin kırpılmış hâline tek tek bakıldı. Kural: telefonun en küçüğü kadar en uzunu da denenir.
+
+**Birleşen iki düzeltme lekeyi ezdi.** Safari için çizimin kutusu genişletildi, arkasındaki yuvarlak leke ovalleşti. Denemeler çizimin sığdığına bakıyordu, lekeye bakmıyordu. Kusuru göz buldu, deneme artık kutunun kare kaldığını ölçüyor.
+
 **Alçak pencerede buton ekranın altında kaldı.** Tam ekran kutlamada Tofy'nin boyu pencerenin yarısıydı, cümle ile butona kalan yere bakmıyordu. 650 piksellik dizüstü penceresinde kutlamanın butonu 18, uzun beklemenin 42 piksel kesikti. Telefon ve tablet görüntülerinde kusur yoktu. Tofy artık kalan yere sığar, iki platformda alçak pencerelerle denenir. Kural: tam ekran düzen dizüstünün alçak penceresinde de denenir.
 
 **Boş şerit şıkka dokunmayı yuttu.** Tofy'nin başı taşsın diye sonuç çubuğunun kutusu panelden 24 piksel uzundur. Firefox'taki deneme, yatay telefonda şıkkın alt sırasının bu görünmeyen şeridin altında kaldığını buldu. Şerit artık dokunuşu her zaman geçirir.

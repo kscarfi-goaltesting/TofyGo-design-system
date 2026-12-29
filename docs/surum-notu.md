@@ -10,7 +10,7 @@ Hiçbir bileşen, prop ve işlev adı kalkmadı, 2.0.1 ile yazdığınız ekran 
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 144 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.238 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.239 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast ölçümü** | 1.430 | 371 renk çifti, dört renk modunda. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
@@ -26,6 +26,7 @@ Hiçbir bileşen, prop ve işlev adı kalkmadı, 2.0.1 ile yazdığınız ekran 
 
 - **Damgayı çocuk basar:** `StampPress`. Yerini seçer, bastırır, bırakır. Kısa basış dokulu, uzun basış dolu iz bırakır.
 - **Sorunun geçtiği yer görünür:** `SceneCard` konuşanı ve bulunduğu şehri gösterir. Ses çalarken konuşan büyür.
+- **Soru telefonun boyuna uyar:** `SceneCard`, `AnswerGroup` ve `AnswerOption` içinde `size="fill"`. Dört şık da ekrandadır, basınca hiçbir şey kaymaz.
 - **Kelime yerinde hecelenir:** `WordCard` içinde `parts` ve `spokenPart`. Duyulan heceyi `useSpokenPart` sesin yerinden bulur.
 - **Uzağa giden harf ve kart görünür:** ötekilerin üstünden geçer, sesi yerine varınca gelir.
 - **Kapak ve veda:** pasaport açılarak büyür, gece çocuğun patisinden iner. İkisi de `ScreenTransition` içindedir.
@@ -56,6 +57,8 @@ Hiçbir bileşen, prop ve işlev adı kalkmadı, 2.0.1 ile yazdığınız ekran 
 - Uyarı penceresindeki liste açıklamayla birlikte okunuyor: ekran okuyucu ne silineceğini tek tek söylüyor.
 - Kare kodun altındaki kısa kod 320 piksellik telefonda bölünmüyor.
 - `SpellRow` sonucu, son harf yerine değince söylüyor.
+- Tam ekran kutlama, veda ve bekleme alçak pencerede de sığıyor: kısalan Tofy’dir, buton ekranda kalır.
+- `Surface fill` içeriğini kamera adasından ve telefonun alt çizgisinden uzak tutuyor.
 
 ## Kalkan token’lar
 

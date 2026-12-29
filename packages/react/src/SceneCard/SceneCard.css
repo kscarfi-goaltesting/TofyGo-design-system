@@ -14,7 +14,7 @@
   border-radius: var(--ds-image-radius-card);
 }
 
-/* Sorudan ve şıklardan kalan yer resmindir. En çok sahnenin tamamı, en az buton kadardır; artan yer kartın altında kalır. */
+/* Sorudan ve şıklardan kalan yer resmindir. En uzun hâlinin oranı token'dan gelir, en az buton kadardır; artan yer kartın altında kalır. */
 .ds-scene-card:where([data-size='fill']) {
   display: flex;
   flex-direction: column;
