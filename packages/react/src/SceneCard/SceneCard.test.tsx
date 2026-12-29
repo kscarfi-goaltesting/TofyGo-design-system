@@ -211,7 +211,8 @@ describe('SceneCard', () => {
     await userEvent.click(listen);
     const message = getByText('No sound right now. Try again.');
     await expect.element(message).toBeVisible();
-    expect(place()).toEqual(before);
+    // Buton önce basıştan kalkar.
+    await expect.poll(place).toEqual(before);
     // Cümle resmin üstüne binmez, altındakini iter.
     expect(message.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(box(container, 'picture').bottom);
     expect(container.querySelector('.ds-scene-card')!.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(message.element().getBoundingClientRect().bottom);

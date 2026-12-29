@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -52,7 +53,7 @@ describe('SpeechBubble', () => {
     expect(getByTestId('long').element().scrollWidth).toBeLessThanOrEqual(200);
   });
 
-  it.each(['start', 'end'] as const)('büyük yazıda kelime bölünmez: yer darsa önce balon daralır, sonra %s yanındaki karakter yer verir', async (side) => {
+  it.runIf(hasCharacter).each(['start', 'end'] as const)('büyük yazıda kelime bölünmez: yer darsa önce balon daralır, sonra %s yanındaki karakter yer verir', async (side) => {
     const parts = [<CharacterStage key="character" motion="speak" size="sm" paused testID="character" alt="" />, <SpeechBubble key="says" side={side} size="lg" testID="says">Ready for Istanbul?</SpeechBubble>];
     const { container, getByTestId } = await render(
       <div data-testid="row" style={{ width: 328 }}>
