@@ -3064,10 +3064,7 @@ button.ara__git {
 
 /* ─── Sayfa geçişi, azaltılmış hareket, baskı ───────────────────── */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
+  /* Geçişin izni sayfanın başındadır (`kabuk.ts`). */
   .ust {
     view-transition-name: ust;
   }

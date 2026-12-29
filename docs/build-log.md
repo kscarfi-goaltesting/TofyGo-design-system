@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kitabın yumuşak geçişi yavaş ağda bazen bırakılıyordu.** Geçişin izni (`@view-transition`) stil dosyasındaydı. Dosya geç gelince Chromium sayfayı izni görmeden açıyor, geçişi bırakıp konsola hata yazıyordu: 300 ms gecikmede 65 geçişin 5'inde. İzin artık sayfanın başında yazılı, aynı koşulda 117 geçişte hata yok.
+
+**Canlı denetim hızlı ağa göre yazılmıştı.** Yayından sonra duvardaki aramayı deneyen adım düştü. Arama listesi ağdan iner; deneme, kartlar daha çekilmeden ilkine basıyordu. Yerelde liste anında geldiği için görünmedi. Deneme artık süzgecin kendisini bekliyor. Yerel sunucu da basılan ve yazılan yerlerin tamamını 300 ms gecikmeyle sunuyor: yukarıdaki geçiş hatasını da bu buldu. Ders: yayında koşan deneme, yayındaki ağın hızıyla yerelde de koşmalı.
+
 **Belge denetimi yazıyı belirirken ölçtü.** Hareket sayfasının başlığındaki "hızlı basar," GitHub'da bir kez düşük kontrastla düştü, bir önceki koşuda aynı kodla geçmişti. Tema koyuya dönünce sayfa yeniden kurulur ve söz yeniden belirir. Denetim o sırada sabit 700 ms bekliyordu, yavaş makinede yazı daha yarı saydamdı. Ölçüm o ana denk getirilince on bakışın üçü yanlış uyardı. Bileşen denetiminde bunun kuralı vardı, belge denetiminde yoktu. Kural artık tek yerde (`settled`): sorun görülürse hareket bitince yeniden bakılır, orada da duran sorun gerçektir. Ders: denetim süreye değil, olayın bitmesine bağlanmalı.
 
 **Kitabın resimleri yalnızca çekildikleri makinede aynı çıkıyordu.** Yeni denetim burada 1.625 görselin hepsine "aynı" dedi, GitHub'da 36'sı düştü. Ayrılan yalnızca yazıların kenarıydı: GitHub'ın makinesi harfin kenarını renkli alt piksellerle çiziyor, buradaki gri çiziyor. Aynı yazı ayarı burada açılınca aynı görseller aynı oranla düştü. Alt piksel çizimi resim çekilirken kapatıldı; eşik değişmedi, resimler yenilenmedi. Ders: bir makinede geçen resim denetimi, öbür makinenin yazı ayarıyla da denenmeden bitmiş sayılmaz.

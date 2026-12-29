@@ -160,6 +160,9 @@ await Promise.all(Array.from({ length: Number(options.jobs) }, async () => {
 }));
 const followed = await follow();
 
+// Basılan ve yazılan yerler yavaş ağda denenir: yayındaki sitede dosya geç gelir, hızlı makinede görünmeyen yarış orada düşer.
+served?.slow(300);
+
 // Açılan parçalar: arama, çekmece ve sayfa içi başlıklar. Arama klavyeyle gezilir.
 for (const colorScheme of ['light', 'dark'] as const) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, permissions: ['clipboard-read', 'clipboard-write'] });
@@ -266,13 +269,15 @@ for (const width of [390, 820, 1280]) {
   await count(components.length, '');
   // Aranan söz de adrestedir: bir bileşene bakıp dönen bıraktığı listeyi bulur.
   await page.locator('.duvar__ara input').fill('takvim');
-  await page.locator('.duvar__soz:not(:empty)').waitFor({ state: 'attached' });
+  // Arama listesi ağdan iner: kartlar yazıldığı an değil, liste gelince çekilir.
+  const sifted = () => page.locator('.duvar li[hidden]').first().waitFor({ state: 'attached' });
+  await sifted();
   const kept = await cards.count();
   await cards.first().click();
   await page.waitForURL(/bilesenler\/[\w-]+\/$/);
   await page.goBack();
-  await page.waitForTimeout(600);
-  await count(kept < components.length ? kept : 0, '?ara=takvim');
+  await sifted();
+  await count(kept, '?ara=takvim');
   await page.close();
 }
 {
