@@ -58,7 +58,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 | Kontrast | Her modda AA | ✅ 377 renk çifti, dört modda 1.500 ölçüm: hepsi geçiyor |
 | Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 2.004, React Native 1.243 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 877, React Native önizlemesinde 887 hikâye, dört modda: 0. Belgenin 174 sayfası da temiz |
-| Görsel test | Onaylı referansla karşılaştırma | ✅ 1.408 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
+| Görsel test | Onaylı referansla karşılaştırma | ✅ 1.392 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |
 | Ses ve titreşim | Hareketin vurduğu karede, hedef 25 ms | ✅ 42 anda görüntü, ses ve titreşim en çok 22 ms arayla vuruyor. Hissi gerçek telefonda denenmedi |
 | Üç marka | Aynı ekranlar, aynı denetimler | ✅ 13 örnek ekran üç markada, iki platformda, açık ve koyuda çizildi. Kerte ve Pırpır'ın bütün hikâyelerinde de axe ihlali ve taşma 0 |

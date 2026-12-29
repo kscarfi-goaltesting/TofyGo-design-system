@@ -268,7 +268,8 @@ async function sight(): Promise<Outcome> {
         }
         for (const [at, mode] of Object.keys(sights).entries()) {
           pairs++;
-          const different = fades ? relit(a.light[at]!, b.light[at]!) : reshaped(a.maps[at]!, b.maps[at]!, a.image.width);
+          // Soluklaşan hâl prop'un adı da olabilir, durumun değeri de: `disabled`, `status="disabled"`.
+          const different = fades || a.value === 'disabled' || b.value === 'disabled' ? relit(a.light[at]!, b.light[at]!) : reshaped(a.maps[at]!, b.maps[at]!, a.image.width);
           if (different < 40) alike.set(`"${a.value}" ile "${b.value}"`, [...(alike.get(`"${a.value}" ile "${b.value}"`) ?? []), `${mode} ${different} piksel`]);
         }
       }

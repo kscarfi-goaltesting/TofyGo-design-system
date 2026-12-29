@@ -13,6 +13,10 @@ Geri bildirim: "Genel olarak borderların rengi çok sert." Haklıydı. Tek bir 
 
 **Neden yumuşak kenar 3:1 değil?** WCAG 1.4.11, bir parçayı tanımak için gereken çizgide 3:1 ister. Şıkkı ve butonu yazısı tanıtır, kenar olmasa da okunur. Boş bir giriş alanını ise yalnızca kenarı gösterir. Bu yüzden orada oran korunur ve derleme sırasında ölçülür.
 
+**Kullanılamayan harf nasıl ayrılıyor?** Kelime bitince kalan harf soluklaşır. Ayıran renk değil açıklıktır, gri tonda da görünür. Renk körlüğü denemesi `disabled` olan her parçayı böyle ölçer; `status="disabled"` yazımını da artık tanıyor.
+
+**Noktanın rengi (`Indicator` `tone`) denemenin dışında.** Dokuz rengin bazısı gri tonda birbirine benzer. Nokta her renkte aynı şeyi söyler: burada yeni bir şey var. Neyin yeni olduğunu ikon ya da ad gösterir, belgenin kuralı da budur.
+
 **Yüksek kontrastta** iki rol de 9:1'in üstüne çıkar. Seçili, doğru ve odaktaki parçanın kenarı değişmedi.
 
 ## 2. Süre çizgisi yalnızca yetişkin ekranında
