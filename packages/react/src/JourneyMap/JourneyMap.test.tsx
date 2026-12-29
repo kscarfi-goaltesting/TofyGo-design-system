@@ -91,8 +91,13 @@ describe('JourneyMap', () => {
           <JourneyMap label="Your journey" stops={more} current="cairo" />
         </div>,
       );
+      // Firefox kabın genişliğini ilk çizimden sonra öğrenir, karakter yerine geçişle oturur: yer, geçiş bitince ölçülür.
+      await expect.poll(() => container.querySelector('.ds-journey-map__walker')!.getAnimations().length).toBe(0);
       const road = container.querySelector('.ds-journey-map__road')!.getBoundingClientRect();
-      const found = [...container.querySelectorAll('.ds-journey-map__stop, .ds-journey-map__character, .ds-journey-map__print')].map((el) => el.getBoundingClientRect().left - road.left);
+      const found = [...container.querySelectorAll('.ds-journey-map__stop, .ds-journey-map__character, .ds-journey-map__print')].map((el) => {
+        const { left, width: own } = el.getBoundingClientRect();
+        return { part: el.className, middle: left + own / 2 - road.left };
+      });
       await unmount();
       return found;
     };
@@ -100,8 +105,8 @@ describe('JourneyMap', () => {
     expect(drawn.length).toBeGreaterThan(more.length);
     const turned = await places('rtl');
     expect(turned).toHaveLength(drawn.length);
-    // Yuvarlanmaz: 51,49 ile 51,51 aynı yerdir ama 51 ve 52 olur. Yarım pikselden büyük fark kaymadır.
-    expect(Math.max(...turned.map((left, at) => Math.abs(left - drawn[at]!)))).toBeLessThan(0.5);
+    // Yarım pikselden büyük fark kaymadır. Kayan parçanın adı ve iki yeri yazılır.
+    expect(turned.flatMap(({ part, middle }, at) => (Math.abs(middle - drawn[at]!.middle) < 0.5 ? [] : [`${part}: ${drawn[at]!.middle} → ${middle}`]))).toEqual([]);
   });
 
   it('gezilen ve bulunulan durak butondur; eski şehre dönünce gezilenler kalır', async () => {

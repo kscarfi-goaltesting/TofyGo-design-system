@@ -200,9 +200,11 @@ describe('açılan katman', () => {
   it('Tooltip açılırken Escape ile bulunduğu yerden döner', async () => {
     const { container } = await render(middle(<Tooltip content="Your words from the last task."><Button>Report</Button></Tooltip>));
     const tip = () => document.querySelector<HTMLElement>('.ds-tooltip');
+    // Sekme tuşu yavaş tarayıcıda yarım saniye sürebilir: hareket, tuşa basmadan önce beklenmeye başlar.
+    const frozen = freeze(60, tip);
     await userEvent.tab();
     await expect.element(container.querySelector('button')!).toHaveFocus();
-    await freeze(60, tip);
+    await frozen;
     const halfway = Number(getComputedStyle(tip()!).opacity);
     expect(halfway).toBeGreaterThan(0.1);
     expect(halfway).toBeLessThan(1);
