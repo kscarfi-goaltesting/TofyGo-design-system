@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Chip,
+  CopyButton,
   Dialog,
   EmptyState,
   Fieldset,
@@ -17,6 +18,7 @@ import {
   NavigationBar,
   PageHeader,
   PagePreview,
+  QRCode,
   RadioGroup,
   ReportBars,
   ReportCard,
@@ -49,6 +51,8 @@ export interface QuestionType {
   label: string;
   /** Bu tür soruda bir kez daha dinlemek ya da okumak isteyenler. */
   childIds: readonly string[];
+  /** Kelime sorusu: çocuğun takıldığı kelimeler de adının yanında yazar. */
+  showsWords?: boolean;
   /** Bu tür için tek öneri. */
   nextLesson: string;
 }
@@ -68,6 +72,8 @@ export type GivenTask = { kind: 'task'; id: string } | { kind: 'cards'; words: s
 export interface TeacherPanelProps {
   className: string;
   subject: string;
+  /** Çocukların sınıfa girdiği kod ve kare kodun açtığı bağlantı. */
+  invite: { code: string; link: string };
   children: ClassChild[];
   /** Çoktan aza. */
   questionTypes: QuestionType[];
@@ -113,9 +119,10 @@ interface Draft {
 }
 
 /** Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur. */
-export function TeacherPanel({ className, subject, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+export function TeacherPanel({ className, subject, invite, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+  // Pencereye buradan bakılır: menünün yanındaki dar alanda ölçülürse iki platform ayrı yerleşim çizer.
   const wide = useAtLeast('lg');
-  // Basılacak kâğıtlar. Pencereye buradan bakılır: iki platformda aynı yerleşim çıkar. Yan yatmış telefonda yan yana sığmazlar.
+  // Basılacak kâğıtlar. Yan yatmış telefonda yan yana sığmazlar.
   const [roomy, broad, tall] = [useAtLeast('xl'), useAtLeast('md'), useAtLeast('md', 'height')];
   const [page, setPage] = useState('class');
   const [picked, setPicked] = useState<string[]>([]);
@@ -173,24 +180,27 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
               note={picked.length > 0 ? `${childCount(picked.length)} picked` : undefined}
               action={wide && giveTask}
             />
-            <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} />
+            {children.length > 0 ? <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} /> : <JoinCard className={className} {...invite} beside={broad} roomy={roomy} />}
           </>
         )}
         {page === 'report' && (
-          <>
+          // Geniş ekranda aralar kısalır: çubuklar, adlar ve buton 800 px'e kaydırmadan sığar. Başlığın kutusu yazısından yüksektir, altında boşluk zaten vardır.
+          <Stack gap={wide ? 'none' : 'md'}>
             <PageHeader title={`${className}, this week`} />
-            {goodNews && (
-              <Surface tone="success" padding="md" rounded>
-                <Stack direction="horizontal" align="baseline" gap="sm" wrap>
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size={wide ? 'title' : 'card'}>
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
-            )}
-            <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} />
-          </>
+            <Stack gap={wide ? 'sm' : 'md'}>
+              {goodNews && (
+                <Surface tone="success" padding="md" rounded>
+                  <Stack direction="horizontal" align="baseline" gap="sm" wrap>
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size={wide ? 'title' : 'card'}>
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              )}
+              <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} wide={wide} />
+            </Stack>
+          </Stack>
         )}
         {page === 'print' && (
           <>
@@ -202,6 +212,28 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
         <GiveTask open={isGiving} onOpenChange={setGiving} recipients={recipients} draft={draft} onDraftChange={setDraft} tasks={tasks} onGive={give} />
       </SafeAreaScreen>
     </Stack>
+  );
+}
+
+/** Yeni sınıfta listenin yerinde katılma kodu durur: çocuklar gelene kadar yapılacak iş budur. */
+function JoinCard({ className, code, link, beside, roomy }: TeacherPanelProps['invite'] & { className: string; beside: boolean; roomy: boolean }) {
+  return (
+    <Card size="lg">
+      <Stack direction={beside ? 'horizontal' : 'vertical'} align={beside ? 'center' : 'stretch'} gap="lg">
+        <Stack align="center">
+          <QRCode size={roomy ? 'lg' : 'md'} value={link} label={`Scan to join ${className}`} caption={code} />
+        </Stack>
+        <Stack gap="md" align="start" grow={beside}>
+          <Stack gap="xs">
+            <Heading level={2} size="title">
+              No children in this class yet.
+            </Heading>
+            <Text>They scan this card or type the code. Their names come here.</Text>
+          </Stack>
+          <CopyButton value={code} label="Copy the code" />
+        </Stack>
+      </Stack>
+    </Card>
   );
 }
 
@@ -217,7 +249,6 @@ interface ClassListProps {
 
 function ClassList({ children, given, picked, onPickedChange }: ClassListProps) {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
-  if (children.length === 0) return <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />;
   const turn = sort.direction === 'ascending' ? 1 : -1;
   const columns: TableColumn<ClassChild>[] = [
     { id: 'name', header: 'Child', cell: ({ name }) => name, primary: true, sortable: true, share: 2 },
@@ -305,11 +336,11 @@ interface ClassReportProps {
   children: ClassChild[];
   given: Given;
   giveTo: (childIds: string[]) => ReactNode;
+  wide: boolean;
 }
 
 /** Hangi soru türüne yeniden bakılacağı ve o türde kimin yardım istediği. Geniş ekranda adlar yandaki kartta, dar ekranda çubuğun altındadır. */
-function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProps) {
-  const wide = useAtLeast('lg');
+function ClassReport({ questionTypes, children, given, giveTo, wide }: ClassReportProps) {
   const [pressed, setPressed] = useState<string | null>(null);
   const askedIn = ({ childIds }: QuestionType) => children.filter(({ id }) => childIds.includes(id)).sort(byName);
   // Yandaki kart boş kalmaz: basılana kadar en çok yardım istenen tür açıktır.
@@ -323,7 +354,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
     const asked = askedIn(type);
     return (
       <Stack gap="sm">
-        <Names key={id} children={asked} given={given} />
+        <Names key={id} children={asked} given={given} showsWords={type.showsWords} />
         <Text>{type.nextLesson}</Text>
         {giveTo(asked.map((child) => child.id))}
       </Stack>
@@ -333,7 +364,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
   return (
     <Grid itemWidth="lg" maxColumns={wide ? 2 : 1} gap="lg">
       <Card size="lg">
-        <Stack gap="md">
+        <Stack gap={wide ? 'sm' : 'md'}>
           <Stack gap="xs">
             <Heading level={2} size="card">
               Question types to look at again
@@ -345,15 +376,23 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
       </Card>
       {wide && shown && (
         <ReportCard title={shown.label} summary={`${childCount(askedIn(shown).length)} asked to listen or read again.`} nextStep={shown.nextLesson} action={giveTo(askedIn(shown).map(({ id }) => id))}>
-          <Names key={shown.id} children={askedIn(shown)} given={given} />
+          <Names key={shown.id} children={askedIn(shown)} given={given} showsWords={shown.showsWords} wide />
         </ReportCard>
       )}
     </Grid>
   );
 }
 
-/** Adlar alfabe sırasında, son hikâyeleriyle. Sayı ve puan yazmaz. */
-function Names({ children, given }: { children: ClassChild[]; given: Given }) {
+interface NamesProps {
+  children: ClassChild[];
+  given: Given;
+  showsWords: boolean | undefined;
+  /** Bilgisayarda kelimeler hikâyenin yanındadır, yola çıkan görevin işareti yerlerini alır. Telefonda adın altında dururlar. */
+  wide?: boolean;
+}
+
+/** Adlar alfabe sırasında, son hikâyeleriyle; kelime sorusunda çocuğun kelimeleriyle de. Sayı ve puan yazmaz. */
+function Names({ children, given, showsWords, wide }: NamesProps) {
   const [isAll, setAll] = useState(false);
   // Tek bir ad için "Show all" yazmaz.
   const isLong = children.length > FIRST_NAMES + 1;
@@ -361,29 +400,34 @@ function Names({ children, given }: { children: ClassChild[]; given: Given }) {
   return (
     <Stack gap="xs" align="start">
       <List label="Children">
-        {shown.map(({ id, name, lastTask }) => (
-          <ListItem
-            key={id}
-            size="sm"
-            title={name}
-            trailing={
-              given[id] ? (
-                <Stack direction="horizontal" align="center" gap="xs" wrap>
+        {shown.map(({ id, name, lastTask, words }) => {
+          const own = showsWords ? words.map(({ text }) => text).join(', ') : '';
+          return (
+            <ListItem
+              key={id}
+              size="sm"
+              title={name}
+              description={wide ? undefined : own}
+              trailing={
+                <Stack direction="horizontal" align="center" gap={given[id] ? 'xs' : 'sm'} wrap>
                   <Text size="helper" tone="soft">
                     {lastTask}
                   </Text>
-                  <Badge size="sm" tone="correct">
-                    On its way
-                  </Badge>
+                  {wide && own && !given[id] && (
+                    <Text size="helper" tone="soft" strong>
+                      {own}
+                    </Text>
+                  )}
+                  {given[id] && (
+                    <Badge size="sm" tone="correct">
+                      On its way
+                    </Badge>
+                  )}
                 </Stack>
-              ) : (
-                <Text size="helper" tone="soft">
-                  {lastTask}
-                </Text>
-              )
-            }
-          />
-        ))}
+              }
+            />
+          );
+        })}
       </List>
       {isLong && (
         <Button variant="quiet" size="sm" onPress={() => setAll(!isAll)}>

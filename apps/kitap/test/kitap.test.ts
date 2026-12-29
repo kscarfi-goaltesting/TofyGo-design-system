@@ -9,6 +9,7 @@ import { unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { stale } from '../../../scripts/kitap.ts';
 import { tokenPage } from '../src/ara.ts';
 import { pictureLimit } from '../src/gorsel-siniri.ts';
+import { shell } from '../src/kabuk.ts';
 import { files, folder, frontMatter, read, summary } from '../src/kitap.ts';
 import { parse, render, resolve, textOf, type Rendered } from '../src/markdown.ts';
 import { colorsIn } from '../src/png8.ts';
@@ -22,6 +23,25 @@ test('SUMMARY bütün sayfaları içerir, her sayfa SUMMARY içindedir', () => {
   const listed = summary().map(({ path }) => path);
   assert.deepEqual([...listed].sort(), files().filter((path) => path !== 'SUMMARY.md').sort());
   assert.equal(new Set(listed).size, listed.length, 'aynı sayfa iki kez yazılmış');
+});
+
+test('sayfanın her yerde tek adı vardır: menüde, bölümünde, başlığında ve ana sayfadaki kartında', () => {
+  const heading = (path: string) => /^# (.+)$/m.exec(readFileSync(folder + path, 'utf8'))![1]!;
+  const problems = pages.filter(({ path, title }) => heading(path) !== title).map(({ path, title }) => `${path}: menüde "${title}", başlığında "${heading(path)}"`);
+  const cards = new Map([...byPath.get('README.md')!.source.matchAll(/<td><strong>([^<]+)<\/strong><\/td><td>[^<]*<\/td><td><a href="([^"]+)">/g)].map(([, name, to]) => [to!, name!]));
+  assert.equal(cards.size, 6);
+  for (const [path, name] of cards) if (byPath.get(path)!.title !== name) problems.push(`${path}: kartta "${name}", sayfada "${byPath.get(path)!.title}"`);
+  // Bölümün adı, bölümü anlatan ilk sayfanın adıdır.
+  for (const { path, title, group } of pages) if (/^[\w-]+\/README\.md$/.test(path) && title !== group) problems.push(`${path}: bölüm "${group}", sayfa "${title}"`);
+  collect(problems);
+});
+
+test('menü bulunulan sayfayı kendi adıyla gösterir: kapağı olmayan bölümün ilk sayfası da listededir', () => {
+  const current = (page: (typeof pages)[number]) => {
+    const [menu] = /<ul class="menu__liste">.*<p class="menu__alt">/s.exec(shell({ page, up: '', body: '', headings: [], pages, previous: undefined, next: undefined, css: '', js: '' }))!;
+    return [...menu.matchAll(/<a [^>]*aria-current="page"[^>]*>(.*?)<\/a>/gs)].map(([, text]) => text!.replace(/<[^>]+>/g, ''));
+  };
+  collect(pages.filter(({ slug }) => slug).flatMap((page) => (current(page).join() === page.title ? [] : [`${page.path}: menüde "${current(page).join()}", adı "${page.title}"`])));
 });
 
 test('GitBook ayarı kitabı gösterir', () => {
@@ -136,11 +156,11 @@ test('bileşen sayfası ne zaman kullanıldığıyla başlar, örneği hemen ark
   assert.deepEqual(wrong.map(({ id }) => id), []);
 });
 
-test('Başlarken sayfasında bölümün bütün sayfalarının kartı ve dört rolün yolu durur', () => {
+test('Başlangıç sayfasında bölümün bütün sayfalarının kartı ve dört rolün yolu durur', () => {
   const start = byPath.get('baslangic/README.md')!.source;
   const inside = pages.filter(({ path }) => /^baslangic\/(?!README)/.test(path)).map(({ path }) => path.slice('baslangic/'.length));
   assert.deepEqual(inside.filter((path) => !start.includes(`<td><a href="${path}">`)), []);
-  // İlk sayfa ile Başlarken aynı kişiye aynı yolu gösterir.
+  // İlk sayfa ile Başlangıç aynı kişiye aynı yolu gösterir.
   const paths = (path: string, parts: RegExp): Record<string, string[]> => Object.fromEntries([...byPath.get(path)!.source.matchAll(parts)].map(([, name, body]) => [name, [...body!.matchAll(/^\d\. \[[^\]]+\]\(([^)]+)\)/gm)].map(([, to]) => resolve(path, to!))]));
   const home = paths('README.md', /\{% tab title="([^"]+)" %\}([\s\S]*?)\{% endtab %\}/g);
   assert.deepEqual(paths('baslangic/README.md', /\n### ([^\n]+)\n([\s\S]*?)\{% endcolumn %\}/g), home);
@@ -163,6 +183,19 @@ test('kod satırları tek tek durur: alta inen satır kendi girintisinden sürer
   const lines = [...box.matchAll(/<span class="satir"(?: style="--g:(\d+)")?>/g)].map(([, indent]) => Number(indent ?? 0));
   assert.deepEqual(lines, code.split('\n').map((line) => Math.min(line.search(/\S|$/), 10)));
   assert.equal(textOf(box), code);
+});
+
+test('numaralı adım bölüm başlığıyla aynı düzeydeyse “Bu sayfada” listesindedir, numarasıyla', () => {
+  const { html, headings } = render(byPath.get('baslangic/ilk-ekran.md')!, byPath, '/');
+  assert.deepEqual(headings.map(({ id }) => id), [...html.matchAll(/<h2 (?:class="adim" )?id="([^"]+)"/g)].map(([, id]) => id));
+  assert.deepEqual(headings.map(({ step }) => step), [1, 2, 3, 4, undefined, undefined, undefined, undefined]);
+});
+
+test('canlı çerçevenin adı hangi ekran olduğunu söyler, aynı sayfada iki çerçeve aynı adı taşımaz', () => {
+  const names = (path: string) => [...render(byPath.get(path)!, byPath, '/').html.matchAll(/<div class="canli"[^>]* data-ad="([^"]+)"/g)].map(([, name]) => name!);
+  assert.deepEqual(names('README.md'), ['Karşılama', 'Soru', 'Pasaport']);
+  assert.ok(names('ekranlar/cevap.md').includes('Doğru ve henüz değil, Doğru cevap, React Native'));
+  collect(pages.flatMap(({ path }) => names(path).filter((name, at, all) => all.indexOf(name) !== at).map((name) => `${path}: "${name}" iki çerçevenin adı`)));
 });
 
 test('telefon için çizilen ekran kitapta da telefon genişliğinde durur', () => {

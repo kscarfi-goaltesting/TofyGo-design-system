@@ -194,6 +194,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
   await page.locator('#ara-0').waitFor();
   if (!(await page.locator('.ara__soz').textContent())?.includes('En yakın adlar') || !(await page.locator('#ara-0').getAttribute('href'))?.endsWith('bilesenler/dialog/')) problems.push(`arama ${colorScheme}: "dialg" yazınca Dialog önerilmedi`);
   await look('arama önerisi');
+  // Sığmayan sonuçların satırı klavyeyle de basılır: hepsi gelir, seçim ilk yeni satıra geçer.
+  await page.locator('.ara input').fill('buton');
+  await page.locator('[data-kalan]').waitFor();
+  await page.keyboard.press('ArrowUp');
+  await look('kalan sonuçlar');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  const lines = await page.locator('.ara__satir').count();
+  if ((await page.locator('[data-kalan]').count()) || !(await page.locator('.ara__soz').textContent())?.startsWith(`${lines} sonuç`) || (await page.evaluate(() => document.activeElement?.getAttribute('aria-activedescendant'))) !== 'ara-12') problems.push(`arama ${colorScheme}: “Kalan sonuçları göster” ${lines} satır getirdi`);
   // Adı kodda geçen satır kopyalanır: alandan Tab ile varılır, pencere açık kalır, sonuç satırda yazar ve okunur.
   const color = valueOf('fill.primary.default', 'light');
   await page.locator('.ara input').fill(color);
@@ -236,6 +245,8 @@ for (const width of [390, 820, 1280]) {
   });
   await page.goto(`${home}bilesenler/`, { waitUntil: 'networkidle' });
   const weight = (await Promise.all(pictures)).reduce((sum, size) => sum + size, 0);
+  // Yalnızca ilk ekran ölçülür: sonraki sayfaya geçilince görselin gövdesi okunamaz.
+  page.removeAllListeners('response');
   if (!weight) problems.push(`duvar ${width}: ilk ekranda hiç görsel yok`);
   if (weight > 200 * 1024) problems.push(`duvar ${width}: ilk ekranda ${Math.round(weight / 1024)} KB görsel iniyor`);
   const cards = page.locator('.duvar li:visible');
@@ -251,6 +262,15 @@ for (const width of [390, 820, 1280]) {
   await page.goBack();
   await page.goBack();
   await count(components.length, '');
+  // Aranan söz de adrestedir: bir bileşene bakıp dönen bıraktığı listeyi bulur.
+  await page.locator('.duvar__ara input').fill('takvim');
+  await page.locator('.duvar__soz:not(:empty)').waitFor({ state: 'attached' });
+  const kept = await cards.count();
+  await cards.first().click();
+  await page.waitForURL(/bilesenler\/[\w-]+\/$/);
+  await page.goBack();
+  await page.waitForTimeout(600);
+  await count(kept < components.length ? kept : 0, '?ara=takvim');
   await page.close();
 }
 {
@@ -295,6 +315,48 @@ for (const width of [390, 820, 1280]) {
   if ((await page.locator('.canli:visible').getAttribute('data-telefon')) === null) problems.push('canlı: React Native sekmesi açılmadı');
 }
 
+// Ana sayfa: bir pencerede tek Tofy vardır (ürün ekranlarının resimlerindeki sayılmaz). Dar Token kartında odak halkası rengin değerini örtmez.
+for (const [width, height] of [[390, 844], [820, 1180], [1280, 800], [1920, 1080]] as const) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await page.goto(home, { waitUntil: 'networkidle' });
+  const most = await page.evaluate(() => {
+    const places = [...document.querySelectorAll('img[src*="gorsel/tofy/"]')].filter((image) => image.checkVisibility()).map((image) => image.getBoundingClientRect());
+    return Math.max(...places.map(({ bottom }) => places.filter((other) => other.bottom >= bottom && other.top < bottom + innerHeight).length));
+  });
+  if (most !== 1) problems.push(`ana sayfa ${width}: bir pencerede ${most} Tofy var`);
+  await page.locator('.tezgah').scrollIntoViewIfNeeded();
+  await page.locator('.alet__token button').first().waitFor();
+  await page.locator('.alet:has(.alet__token) h3 a').focus();
+  await page.keyboard.press('Tab');
+  const covered = await page.evaluate(() => {
+    const button = document.activeElement!;
+    const { outlineWidth, outlineOffset } = getComputedStyle(button);
+    const [edge, value] = [button.getBoundingClientRect().bottom, button.querySelector('code')!.getBoundingClientRect()];
+    return value.top < edge ? 0 : edge + parseFloat(outlineWidth) + parseFloat(outlineOffset) - value.top;
+  });
+  if (covered > 0.5) problems.push(`ana sayfa ${width}: Token kartının odak halkası değerin ${covered.toFixed(1)} pikselini örtüyor`);
+  await page.close();
+}
+
+// Adım adım kurulan ekran: telefonun altındaki liste pencereye sığar, hızlı kaydırmak hata yazmaz.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  page.on('pageerror', (error) => problems.push(`ilk ekran: hızlı kaydırınca ${error.message}`));
+  await page.goto(`${home}baslangic/ilk-ekran/`, { waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    for (let turn = 0; turn < 3; turn++)
+      for (let top = 0; top < document.documentElement.scrollHeight; top += 700) {
+        scrollTo({ top, behavior: 'instant' });
+        await new Promise((next) => setTimeout(next, 25)); // Telefondaki ekranın geçişi bitmeden sıradaki durağa varılır.
+      }
+  });
+  await page.locator('.adim').last().evaluate((head) => head.scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(800);
+  const last = await page.locator('.icindekiler li').last().evaluate((line) => line.getBoundingClientRect().bottom);
+  if (last > 800) problems.push(`ilk ekran: “Bu sayfada” listesi pencereden ${Math.round(last - 800)} px taşıyor`);
+  await page.close();
+}
+
 // Sayfadan sayfaya ve Storybook'a geçiş: ikisi de hata yazmaz.
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -304,7 +366,8 @@ for (const width of [390, 820, 1280]) {
   await page.waitForURL(/icon-button\/$/);
   await page.locator('a[href*="storybook/?path"]').first().click();
   await page.waitForURL(/storybook\/\?path=/);
-  await page.frameLocator('#storybook-preview-iframe').locator('#storybook-docs h1').waitFor({ timeout: 60_000 });
+  // Açılmayan Storybook bir sorundur, ama yukarıda bulunanları yazdırmadan betiği düşürmez.
+  await page.frameLocator('#storybook-preview-iframe').locator('#storybook-docs h1').waitFor({ timeout: 60_000 }).catch(() => problems.push(`geçiş: ${page.url().slice(home.length)} açılmadı`));
 }
 await browser.close();
 served?.close();

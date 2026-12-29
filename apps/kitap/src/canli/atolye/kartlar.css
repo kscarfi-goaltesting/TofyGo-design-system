@@ -45,6 +45,15 @@
   gap: var(--ds-space-sm);
 }
 
+/* Dar kartta karo sahnenin kenarındadır: odak halkası kesilmez, köşeyi zeminin kendisi yuvarlar. */
+.alet__sahne[data-alet='tokenlar'] {
+  overflow: visible;
+}
+
+.alet__sahne[data-alet='tokenlar'] > .ds-scope {
+  border-radius: inherit;
+}
+
 .alet__zincir {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -299,7 +308,7 @@
     gap: var(--ds-space-xs);
   }
 
-  /* Rengin değeri karonun altına iner; karo ile bileşen yan yana sığar. */
+  /* Rengin değeri karonun altına iner; karo ile bileşen yan yana sığar. Karonun odak halkası aradaki boşlukta durur. */
   .alet__token button:has(> code) {
     padding: 0;
     background: none;
@@ -307,7 +316,7 @@
 
   .alet__token button > code {
     position: absolute;
-    inset-block-start: 100%;
+    inset-block-start: calc(100% + var(--ds-offset-focus) + var(--ds-line-width-focus));
     inset-inline-start: 0;
     white-space: nowrap;
   }

@@ -4,7 +4,7 @@ icon: flag
 tone: calm
 ---
 
-# Başlarken
+# Başlangıç
 
 [İlk soruyu Storybook'ta çalıştırıp deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/baslangic--belge)
 
@@ -33,7 +33,7 @@ tone: calm
    React ve React Native.
 2. [30 dakikada soru ekranı](ilk-ekran.md)\
    Çalışan bir ekranla başlayın.
-3. [Bütün bileşenler](../bilesenler/README.md)\
+3. [Bileşenler](../bilesenler/README.md)\
    Kod, prop ve token tabloları.
 
 {% endcolumn %}

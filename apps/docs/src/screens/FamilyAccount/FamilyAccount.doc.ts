@@ -17,6 +17,7 @@ export default {
   ],
   why: [
     { topic: 'Önce kapı', text: 'Kurulum çarpma sorusunun arkasındadır. Çocuk e-posta ya da şifre alanı görmez.' },
+    { topic: 'İlk ekran tek bloktur', text: 'Başlık, üç adım ve “Start” ekranın ortasında bir arada durur. Ebeveyn ne sorulacağını ve nereden başlayacağını tek bakışta görür.' },
     { topic: 'Hata zamanında gelir', text: 'Yazılan alandan çıkınca söylenir, boş geçilene bir şey denmez. Eksikler ana butona basınca sayılır.' },
     { topic: 'Kod tek başına durur', text: 'Kod beklenirken öbür alanlar çekilir: kod ve uyarısı küçük telefonda da bir arada görünür. Altıncı rakamdan sonra basılacak buton yoktur.' },
     { topic: 'Çocuğun gerçek adı sorulmaz', text: 'Takma ad ve resim yeter. Okuyamayan çocuk kendi haritasını resimden tanır.' },

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { components, root, type Component } from '../../../scripts/lib/components.ts';
-import { cutOut, wallPage, withWall } from '../src/duvar.ts';
+import { cutOut, wallPage, withCuts, withWall } from '../src/duvar.ts';
 import { cropNotes, cropOf, drawnIn, measured } from '../src/kesimler.ts';
 import { read } from '../src/kitap.ts';
 import { render } from '../src/markdown.ts';
@@ -46,6 +46,24 @@ test('kesimde parçanın kendisi görünür: görselin dolu yeri kutunun içinde
     return share < 0.4 ? [`${component.id}: %${Math.round(share * 100)}`] : [];
   });
   assert.deepEqual(lost, []);
+});
+
+test('bölüm sayfasının kartı duvardaki kesimi taşır: kapalı duran parça orada da açık görünür', () => {
+  const up = '../../';
+  const wrong: string[] = [];
+  let checked = 0;
+  for (const page of pages.filter(({ path }) => path.startsWith('bilesenler/grup-'))) {
+    const drawn = withCuts(render(page, byPath, up).html, up);
+    for (const [, id, picture] of drawn.matchAll(/<a class="kart"[^>]* href="[^"]*bilesenler\/([\w-]+)\/">(<span class="kesim[\s\S]*?<\/span>)?/g)) {
+      const component = components.find((one) => one.id === id)!;
+      checked++;
+      if (picture !== cutOut(up, component)) wrong.push(`${page.path}: ${id}`);
+      // Kitabı GitBook'ta okuyan da aynı resmi görür: kapak Markdown'da yazar.
+      if (!page.source.includes(`assets/${cropOf(component)!.picture}.png">`)) wrong.push(`${page.path}: ${id} kapağı duvardaki resim değil`);
+    }
+  }
+  assert.equal(checked, components.length);
+  assert.deepEqual(wrong, []);
 });
 
 test('kesimi olmayan bileşenin yerinde bölümünün damgası durur ve önerilen satırı söylenir', () => {

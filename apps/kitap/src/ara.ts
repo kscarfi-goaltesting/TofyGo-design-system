@@ -11,6 +11,8 @@ export type IconRow = [string, string, string, string];
 export interface Index {
   /** Token'ın CSS'teki ön eki. */
   prefix: string;
+  /** Markanın renklerine verdiği adlar: `{ '#ffd966': 'Street Light' }`. Ad vermeyen markada boştur. */
+  colors: Record<string, string>;
   rows: Row[];
   tokens: TokenRow[];
   icons: IconRow[];
@@ -26,6 +28,7 @@ type Scored = Hit & { score: number };
 /** Token'ların satır satır durduğu sayfa. */
 export const tokenPage = 'temeller/token-listesi/';
 export const iconPage = 'temeller/ikon-listesi/';
+const colorPage = 'temeller/renk/';
 
 /** `İlke` ve `ilke`, `Işık` ve `isik` aynıdır. Harf sayısı değişmez: eşleşen yer işaretlenebilir. */
 export const flat = (text: string) => text.replace(/[İIı]/g, 'i').toLowerCase().replace(/[çğöşüâîû]/g, (letter) => 'cgosuaiu'['çğöşüâîû'.indexOf(letter)]!);
@@ -44,8 +47,53 @@ function placeOf(word: string, text: string): 'whole' | 'start' | 'middle' | und
 const keywordScore = { whole: 26, start: 20, middle: 12 } as const;
 const sectionScore = { whole: 20, start: 20, middle: 12 } as const;
 
+// ─── Renk adı ──────────────────────────────────────────────────────
+
+const channels = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+const apart = (a: string, b: string) => Math.hypot(...channels(a).map((value, at) => value - channels(b)[at]!));
+/** Renk çemberi: derecesi bu sayının altında kalan rengin adları. Canlı renk sınıra 6 derece yakınsa iki adla da bulunur, solgun renk tek adla. */
+const wheel: [below: number, names: string][] = [[8, 'kirmizi red'], [20, 'mercan coral'], [38, 'turuncu orange'], [66, 'sari yellow'], [165, 'yesil green'], [195, 'turkuaz teal'], [250, 'mavi blue'], [300, 'mor purple'], [345, 'pembe pink'], [360, 'kirmizi red']];
+/** Rengin Türkçe ve İngilizce adları, düzleştirilmiş. Değerinden okunur: hangi marka kurulursa kurulsun doğrudur. */
+export function namesOf(hex: string): string[] {
+  const [red, green, blue] = channels(hex) as [number, number, number];
+  const [low, high] = [Math.min(red, green, blue), Math.max(red, green, blue)];
+  const [light, strength] = [(low + high) / 510, high - low];
+  const shade = light > 0.8 ? 'acik light' : light < 0.4 ? 'koyu dark' : '';
+  const turn = high === red ? (green - blue) / strength : high === green ? (blue - red) / strength + 2 : (red - green) / strength + 4;
+  const hues = strength < 14 ? [light > 0.96 ? 'beyaz white' : light < 0.08 ? 'siyah black' : 'gri gray grey'] : (strength < 48 ? [0] : [-6, 0, 6]).map((step) => wheel.find(([below]) => (turn * 60 + step + 360) % 360 < below)![1]).map((name) => (light > 0.85 && name === 'turuncu orange' ? 'krem cream' : name));
+  const pale = light > 0.7 && hues.includes('mor purple') ? 'lila lilac' : light > 0.9 && hues.includes('sari yellow') ? 'krem cream' : '';
+  return [...new Set([...hues, pale, shade].join(' ').split(' ').filter(Boolean))];
+}
+/** Yanında renk adı yoksa renk sormayan sözler: `koyu` arayan Koyu mod'u ister. */
+const plain = /^(renk|rengi|colou?r)$/;
+const shades = /^(acik|light|koyu|dark)$/;
+/** Adıyla sorulan renk: `sarı`, `açık mor`, `street light`. Önce rengin kendisi, sonra yakınlığına göre öbür tonları. */
+function paints({ tokens, colors }: Index, query: string): Scored[] {
+  const words = wordsIn(query).filter((word) => !plain.test(word));
+  if (words.every((word) => shades.test(word))) return [];
+  const isAsked = (hex: string) => {
+    const names = [...namesOf(hex), ...wordsIn(colors[hex] ?? '')];
+    return words.every((word) => names.some((name) => name === word || (word.length > 3 && name.startsWith(word))));
+  };
+  // Açık temadaki renge bakılır. Saydam değer ekranda başka renktir, sayılmaz.
+  const found = tokens.flatMap((token, order) => {
+    const hex = /#[0-9a-f]{6}(?![0-9a-f])/.exec(token[1])?.[0];
+    return hex && isAsked(hex) ? [{ token, order, hex }] : [];
+  });
+  const own = found.find(({ token }) => token[0] === 'fill.primary.default') ?? found.find(({ token }) => /^fill\.[\w-]+\.default$/.test(token[0])) ?? found[0];
+  const seen = new Map<string, number>();
+  return found
+    .map(({ token, order, hex }) => ({ hex, ...tokenHit(token, colors), score: (hex === own!.hex ? 27 : 25 - apart(hex, own!.hex) / 1000) + Number(token === own!.token) / 2 - order / 1e6 }))
+    .sort((a, b) => b.score - a.score)
+    // Aynı rengi okuyan yirmi token listeyi doldurmasın.
+    .filter(({ hex }) => seen.set(hex, (seen.get(hex) ?? 0) + 1).get(hex)! <= 2)
+    .slice(0, fewTokens);
+}
+
 // ─── Token ─────────────────────────────────────────────────────────
 
+/** Token'ın satırı. Renk kodunun yanında markanın verdiği ad da yazar. */
+const tokenHit = ([name, value, use]: TokenRow, colors: Index['colors']): Hit => ({ title: [name], slug: `${tokenPage}#${name}`, line: `${value.replace(/#[0-9a-f]{6}(?![0-9a-f])/g, (hex) => (colors[hex] ? `${hex} ${colors[hex]}` : hex))}. ${use}`, tone: 'calm' });
 /** Kodda nasıl yazılırsa yazılsın aynı ad: `var(--tg-motion-press-in)`, `t.motion.pressIn`, `motion.press-in`. */
 const keyOf = (text: string) => flat(text).trim().replace(/^var\(/, '').replace(/^(?:--[a-z]+-|t\.)/, '').replace(/[^a-z0-9]/g, '');
 /** Yazılan renk kodu altı haneye tamamlanır: `#fff`, `8350DA`, `#8350da80`. */
@@ -61,20 +109,21 @@ export function fits(name: string, text: string, query: string): boolean {
 
 /** Kod gibi yazılmayan sözde token'lar sayfaların arasını doldurmasın. */
 const fewTokens = 6;
-function tokenHits(tokens: TokenRow[], query: string): Scored[] {
+function tokenHits({ tokens, colors }: Index, query: string): Scored[] {
   const [key, color, typed] = [keyOf(query), colorOf(query), flat(query).trim()];
   if (key.length < 2) return [];
   const isCode = /[#.]|--/.test(query);
   /** `24` arayan 24 px'i ister, içinde 24 geçen renk kodunu değil. */
   const aloud = (text: string) => typed.split(/\s+/).every((word) => (/^\d/.test(word) ? placeOf(word, text) === 'whole' : text.includes(word)));
-  const found = tokens.flatMap(([name, value, use], order): Scored[] => {
+  const found = tokens.flatMap((token, order): Scored[] => {
+    const [name, value, use] = token;
     const own = keyOf(name);
     const at = own.indexOf(key);
     const shade = color ? value.indexOf(color) : -1;
     // Açık temadaki renk koyudakinden, ana rengin kendisi onu ödünç alan yüzeyden, `fill.primary` da `text.on-primary`den önce gelir.
     const score = shade >= 0 ? (shade < 8 ? 70 : 60) + Number(name.startsWith('fill.primary.')) : own === key ? 95 : at === 0 ? (isCode ? 60 : 18) : at > 0 ? (isCode ? 40 : 11) + Number(name.split('.').some((part) => keyOf(part) === key)) : aloud(flat(`${value} ${use}`)) ? 5 : 0;
     const mark = name.indexOf(typed);
-    return score ? [{ title: mark < 0 ? [name] : [name.slice(0, mark), typed, name.slice(mark + typed.length)], slug: `${tokenPage}#${name}`, line: `${value}. ${use}`, tone: 'calm', score: score - order / 1000 }] : [];
+    return score ? [{ ...tokenHit(token, colors), title: mark < 0 ? [name] : [name.slice(0, mark), typed, name.slice(mark + typed.length)], score: score - order / 1000 }] : [];
   });
   return isCode || color ? found : found.sort((a, b) => b.score - a.score).slice(0, fewTokens);
 }
@@ -103,7 +152,8 @@ function iconHits(icons: IconRow[], query: string): Scored[] {
 /** Boş aramada okumaya başlanacak yerler. */
 const starters = ['baslangic/kurulum/', 'baslangic/ilk-ekran/', 'temeller/ilkeler/', 'temeller/renk/', 'bilesenler/', 'metin/yasak-sozler/'];
 
-export function search({ rows, tokens, icons }: Index, query: string, limit = 12): Hit[] {
+export function search(index: Index, query: string, limit = 12): Hit[] {
+  const { rows, icons } = index;
   const asked = flat(query);
   const small = (text: string) => text.toLocaleLowerCase('tr').replaceAll('ı', 'i');
   const typed = small(query);
@@ -114,7 +164,9 @@ export function search({ rows, tokens, icons }: Index, query: string, limit = 12
     return raw === word || small(found) === raw;
   };
   if (words.length === 0) return starters.flatMap((slug) => rows.filter((row) => row[1] === slug)).map(([title, slug, line, , tone]) => ({ title: [title], slug, line, tone }));
-  const found: Scored[] = [...tokenHits(tokens, query), ...iconHits(icons, query)];
+  const tints = paints(index, query);
+  // Adıyla sorulan renkte, sözü ortasında ya da açıklamasında taşıyan token (`delay.memory`, “sarı zeminin yazısı”) cevap değildir.
+  const found: Scored[] = [...tints, ...tokenHits(index, query).filter(({ slug, score }) => !tints.length || (score > 17 && tints.every((tint) => tint.slug !== slug))), ...iconHits(icons, query)];
   for (const [title, slug, description, group, tone, sections, keywords] of rows) {
     const name = flat(title);
     const joined = name.replaceAll(' ', '');
@@ -139,6 +191,8 @@ export function search({ rows, tokens, icons }: Index, query: string, limit = 12
       else if (about.includes(word)) score += 10;
       else missed = true;
     }
+    // Renk sayfası, adı sorulan rengin hemen altındadır.
+    if (tints.length && slug === colorPage) [score, missed] = [Math.max(score, 26.4), false];
     const at = name.indexOf(words[0]!);
     const marked = at < 0 ? [title] : [title.slice(0, at), title.slice(at, at + words[0]!.length), title.slice(at + words[0]!.length)];
     if (!missed) found.push({ title: marked, slug, line: description, tone, score: score - title.length / 10 });
@@ -176,14 +230,14 @@ function steps(a: string, b: string): number {
 const likeness = (a: string, b: string) => 1 - steps(a, b) / Math.max(a.length, b.length);
 /** Bundan az benzeyen söz önerilmez: ilgisiz öneri boş sonuçtan iyi değildir. */
 const alike = 0.6;
-const channels = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
-const apart = (a: string, b: string) => Math.hypot(...channels(a).map((value, at) => value - channels(b)[at]!));
 
 /** Arama boş dönünce en yakın adlar: yazım yanlışında benzeyen söz, renk kodunda en yakın renk. */
-export function nearest({ rows, tokens }: Index, query: string, limit = 3): Hit[] {
+export function nearest({ rows, tokens, colors }: Index, query: string, limit = 3): Hit[] {
   const color = colorOf(query);
   const [key, words] = [keyOf(query), wordsIn(query)];
-  const named = tokens.map(([name, value, use]): Scored => ({ title: [name], slug: `${tokenPage}#${name}`, line: `${value}. ${use}`, tone: 'calm', score: color ? -Math.min(...(value.match(/#[0-9a-f]{6}/g) ?? []).map((shade) => apart(color, shade))) : likeness(key, keyOf(name)) }));
+  // Markada olmayan renk yazım yanlışı değildir: `turuncu` arayana harfi benzeyen sözler değil, markanın renkleri gösterilir.
+  if (words.some((word) => wheel.some(([, names]) => names.split(' ').includes(word)))) return rows.filter(([, slug]) => slug === colorPage).map(([title, slug, line, , tone]) => ({ title: [title], slug, line, tone }));
+  const named = tokens.map((token): Scored => ({ ...tokenHit(token, colors), score: color ? -Math.min(...(token[1].match(/#[0-9a-f]{6}/g) ?? []).map((shade) => apart(color, shade))) : likeness(key, keyOf(token[0])) }));
   const found = color
     ? named.filter(({ score }) => Number.isFinite(score))
     : [

@@ -9,7 +9,7 @@ import { bench, tallText } from '../src/canli/atolye/tezgah.ts';
 import { brandFacts } from '../src/canli/atolye/veri.ts';
 import { answered } from '../src/canli/cevaplar/bolum.ts';
 import { choices } from '../src/canli/cevaplar/veri.ts';
-import { storybookPages, twinPath } from '../src/canli/es.ts';
+import { atelierPath, storybookPages, twinPath } from '../src/canli/es.ts';
 import { stops } from '../src/canli/kurulum/adimlar.ts';
 import { newLines, screenModules, versionsIn } from '../src/canli/kurulum/kod.ts';
 import { barred, withPhone, wordsOf } from '../src/canli/kurulum/sayfa.ts';
@@ -36,6 +36,17 @@ test('eşlik iki yönde de aynıdır: kitaptan atölyeye, oradan aynı sayfaya d
   for (const { slug } of pages.filter(({ path }) => /^bilesenler\/(?!README|grup-|dizin)/.test(path))) assert.ok(twinPath(slug), `${slug}: Storybook'ta eşi yok`);
   assert.equal(twinPath('metin/'), undefined, 'eşi olmayan sayfa uydurma adres almaz');
 });
+test('birebir eşi olmayan sayfa en yakın atölye sayfasını açar', () => {
+  const opened = (slug: string) => /path=\/docs\/(.+)$/.exec(atelierPath(pages.find((one) => one.slug === slug)!, pages))?.[1];
+  assert.deepEqual(['hareket/', 'metin/', 'metin/cocuk/', 'temeller/', 'ekranlar/', 'baslangic/ilk-ekran/', 'baslangic/ses-ve-video/'].map(opened), ['temel-hareket--belge', 'temel-dil--belge', 'temel-dil--belge', 'temel-ilkeler--belge', 'ekranlar-karsilama--belge', 'ekranlar-soru--belge', 'temel-ses--belge']);
+  for (const { slug, path } of pages.filter(({ path }) => path.startsWith('bilesenler/grup-'))) {
+    const id = opened(slug)?.replace('--belge', '');
+    assert.equal(pages.find((one) => one.path === `bilesenler/${id}.md`)?.parent, path, `${slug}: kendi bölümünden bir bileşen açmalı`);
+  }
+  // Köke yalnızca Storybook'ta karşılığı hiç olmayan sayfa gider.
+  assert.deepEqual(pages.filter(({ slug }) => !opened(slug)).map(({ slug }) => slug), ['', 'baslangic/kurulum/', 'baslangic/kancalar/', 'baslangic/sik-sorulanlar/', 'yapay-zeka/', 'surumler/']);
+  for (const { slug } of pages) if (opened(slug)) assert.ok(storybookPages.includes(opened(slug)!), `${slug}: Storybook'ta ${opened(slug)} yok`);
+});
 test('Storybook kitabın kökünü kendi adresinden bulur, öbür markanın Storybook’unda da', () => {
   for (const from of ['storybook/', 'storybook/index.html', 'native/', 'marka/kerte/storybook/', 'marka/kerte/native/']) assert.equal(bookRoot(`/site/${from}`, 'https://yayin'), '/site/');
   // Tek başına açılan Storybook: yanında kitap yoktur.
@@ -45,9 +56,10 @@ test('Storybook kitabın kökünü kendi adresinden bulur, öbür markanın Stor
 // ─── Kendiniz deneyin ──────────────────────────────────────────────
 const home = draw('README.md');
 const benchFor = (own: string, ids?: string[]) => bench(home, brandFacts(own, ids), { sheet: 'kartlar.css', script: 'atolye.js' });
-test('altı kart da betik yokken bağlantıdır: adı, sözü ve Storybook’taki aracı durur, boş sahnesi görünmez', () => {
+test('altı kart da betik yokken bağlantıdır: Storybook’a çağırır, olmayan parçaya “basın” demez, boş sahnesi görünmez', () => {
   const list = /<ul class="tezgah".*?<\/ul>/s.exec(benchFor('tofygo'))![0];
-  const cards = [...list.matchAll(/<li class="alet"><h3><a href="[^"]*storybook\/\?path=\/docs\/([\w-]+)" data-disari>[^<]+<svg.*?<\/a><\/h3><p>[^<]+<\/p><div class="alet__sahne yalniz-js"/gs)].map(([, id]) => id!);
+  // Parçanın sözü saklı gelir, parçayla birlikte açılır (`kartlar.tsx`). Virgülden sonrası telefonda görünmez: ilk yarısı tek başına da bir cümledir.
+  const cards = [...list.matchAll(/<li class="alet"><h3><a href="[^"]*storybook\/\?path=\/docs\/([\w-]+)" data-disari>[^<]+<svg.*?<\/a><\/h3><p>Storybook’ta deneyin\.<\/p><p hidden>[^<,]{1,18}(?:<span>, [^<]+<\/span>)?\.<\/p><div class="alet__sahne yalniz-js"/gs)].map(([, id]) => id!);
   assert.deepEqual(cards.map((id) => id.replace(/^temel-|--belge$/g, '')), ['ses', 'markalar', 'tokenlar', 'harita', 'ikonlar', 'koyu-mod']);
   for (const id of cards) assert.ok(storybookPages.includes(id), `${id}: Storybook'ta böyle bir sayfa yok`);
 });
@@ -61,16 +73,20 @@ test('tek marka derlenmişse Markalar kartında öbür markalar yoktur, söz de 
   assert.deepEqual(brandFacts('tofygo', ['tofygo']).brands, [{ id: 'tofygo', name: 'TofyGo' }]);
   // Listede olup paketi derlenmemiş marka da karta girmez.
   assert.equal(brandFacts('tofygo', ['tofygo', 'derlenmemis-marka']).brands.length, 1);
-  assert.match(benchFor('tofygo', ['tofygo']), /<p>TofyGo butonu böyle görünür\.<\/p>/);
+  assert.match(benchFor('tofygo', ['tofygo']), /<p hidden>TofyGo butonu böyle görünür\.<\/p>/);
 });
 test('dar sahnenin sınırı betikte ve stilde aynıdır', () => {
   const own = (name: string) => readFileSync(new URL(`../src/canli/atolye/${name}`, import.meta.url), 'utf8');
   assert.equal(/clientWidth < (\d+) \*/.exec(own('kartlar.tsx'))![1], /@container sahne \(width < (\d+)rem\)/.exec(own('kartlar.css'))![1]);
 });
-test('Metin kartının büyük Tofy’si yalnızca o karta girer', () => {
-  const card = tallText('<li><a class="kart" data-ton="notice" href="temeller/">x</a></li><li><a class="kart" data-ton="notice" href="metin/">y</a></li>', '');
-  assert.equal(count(card, /kart__soz/g), 1);
-  assert.match(card, /href="metin\/"><span class="kart__soz" aria-hidden="true">/);
+test('ana sayfanın bölüm kartlarında tek Tofy vardır: Metin kartında, balonun altında, saydam payı bilinir', () => {
+  const cards = [.../<h2 id="bolumler".*?<ul class="kartlar">(.*?)<\/ul>/s.exec(tallText(home, ''))![1]!.matchAll(/<a class="kart"[^>]* href="([^"]+)">(.*?)<\/a>/gs)].map(([, to, inside]) => ({ to: to!, inside: inside! }));
+  assert.equal(cards.length, 6);
+  assert.deepEqual(cards.filter(({ inside }) => inside.includes('gorsel/tofy/')).map(({ to }) => to), ['metin/']);
+  const { inside } = cards.find(({ to }) => to === 'metin/')!;
+  // Küçük çiftin resmi kalmaz: her ende aynı düzen, balon üstte.
+  assert.equal(count(inside, /<img /g), 1);
+  assert.match(inside, /<span class="kart__soz" style="--_pay-ust: 0\.\d+; --_pay-alt: 0\.\d+; --_pay-bas: 0\.\d+" aria-hidden="true"><span lang="en">[^<]+<\/span><img /);
 });
 test('öbür markanın token’ları kendi kutusunun dışına çıkmaz', () => {
   const css = scoped(":root{--a:1}[data-theme='dark']{--a:2}@media (width>1px){:root:not([data-motion=full]){--a:3}}", 'kerte');

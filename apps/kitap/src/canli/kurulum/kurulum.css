@@ -35,12 +35,23 @@
 @container ana (width >= 52.5rem) {
   .ic:has(> .telefon) {
     --k-icindekiler: 15rem; /* token-dışı: 320 px'lik ekranın dörtte üçü */
-    --telefon: 30rem; /* token-dışı: 320 × 640 ekranın dörtte üçü */
+    --olcek: 0.75;
+    --en: 20rem; /* token-dışı: telefonun kendi eni, 320 px */
+    --ekran: 40rem; /* token-dışı: telefonun kendi boyu, 640 px */
+    --telefon: calc(var(--ekran) * var(--olcek));
 
     /* Geniş pencerede telefon kodun yanında kalır, sayfanın öbür ucuna gitmez. */
     grid-template-columns: minmax(0, calc(var(--k-olcu) + var(--ds-space-xl) * 2)) var(--k-icindekiler);
     column-gap: var(--ds-space-md);
     padding-inline-end: var(--ds-space-md);
+  }
+
+  /* Alçak pencerede telefon küçülür: altındaki liste bütün satırlarıyla sığar. */
+  @media (height < 56.25rem) { /* token-dışı: 900 px, büyük telefon ile sekiz satırlık listenin sığdığı en alçak pencere */
+    .ic:has(> .telefon) {
+      --olcek: 0.65;
+      --ekran: 36rem; /* token-dışı: soru ekranının sığdığı boy */
+    }
   }
 
   .ic:has(> .telefon) > .govde {
@@ -77,16 +88,17 @@
   .telefon__kutu {
     position: relative;
     overflow: hidden;
+    inline-size: calc(var(--en) * var(--olcek));
     block-size: var(--telefon);
     border-radius: var(--ds-radius-card);
     background-color: var(--ds-surface-canvas);
   }
 
   .telefon__kutu > iframe {
-    inline-size: calc(100% / 0.75);
-    block-size: calc(100% / 0.75);
+    inline-size: var(--en);
+    block-size: var(--ekran);
     border: 0;
-    transform: scale(0.75);
+    transform: scale(var(--olcek));
     transform-origin: 0 0;
   }
 
@@ -112,5 +124,10 @@
     max-block-size: calc(100dvh - var(--k-ust) - var(--ds-space-md) - var(--alt)); /* token-dışı: telefonun altında kalan yer */
     margin-block-start: calc(var(--ds-space-xl) + var(--alt));
     padding-block-start: 0;
+  }
+
+  .ic:has(> .telefon) .icindekiler a {
+    min-block-size: 1.75rem; /* token-dışı: sekiz satır telefonun altına sığar */
+    padding-block: 0;
   }
 }

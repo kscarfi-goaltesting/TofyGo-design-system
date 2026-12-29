@@ -12,7 +12,7 @@ import { parseArgs } from 'node:util';
 import { build, transform } from 'esbuild';
 import { root } from '../../../scripts/lib/components.ts';
 import { indexOf } from './dizin.ts';
-import { wallPage, withWall } from './duvar.ts';
+import { wallPage, withCuts, withWall } from './duvar.ts';
 import { stampFile } from './isaret.ts';
 import { cropNotes } from './kesimler.ts';
 import { read } from './kitap.ts';
@@ -47,7 +47,7 @@ const { pages, byPath } = read();
 const rendered = pages.map((page) => {
   const up = '../'.repeat(page.slug.split('/').length - 1);
   const drawn = render(page, byPath, up);
-  return { page, up, ...drawn, html: page.path === wallPage ? withWall(drawn.html, up) : drawn.html };
+  return { page, up, ...drawn, html: page.path === wallPage ? withWall(drawn.html, up) : withCuts(drawn.html, up) };
 });
 
 // ─── Canlı parçalar ────────────────────────────────────────────────

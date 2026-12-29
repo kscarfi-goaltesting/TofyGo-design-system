@@ -7,7 +7,7 @@ keywords:
   - "ton"
 ---
 
-# Metin yazmak
+# Metin
 
 Sözler de tasarımın parçasıdır. Üç kitleye üç ayrı sesle konuşuruz; dürüstlük hepsinde aynıdır.
 

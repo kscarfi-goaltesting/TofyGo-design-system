@@ -235,6 +235,19 @@ if (sieve) {
   sift();
 }
 
+// ─── Arama listesi ─────────────────────────────────────────────────
+let index: Promise<Index> | undefined;
+/** Liste ilk aramada bir kez iner; inmezse sonraki harfte yeniden istenir. */
+const load = () =>
+  (index ??= fetch(`${base}varlik/arama.json`).then((answer) => {
+    if (!answer.ok) throw new Error(String(answer.status));
+    return answer.json() as Promise<Index>;
+  })).catch((error: unknown) => {
+    index = undefined;
+    throw error;
+  });
+const notLoaded = 'Arama listesi inmedi. Bağlantınızı yoklayıp yeniden yazın.';
+
 // ─── Bileşen duvarı ───────────────────────────────────────────────
 const wall = one('.duvar');
 if (wall) {
@@ -249,7 +262,7 @@ if (wall) {
   const count = (from: Element, number: number) => {
     one('.duvar__sayi', from)!.textContent = String(number);
   };
-  /** Kimin ekranı ve görünüm adresten okunur: geri tuşu ve paylaşılan bağlantı aynı yeri açar. */
+  /** Kimin ekranı ve görünüm de adresten okunur: geri tuşu ve paylaşılan bağlantı aynı yeri açar. */
   const draw = () => {
     const query = new URLSearchParams(location.search);
     root.dataset.kitle = query.get('kitle') ?? '';
@@ -273,27 +286,20 @@ if (wall) {
     note.textContent = near ? `${typed} ile eşleşen bileşen yok. ${everyone ? 'En yakın olanlar:' : 'Başka bir adla arayın.'}` : here ? `${here} bileşen` : `${typed} bu seçimde yok. “Hepsi” ${everyone} bileşen gösterir.`;
     note.toggleAttribute('data-bos', near || !here);
   };
-  const go = (name: string, value: string) => {
+  const keep = (name: string, value: string, how: 'pushState' | 'replaceState') => {
     const to = new URL(location.href);
     if (value) to.searchParams.set(name, value);
     else to.searchParams.delete(name);
-    history.pushState(null, '', to);
+    history[how](null, '', to);
+  };
+  const go = (name: string, value: string) => {
+    keep(name, value, 'pushState');
     draw();
     top();
     tell();
   };
-  bar.addEventListener('click', (event) => {
-    const button = (event.target as Element).closest('button');
-    if (!button) return;
-    if (button === list) go('gorunum', root.dataset.gorunum === 'liste' ? '' : 'liste');
-    else go('kitle', button.dataset.kitleSec!);
-  });
-  addEventListener('popstate', () => {
-    draw();
-    tell();
-  });
-  word.addEventListener('focus', () => void load().catch(() => undefined));
-  word.addEventListener('input', async () => {
+  /** Yazılan söze uymayan çekilir. */
+  const sift = async () => {
     const query = word.value;
     let kept: ReturnType<typeof componentsFor> | undefined;
     try {
@@ -302,15 +308,34 @@ if (wall) {
       note.textContent = notLoaded;
       note.dataset.bos = '';
       return;
+    } finally {
+      delete root.dataset.bekliyor;
     }
     if (query !== word.value) return;
     near = kept?.near ?? false;
     for (const item of [...cards, ...lines]) item.hidden = kept !== undefined && !kept.ids.includes(item.dataset.id!);
     draw();
-    top();
     tell();
+  };
+  /** Aranan söz de adrestedir: bir bileşene bakıp dönen, bıraktığı listeyi bulur. */
+  const restore = () => {
+    word.value = new URLSearchParams(location.search).get('ara') ?? '';
+    void sift();
+  };
+  bar.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button) return;
+    if (button === list) go('gorunum', root.dataset.gorunum === 'liste' ? '' : 'liste');
+    else go('kitle', button.dataset.kitleSec!);
   });
-  draw();
+  addEventListener('popstate', restore);
+  word.addEventListener('focus', () => void load().catch(() => undefined));
+  word.addEventListener('input', () => {
+    keep('ara', word.value.trim(), 'replaceState');
+    void sift().then(top);
+  });
+  if (new URLSearchParams(location.search).get('ara')) restore();
+  else draw();
 }
 
 // ─── Adresteki yer açık gelir ──────────────────────────────────────
@@ -326,10 +351,12 @@ addEventListener('hashchange', openTarget);
 openTarget();
 
 // ─── İçindekiler ───────────────────────────────────────────────────
+const contents = one('.icindekiler');
 const links = all<HTMLAnchorElement>('.icindekiler a');
 const heads = links.map((link) => document.getElementById(link.hash.slice(1))!);
 let waiting = false;
 let last = scrollY;
+let reading = -1;
 function track(): void {
   waiting = false;
   // Parmağın ufak titremesi yön sayılmaz.
@@ -340,10 +367,12 @@ function track(): void {
   const line = innerHeight * 0.35;
   const end = scrollY + innerHeight >= root.scrollHeight - 2;
   const at = end ? heads.length - 1 : heads.findLastIndex((head) => head.getBoundingClientRect().top <= line);
-  links.forEach((link, index) => {
-    if (index === at) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  if (at === reading) return;
+  links[reading]?.removeAttribute('aria-current');
+  links[at]?.setAttribute('aria-current', 'location');
+  // Listenin tamamı sığmıyorsa okunan satır görünür yerde kalır.
+  contents!.scrollTop = (links[at]?.offsetTop ?? 0) - contents!.clientHeight / 2;
+  reading = at;
 }
 if (links.length) {
   track();
@@ -356,7 +385,7 @@ if (links.length) {
     { passive: true },
   );
 }
-one('.icindekiler')?.addEventListener('click', (event) => {
+contents?.addEventListener('click', (event) => {
   if ((event.target as Element).closest('a') && (event.currentTarget as Element).matches(':popover-open')) (event.currentTarget as HTMLElement).hidePopover();
 });
 
@@ -386,18 +415,9 @@ const dialog = one<HTMLDialogElement>('.ara')!;
 const field = one<HTMLInputElement>('input', dialog)!;
 const results = one('#ara-sonuc')!;
 const note = one('.ara__soz', dialog)!;
-let index: Promise<Index> | undefined;
 let chosen = 0;
-/** Liste ilk aramada bir kez iner; inmezse sonraki harfte yeniden istenir. */
-const load = () =>
-  (index ??= fetch(`${base}varlik/arama.json`).then((answer) => {
-    if (!answer.ok) throw new Error(String(answer.status));
-    return answer.json() as Promise<Index>;
-  })).catch((error: unknown) => {
-    index = undefined;
-    throw error;
-  });
-const notLoaded = 'Arama listesi inmedi. Bağlantınızı yoklayıp yeniden yazın.';
+/** Bir seferde görünen sonuç. Kalanını son satır getirir. */
+const shown = 12;
 function show(): void {
   if (dialog.open) return;
   dialog.showModal();
@@ -422,7 +442,7 @@ const sign = (name: string) => `<span class="im" style="mask-image:url(${base}va
 function look({ kind, crop, colors, value, sign: name, tone }: Line): string {
   if (crop) {
     const [picture, scale, x, y, ground] = crop;
-    return `<span class="ara__resim kesim"${ground ? ` data-ton="${ground}"` : ''} style="--en:${scale};--x:${x};--y:${y}"><img src="${base}gorsel/${picture}${isDark() ? '-koyu' : ''}.png" alt=""></span>`;
+    return `<span class="ara__resim kesim"${ground ? ` data-ton="${ground}"` : ''} style="--en:${scale};--x:${x};--y:${y}"><img src="${base}gorsel/${picture}${isDark() ? '-koyu' : ''}.png" alt="" loading="lazy" decoding="async"></span>`;
   }
   if (colors) return `<span class="ara__resim ara__renk">${colors.map((color) => `<span style="background:${color}"></span>`).join('')}</span>`;
   if (value) return `<span class="ara__resim">${text(value)}</span>`;
@@ -433,7 +453,8 @@ function row(line: Line, index: number): string {
   const more = others.slice(0, 3).map((other) => `<a href="${base}${other.slug}" tabindex="-1">${text(other.place)}</a>`);
   return `<div role="row" class="ara__satir" aria-selected="false"><span role="gridcell"><a id="ara-${index}" class="ara__git" href="${base}${slug || './'}" tabindex="-1">${look(line)}<span class="ara__yazi"><strong>${title.map((part, at) => (at % 2 ? `<mark>${text(part)}</mark>` : text(part))).join('').replace(/(?<=\w)\.(?=\w)/g, '.<wbr>')}</strong> <span class="ara__tur">${kind}</span> <span>${text(about)}</span></span></a></span>${more.length ? `<span role="gridcell" class="ara__ek">Şurada da: ${more.join(', ')}</span>` : ''}${code ? `<span role="gridcell"><button type="button" class="dugme dugme--sessiz ara__kopya" tabindex="-1" data-kopyala="${text(code)}" title="${text(code)}">${sign('copy')}<span>Kopyala</span></button></span>` : ''}</div>`;
 }
-async function fill(): Promise<void> {
+const moreRow = (at: number, rest: number) => `<div role="row" class="ara__satir" aria-selected="false"><span role="gridcell"><button type="button" id="ara-${at}" class="ara__git" tabindex="-1" data-kalan><span class="ara__resim" aria-hidden="true">+${rest}</span><span class="ara__yazi"><strong>Kalan ${rest} sonucu göster</strong></span></button></span></div>`;
+async function fill(limit = shown): Promise<void> {
   const query = field.value;
   let list: Index;
   try {
@@ -446,13 +467,14 @@ async function fill(): Promise<void> {
   }
   if (query !== field.value) return;
   // Boş sonuç çıkmaz sokak değildir: benzeyen adlar, o da yoksa başlanacak yerler durur.
-  const { lines, found, near } = linesFor(list, query, root.dataset.platform === 'react-native');
-  results.innerHTML = lines.map(row).join('');
+  const { lines, found, near } = linesFor(list, query, root.dataset.platform === 'react-native', limit);
+  results.innerHTML = lines.map(row).join('') + (found > lines.length ? moreRow(lines.length, found - lines.length) : '');
   results.scrollTop = 0;
   field.setAttribute('aria-expanded', 'true');
   note.textContent = !query.trim() ? '' : found ? `${found} sonuç` : `“${query}” için sonuç yok. ${near ? 'En yakın adlar:' : 'Buralardan başlayabilirsiniz:'}`;
   note.toggleAttribute('data-bos', !found);
-  choose(0);
+  // Kalanlar açılınca seçim ilk yeni satıra geçer: basılan yerde o durur.
+  choose(limit === shown ? 0 : shown);
 }
 /** Seçili satırın öteki bağlantıları ve “Kopyala”sı Tab sırasına girer, ötekilerinki girmez. */
 function choose(index: number): void {
@@ -474,9 +496,15 @@ dialog.addEventListener('keydown', (event) => {
     if (count) choose((chosen + (event.key === 'ArrowDown' ? 1 : -1) + count) % count);
   } else if (event.key === 'Enter' && event.target === field) {
     event.preventDefault();
-    results.children[chosen]?.querySelector('a')?.click();
+    results.children[chosen]?.querySelector<HTMLElement>('a, [data-kalan]')?.click();
   }
 });
-results.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('a')) dialog.close();
+results.addEventListener('click', async (event) => {
+  const target = event.target as Element;
+  if (target.closest('a')) dialog.close();
+  if (!target.closest('[data-kalan]')) return;
+  const typing = document.activeElement === field;
+  await fill(Infinity);
+  // Basanın odağı da oraya geçer. Kutudan basanınki kutuda kalır; telefonda klavye boşuna açılmaz.
+  if (!typing) one(`#ara-${shown}`, results)?.focus();
 });

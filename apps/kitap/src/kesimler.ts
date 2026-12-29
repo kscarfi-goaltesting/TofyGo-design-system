@@ -175,6 +175,9 @@ const rows: Record<string, Row> = {
 const assets = `${root}kitap/.gitbook/assets/`;
 const usual = ({ id, name, web }: Component) => `kapak/${id}--${firstStory(name)}-${web ? 'dar' : 'native'}`;
 
+/** Bileşenin kartında görünen resim: kapağı, kapalı duran parçada elle seçilen açık hâli. */
+export const pictureOf = (component: Component) => rows[component.id]?.[3]?.picture ?? usual(component);
+
 export interface Crop {
   /** `.gitbook/assets` altındaki yol, uzantısız. Koyusu aynı adın sonuna `-koyu` alır. */
   picture: string;
@@ -189,7 +192,8 @@ export interface Crop {
 export function cropOf(component: Component): Crop | undefined {
   const row = rows[component.id];
   if (!row) return undefined;
-  const [x, y, width, { picture = usual(component), ground } = {}] = row;
+  const [x, y, width, { ground } = {}] = row;
+  const picture = pictureOf(component);
   if (!existsSync(`${assets}${picture}.png`)) return undefined;
   const box = pngBox(readFileSync(`${assets}${picture}.png`));
   return { picture, box, scale: box[0] / width, x: -x / width, y: -y / width, ground };

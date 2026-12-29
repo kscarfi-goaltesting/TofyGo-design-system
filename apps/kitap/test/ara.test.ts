@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { iconMeta } from '@ds/icons/meta';
 import { root } from '../../../scripts/lib/components.ts';
-import { flat, nearest, search, tokenPage } from '../src/ara.ts';
+import { flat, namesOf, nearest, search, tokenPage } from '../src/ara.ts';
 import { indexOf } from '../src/dizin.ts';
 import { read } from '../src/kitap.ts';
 import { render } from '../src/markdown.ts';
@@ -155,10 +155,56 @@ test('aynı adlı sayfalar tek satırdadır, ötekilere satırdan gidilir', () =
   assert.ok(soru.others.length > 0 && soru.others.every(({ place, slug }) => place && slug !== soru.slug));
 });
 
-test('rengin düz sözü rengin kendisine ya da Renk sayfasına götürür', () => {
+test('rengin Türkçe ve İngilizce adı önce rengin kendisini, hemen ardından Renk sayfasını verir', () => {
   const [top] = lines('primary').filter(({ kind }) => kind === 'Renk');
   assert.equal(nameOf(top!), 'fill.primary.default');
-  for (const query of ['ana renk', 'mor', 'sarı', 'yeşil']) assert.equal(first(query), 'temeller/renk/', query);
+  assert.equal(first('ana renk'), 'temeller/renk/');
+  const wanted = { sarı: 'accent', yellow: 'accent', mor: 'primary', purple: 'primary', yeşil: 'correct', green: 'correct', kırmızı: 'danger', red: 'danger' };
+  for (const [query, role] of Object.entries(wanted)) {
+    const found = lines(query);
+    assert.equal(nameOf(found[0]!), `fill.${role}.default`, query);
+    assert.ok(found.slice(0, 3).some(({ slug }) => slug === 'temeller/renk/'), `${query}: Renk sayfası ilk üç satırda değil`);
+    // Aynı renk listeyi doldurmaz: açığı ve koyusu da görünür. Yalnızca koyu temada o renge dönen token gelmez.
+    const shades = found.filter(({ kind }) => kind === 'Renk').map(({ colors }) => colors![0]!);
+    assert.ok(new Set(shades).size >= Math.ceil(shades.length / 2) && shades.length <= 6, `${query}: ${shades.join(' ')}`);
+    assert.deepEqual(shades.filter((shade) => !namesOf(shade).includes(flat(query))), [], query);
+  }
+  // Açığı ya da koyusu da istenir. Markada olmayan renk için benzeri gösterilmez.
+  assert.equal(lines('açık sarı')[0]!.colors![0], '#ffecb3');
+  for (const query of ['turuncu', 'mavi', 'orange', 'blue']) {
+    assert.deepEqual(search(index, query).filter(({ slug }) => slug.startsWith(tokenPage)), [], query);
+    // Harfi benzeyen bir bileşen (`turuncu` ile “yer tutucu”) önerilmez: markanın renkleri gösterilir.
+    assert.deepEqual(nearest(index, query).map(({ slug }) => slug), ['temeller/renk/'], query);
+  }
+});
+
+test('markanın renge verdiği ad da aranır ve satırda yazar', () => {
+  for (const [query, name] of [['street light', 'fill.accent.default'], ['City Park', 'fill.correct.default']]) assert.equal(nameOf(lines(query!)[0]!), name, query);
+  assert.match(lines('sarı')[0]!.line, /^#ffd966 Street Light\. /);
+  assert.match(lines('mor')[0]!.line, /^açık\s#8350da Passport, koyu\s#b596e9 Dusk\. /);
+});
+
+test('renk adı başka markada da kendi renginden okunur', () => {
+  const words: Record<string, [brand: string[], accent: string[]]> = { kerte: [['turkuaz', 'teal'], ['turuncu', 'orange']], pirpir: [['mavi', 'blue'], ['sarı', 'yellow']] };
+  for (const [id, asked] of Object.entries(words)) {
+    const { ref } = JSON.parse(readFileSync(`${root}brands/${id}/tokens/color.json`, 'utf8')) as { ref: Record<string, Record<string, { $value: string | { hex: string } }>> };
+    const hex = (family: string, step: string) => {
+      const { $value } = ref[family]![step]!;
+      return (typeof $value === 'string' ? $value : $value.hex).toLowerCase();
+    };
+    for (const [family, step, ...names] of [['green', '500', 'yesil', 'green'], ['red', '600', 'kirmizi', 'red']] as const) for (const name of names) assert.ok(namesOf(hex(family, step)).includes(name), `${id}: ${family}`);
+    const own = { ...index, colors: {}, tokens: [['fill.accent.default', hex('accent', '400'), 'Vurgu'], ['fill.primary.default', hex('brand', '500'), 'Ana buton']] as typeof index.tokens };
+    for (const [at, name] of ['fill.primary.default', 'fill.accent.default'].entries()) for (const query of asked[at]!) assert.equal(search(own, query)[0]!.slug, `${tokenPage}#${name}`, `${id}: ${query}`);
+  }
+});
+
+test('sığmayan sonuçların sayısı bilinir ve hepsi istenebilir', () => {
+  const { lines: shown, found } = linesFor(index, 'buton', false);
+  assert.equal(shown.length, 12);
+  assert.ok(found > 12);
+  const all = linesFor(index, 'buton', false, Infinity).lines;
+  assert.equal(all.length, found);
+  assert.deepEqual(all.slice(0, 12).map(nameOf), shown.map(nameOf), 'kalanlar açılınca ilk satırlar yerinden oynamaz');
 });
 
 test('token’lar küçükten büyüğe gelir', () => {

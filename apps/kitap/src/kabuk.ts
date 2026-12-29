@@ -1,6 +1,6 @@
 // Sayfanın kabuğu: baş, menü, kapak, içindekiler, önceki ve sonraki.
 import { emblemShape } from '@ds/brand';
-import { doors, twinPath } from './canli/es.ts';
+import { atelierPath, doors, twinOf } from './canli/es.ts';
 import { baseMarkup, segmentMarkup } from './amblem.ts';
 import { chapterSign, poseOf } from './isaret.ts';
 import { icon, stamp, type Heading, type Page } from './markdown.ts';
@@ -33,20 +33,16 @@ function head({ page, up, css, js }: Shell, title: string): string {
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark"><script>${early}</script>${['Baloo2-Bold', 'AtkinsonNext-Regular'].map(font).join('')}<link rel="stylesheet" href="${up}varlik/${css}"><script type="module" src="${up}varlik/${js}" data-kok="${up}"></script><link rel="icon" href="${up}varlik/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}varlik/apple-touch-icon.png">${page.path === '404.md' ? '' : `<link rel="alternate" type="text/markdown" href="${up}${page.path}">`}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[data-disari],[href$='.md']"}}]},"eagerness":"moderate"}]}</script>`;
 }
 
-const header = ({ page, up }: Shell, onSurface: string) => `<a class="atla" href="#icerik">İçeriğe geç</a><header class="ust"${onSurface}><button type="button" class="dugme dugme--ikon ust__menu" popovertarget="menu" aria-label="Menü">${icon('menu')}</button><a class="ust__logo" href="${up || './'}">${logo(up, onSurface !== '')}<span class="ust__ad">Design System</span></a>${doors(up + atelier(page))}<button type="button" class="ust__ara yalniz-js" data-ara aria-haspopup="dialog" aria-label="Kitapta ara">${icon('search')}<span>Kitapta ara</span><kbd aria-hidden="true">/</kbd></button><button type="button" class="dugme dugme--ikon yalniz-js" data-tema aria-label="Tema: cihazla aynı">${icon('sun')}${icon('moon')}${icon('contrast')}</button></header>`;
-
-/** Sayfanın Storybook'taki eşi: ilk bölümden önce, bileşende künyede, ötekilerde ilk satırda yazar. */
-const twinOf = ({ source }: Page) => /storybook\/\?path=\/docs\/[\w-]+/.exec(source.split('\n## ')[0]!)?.[0];
-
-/** "Atölye"nin açtığı sayfa: kuralın verdiği eş, yoksa sayfanın kendi bağlantısı, o da yoksa Storybook'un ilk sayfası. */
-const atelier = (page: Page) => twinPath(page.slug) ?? twinOf(page) ?? 'storybook/';
+const header = ({ page, pages, up }: Shell, onSurface: string) => `<a class="atla" href="#icerik">İçeriğe geç</a><header class="ust"${onSurface}><button type="button" class="dugme dugme--ikon ust__menu" popovertarget="menu" aria-label="Menü">${icon('menu')}</button><a class="ust__logo" href="${up || './'}">${logo(up, onSurface !== '')}<span class="ust__ad">Design System</span></a>${doors(up + atelierPath(page, pages))}<button type="button" class="ust__ara yalniz-js" data-ara aria-haspopup="dialog" aria-label="Kitapta ara">${icon('search')}<span>Kitapta ara</span><kbd aria-hidden="true">/</kbd></button><button type="button" class="dugme dugme--ikon yalniz-js" data-tema aria-label="Tema: cihazla aynı">${icon('sun')}${icon('moon')}${icon('contrast')}</button></header>`;
 
 /** Menüde yalnızca bulunulan bölüm açılır: her sayfa hafif kalır. Ötekiler kapağına götürür. Storybook bağlantısı bulunulan sayfanın oradaki eşini açar. */
 function menu({ page, pages, up }: Shell): string {
   const item = (entry: Page) => `<a href="${link(up, entry)}"${entry === page ? ' aria-current="page"' : ''}>${entry.title}</a>`;
   const chapters = [...new Set(pages.map(({ group }) => group))].filter(Boolean).map((group) => {
     const inside = pages.filter((entry) => entry.group === group);
-    const [first, ...rest] = inside as [Page, ...Page[]];
+    const [first] = inside as [Page, ...Page[]];
+    // Kapağı olmayan bölümün (“Birlikte çalışmak”) ilk sayfası da listede kendi adıyla durur.
+    const rest = first.title === group ? inside.slice(1) : inside;
     const open = group === page.group;
     const top = rest.filter(({ parent }) => !parent);
     const list = top.map((entry) => {
@@ -54,15 +50,15 @@ function menu({ page, pages, up }: Shell): string {
       const active = entry === page || children.includes(page);
       return `<li>${item(entry)}${active && children.length ? `<ul>${children.map((child) => `<li>${item(child)}</li>`).join('')}</ul>` : ''}</li>`;
     });
-    return `<li data-ton="${first.tone}"${open ? ' data-acik' : ''}><a class="menu__bolum" href="${link(up, first)}"${first === page ? ' aria-current="page"' : ''}>${stamp(chapterSign(group, first.sign), first.tone)}${group}</a>${open && list.length ? `<ul>${list.join('')}</ul>` : ''}</li>`;
+    return `<li data-ton="${first.tone}"${open ? ' data-acik' : ''}><a class="menu__bolum" href="${link(up, first)}"${first === page && first.title === group ? ' aria-current="page"' : ''}>${stamp(chapterSign(group, first.sign), first.tone)}${group}</a>${open && list.length ? `<ul>${list.join('')}</ul>` : ''}</li>`;
   });
-  return `<nav class="menu" id="menu" popover aria-label="Kitap"><div class="menu__ust">${doors(up + atelier(page))}<strong>Kitap</strong><button type="button" class="dugme dugme--ikon" popovertarget="menu" popovertargetaction="hide" aria-label="Menüyü kapat">${icon('close')}</button></div><ul class="menu__liste">${chapters.join('')}</ul><p class="menu__alt"><a href="${up}${twinOf(page) ?? 'storybook/'}" data-disari>${twinOf(page) ? 'Bu sayfa Storybook’ta' : 'Storybook'}</a><a href="${up}native/" data-disari>React Native önizlemesi</a></p></nav>`;
+  return `<nav class="menu" id="menu" popover aria-label="Kitap"><div class="menu__ust">${doors(up + atelierPath(page, pages))}<strong>Kitap</strong><button type="button" class="dugme dugme--ikon" popovertarget="menu" popovertargetaction="hide" aria-label="Menüyü kapat">${icon('close')}</button></div><ul class="menu__liste">${chapters.join('')}</ul><p class="menu__alt"><a href="${up}${twinOf(page) ?? 'storybook/'}" data-disari>${twinOf(page) ? 'Bu sayfa Storybook’ta' : 'Storybook'}</a><a href="${up}native/" data-disari>React Native önizlemesi</a></p></nav>`;
 }
 
 const contents = (headings: Heading[]) =>
   headings.length < 2
     ? ''
-    : `<nav class="icindekiler" id="icindekiler" popover aria-labelledby="icindekiler-ad"><p class="icindekiler__ad" id="icindekiler-ad">Bu sayfada</p><ol>${headings.map(({ id, text }) => `<li><a href="#${id}">${escape(text)}</a></li>`).join('')}</ol></nav><button type="button" class="dugme icindekiler__ac" popovertarget="icindekiler">${icon('list')} Bu sayfada</button>`;
+    : `<nav class="icindekiler" id="icindekiler" popover aria-labelledby="icindekiler-ad"><p class="icindekiler__ad" id="icindekiler-ad">Bu sayfada</p><ol>${headings.map(({ id, text, step }) => `<li><a href="#${id}">${step ? `${step}. ` : ''}${escape(text)}</a></li>`).join('')}</ol></nav><button type="button" class="dugme icindekiler__ac" popovertarget="icindekiler">${icon('list')} Bu sayfada</button>`;
 
 /** Bileşen sayfasının künyesi: ilk tablodan okunur, kapağa çıkar. Grubu üstündeki yol söyler. İki platformda da olanı sekmeler gösterir, dar kapakta yer tutmaz. */
 function facts(body: string): [string, string] {
