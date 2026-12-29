@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap.png" alt="Yap: Ekranda tek dış kap var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap.png" alt="Doğru: Ekranda tek dış kap var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek dış kap var.
+**Doğru.** Ekranda tek dış kap var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma.png" alt="Yapma: Kabın içinde ikinci bir kap."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma.png" alt="Yanlış: Kabın içinde ikinci bir kap."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kabın içinde ikinci bir kap.
+**Yanlış.** Kabın içinde ikinci bir kap.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap.png" alt="Yap: Renk ekranın kenarına kadar uzanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap.png" alt="Doğru: Renk ekranın kenarına kadar uzanıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Renk ekranın kenarına kadar uzanıyor.
+**Doğru.** Renk ekranın kenarına kadar uzanıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma.png" alt="Yapma: Renk ekranın içinde bir kutu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma.png" alt="Yanlış: Renk ekranın içinde bir kutu."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Renk ekranın içinde bir kutu.
+**Yanlış.** Renk ekranın içinde bir kutu.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap.png" alt="Yap: Kapak ekranında tek büyük pati izi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap.png" alt="Doğru: Kapak ekranında tek büyük pati izi."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kapak ekranında tek büyük pati izi.
+**Doğru.** Kapak ekranında tek büyük pati izi.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma.png" alt="Yapma: Ekranda ve içindeki kartta iki iz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma.png" alt="Yanlış: Ekranda ve içindeki kartta iki iz."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekranda ve içindeki kartta iki iz.
+**Yanlış.** Ekranda ve içindeki kartta iki iz.
 {% endhint %}
 
 {% endcolumn %}

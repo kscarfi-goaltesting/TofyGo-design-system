@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yap.png" alt="Yap: Komşunun elinde cevap yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yap.png" alt="Doğru: Komşunun elinde cevap yok."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Komşunun elinde cevap yok.
+**Doğru.** Komşunun elinde cevap yok.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yapma.png" alt="Yapma: Soru şemsiyeyi soruyor, komşu şemsiye tutuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yapma.png" alt="Yanlış: Soru şemsiyeyi soruyor, komşu şemsiye tutuyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Soru şemsiyeyi soruyor, komşu şemsiye tutuyor.
+**Yanlış.** Soru şemsiyeyi soruyor, komşu şemsiye tutuyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yap.png" alt="Yap: Aynı konuşmanın iki sorusunda sahne aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yap.png" alt="Doğru: Aynı konuşmanın iki sorusunda sahne aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Aynı konuşmanın iki sorusunda sahne aynı.
+**Doğru.** Aynı konuşmanın iki sorusunda sahne aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yapma.png" alt="Yapma: Her soruda başka bir şehir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yapma.png" alt="Yanlış: Her soruda başka bir şehir."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her soruda başka bir şehir.
+**Yanlış.** Her soruda başka bir şehir.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yap.png" alt="Yap: Dinle butonu kartta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yap.png" alt="Doğru: Dinle butonu kartta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dinle butonu kartta.
+**Doğru.** Dinle butonu kartta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yapma.png" alt="Yapma: Kartta da soruda da dinle butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yapma.png" alt="Yanlış: Kartta da soruda da dinle butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartta da soruda da dinle butonu var.
+**Yanlış.** Kartta da soruda da dinle butonu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yap.png" alt="Yap: Kartta yalnızca şehrin komşusu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yap.png" alt="Doğru: Kartta yalnızca şehrin komşusu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartta yalnızca şehrin komşusu var.
+**Doğru.** Kartta yalnızca şehrin komşusu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yapma.png" alt="Yapma: Komşunun yanında Tofy de duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yapma.png" alt="Yanlış: Komşunun yanında Tofy de duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Komşunun yanında Tofy de duruyor.
+**Yanlış.** Komşunun yanında Tofy de duruyor.
 {% endhint %}
 
 {% endcolumn %}

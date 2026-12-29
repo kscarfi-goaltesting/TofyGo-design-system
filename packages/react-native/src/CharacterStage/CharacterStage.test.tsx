@@ -146,6 +146,11 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(onEnd).toHaveBeenCalledWith('hello');
   });
 
+  it('kenara basan karakterin dokunma alanı bastığı karta değmez', async () => {
+    const { getByRole } = await render(<CharacterStage motion="breathe" grounded interactive />);
+    expect(getByRole('button')).toHaveStyle({ top: 0, bottom: 8, height: 'auto' });
+  });
+
   it('uygulama arkada kalınca durur, dönünce sürer', async () => {
     let send: (state: AppStateStatus) => void = () => {};
     jest.mocked(AppState.addEventListener).mockImplementationOnce((_name, handler) => {

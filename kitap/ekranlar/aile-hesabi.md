@@ -112,7 +112,7 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 Ekran 37 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Accordion</strong></td><td>Başlıkları alt alta duran, istenen bölümü yerinde açılan içerik.</td><td><a href="../bilesenler/accordion.md">../bilesenler/accordion.md</a></td><td></td></tr><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="../bilesenler/avatar.md">../bilesenler/avatar.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>CheckboxGroup</strong></td><td>Aynı soruya birden çok cevap verilebilen kutular.</td><td><a href="../bilesenler/checkbox-group.md">../bilesenler/checkbox-group.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="../bilesenler/child-row.md">../bilesenler/child-row.md</a></td><td></td></tr><tr><td><strong>Collapsible</strong></td><td>İçeriğin devamını yerinde açan tek buton.</td><td><a href="../bilesenler/collapsible.md">../bilesenler/collapsible.md</a></td><td></td></tr><tr><td><strong>Combobox</strong></td><td>Uzun bir listede yazarak seçim, yalnızca yetişkin ekranında.</td><td><a href="../bilesenler/combobox.md">../bilesenler/combobox.md</a></td><td></td></tr><tr><td><strong>DatePicker</strong></td><td>Formda bir gün: elle yazılır ya da takvimden seçilir.</td><td><a href="../bilesenler/date-picker.md">../bilesenler/date-picker.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="../bilesenler/description-list.md">../bilesenler/description-list.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="../bilesenler/field-message.md">../bilesenler/field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="../bilesenler/fieldset.md">../bilesenler/fieldset.md</a></td><td></td></tr><tr><td><strong>Footer</strong></td><td>Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı.</td><td><a href="../bilesenler/footer.md">../bilesenler/footer.md</a></td><td></td></tr><tr><td><strong>Form</strong></td><td>Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler.</td><td><a href="../bilesenler/form.md">../bilesenler/form.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>HintText</strong></td><td>Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="../bilesenler/hint-text.md">../bilesenler/hint-text.md</a></td><td></td></tr><tr><td><strong>Label</strong></td><td>Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür.</td><td><a href="../bilesenler/label.md">../bilesenler/label.md</a></td><td></td></tr><tr><td><strong>LanguageSwitch</strong></td><td>Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir.</td><td><a href="../bilesenler/language-switch.md">../bilesenler/language-switch.md</a></td><td></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="../bilesenler/link.md">../bilesenler/link.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>NumberInput</strong></td><td>Bir sayıyı yazarak ya da iki butonla değiştirten alan.</td><td><a href="../bilesenler/number-input.md">../bilesenler/number-input.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>ParentGate</strong></td><td>Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere.</td><td><a href="../bilesenler/parent-gate.md">../bilesenler/parent-gate.md</a></td><td></td></tr><tr><td><strong>PasswordField</strong></td><td>Şifreyi gizli yazdırır, istenince gösterir.</td><td><a href="../bilesenler/password-field.md">../bilesenler/password-field.md</a></td><td></td></tr><tr><td><strong>PinInput</strong></td><td>Kısa bir kodu karakter karakter gösteren tek alan.</td><td><a href="../bilesenler/pin-input.md">../bilesenler/pin-input.md</a></td><td></td></tr><tr><td><strong>RadioGroup</strong></td><td>Birkaç seçenekten yalnızca birini seçtirir.</td><td><a href="../bilesenler/radio-group.md">../bilesenler/radio-group.md</a></td><td></td></tr><tr><td><strong>RangeSlider</strong></td><td>Bir aralığın iki ucunu aynı şeritte seçtiren yetişkin alanı.</td><td><a href="../bilesenler/range-slider.md">../bilesenler/range-slider.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Slider</strong></td><td>Bir aralıktan yaklaşık bir değeri kaydırarak seçtiren şerit.</td><td><a href="../bilesenler/slider.md">../bilesenler/slider.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="../bilesenler/stepper.md">../bilesenler/stepper.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="../bilesenler/text-field.md">../bilesenler/text-field.md</a></td><td></td></tr><tr><td><strong>ThemeSwitch</strong></td><td>Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur.</td><td><a href="../bilesenler/theme-switch.md">../bilesenler/theme-switch.md</a></td><td></td></tr><tr><td><strong>VisuallyHidden</strong></td><td>Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı.</td><td><a href="../bilesenler/visually-hidden.md">../bilesenler/visually-hidden.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Accordion</strong></td><td>Başlıkları alt alta duran, istenen bölümü yerinde açılan içerik.</td><td><a href="../bilesenler/accordion.md">../bilesenler/accordion.md</a></td><td></td></tr><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="../bilesenler/avatar.md">../bilesenler/avatar.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>CheckboxGroup</strong></td><td>Aynı soruya birden çok cevap verilebilen kutular.</td><td><a href="../bilesenler/checkbox-group.md">../bilesenler/checkbox-group.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="../bilesenler/child-row.md">../bilesenler/child-row.md</a></td><td></td></tr><tr><td><strong>Collapsible</strong></td><td>İçeriğin devamını yerinde açan tek buton.</td><td><a href="../bilesenler/collapsible.md">../bilesenler/collapsible.md</a></td><td></td></tr><tr><td><strong>Combobox</strong></td><td>Uzun bir listede yazarak seçim, yalnızca yetişkin ekranında.</td><td><a href="../bilesenler/combobox.md">../bilesenler/combobox.md</a></td><td></td></tr><tr><td><strong>DatePicker</strong></td><td>Formda bir gün: elle yazılır ya da takvimden seçilir.</td><td><a href="../bilesenler/date-picker.md">../bilesenler/date-picker.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="../bilesenler/description-list.md">../bilesenler/description-list.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="../bilesenler/field-message.md">../bilesenler/field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="../bilesenler/fieldset.md">../bilesenler/fieldset.md</a></td><td></td></tr><tr><td><strong>Footer</strong></td><td>Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı.</td><td><a href="../bilesenler/footer.md">../bilesenler/footer.md</a></td><td></td></tr><tr><td><strong>Form</strong></td><td>Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler.</td><td><a href="../bilesenler/form.md">../bilesenler/form.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>HintText</strong></td><td>Kendi kurduğunuz alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="../bilesenler/hint-text.md">../bilesenler/hint-text.md</a></td><td></td></tr><tr><td><strong>Label</strong></td><td>Kendi kurduğunuz alanın adını yazar ve hazır alanların etiketiyle aynı görünür.</td><td><a href="../bilesenler/label.md">../bilesenler/label.md</a></td><td></td></tr><tr><td><strong>LanguageSwitch</strong></td><td>Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir.</td><td><a href="../bilesenler/language-switch.md">../bilesenler/language-switch.md</a></td><td></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="../bilesenler/link.md">../bilesenler/link.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>NumberInput</strong></td><td>Bir sayıyı yazarak ya da iki butonla değiştirten alan.</td><td><a href="../bilesenler/number-input.md">../bilesenler/number-input.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>ParentGate</strong></td><td>Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere.</td><td><a href="../bilesenler/parent-gate.md">../bilesenler/parent-gate.md</a></td><td></td></tr><tr><td><strong>PasswordField</strong></td><td>Şifreyi gizli yazdırır, istenince gösterir.</td><td><a href="../bilesenler/password-field.md">../bilesenler/password-field.md</a></td><td></td></tr><tr><td><strong>PinInput</strong></td><td>Kısa bir kodu karakter karakter gösteren tek alan.</td><td><a href="../bilesenler/pin-input.md">../bilesenler/pin-input.md</a></td><td></td></tr><tr><td><strong>RadioGroup</strong></td><td>Birkaç seçenekten yalnızca birini seçtirir.</td><td><a href="../bilesenler/radio-group.md">../bilesenler/radio-group.md</a></td><td></td></tr><tr><td><strong>RangeSlider</strong></td><td>Bir aralığın iki ucunu aynı şeritte seçtiren yetişkin alanı.</td><td><a href="../bilesenler/range-slider.md">../bilesenler/range-slider.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Slider</strong></td><td>Bir aralıktan yaklaşık bir değeri kaydırarak seçtiren şerit.</td><td><a href="../bilesenler/slider.md">../bilesenler/slider.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="../bilesenler/stepper.md">../bilesenler/stepper.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="../bilesenler/text-field.md">../bilesenler/text-field.md</a></td><td></td></tr><tr><td><strong>ThemeSwitch</strong></td><td>Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur.</td><td><a href="../bilesenler/theme-switch.md">../bilesenler/theme-switch.md</a></td><td></td></tr><tr><td><strong>VisuallyHidden</strong></td><td>Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı.</td><td><a href="../bilesenler/visually-hidden.md">../bilesenler/visually-hidden.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -167,8 +167,8 @@ export interface FamilyAccountProps {
   site?: ComponentType<{ language: Locale; children: ReactNode }>;
 }
 
-/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. */
-const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'site' | 'onOpen'> & { language: Locale; wide: boolean; low: boolean }>({ language: 'en', wide: false, low: false, onOpen: () => {} });
+/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. `roomy`: tablet ve bilgisayar. `low`: yan tutulan telefon, enine yer vardır, boyuna yoktur. */
+const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'onOpen'> & { language: Locale; wide: boolean; roomy: boolean; low: boolean }>({ language: 'en', wide: false, roomy: false, low: false, onOpen: () => {} });
 
 /** Ekranın iki dildeki sözü yan yana durur. Uygulamada bunun yerini çeviri dosyası alır. */
 function useWords() {
@@ -195,9 +195,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
   // Kapı 0, adımlar 1, 2 ve 3; sonrası hazır hesap.
   const { step, next, previous, isDone } = useStepper({ count: 4, defaultStep: saved?.step ?? 0 });
   const wide = useAtLeast('lg');
-  const tall = useAtLeast('md', 'height');
-  // Yan tutulan telefon: enine yer vardır, boyuna yoktur.
-  const low = useAtLeast('md') && !tall;
+  const [broad, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
   const go = (way: 'forward' | 'back') => () => {
     setDirection(way);
     if (way === 'forward') next();
@@ -219,7 +217,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
 
   return (
     <AppProvider locale={language} theme={draft.theme === 'auto' ? undefined : draft.theme}>
-      <SetupContext value={{ ...page, language, wide, low }}>
+      <SetupContext value={{ ...page, language, wide, roomy: broad && tall, low: broad && !tall }}>
         {Site ? <Site language={language}>{scenes}</Site> : scenes}
         {/* Kapıya ve sona çocuk da bakar: sitenin bağlantıları yalnızca adımların altında durur. */}
         {Site && isSetup && <SiteFooter />}
@@ -238,67 +236,81 @@ function SiteFooter() {
   return <Footer logo groups={[{ title: say('For parents', 'Ebeveynler için'), links: [link(say('Help', 'Yardım'), 'help'), link(say('Privacy notice', 'Gizlilik yazısı'), 'privacy'), link(say('Terms of use', 'Kullanım koşulları'), 'terms')] }]} legal="© 2026" />;
 }
 
-interface PageProps {
+interface SceneProps {
   title: string;
   text: string;
-  /** Kapıda ve sonda verilmez. */
-  step?: number;
-  /** Kapının ve sonun ana butonu. Adımlarda buton formundur. */
-  action?: ButtonProps;
   onBack?: () => void;
   children: ReactNode;
 }
 
 /**
- * Bütün sahnelerin çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, içerik sağa geçer.
+ * Üç adımın çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, form sağa geçer.
  * İki düzen aynı ağaçtır: ekran çevrilince form yeniden kurulmaz, yazılan alan odağını, açık bölüm yerini korur.
  */
-function Page({ title, text, step, action, onBack, children }: PageProps) {
-  const { body: Body = Fragment, site, wide, low } = use(SetupContext);
-  // Küçük telefon yan tutulunca yalnızca kapı ve son ikiye ayrılır, butonları görünür kalır. Formda yarım genişlik alanlara dar gelir.
-  const split = wide || (low && !!action);
+function Page({ title, text, step, onBack, children }: SceneProps & { step: number }) {
+  const { body: Body = Fragment, wide } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
-  const gap = split ? 'lg' : 'md';
-  const header = <PageHeader title={title} description={text} onBack={onBack} size={action ? 'lg' : 'md'} />;
-  const button = action && <Button size="xl" fullWidth={!split} {...action} />;
-  // Uygulamada telefonun altında durur. Geniş ekranda ve sitede içeriğin hemen ardından gelir: orada sayfa kayar.
-  const isLast = !split && !site;
+  const gap = wide ? 'lg' : 'md';
+  const header = <PageHeader title={title} description={text} onBack={onBack} />;
   return (
-    // Tek işi olan sahne tam renktir, form sakin zeminde beyaz kartta durur.
-    <SafeAreaScreen tone={action ? 'calm' : 'page'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
-      {!split && header}
+    <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll={Body === Fragment}>
+      {!wide && header}
       <Body>
-        <Stack direction={split ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
-          {(split || step) && (
-            <Stack gap={gap} grow={split}>
-              {split && header}
-              {step && <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />}
-            </Stack>
-          )}
+        <Stack direction={wide ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
+          <Stack gap={gap} grow={wide}>
+            {wide && header}
+            <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />
+          </Stack>
           <Stack gap="md" grow>
             {children}
-            {!isLast && button}
           </Stack>
         </Stack>
       </Body>
-      {isLast && button}
+    </SafeAreaScreen>
+  );
+}
+
+/**
+ * Kapı ve son: zemin tam renktir. Başlık, içerik ve tek iş bir bloktur, okuma eninde ekranın ortasında durur.
+ * Yan tutulan telefonda blok ikiye ayrılır: buton orada da kaydırmadan görünür.
+ */
+function Cover({ title, text, action, onBack, children }: SceneProps & { action: ButtonProps }) {
+  const { body: Body = Fragment, roomy, low } = use(SetupContext);
+  return (
+    <SafeAreaScreen tone="calm" width={low ? 'wide' : 'default'} scroll={Body === Fragment}>
+      <Body>
+        <Stack direction={low ? 'horizontal' : 'vertical'} align={low ? 'center' : 'stretch'} justify="center" gap={low ? 'lg' : 'md'} grow>
+          <Stack grow={low}>
+            <PageHeader title={title} description={text} onBack={onBack} size="lg" />
+          </Stack>
+          <Stack grow={low}>
+            <Card size={low ? 'md' : 'lg'}>
+              <Stack gap={low ? 'sm' : 'md'}>
+                {children}
+                <Button size="xl" fullWidth={!roomy} {...action} />
+              </Stack>
+            </Card>
+          </Stack>
+        </Stack>
+      </Body>
     </SafeAreaScreen>
   );
 }
 
 /** Kapı: ne sorulacağı baştan yazar. Çocuk buradan öteye geçmez. */
 function Door({ onStart, onBack }: { onStart: () => void; onBack: () => void }) {
+  const { roomy } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
   return (
-    <Page title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
-      <List label={say('The steps', 'Adımlar')}>
+    <Cover title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
+      <List label={say('The steps', 'Adımlar')} divided>
         {steps.map(({ id, icon, label, text }) => (
-          <ListItem key={id} icon={icon} title={label} description={text} />
+          <ListItem key={id} size={roomy ? 'lg' : 'md'} icon={icon} title={label} description={text} />
         ))}
       </List>
-    </Page>
+    </Cover>
   );
 }
 
@@ -647,9 +659,9 @@ function Ready({ draft, onDone }: { draft: AccountDraft; onDone: () => void }) {
   const say = useWords();
   const name = draft.nickname.trim();
   return (
-    <Page title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
+    <Cover title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
       <ChildRow size="lg" name={name} activity={say('This picture is on the map.', 'Haritada bu resim durur.')} avatar={avatarOf(draft.picture)} />
-    </Page>
+    </Cover>
   );
 }
 ```
@@ -704,8 +716,8 @@ export interface FamilyAccountProps {
   site?: ComponentType<{ language: Locale; children: ReactNode }>;
 }
 
-/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. */
-const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'site' | 'onOpen'> & { language: Locale; wide: boolean; low: boolean }>({ language: 'en', wide: false, low: false, onOpen: () => {} });
+/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. `roomy`: tablet ve bilgisayar. `low`: yan tutulan telefon, enine yer vardır, boyuna yoktur. */
+const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'onOpen'> & { language: Locale; wide: boolean; roomy: boolean; low: boolean }>({ language: 'en', wide: false, roomy: false, low: false, onOpen: () => {} });
 
 /** Ekranın iki dildeki sözü yan yana durur. Uygulamada bunun yerini çeviri dosyası alır. */
 function useWords() {
@@ -732,9 +744,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
   // Kapı 0, adımlar 1, 2 ve 3; sonrası hazır hesap.
   const { step, next, previous, isDone } = useStepper({ count: 4, defaultStep: saved?.step ?? 0 });
   const wide = useAtLeast('lg');
-  const tall = useAtLeast('md', 'height');
-  // Yan tutulan telefon: enine yer vardır, boyuna yoktur.
-  const low = useAtLeast('md') && !tall;
+  const [broad, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
   const go = (way: 'forward' | 'back') => () => {
     setDirection(way);
     if (way === 'forward') next();
@@ -756,7 +766,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
 
   return (
     <AppProvider locale={language} theme={draft.theme === 'auto' ? undefined : draft.theme}>
-      <SetupContext value={{ ...page, language, wide, low }}>
+      <SetupContext value={{ ...page, language, wide, roomy: broad && tall, low: broad && !tall }}>
         {Site ? <Site language={language}>{scenes}</Site> : scenes}
         {/* Kapıya ve sona çocuk da bakar: sitenin bağlantıları yalnızca adımların altında durur. */}
         {Site && isSetup && <SiteFooter />}
@@ -775,67 +785,81 @@ function SiteFooter() {
   return <Footer logo groups={[{ title: say('For parents', 'Ebeveynler için'), links: [link(say('Help', 'Yardım'), 'help'), link(say('Privacy notice', 'Gizlilik yazısı'), 'privacy'), link(say('Terms of use', 'Kullanım koşulları'), 'terms')] }]} legal="© 2026" />;
 }
 
-interface PageProps {
+interface SceneProps {
   title: string;
   text: string;
-  /** Kapıda ve sonda verilmez. */
-  step?: number;
-  /** Kapının ve sonun ana butonu. Adımlarda buton formundur. */
-  action?: ButtonProps;
   onBack?: () => void;
   children: ReactNode;
 }
 
 /**
- * Bütün sahnelerin çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, içerik sağa geçer.
+ * Üç adımın çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, form sağa geçer.
  * İki düzen aynı ağaçtır: ekran çevrilince form yeniden kurulmaz, yazılan alan odağını, açık bölüm yerini korur.
  */
-function Page({ title, text, step, action, onBack, children }: PageProps) {
-  const { body: Body = Fragment, site, wide, low } = use(SetupContext);
-  // Küçük telefon yan tutulunca yalnızca kapı ve son ikiye ayrılır, butonları görünür kalır. Formda yarım genişlik alanlara dar gelir.
-  const split = wide || (low && !!action);
+function Page({ title, text, step, onBack, children }: SceneProps & { step: number }) {
+  const { body: Body = Fragment, wide } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
-  const gap = split ? 'lg' : 'md';
-  const header = <PageHeader title={title} description={text} onBack={onBack} size={action ? 'lg' : 'md'} />;
-  const button = action && <Button size="xl" fullWidth={!split} {...action} />;
-  // Uygulamada telefonun altında durur. Geniş ekranda ve sitede içeriğin hemen ardından gelir: orada sayfa kayar.
-  const isLast = !split && !site;
+  const gap = wide ? 'lg' : 'md';
+  const header = <PageHeader title={title} description={text} onBack={onBack} />;
   return (
-    // Tek işi olan sahne tam renktir, form sakin zeminde beyaz kartta durur.
-    <SafeAreaScreen tone={action ? 'calm' : 'page'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
-      {!split && header}
+    <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll={Body === Fragment}>
+      {!wide && header}
       <Body>
-        <Stack direction={split ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
-          {(split || step) && (
-            <Stack gap={gap} grow={split}>
-              {split && header}
-              {step && <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />}
-            </Stack>
-          )}
+        <Stack direction={wide ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
+          <Stack gap={gap} grow={wide}>
+            {wide && header}
+            <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />
+          </Stack>
           <Stack gap="md" grow>
             {children}
-            {!isLast && button}
           </Stack>
         </Stack>
       </Body>
-      {isLast && button}
+    </SafeAreaScreen>
+  );
+}
+
+/**
+ * Kapı ve son: zemin tam renktir. Başlık, içerik ve tek iş bir bloktur, okuma eninde ekranın ortasında durur.
+ * Yan tutulan telefonda blok ikiye ayrılır: buton orada da kaydırmadan görünür.
+ */
+function Cover({ title, text, action, onBack, children }: SceneProps & { action: ButtonProps }) {
+  const { body: Body = Fragment, roomy, low } = use(SetupContext);
+  return (
+    <SafeAreaScreen tone="calm" width={low ? 'wide' : 'default'} scroll={Body === Fragment}>
+      <Body>
+        <Stack direction={low ? 'horizontal' : 'vertical'} align={low ? 'center' : 'stretch'} justify="center" gap={low ? 'lg' : 'md'} grow>
+          <Stack grow={low}>
+            <PageHeader title={title} description={text} onBack={onBack} size="lg" />
+          </Stack>
+          <Stack grow={low}>
+            <Card size={low ? 'md' : 'lg'}>
+              <Stack gap={low ? 'sm' : 'md'}>
+                {children}
+                <Button size="xl" fullWidth={!roomy} {...action} />
+              </Stack>
+            </Card>
+          </Stack>
+        </Stack>
+      </Body>
     </SafeAreaScreen>
   );
 }
 
 /** Kapı: ne sorulacağı baştan yazar. Çocuk buradan öteye geçmez. */
 function Door({ onStart, onBack }: { onStart: () => void; onBack: () => void }) {
+  const { roomy } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
   return (
-    <Page title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
-      <List label={say('The steps', 'Adımlar')}>
+    <Cover title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
+      <List label={say('The steps', 'Adımlar')} divided>
         {steps.map(({ id, icon, label, text }) => (
-          <ListItem key={id} icon={icon} title={label} description={text} />
+          <ListItem key={id} size={roomy ? 'lg' : 'md'} icon={icon} title={label} description={text} />
         ))}
       </List>
-    </Page>
+    </Cover>
   );
 }
 
@@ -1184,9 +1208,9 @@ function Ready({ draft, onDone }: { draft: AccountDraft; onDone: () => void }) {
   const say = useWords();
   const name = draft.nickname.trim();
   return (
-    <Page title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
+    <Cover title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
       <ChildRow size="lg" name={name} activity={say('This picture is on the map.', 'Haritada bu resim durur.')} avatar={avatarOf(draft.picture)} />
-    </Page>
+    </Cover>
   );
 }
 ```

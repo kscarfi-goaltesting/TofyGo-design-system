@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.png" alt="Yap: Etiket neyin arandığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.png" alt="Doğru: Etiket neyin arandığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Etiket neyin arandığını söylüyor.
+**Doğru.** Etiket neyin arandığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.png" alt="Yapma: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.png" alt="Yanlış: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiket yalnızca "ara" diyor.
+**Yanlış.** Etiket yalnızca "ara" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.png" alt="Yap: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.png" alt="Doğru: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonuç yokken ne yapılacağı yazıyor.
+**Doğru.** Sonuç yokken ne yapılacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.png" alt="Yapma: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.png" alt="Yanlış: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca sonuç olmadığı yazıyor.
+**Yanlış.** Yalnızca sonuç olmadığı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.png" alt="Yap: Bilgi TextField ile alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.png" alt="Doğru: Bilgi TextField ile alınıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bilgi TextField ile alınıyor.
+**Doğru.** Bilgi TextField ile alınıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.png" alt="Yapma: Bilgi arama alanıyla alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.png" alt="Yanlış: Bilgi arama alanıyla alınıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bilgi arama alanıyla alınıyor.
+**Yanlış.** Bilgi arama alanıyla alınıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.png" alt="Yap: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.png" alt="Doğru: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bekleme alanın içinde, küçük bir patiyle.
+**Doğru.** Bekleme alanın içinde, küçük bir patiyle.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.png" alt="Yapma: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.png" alt="Yanlış: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her harfte bütün liste yerine büyük pati geliyor.
+**Yanlış.** Her harfte bütün liste yerine büyük pati geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -182,7 +182,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Boş hâl** | `resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz. |
 | **Ararken** | İlk bir saniye büyüteç kalır. Daha uzun sürerse yerine pati gelir ve "Searching…" söylenir. |
-| **Türkçe harfler** | Süzmek için `searchItems` kullan. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur. |
+| **Türkçe harfler** | Süzmek için `searchItems` kullanın. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur. |
 | **Uzun yazı** | Tek satırda kalır, yazdıkça kayar. Silme butonu hep görünür. |
 | **Klavyedeki Ara tuşu** | `onSubmit` ile gelen iş yapılır. Yazdıkça sonuç geliyorsa vermek gerekmez. |
 | **Dar kap** | Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır. |
@@ -313,7 +313,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Esc</kbd> | Yazıyı siler. Alan bir pencerenin içindeyse pencere ancak ikinci Esc ile kapanır. |
 | <kbd>Enter</kbd> | `onSubmit` verildiyse aratır. |
 
-- `resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde ver.
+- `resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde verin.
 - Tarayıcı ve klavye aranan adı düzeltmez.
 
 ## Kod

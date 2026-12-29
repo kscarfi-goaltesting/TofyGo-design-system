@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.png" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.png" alt="Doğru: Bakılacak yeri söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bakılacak yeri söylüyor.
+**Doğru.** Bakılacak yeri söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.png" alt="Yapma: Cevabı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.png" alt="Yanlış: Cevabı söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cevabı söylüyor.
+**Yanlış.** Cevabı söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.png" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.png" alt="Doğru: İpucu her zaman bedelsiz."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İpucu her zaman bedelsiz.
+**Doğru.** İpucu her zaman bedelsiz.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.png" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.png" alt="Yanlış: Kalan ipucu sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kalan ipucu sayısı yazıyor.
+**Yanlış.** Kalan ipucu sayısı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.png" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.png" alt="Doğru: İpucu butonu ikinci planda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İpucu butonu ikinci planda.
+**Doğru.** İpucu butonu ikinci planda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.png" alt="Yapma: İki ana buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.png" alt="Yanlış: İki ana buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki ana buton yan yana.
+**Yanlış.** İki ana buton yan yana.
 {% endhint %}
 
 {% endcolumn %}

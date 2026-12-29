@@ -211,7 +211,16 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
             <Image source={poseSources[pose] as never} style={[styles.fill, inScene(scene)]} resizeMode="contain" accessible={false} />
           </Animated.View>
         )}
-        {interactive && <Pressable android_disableSound role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}
+        {interactive && (
+          // Ayaklar kenara basar, dokunma alanı basmaz: alttaki karta basan parmak karaktere değmez.
+          <Pressable
+            android_disableSound
+            role="button"
+            aria-label={messages.greet}
+            onPress={() => setGreeting({ asked, count: greets + 1 })}
+            style={[styles.fill, { borderRadius: t.radius.card }, full && !fills && { height: 'auto', bottom: t.space.xs }]}
+          />
+        )}
       </View>
     </View>
   );

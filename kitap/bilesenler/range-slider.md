@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yap.png" alt="Yap: İki uç da seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yap.png" alt="Doğru: İki uç da seçiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki uç da seçiliyor.
+**Doğru.** İki uç da seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yapma.png" alt="Yapma: Baştaki topuz hep en solda duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yapma.png" alt="Yanlış: Baştaki topuz hep en solda duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Baştaki topuz hep en solda duruyor.
+**Yanlış.** Baştaki topuz hep en solda duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yap.png" alt="Yap: Süzülen liste şeridin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yap.png" alt="Doğru: Süzülen liste şeridin altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Süzülen liste şeridin altında.
+**Doğru.** Süzülen liste şeridin altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma.png" alt="Yapma: Şerit tek başına, sonuç başka ekranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma.png" alt="Yanlış: Şerit tek başına, sonuç başka ekranda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Şerit tek başına, sonuç başka ekranda.
+**Yanlış.** Şerit tek başına, sonuç başka ekranda.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yap.png" alt="Yap: Değerler kısa: &quot;10 min&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yap.png" alt="Doğru: Değerler kısa: &quot;10 min&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Değerler kısa: "10 min".
+**Doğru.** Değerler kısa: "10 min".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yapma.png" alt="Yapma: Değerler uzun: &quot;10 minutes in the app&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yapma.png" alt="Yanlış: Değerler uzun: &quot;10 minutes in the app&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Değerler uzun: "10 minutes in the app".
+**Yanlış.** Değerler uzun: "10 minutes in the app".
 {% endhint %}
 
 {% endcolumn %}

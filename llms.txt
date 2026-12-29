@@ -165,7 +165,7 @@ Rules to know before writing anything:
 - [LetterTile](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/letter-tile.md): A tile with one letter; pressed, it goes to its place in the word.
 - [SpellRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/spell-row.md): A spelling game: the child hears a word and builds it from letters.
 - [HiddenObject](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/hidden-object.md): A game where the child finds the named object in a city scene.
-- [GameCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/game-card.md): A card for choosing a game: one-color surface, paw print and the name of the game.
+- [GameCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/game-card.md): A card for choosing a game: one-color surface, the icon of the game and its name.
 
 ## Components: Journey
 
@@ -204,7 +204,7 @@ Rules to know before writing anything:
 
 ## Başlangıç
 
-- [Başlarken](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/README.md): Rolünüze göre nereden başlayacağınız.
+- [Başlangıç](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/README.md): Rolünüze göre nereden başlayacağınız.
 - [Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum.md): React ve React Native için paketleri ekleme ve ilk ayar.
 - [30 dakikada soru ekranı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ilk-ekran.md): Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod.
 - [Kancalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kancalar.md): Ekranı yürüten işlevler: cevap akışı, ses, ekran genişliği, hazır sözler, oyunlar.
@@ -237,7 +237,7 @@ Rules to know before writing anything:
 
 ## Hareket tarifleri
 
-- [Tarifler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/README.md): Kopyalanacak on hareket. Süre ve eğri token’dan gelir.
+- [Hareket tarifleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/README.md): Kopyalanacak on hareket. Süre ve eğri token’dan gelir.
 - [Basış](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/basis.md): İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.
 - [Yerine kayma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/belirme.md): Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.
 - [Sırayla gelme](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/sirayla.md): Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.
@@ -251,7 +251,7 @@ Rules to know before writing anything:
 
 ## Bileşenler
 
-- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 144 bileşen.
+- [Bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 144 bileşen.
 
 ## Örnek ekranlar
 
@@ -272,7 +272,7 @@ Rules to know before writing anything:
 
 ## Metin
 
-- [Metin yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/README.md): Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.
+- [Metin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/README.md): Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.
 - [Çocuğa yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/cocuk.md): En çok sekiz kelime. Fiille başlar, ne yapacağını söyler.
 - [Ebeveyne yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/ebeveyn.md): En çok on sekiz kelime. Ne olduğunu ve ne yapabileceğini söyler.
 - [Öğretmene yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/ogretmen.md): En çok yirmi iki kelime. Sayı ve sonraki adım verir.

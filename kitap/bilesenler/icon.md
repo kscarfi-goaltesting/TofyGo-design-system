@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yap.png" alt="Yap: İkonun yanında kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yap.png" alt="Doğru: İkonun yanında kelimesi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İkonun yanında kelimesi var.
+**Doğru.** İkonun yanında kelimesi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yapma.png" alt="Yapma: İkonlar tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yapma.png" alt="Yanlış: İkonlar tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İkonlar tek başına duruyor.
+**Yanlış.** İkonlar tek başına duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yap.png" alt="Yap: Satırda tek ikon."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yap.png" alt="Doğru: Satırda tek ikon."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satırda tek ikon.
+**Doğru.** Satırda tek ikon.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yapma.png" alt="Yapma: Aynı satırda üç ikon."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yapma.png" alt="Yanlış: Aynı satırda üç ikon."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı satırda üç ikon.
+**Yanlış.** Aynı satırda üç ikon.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yap.png" alt="Yap: İki durum iki ayrı biçim."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yap.png" alt="Doğru: İki durum iki ayrı biçim."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki durum iki ayrı biçim.
+**Doğru.** İki durum iki ayrı biçim.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yapma.png" alt="Yapma: İki durum aynı biçimin iki rengi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yapma.png" alt="Yanlış: İki durum aynı biçimin iki rengi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki durum aynı biçimin iki rengi.
+**Yanlış.** İki durum aynı biçimin iki rengi.
 {% endhint %}
 
 {% endcolumn %}
@@ -155,7 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Boylar** | 24, 32 ve 48 px. Daha küçüğü yoktur, ayrıntısı kaybolur. |
 | **Renk** | Rengi `tone` verir. `inherit` yanındaki yazının rengini alır. |
-| **İndirme** | Yalnızca içe aktardığın ikon pakete girer. Bir ikon en çok 1 KB tutar. |
+| **İndirme** | Yalnızca içe aktardığınız ikon pakete girer. Bir ikon en çok 1 KB tutar. |
 | **Yüksek karşıtlık** | Sistem kendi renklerini kullanıyorsa ikon yanındaki yazının rengini alır. |
 | **Koyu mod** | Aynı adlı ton kendi koyu karşılığını alır, ikonda bir şey değişmez. |
 | **Dar kap** | Boyu değişmez, kap daralsa da ezilmez. Yer kalmazsa yanındaki yazı alt satıra iner. |

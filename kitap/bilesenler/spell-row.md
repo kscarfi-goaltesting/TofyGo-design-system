@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yap.png" alt="Yap: Tepside yalnızca gereken harfler ve bir fazla harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yap.png" alt="Doğru: Tepside yalnızca gereken harfler ve bir fazla harf var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tepside yalnızca gereken harfler ve bir fazla harf var.
+**Doğru.** Tepside yalnızca gereken harfler ve bir fazla harf var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yapma.png" alt="Yapma: Tepside kelimenin iki katı harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yapma.png" alt="Yanlış: Tepside kelimenin iki katı harf var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tepside kelimenin iki katı harf var.
+**Yanlış.** Tepside kelimenin iki katı harf var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yap.png" alt="Yap: Kısa ve bilinen bir kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yap.png" alt="Doğru: Kısa ve bilinen bir kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kısa ve bilinen bir kelime.
+**Doğru.** Kısa ve bilinen bir kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yapma.png" alt="Yapma: Uzun bir kelime tek başına soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yapma.png" alt="Yanlış: Uzun bir kelime tek başına soruluyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Uzun bir kelime tek başına soruluyor.
+**Yanlış.** Uzun bir kelime tek başına soruluyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yap.png" alt="Yap: Kelime yeniden dinlenebiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yap.png" alt="Doğru: Kelime yeniden dinlenebiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kelime yeniden dinlenebiliyor.
+**Doğru.** Kelime yeniden dinlenebiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yapma.png" alt="Yapma: Ses yok, yalnızca karışık harfler var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yapma.png" alt="Yanlış: Ses yok, yalnızca karışık harfler var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ses yok, yalnızca karışık harfler var.
+**Yanlış.** Ses yok, yalnızca karışık harfler var.
 {% endhint %}
 
 {% endcolumn %}

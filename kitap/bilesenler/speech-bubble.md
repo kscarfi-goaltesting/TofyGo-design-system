@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.png" alt="Yap: İki kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.png" alt="Doğru: İki kısa cümle."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki kısa cümle.
+**Doğru.** İki kısa cümle.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.png" alt="Yapma: Dört cümlelik açıklama."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.png" alt="Yanlış: Dört cümlelik açıklama."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dört cümlelik açıklama.
+**Yanlış.** Dört cümlelik açıklama.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap.png" alt="Yap: Balon Tofy'nin hemen yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap.png" alt="Doğru: Balon Tofy'nin hemen yanında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Balon Tofy'nin hemen yanında.
+**Doğru.** Balon Tofy'nin hemen yanında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma.png" alt="Yapma: Balon Tofy'den uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma.png" alt="Yanlış: Balon Tofy'den uzakta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Balon Tofy'den uzakta.
+**Yanlış.** Balon Tofy'den uzakta.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yap.png" alt="Yap: Rapor bilgisi düz yazıyla."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yap.png" alt="Doğru: Rapor bilgisi düz yazıyla."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Rapor bilgisi düz yazıyla.
+**Doğru.** Rapor bilgisi düz yazıyla.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma.png" alt="Yapma: Rapor bilgisi balonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma.png" alt="Yanlış: Rapor bilgisi balonda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Rapor bilgisi balonda.
+**Yanlış.** Rapor bilgisi balonda.
 {% endhint %}
 
 {% endcolumn %}

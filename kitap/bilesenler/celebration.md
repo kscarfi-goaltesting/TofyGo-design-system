@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yap.png" alt="Yap: Başlık yapılan işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yap.png" alt="Doğru: Başlık yapılan işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık yapılan işi söylüyor.
+**Doğru.** Başlık yapılan işi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yapma.png" alt="Yapma: Başlık art arda övüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yapma.png" alt="Yanlış: Başlık art arda övüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık art arda övüyor.
+**Yanlış.** Başlık art arda övüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yap.png" alt="Yap: Yalnızca yıldız ve mürekkep var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yap.png" alt="Doğru: Yalnızca yıldız ve mürekkep var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yıldız ve mürekkep var.
+**Doğru.** Yalnızca yıldız ve mürekkep var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yapma.png" alt="Yapma: Yüzde ve doğru sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yapma.png" alt="Yanlış: Yüzde ve doğru sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yüzde ve doğru sayısı yazıyor.
+**Yanlış.** Yüzde ve doğru sayısı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yap.png" alt="Yap: Şehir bitince tam ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yap.png" alt="Doğru: Şehir bitince tam ekran geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Şehir bitince tam ekran geliyor.
+**Doğru.** Şehir bitince tam ekran geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yapma.png" alt="Yapma: Her soruda tam ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yapma.png" alt="Yanlış: Her soruda tam ekran geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her soruda tam ekran geliyor.
+**Yanlış.** Her soruda tam ekran geliyor.
 {% endhint %}
 
 {% endcolumn %}

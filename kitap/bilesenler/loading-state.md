@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/no-percent-yap.png" alt="Yap: Ne yapıldığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/no-percent-yap.png" alt="Doğru: Ne yapıldığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne yapıldığı yazıyor.
+**Doğru.** Ne yapıldığı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/no-percent-yapma.png" alt="Yapma: Yüzde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/no-percent-yapma.png" alt="Yanlış: Yüzde yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yüzde yazıyor.
+**Yanlış.** Yüzde yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/way-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/way-out-yap.png" alt="Yap: Uzun beklemede çıkış butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/way-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/way-out-yap.png" alt="Doğru: Uzun beklemede çıkış butonu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Uzun beklemede çıkış butonu var.
+**Doğru.** Uzun beklemede çıkış butonu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/way-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/way-out-yapma.png" alt="Yapma: Uzun beklemede yalnızca &quot;Please wait&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/way-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/way-out-yapma.png" alt="Yanlış: Uzun beklemede yalnızca &quot;Please wait&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Uzun beklemede yalnızca "Please wait" yazıyor.
+**Yanlış.** Uzun beklemede yalnızca "Please wait" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/still-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/still-character-yap.png" alt="Yap: Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/still-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/still-character-yap.png" alt="Doğru: Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor.
+**Doğru.** Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/still-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/still-character-yapma.png" alt="Yapma: Beklerken Tofy de yürüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-state/still-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-state/still-character-yapma.png" alt="Yanlış: Beklerken Tofy de yürüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Beklerken Tofy de yürüyor.
+**Yanlış.** Beklerken Tofy de yürüyor.
 {% endhint %}
 
 {% endcolumn %}

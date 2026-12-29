@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yap.png" alt="Yap: Süre dakika olarak soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yap.png" alt="Doğru: Süre dakika olarak soruluyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Süre dakika olarak soruluyor.
+**Doğru.** Süre dakika olarak soruluyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yapma.png" alt="Yapma: Yirmi dakika &quot;00:20&quot; diye yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yapma.png" alt="Yanlış: Yirmi dakika &quot;00:20&quot; diye yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yirmi dakika "00:20" diye yazılıyor.
+**Yanlış.** Yirmi dakika "00:20" diye yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yap.png" alt="Yap: Cümle en erken saati yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yap.png" alt="Doğru: Cümle en erken saati yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle en erken saati yazıyor.
+**Doğru.** Cümle en erken saati yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca bu saatin olmadığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yapma.png" alt="Yanlış: Cümle yalnızca bu saatin olmadığını söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle yalnızca bu saatin olmadığını söylüyor.
+**Yanlış.** Cümle yalnızca bu saatin olmadığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yap.png" alt="Yap: Ad ve açıklama saatte ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yap.png" alt="Doğru: Ad ve açıklama saatte ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad ve açıklama saatte ne olacağını söylüyor.
+**Doğru.** Ad ve açıklama saatte ne olacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Time&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yapma.png" alt="Yanlış: Ad yalnızca &quot;Time&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad yalnızca "Time".
+**Yanlış.** Ad yalnızca "Time".
 {% endhint %}
 
 {% endcolumn %}

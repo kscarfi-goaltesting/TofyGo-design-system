@@ -45,20 +45,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yap.png" alt="Yap: Sayfadaki ilk Tab durağı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yap.png" alt="Doğru: Sayfadaki ilk Tab durağı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sayfadaki ilk Tab durağı.
+**Doğru.** Sayfadaki ilk Tab durağı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yapma.png" alt="Yapma: Menüden sonra geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yapma.png" alt="Yanlış: Menüden sonra geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Menüden sonra geliyor.
+**Yanlış.** Menüden sonra geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -69,20 +69,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yap.png" alt="Yap: Odak gelince görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yap.png" alt="Doğru: Odak gelince görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Odak gelince görünüyor.
+**Doğru.** Odak gelince görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yapma.png" alt="Yapma: Odak gelse de görünmüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yapma.png" alt="Yanlış: Odak gelse de görünmüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Odak gelse de görünmüyor.
+**Yanlış.** Odak gelse de görünmüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -93,20 +93,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yap.png" alt="Yap: Nereye gideceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yap.png" alt="Doğru: Nereye gideceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Nereye gideceğini söylüyor.
+**Doğru.** Nereye gideceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yapma.png" alt="Yapma: Yalnızca &quot;Skip&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yapma.png" alt="Yanlış: Yalnızca &quot;Skip&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca "Skip" yazıyor.
+**Yanlış.** Yalnızca "Skip" yazıyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yap.png" alt="Yap: Gezilen, bulunulan ve sıradaki şehir bir arada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yap.png" alt="Doğru: Gezilen, bulunulan ve sıradaki şehir bir arada."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Gezilen, bulunulan ve sıradaki şehir bir arada.
+**Doğru.** Gezilen, bulunulan ve sıradaki şehir bir arada.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yapma.png" alt="Yapma: Yalnızca bulunulan şehir görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yapma.png" alt="Yanlış: Yalnızca bulunulan şehir görünüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bulunulan şehir görünüyor.
+**Yanlış.** Yalnızca bulunulan şehir görünüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yap.png" alt="Yap: Sıradaki şehir adıyla bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yap.png" alt="Doğru: Sıradaki şehir adıyla bekler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sıradaki şehir adıyla bekler.
+**Doğru.** Sıradaki şehir adıyla bekler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yapma.png" alt="Yapma: Altında &quot;Locked&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yapma.png" alt="Yanlış: Altında &quot;Locked&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Altında "Locked" yazıyor.
+**Yanlış.** Altında "Locked" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yap.png" alt="Yap: Durakta şehrin adı yazar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yap.png" alt="Doğru: Durakta şehrin adı yazar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Durakta şehrin adı yazar.
+**Doğru.** Durakta şehrin adı yazar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yapma.png" alt="Yapma: Ülkenin adı da yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yapma.png" alt="Yanlış: Ülkenin adı da yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ülkenin adı da yazıyor.
+**Yanlış.** Ülkenin adı da yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -134,7 +134,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Gezilen şehir.** Damgası basılı. Damga silinmez.
-2. **Bulunulan şehir.** Tofy burada durur. Ekranda tek Tofy vardır.
+2. **Bulunulan şehir.** Tofy durağın alt kenarına basar, adını örtmez. Ekranda tek Tofy vardır.
 3. **Sıradaki şehir.** Kesik çizgiyle bekler. Adı yazar.
 4. **Yol.** Yürünen izler beyaz, sıradakiler soluktur.
 

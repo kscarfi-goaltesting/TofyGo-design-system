@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap.png" alt="Yap: Her gün açılan üç sayfa."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap.png" alt="Doğru: Her gün açılan üç sayfa."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her gün açılan üç sayfa.
+**Doğru.** Her gün açılan üç sayfa.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma.png" alt="Yapma: Ayarlar ve yardım da çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma.png" alt="Yanlış: Ayarlar ve yardım da çubukta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ayarlar ve yardım da çubukta.
+**Yanlış.** Ayarlar ve yardım da çubukta.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yap.png" alt="Yap: Her sayfa tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yap.png" alt="Doğru: Her sayfa tek kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her sayfa tek kelime.
+**Doğru.** Her sayfa tek kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma.png" alt="Yapma: Kelimeler cümle olmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma.png" alt="Yanlış: Kelimeler cümle olmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kelimeler cümle olmuş.
+**Yanlış.** Kelimeler cümle olmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap.png" alt="Yap: Nokta yalnızca yeni damga olan yerde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap.png" alt="Doğru: Nokta yalnızca yeni damga olan yerde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Nokta yalnızca yeni damga olan yerde.
+**Doğru.** Nokta yalnızca yeni damga olan yerde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma.png" alt="Yapma: Her sayfada nokta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma.png" alt="Yanlış: Her sayfada nokta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her sayfada nokta.
+**Yanlış.** Her sayfada nokta.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap.png" alt="Yap: Yalnızca açılabilen sayfalar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap.png" alt="Doğru: Yalnızca açılabilen sayfalar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca açılabilen sayfalar.
+**Doğru.** Yalnızca açılabilen sayfalar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma.png" alt="Yapma: Kapalı sayfa kilitle gösteriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma.png" alt="Yanlış: Kapalı sayfa kilitle gösteriliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kapalı sayfa kilitle gösteriliyor.
+**Yanlış.** Kapalı sayfa kilitle gösteriliyor.
 {% endhint %}
 
 {% endcolumn %}

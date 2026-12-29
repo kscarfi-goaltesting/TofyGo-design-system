@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.png" alt="Yap: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.png" alt="Doğru: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Duyduğunu söylüyor: "I heard you."
+**Doğru.** Duyduğunu söylüyor: "I heard you."
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.png" alt="Yapma: Yanında söyleyiş puanı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.png" alt="Yanlış: Yanında söyleyiş puanı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanında söyleyiş puanı yazıyor.
+**Yanlış.** Yanında söyleyiş puanı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.png" alt="Yap: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.png" alt="Doğru: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İzin yokken "Listen instead" var.
+**Doğru.** İzin yokken "Listen instead" var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.png" alt="Yapma: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.png" alt="Yanlış: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İzin yokken çocuk bu ekranda kalıyor.
+**Yanlış.** İzin yokken çocuk bu ekranda kalıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.png" alt="Yap: Söylenecek cümle butonun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.png" alt="Doğru: Söylenecek cümle butonun üstünde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Söylenecek cümle butonun üstünde.
+**Doğru.** Söylenecek cümle butonun üstünde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.png" alt="Yapma: Ekranda yalnızca mikrofon var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.png" alt="Yanlış: Ekranda yalnızca mikrofon var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekranda yalnızca mikrofon var.
+**Yanlış.** Ekranda yalnızca mikrofon var.
 {% endhint %}
 
 {% endcolumn %}

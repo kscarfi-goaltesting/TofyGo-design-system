@@ -44,9 +44,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Başkasını seçin
 
-- İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster: [Toast](toast.md)
+- İş geri alınabiliyorsa sormayın: hemen yapın, "Bring it back" butonunu gösterin: [Toast](toast.md)
 - Form doldurulacaksa ya da ikiden çok seçenek varsa: [Dialog](dialog.md)
-- Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın: [IconButton](icon-button.md)
+- Çocuk bir ekrandan çıkıyorsa soru sormayın, doğrudan çıksın: [IconButton](icon-button.md)
 - Çocuk ayarlara ya da mağazaya gidiyorsa: [ParentGate](parent-gate.md)
 
 ## Doğru ve yanlış
@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/say-what-yap.png" alt="Yap: Başlık ve buton işi adıyla söylüyor: &quot;Delete Class 4B?&quot;, &quot;Delete class&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/say-what-yap.png" alt="Doğru: Başlık ve buton işi adıyla söylüyor: &quot;Delete Class 4B?&quot;, &quot;Delete class&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık ve buton işi adıyla söylüyor: "Delete Class 4B?", "Delete class".
+**Doğru.** Başlık ve buton işi adıyla söylüyor: "Delete Class 4B?", "Delete class".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/say-what-yapma.png" alt="Yapma: &quot;Are you sure?&quot; ve altında &quot;Yes&quot;, &quot;Cancel&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/say-what-yapma.png" alt="Yanlış: &quot;Are you sure?&quot; ve altında &quot;Yes&quot;, &quot;Cancel&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Are you sure?" ve altında "Yes", "Cancel".
+**Yanlış.** "Are you sure?" ve altında "Yes", "Cancel".
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yap.png" alt="Yap: Neyin gideceği tek tek yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yap.png" alt="Doğru: Neyin gideceği tek tek yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Neyin gideceği tek tek yazıyor.
+**Doğru.** Neyin gideceği tek tek yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yapma.png" alt="Yapma: Yalnızca &quot;This action cannot be undone.&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/name-the-loss-yapma.png" alt="Yanlış: Yalnızca &quot;This action cannot be undone.&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca "This action cannot be undone." yazıyor.
+**Yanlış.** Yalnızca "This action cannot be undone." yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yap.png" alt="Yap: Rapor göndermek mor butonla onaylanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yap.png" alt="Doğru: Rapor göndermek mor butonla onaylanıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Rapor göndermek mor butonla onaylanıyor.
+**Doğru.** Rapor göndermek mor butonla onaylanıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yapma.png" alt="Yapma: Rapor göndermek kırmızı butonla onaylanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/red-means-gone-yapma.png" alt="Yanlış: Rapor göndermek kırmızı butonla onaylanıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Rapor göndermek kırmızı butonla onaylanıyor.
+**Yanlış.** Rapor göndermek kırmızı butonla onaylanıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,26 +126,26 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap.png" alt="Yap: Arşivlenen sınıf hemen gidiyor, üstteki haber &quot;Bring it back&quot; sunuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap.png" alt="Doğru: Arşivlenen sınıf hemen gidiyor, üstteki haber &quot;Bring it back&quot; sunuyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Arşivlenen sınıf hemen gidiyor, üstteki haber "Bring it back" sunuyor.
+**Doğru.** Arşivlenen sınıf hemen gidiyor, üstteki haber "Bring it back" sunuyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yapma.png" alt="Yapma: Arşivlemeden önce de pencere açılıp soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yapma.png" alt="Yanlış: Arşivlemeden önce de pencere açılıp soruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Arşivlemeden önce de pencere açılıp soruyor.
+**Yanlış.** Arşivlemeden önce de pencere açılıp soruyor.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe sakla.
+**Neden?** Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe saklayın.
 
 ## Parçaları
 

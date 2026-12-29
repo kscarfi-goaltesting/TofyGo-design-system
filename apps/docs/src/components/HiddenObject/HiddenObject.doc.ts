@@ -29,14 +29,14 @@ export default {
     { topic: 'Dokunma alanı', text: 'Küçük nesne 48 px’e tamamlanır. Üst üste binenlerden küçüğü öndedir.' },
     { topic: 'Kendi görselin', text: '`source` ile verilir. Oranı 16:9 olmalıdır, yoksa nesnelerin yeri kayar.' },
     { topic: 'Yer ölçüsü', text: '`x`, `y`, `width` ve `height` sahnenin sol üstünden 0 ile 1 arası verilir.' },
-    { topic: 'Dar kap', text: 'Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Liste sahnenin altındadır.' },
+    { topic: 'Dar kap', text: 'Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Cümle ve liste sahnenin altındadır, yatay telefonda yanına geçer.' },
     { topic: 'Uzun metin', text: 'Nesnenin adı listede alt satıra iner. Sahnenin üstüne yazı konmaz.' },
     { topic: 'Boş hâl', text: 'Hepsi bulununca liste kalkmaz, “You found them all.” yazar.' },
   ],
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Bulununca', what: 'Halka nesnenin üstüne basar, işaret köşesine oturur. Sahnenin dışında Tofy şaşırır ve gider.', tokens: ['motion.place', 'motion.check', 'delay.answer'] },
+      { when: 'Bulununca', what: 'Halka nesnenin üstüne basar, işaret köşesine oturur. Tofy resmin alt kenarında şaşırır ve gider. Aranan nesnenin önünde durmaz: iki köşe de doluysa gelmez.', tokens: ['motion.place', 'motion.check', 'delay.answer'] },
       { when: 'Boş yere dokununca', what: 'Pati izi basılır ve silinir. Titreme ve ses yoktur.', tokens: ['motion.icon'] },
       { when: 'İpucunda', what: 'Halka nesnenin çevresinde bir kez basar ve orada kalır.', tokens: ['motion.place'] },
     ],

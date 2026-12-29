@@ -48,27 +48,27 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 - Yalnızca bir ya da iki iş varsa: [Button](button.md)
 - Formda bir değer seçilecekse: [Select](select.md)
 - Kullanıcı sayfadan sayfaya geçecekse: [SideNavigation](side-navigation.md)
-- Çocuk ekranındaysa işi kendi butonuyla göster: [Button](button.md)
+- Çocuk ekranındaysa işi kendi butonuyla gösterin: [Button](button.md)
 
 ## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap.png" alt="Yap: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap.png" alt="Doğru: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Silme en sonda, ayrı bölümde ve ikonuyla duruyor.
+**Doğru.** Silme en sonda, ayrı bölümde ve ikonuyla duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma.png" alt="Yapma: Silme, öbür satırların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma.png" alt="Yanlış: Silme, öbür satırların arasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Silme, öbür satırların arasında.
+**Yanlış.** Silme, öbür satırların arasında.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap.png" alt="Yap: Satırlar işi söylüyor: &quot;Rename&quot;, &quot;Print&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap.png" alt="Doğru: Satırlar işi söylüyor: &quot;Rename&quot;, &quot;Print&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satırlar işi söylüyor: "Rename", "Print".
+**Doğru.** Satırlar işi söylüyor: "Rename", "Print".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma.png" alt="Yapma: Satırlar adla başlıyor: &quot;Name&quot;, &quot;Printer&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma.png" alt="Yanlış: Satırlar adla başlıyor: &quot;Name&quot;, &quot;Printer&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırlar adla başlıyor: "Name", "Printer".
+**Yanlış.** Satırlar adla başlıyor: "Name", "Printer".
 {% endhint %}
 
 {% endcolumn %}
@@ -103,26 +103,26 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yap.png" alt="Yap: Menüde yedi ya da daha az satır var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yap.png" alt="Doğru: Menüde yedi ya da daha az satır var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Menüde yedi ya da daha az satır var.
+**Doğru.** Menüde yedi ya da daha az satır var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yapma.png" alt="Yapma: Menü uzun, aynı işin üç hâli ayrı satırda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yapma.png" alt="Yanlış: Menü uzun, aynı işin üç hâli ayrı satırda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Menü uzun, aynı işin üç hâli ayrı satırda.
+**Yanlış.** Menü uzun, aynı işin üç hâli ayrı satırda.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda topla, seçimi sonra sor.
+**Neden?** Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda toplayın, seçimi sonra sorun.
 
 ## Parçaları
 

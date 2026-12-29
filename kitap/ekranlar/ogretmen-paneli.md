@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Yeni sınıf
 
-Yeni açılan sınıf: verilecek görev de, göreve basılacak buton da yoktur.
+Yeni açılan sınıf: verilecek görev yoktur, listenin yerinde katılma kodu durur.
 
 {% tabs %}
 
@@ -82,9 +82,9 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 ## Kullandığı bileşenler
 
-Ekran 25 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
+Ekran 27 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ActionBar</strong></td><td>Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır.</td><td><a href="../bilesenler/action-bar.md">../bilesenler/action-bar.md</a></td><td></td></tr><tr><td><strong>Badge</strong></td><td>Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket.</td><td><a href="../bilesenler/badge.md">../bilesenler/badge.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="../bilesenler/chip.md">../bilesenler/chip.md</a></td><td></td></tr><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="../bilesenler/dialog.md">../bilesenler/dialog.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="../bilesenler/empty-state.md">../bilesenler/empty-state.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="../bilesenler/fieldset.md">../bilesenler/fieldset.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>PagePreview</strong></td><td>Basılacak kâğıdın ilk yüzünü küçük bir resim olarak gösterir.</td><td><a href="../bilesenler/page-preview.md">../bilesenler/page-preview.md</a></td><td></td></tr><tr><td><strong>RadioGroup</strong></td><td>Birkaç seçenekten yalnızca birini seçtirir.</td><td><a href="../bilesenler/radio-group.md">../bilesenler/radio-group.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="../bilesenler/report-bars.md">../bilesenler/report-bars.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="../bilesenler/report-card.md">../bilesenler/report-card.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi: kapakta köşesinden dev pati izi taşar.</td><td><a href="../bilesenler/surface.md">../bilesenler/surface.md</a></td><td></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir karta ya da sıkı bir satıra döner.</td><td><a href="../bilesenler/table.md">../bilesenler/table.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>VisuallyHidden</strong></td><td>Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı.</td><td><a href="../bilesenler/visually-hidden.md">../bilesenler/visually-hidden.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ActionBar</strong></td><td>Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır.</td><td><a href="../bilesenler/action-bar.md">../bilesenler/action-bar.md</a></td><td></td></tr><tr><td><strong>Badge</strong></td><td>Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket.</td><td><a href="../bilesenler/badge.md">../bilesenler/badge.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="../bilesenler/chip.md">../bilesenler/chip.md</a></td><td></td></tr><tr><td><strong>CopyButton</strong></td><td>Kısa bir yazıyı panoya alan buton: sınıf kodu, davet bağlantısı.</td><td><a href="../bilesenler/copy-button.md">../bilesenler/copy-button.md</a></td><td></td></tr><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="../bilesenler/dialog.md">../bilesenler/dialog.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="../bilesenler/empty-state.md">../bilesenler/empty-state.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="../bilesenler/fieldset.md">../bilesenler/fieldset.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>PagePreview</strong></td><td>Basılacak kâğıdın ilk yüzünü küçük bir resim olarak gösterir.</td><td><a href="../bilesenler/page-preview.md">../bilesenler/page-preview.md</a></td><td></td></tr><tr><td><strong>QRCode</strong></td><td>Telefonun kamerasıyla okunan kare kod: sınıfa katılmak ya da uygulamayı indirmek için.</td><td><a href="../bilesenler/qrcode.md">../bilesenler/qrcode.md</a></td><td></td></tr><tr><td><strong>RadioGroup</strong></td><td>Birkaç seçenekten yalnızca birini seçtirir.</td><td><a href="../bilesenler/radio-group.md">../bilesenler/radio-group.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="../bilesenler/report-bars.md">../bilesenler/report-bars.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="../bilesenler/report-card.md">../bilesenler/report-card.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi: kapakta köşesinden dev pati izi taşar.</td><td><a href="../bilesenler/surface.md">../bilesenler/surface.md</a></td><td></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir karta ya da sıkı bir satıra döner.</td><td><a href="../bilesenler/table.md">../bilesenler/table.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>VisuallyHidden</strong></td><td>Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı.</td><td><a href="../bilesenler/visually-hidden.md">../bilesenler/visually-hidden.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -104,6 +104,7 @@ import {
   Button,
   Card,
   Chip,
+  CopyButton,
   Dialog,
   EmptyState,
   Fieldset,
@@ -115,6 +116,7 @@ import {
   NavigationBar,
   PageHeader,
   PagePreview,
+  QRCode,
   RadioGroup,
   ReportBars,
   ReportCard,
@@ -147,6 +149,8 @@ export interface QuestionType {
   label: string;
   /** Bu tür soruda bir kez daha dinlemek ya da okumak isteyenler. */
   childIds: readonly string[];
+  /** Kelime sorusu: çocuğun takıldığı kelimeler de adının yanında yazar. */
+  showsWords?: boolean;
   /** Bu tür için tek öneri. */
   nextLesson: string;
 }
@@ -166,6 +170,8 @@ export type GivenTask = { kind: 'task'; id: string } | { kind: 'cards'; words: s
 export interface TeacherPanelProps {
   className: string;
   subject: string;
+  /** Çocukların sınıfa girdiği kod ve kare kodun açtığı bağlantı. */
+  invite: { code: string; link: string };
   children: ClassChild[];
   /** Çoktan aza. */
   questionTypes: QuestionType[];
@@ -211,9 +217,10 @@ interface Draft {
 }
 
 /** Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur. */
-export function TeacherPanel({ className, subject, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+export function TeacherPanel({ className, subject, invite, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+  // Pencereye buradan bakılır: menünün yanındaki dar alanda ölçülürse iki platform ayrı yerleşim çizer.
   const wide = useAtLeast('lg');
-  // Basılacak kâğıtlar. Pencereye buradan bakılır: iki platformda aynı yerleşim çıkar. Yan yatmış telefonda yan yana sığmazlar.
+  // Basılacak kâğıtlar. Yan yatmış telefonda yan yana sığmazlar.
   const [roomy, broad, tall] = [useAtLeast('xl'), useAtLeast('md'), useAtLeast('md', 'height')];
   const [page, setPage] = useState('class');
   const [picked, setPicked] = useState<string[]>([]);
@@ -271,24 +278,27 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
               note={picked.length > 0 ? `${childCount(picked.length)} picked` : undefined}
               action={wide && giveTask}
             />
-            <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} />
+            {children.length > 0 ? <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} /> : <JoinCard className={className} {...invite} beside={broad} roomy={roomy} />}
           </>
         )}
         {page === 'report' && (
-          <>
+          // Geniş ekranda aralar kısalır: çubuklar, adlar ve buton 800 px'e kaydırmadan sığar. Başlığın kutusu yazısından yüksektir, altında boşluk zaten vardır.
+          <Stack gap={wide ? 'none' : 'md'}>
             <PageHeader title={`${className}, this week`} />
-            {goodNews && (
-              <Surface tone="success" padding="md" rounded>
-                <Stack direction="horizontal" align="baseline" gap="sm" wrap>
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size={wide ? 'title' : 'card'}>
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
-            )}
-            <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} />
-          </>
+            <Stack gap={wide ? 'sm' : 'md'}>
+              {goodNews && (
+                <Surface tone="success" padding="md" rounded>
+                  <Stack direction="horizontal" align="baseline" gap="sm" wrap>
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size={wide ? 'title' : 'card'}>
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              )}
+              <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} wide={wide} />
+            </Stack>
+          </Stack>
         )}
         {page === 'print' && (
           <>
@@ -300,6 +310,28 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
         <GiveTask open={isGiving} onOpenChange={setGiving} recipients={recipients} draft={draft} onDraftChange={setDraft} tasks={tasks} onGive={give} />
       </SafeAreaScreen>
     </Stack>
+  );
+}
+
+/** Yeni sınıfta listenin yerinde katılma kodu durur: çocuklar gelene kadar yapılacak iş budur. */
+function JoinCard({ className, code, link, beside, roomy }: TeacherPanelProps['invite'] & { className: string; beside: boolean; roomy: boolean }) {
+  return (
+    <Card size="lg">
+      <Stack direction={beside ? 'horizontal' : 'vertical'} align={beside ? 'center' : 'stretch'} gap="lg">
+        <Stack align="center">
+          <QRCode size={roomy ? 'lg' : 'md'} value={link} label={`Scan to join ${className}`} caption={code} />
+        </Stack>
+        <Stack gap="md" align="start" grow={beside}>
+          <Stack gap="xs">
+            <Heading level={2} size="title">
+              No children in this class yet.
+            </Heading>
+            <Text>They scan this card or type the code. Their names come here.</Text>
+          </Stack>
+          <CopyButton value={code} label="Copy the code" />
+        </Stack>
+      </Stack>
+    </Card>
   );
 }
 
@@ -315,7 +347,6 @@ interface ClassListProps {
 
 function ClassList({ children, given, picked, onPickedChange }: ClassListProps) {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
-  if (children.length === 0) return <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />;
   const turn = sort.direction === 'ascending' ? 1 : -1;
   const columns: TableColumn<ClassChild>[] = [
     { id: 'name', header: 'Child', cell: ({ name }) => name, primary: true, sortable: true, share: 2 },
@@ -403,11 +434,11 @@ interface ClassReportProps {
   children: ClassChild[];
   given: Given;
   giveTo: (childIds: string[]) => ReactNode;
+  wide: boolean;
 }
 
 /** Hangi soru türüne yeniden bakılacağı ve o türde kimin yardım istediği. Geniş ekranda adlar yandaki kartta, dar ekranda çubuğun altındadır. */
-function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProps) {
-  const wide = useAtLeast('lg');
+function ClassReport({ questionTypes, children, given, giveTo, wide }: ClassReportProps) {
   const [pressed, setPressed] = useState<string | null>(null);
   const askedIn = ({ childIds }: QuestionType) => children.filter(({ id }) => childIds.includes(id)).sort(byName);
   // Yandaki kart boş kalmaz: basılana kadar en çok yardım istenen tür açıktır.
@@ -421,7 +452,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
     const asked = askedIn(type);
     return (
       <Stack gap="sm">
-        <Names key={id} children={asked} given={given} />
+        <Names key={id} children={asked} given={given} showsWords={type.showsWords} />
         <Text>{type.nextLesson}</Text>
         {giveTo(asked.map((child) => child.id))}
       </Stack>
@@ -431,7 +462,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
   return (
     <Grid itemWidth="lg" maxColumns={wide ? 2 : 1} gap="lg">
       <Card size="lg">
-        <Stack gap="md">
+        <Stack gap={wide ? 'sm' : 'md'}>
           <Stack gap="xs">
             <Heading level={2} size="card">
               Question types to look at again
@@ -443,15 +474,23 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
       </Card>
       {wide && shown && (
         <ReportCard title={shown.label} summary={`${childCount(askedIn(shown).length)} asked to listen or read again.`} nextStep={shown.nextLesson} action={giveTo(askedIn(shown).map(({ id }) => id))}>
-          <Names key={shown.id} children={askedIn(shown)} given={given} />
+          <Names key={shown.id} children={askedIn(shown)} given={given} showsWords={shown.showsWords} wide />
         </ReportCard>
       )}
     </Grid>
   );
 }
 
-/** Adlar alfabe sırasında, son hikâyeleriyle. Sayı ve puan yazmaz. */
-function Names({ children, given }: { children: ClassChild[]; given: Given }) {
+interface NamesProps {
+  children: ClassChild[];
+  given: Given;
+  showsWords: boolean | undefined;
+  /** Bilgisayarda kelimeler hikâyenin yanındadır, yola çıkan görevin işareti yerlerini alır. Telefonda adın altında dururlar. */
+  wide?: boolean;
+}
+
+/** Adlar alfabe sırasında, son hikâyeleriyle; kelime sorusunda çocuğun kelimeleriyle de. Sayı ve puan yazmaz. */
+function Names({ children, given, showsWords, wide }: NamesProps) {
   const [isAll, setAll] = useState(false);
   // Tek bir ad için "Show all" yazmaz.
   const isLong = children.length > FIRST_NAMES + 1;
@@ -459,29 +498,34 @@ function Names({ children, given }: { children: ClassChild[]; given: Given }) {
   return (
     <Stack gap="xs" align="start">
       <List label="Children">
-        {shown.map(({ id, name, lastTask }) => (
-          <ListItem
-            key={id}
-            size="sm"
-            title={name}
-            trailing={
-              given[id] ? (
-                <Stack direction="horizontal" align="center" gap="xs" wrap>
+        {shown.map(({ id, name, lastTask, words }) => {
+          const own = showsWords ? words.map(({ text }) => text).join(', ') : '';
+          return (
+            <ListItem
+              key={id}
+              size="sm"
+              title={name}
+              description={wide ? undefined : own}
+              trailing={
+                <Stack direction="horizontal" align="center" gap={given[id] ? 'xs' : 'sm'} wrap>
                   <Text size="helper" tone="soft">
                     {lastTask}
                   </Text>
-                  <Badge size="sm" tone="correct">
-                    On its way
-                  </Badge>
+                  {wide && own && !given[id] && (
+                    <Text size="helper" tone="soft" strong>
+                      {own}
+                    </Text>
+                  )}
+                  {given[id] && (
+                    <Badge size="sm" tone="correct">
+                      On its way
+                    </Badge>
+                  )}
                 </Stack>
-              ) : (
-                <Text size="helper" tone="soft">
-                  {lastTask}
-                </Text>
-              )
-            }
-          />
-        ))}
+              }
+            />
+          );
+        })}
       </List>
       {isLong && (
         <Button variant="quiet" size="sm" onPress={() => setAll(!isAll)}>
@@ -564,6 +608,7 @@ import {
   Button,
   Card,
   Chip,
+  CopyButton,
   Dialog,
   EmptyState,
   Fieldset,
@@ -575,6 +620,7 @@ import {
   NavigationBar,
   PageHeader,
   PagePreview,
+  QRCode,
   RadioGroup,
   ReportBars,
   ReportCard,
@@ -607,6 +653,8 @@ export interface QuestionType {
   label: string;
   /** Bu tür soruda bir kez daha dinlemek ya da okumak isteyenler. */
   childIds: readonly string[];
+  /** Kelime sorusu: çocuğun takıldığı kelimeler de adının yanında yazar. */
+  showsWords?: boolean;
   /** Bu tür için tek öneri. */
   nextLesson: string;
 }
@@ -626,6 +674,8 @@ export type GivenTask = { kind: 'task'; id: string } | { kind: 'cards'; words: s
 export interface TeacherPanelProps {
   className: string;
   subject: string;
+  /** Çocukların sınıfa girdiği kod ve kare kodun açtığı bağlantı. */
+  invite: { code: string; link: string };
   children: ClassChild[];
   /** Çoktan aza. */
   questionTypes: QuestionType[];
@@ -671,9 +721,10 @@ interface Draft {
 }
 
 /** Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur. */
-export function TeacherPanel({ className, subject, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+export function TeacherPanel({ className, subject, invite, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+  // Pencereye buradan bakılır: menünün yanındaki dar alanda ölçülürse iki platform ayrı yerleşim çizer.
   const wide = useAtLeast('lg');
-  // Basılacak kâğıtlar. Pencereye buradan bakılır: iki platformda aynı yerleşim çıkar. Yan yatmış telefonda yan yana sığmazlar.
+  // Basılacak kâğıtlar. Yan yatmış telefonda yan yana sığmazlar.
   const [roomy, broad, tall] = [useAtLeast('xl'), useAtLeast('md'), useAtLeast('md', 'height')];
   const [page, setPage] = useState('class');
   const [picked, setPicked] = useState<string[]>([]);
@@ -731,24 +782,27 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
               note={picked.length > 0 ? `${childCount(picked.length)} picked` : undefined}
               action={wide && giveTask}
             />
-            <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} />
+            {children.length > 0 ? <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} /> : <JoinCard className={className} {...invite} beside={broad} roomy={roomy} />}
           </>
         )}
         {page === 'report' && (
-          <>
+          // Geniş ekranda aralar kısalır: çubuklar, adlar ve buton 800 px'e kaydırmadan sığar. Başlığın kutusu yazısından yüksektir, altında boşluk zaten vardır.
+          <Stack gap={wide ? 'none' : 'md'}>
             <PageHeader title={`${className}, this week`} />
-            {goodNews && (
-              <Surface tone="success" padding="md" rounded>
-                <Stack direction="horizontal" align="baseline" gap="sm" wrap>
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size={wide ? 'title' : 'card'}>
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
-            )}
-            <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} />
-          </>
+            <Stack gap={wide ? 'sm' : 'md'}>
+              {goodNews && (
+                <Surface tone="success" padding="md" rounded>
+                  <Stack direction="horizontal" align="baseline" gap="sm" wrap>
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size={wide ? 'title' : 'card'}>
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              )}
+              <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} wide={wide} />
+            </Stack>
+          </Stack>
         )}
         {page === 'print' && (
           <>
@@ -760,6 +814,28 @@ export function TeacherPanel({ className, subject, children: roster, questionTyp
         <GiveTask open={isGiving} onOpenChange={setGiving} recipients={recipients} draft={draft} onDraftChange={setDraft} tasks={tasks} onGive={give} />
       </SafeAreaScreen>
     </Stack>
+  );
+}
+
+/** Yeni sınıfta listenin yerinde katılma kodu durur: çocuklar gelene kadar yapılacak iş budur. */
+function JoinCard({ className, code, link, beside, roomy }: TeacherPanelProps['invite'] & { className: string; beside: boolean; roomy: boolean }) {
+  return (
+    <Card size="lg">
+      <Stack direction={beside ? 'horizontal' : 'vertical'} align={beside ? 'center' : 'stretch'} gap="lg">
+        <Stack align="center">
+          <QRCode size={roomy ? 'lg' : 'md'} value={link} label={`Scan to join ${className}`} caption={code} />
+        </Stack>
+        <Stack gap="md" align="start" grow={beside}>
+          <Stack gap="xs">
+            <Heading level={2} size="title">
+              No children in this class yet.
+            </Heading>
+            <Text>They scan this card or type the code. Their names come here.</Text>
+          </Stack>
+          <CopyButton value={code} label="Copy the code" />
+        </Stack>
+      </Stack>
+    </Card>
   );
 }
 
@@ -775,7 +851,6 @@ interface ClassListProps {
 
 function ClassList({ children, given, picked, onPickedChange }: ClassListProps) {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
-  if (children.length === 0) return <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />;
   const turn = sort.direction === 'ascending' ? 1 : -1;
   const columns: TableColumn<ClassChild>[] = [
     { id: 'name', header: 'Child', cell: ({ name }) => name, primary: true, sortable: true, share: 2 },
@@ -863,11 +938,11 @@ interface ClassReportProps {
   children: ClassChild[];
   given: Given;
   giveTo: (childIds: string[]) => ReactNode;
+  wide: boolean;
 }
 
 /** Hangi soru türüne yeniden bakılacağı ve o türde kimin yardım istediği. Geniş ekranda adlar yandaki kartta, dar ekranda çubuğun altındadır. */
-function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProps) {
-  const wide = useAtLeast('lg');
+function ClassReport({ questionTypes, children, given, giveTo, wide }: ClassReportProps) {
   const [pressed, setPressed] = useState<string | null>(null);
   const askedIn = ({ childIds }: QuestionType) => children.filter(({ id }) => childIds.includes(id)).sort(byName);
   // Yandaki kart boş kalmaz: basılana kadar en çok yardım istenen tür açıktır.
@@ -881,7 +956,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
     const asked = askedIn(type);
     return (
       <Stack gap="sm">
-        <Names key={id} children={asked} given={given} />
+        <Names key={id} children={asked} given={given} showsWords={type.showsWords} />
         <Text>{type.nextLesson}</Text>
         {giveTo(asked.map((child) => child.id))}
       </Stack>
@@ -891,7 +966,7 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
   return (
     <Grid itemWidth="lg" maxColumns={wide ? 2 : 1} gap="lg">
       <Card size="lg">
-        <Stack gap="md">
+        <Stack gap={wide ? 'sm' : 'md'}>
           <Stack gap="xs">
             <Heading level={2} size="card">
               Question types to look at again
@@ -903,15 +978,23 @@ function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProp
       </Card>
       {wide && shown && (
         <ReportCard title={shown.label} summary={`${childCount(askedIn(shown).length)} asked to listen or read again.`} nextStep={shown.nextLesson} action={giveTo(askedIn(shown).map(({ id }) => id))}>
-          <Names key={shown.id} children={askedIn(shown)} given={given} />
+          <Names key={shown.id} children={askedIn(shown)} given={given} showsWords={shown.showsWords} wide />
         </ReportCard>
       )}
     </Grid>
   );
 }
 
-/** Adlar alfabe sırasında, son hikâyeleriyle. Sayı ve puan yazmaz. */
-function Names({ children, given }: { children: ClassChild[]; given: Given }) {
+interface NamesProps {
+  children: ClassChild[];
+  given: Given;
+  showsWords: boolean | undefined;
+  /** Bilgisayarda kelimeler hikâyenin yanındadır, yola çıkan görevin işareti yerlerini alır. Telefonda adın altında dururlar. */
+  wide?: boolean;
+}
+
+/** Adlar alfabe sırasında, son hikâyeleriyle; kelime sorusunda çocuğun kelimeleriyle de. Sayı ve puan yazmaz. */
+function Names({ children, given, showsWords, wide }: NamesProps) {
   const [isAll, setAll] = useState(false);
   // Tek bir ad için "Show all" yazmaz.
   const isLong = children.length > FIRST_NAMES + 1;
@@ -919,29 +1002,34 @@ function Names({ children, given }: { children: ClassChild[]; given: Given }) {
   return (
     <Stack gap="xs" align="start">
       <List label="Children">
-        {shown.map(({ id, name, lastTask }) => (
-          <ListItem
-            key={id}
-            size="sm"
-            title={name}
-            trailing={
-              given[id] ? (
-                <Stack direction="horizontal" align="center" gap="xs" wrap>
+        {shown.map(({ id, name, lastTask, words }) => {
+          const own = showsWords ? words.map(({ text }) => text).join(', ') : '';
+          return (
+            <ListItem
+              key={id}
+              size="sm"
+              title={name}
+              description={wide ? undefined : own}
+              trailing={
+                <Stack direction="horizontal" align="center" gap={given[id] ? 'xs' : 'sm'} wrap>
                   <Text size="helper" tone="soft">
                     {lastTask}
                   </Text>
-                  <Badge size="sm" tone="correct">
-                    On its way
-                  </Badge>
+                  {wide && own && !given[id] && (
+                    <Text size="helper" tone="soft" strong>
+                      {own}
+                    </Text>
+                  )}
+                  {given[id] && (
+                    <Badge size="sm" tone="correct">
+                      On its way
+                    </Badge>
+                  )}
                 </Stack>
-              ) : (
-                <Text size="helper" tone="soft">
-                  {lastTask}
-                </Text>
-              )
-            }
-          />
-        ))}
+              }
+            />
+          );
+        })}
       </List>
       {isLong && (
         <Button variant="quiet" size="sm" onPress={() => setAll(!isAll)}>

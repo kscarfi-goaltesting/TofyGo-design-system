@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.png" alt="Yap: Haber bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.png" alt="Doğru: Haber bir cümle."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Haber bir cümle.
+**Doğru.** Haber bir cümle.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.png" alt="Yapma: Haber bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.png" alt="Yanlış: Haber bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Haber bir paragraf.
+**Yanlış.** Haber bir paragraf.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.png" alt="Yap: Sorun kendi alanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.png" alt="Doğru: Sorun kendi alanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sorun kendi alanında yazıyor.
+**Doğru.** Sorun kendi alanında yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.png" alt="Yapma: Sorun haberle söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.png" alt="Yanlış: Sorun haberle söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sorun haberle söyleniyor.
+**Yanlış.** Sorun haberle söyleniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.png" alt="Yap: Cevabın sonucu alttaki çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.png" alt="Doğru: Cevabın sonucu alttaki çubukta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cevabın sonucu alttaki çubukta.
+**Doğru.** Cevabın sonucu alttaki çubukta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.png" alt="Yapma: Cevabın sonucu yukarıdaki haberde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.png" alt="Yanlış: Cevabın sonucu yukarıdaki haberde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cevabın sonucu yukarıdaki haberde.
+**Yanlış.** Cevabın sonucu yukarıdaki haberde.
 {% endhint %}
 
 {% endcolumn %}

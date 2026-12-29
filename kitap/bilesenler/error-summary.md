@@ -45,7 +45,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ## Başkasını seçin
 
 - Tek hata varsa: odak alana gider, cümle orada okunur: [FieldMessage](field-message.md)
-- Form bileşenini kullanıyorsan: listeyi o çizer: [Form](form.md)
+- Form bileşenini kullanıyorsanız: listeyi o çizer: [Form](form.md)
 - Haber bir forma ait değilse: [Alert](alert.md)
 
 ## Doğru ve yanlış
@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yap.png" alt="Yap: Listedeki cümle alanın altındakiyle aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yap.png" alt="Doğru: Listedeki cümle alanın altındakiyle aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Listedeki cümle alanın altındakiyle aynı.
+**Doğru.** Listedeki cümle alanın altındakiyle aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma.png" alt="Yapma: Aynı hata iki yerde iki ayrı cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma.png" alt="Yanlış: Aynı hata iki yerde iki ayrı cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı hata iki yerde iki ayrı cümle.
+**Yanlış.** Aynı hata iki yerde iki ayrı cümle.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yap.png" alt="Yap: Liste alanların üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yap.png" alt="Doğru: Liste alanların üstünde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Liste alanların üstünde.
+**Doğru.** Liste alanların üstünde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yapma.png" alt="Yapma: Liste butonun altında, gözden uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yapma.png" alt="Yanlış: Liste butonun altında, gözden uzakta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Liste butonun altında, gözden uzakta.
+**Yanlış.** Liste butonun altında, gözden uzakta.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yap.png" alt="Yap: Tek hatada yalnızca alanın kendi cümlesi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yap.png" alt="Doğru: Tek hatada yalnızca alanın kendi cümlesi."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek hatada yalnızca alanın kendi cümlesi.
+**Doğru.** Tek hatada yalnızca alanın kendi cümlesi.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yapma.png" alt="Yapma: Tek hata için bir liste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yapma.png" alt="Yanlış: Tek hata için bir liste."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek hata için bir liste.
+**Yanlış.** Tek hata için bir liste.
 {% endhint %}
 
 {% endcolumn %}
@@ -125,20 +125,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yap.png" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yap.png" alt="Doğru: Satır ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satır ne yapılacağını söylüyor.
+**Doğru.** Satır ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma.png" alt="Yapma: Satır yalnızca geçersiz diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma.png" alt="Yanlış: Satır yalnızca geçersiz diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satır yalnızca geçersiz diyor.
+**Yanlış.** Satır yalnızca geçersiz diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -451,4 +451,4 @@ Doğrudan okuduğu anlamsal değerler: `border.correct` `border.danger` `delay.a
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Form</strong></td><td>Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler.</td><td><a href="form.md">form.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Form</strong></td><td>Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler.</td><td><a href="form.md">form.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr></tbody></table>

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yap.png" alt="Yap: Damga kendi açısıyla eğik durur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yap.png" alt="Doğru: Damga kendi açısıyla eğik durur."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damga kendi açısıyla eğik durur.
+**Doğru.** Damga kendi açısıyla eğik durur.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yapma.png" alt="Yapma: Bütün damgalar aynı açıya çevrilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yapma.png" alt="Yanlış: Bütün damgalar aynı açıya çevrilmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün damgalar aynı açıya çevrilmiş.
+**Yanlış.** Bütün damgalar aynı açıya çevrilmiş.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yap.png" alt="Yap: Boş yer kesik çizgiyle bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yap.png" alt="Doğru: Boş yer kesik çizgiyle bekler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş yer kesik çizgiyle bekler.
+**Doğru.** Boş yer kesik çizgiyle bekler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yapma.png" alt="Yapma: Boş yerin altında &quot;Missing&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yapma.png" alt="Yanlış: Boş yerin altında &quot;Missing&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Boş yerin altında "Missing" yazıyor.
+**Yanlış.** Boş yerin altında "Missing" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yap.png" alt="Yap: Yalnızca yeni kazanılan damga büyük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yap.png" alt="Doğru: Yalnızca yeni kazanılan damga büyük."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yeni kazanılan damga büyük.
+**Doğru.** Yalnızca yeni kazanılan damga büyük.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yapma.png" alt="Yapma: Ekranda üç büyük damga yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yapma.png" alt="Yanlış: Ekranda üç büyük damga yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekranda üç büyük damga yan yana.
+**Yanlış.** Ekranda üç büyük damga yan yana.
 {% endhint %}
 
 {% endcolumn %}

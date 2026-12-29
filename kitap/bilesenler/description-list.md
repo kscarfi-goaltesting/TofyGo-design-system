@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yap.png" alt="Yap: Boş değerin yerinde &quot;Not added yet&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yap.png" alt="Doğru: Boş değerin yerinde &quot;Not added yet&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş değerin yerinde "Not added yet" yazıyor.
+**Doğru.** Boş değerin yerinde "Not added yet" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yapma.png" alt="Yapma: Değerin yeri boş ya da tire."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yapma.png" alt="Yanlış: Değerin yeri boş ya da tire."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Değerin yeri boş ya da tire.
+**Yanlış.** Değerin yeri boş ya da tire.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yap.png" alt="Yap: Ad bir iki kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yap.png" alt="Doğru: Ad bir iki kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad bir iki kelime.
+**Doğru.** Ad bir iki kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yapma.png" alt="Yapma: Ad bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yapma.png" alt="Yanlış: Ad bir cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad bir cümle.
+**Yanlış.** Ad bir cümle.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yap.png" alt="Yap: En çok aranan bilgi üstte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yap.png" alt="Doğru: En çok aranan bilgi üstte."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok aranan bilgi üstte.
+**Doğru.** En çok aranan bilgi üstte.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yapma.png" alt="Yapma: Bilgiler veritabanı sırasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yapma.png" alt="Yanlış: Bilgiler veritabanı sırasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bilgiler veritabanı sırasında.
+**Yanlış.** Bilgiler veritabanı sırasında.
 {% endhint %}
 
 {% endcolumn %}

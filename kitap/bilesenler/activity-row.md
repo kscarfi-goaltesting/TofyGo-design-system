@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yap.png" alt="Yap: Sonuç kelimeyle yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yap.png" alt="Doğru: Sonuç kelimeyle yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonuç kelimeyle yazıyor.
+**Doğru.** Sonuç kelimeyle yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma.png" alt="Yapma: Sonuç yüzde olarak yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma.png" alt="Yanlış: Sonuç yüzde olarak yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sonuç yüzde olarak yazıyor.
+**Yanlış.** Sonuç yüzde olarak yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yap.png" alt="Yap: Yapılan iş başlıkta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yap.png" alt="Doğru: Yapılan iş başlıkta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yapılan iş başlıkta.
+**Doğru.** Yapılan iş başlıkta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yapma.png" alt="Yapma: Saat başlıkta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yapma.png" alt="Yanlış: Saat başlıkta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Saat başlıkta.
+**Yanlış.** Saat başlıkta.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yap.png" alt="Yap: İkon beceriyi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yap.png" alt="Doğru: İkon beceriyi gösteriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İkon beceriyi gösteriyor.
+**Doğru.** İkon beceriyi gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma.png" alt="Yapma: İkon sonucu gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma.png" alt="Yanlış: İkon sonucu gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İkon sonucu gösteriyor.
+**Yanlış.** İkon sonucu gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -237,7 +237,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Bağlantı olan satırda yalnızca Enter. |
 
 - İkon süstür, okunmaz. Beceri başlıkta da yazmalı.
-- Satırları `List` içine koy ve listeye `label` ver.
+- Satırları `List` içine koyun ve listeye `label` verin.
 
 ## Kod
 

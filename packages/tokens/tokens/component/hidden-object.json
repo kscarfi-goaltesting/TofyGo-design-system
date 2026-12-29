@@ -14,7 +14,7 @@
       "$value": "{space.sm}"
     },
     "character": {
-      "$description": "Bulunan nesneye sevinen karakter karesinin boyu",
+      "$description": "Bulunan nesneye sevinen karakterin karesi: küçük ve büyük sahnede",
       "narrow": {
         "$type": "dimension",
         "$value": "{character-stage.size.sm}"
@@ -23,6 +23,16 @@
         "$type": "dimension",
         "$value": "{character-stage.size.md}"
       }
+    },
+    "tallest": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Yatay telefonda sahne ekran boyunun en çok bu kadarı: üstüne oyunun adı da sığar"
+    },
+    "aside": {
+      "$type": "dimension",
+      "$value": "{ref.size.240}",
+      "$description": "Yatay telefonda sahnenin yanındaki cümle ve kelimelerin en dar sütunu"
     },
     "prompt": {
       "$type": "typography",

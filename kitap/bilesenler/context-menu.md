@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yap.png" alt="Yap: Butonun adı hangi satır olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yap.png" alt="Doğru: Butonun adı hangi satır olduğunu söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Butonun adı hangi satır olduğunu söylüyor.
+**Doğru.** Butonun adı hangi satır olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yapma.png" alt="Yapma: Bütün butonların adı &quot;More&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yapma.png" alt="Yanlış: Bütün butonların adı &quot;More&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün butonların adı "More".
+**Yanlış.** Bütün butonların adı "More".
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yap.png" alt="Yap: En çok yapılan iş satırın kendisinde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yap.png" alt="Doğru: En çok yapılan iş satırın kendisinde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok yapılan iş satırın kendisinde duruyor.
+**Doğru.** En çok yapılan iş satırın kendisinde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yapma.png" alt="Yapma: Satır basılmıyor, açmak için bile menü gerekiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yapma.png" alt="Yanlış: Satır basılmıyor, açmak için bile menü gerekiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satır basılmıyor, açmak için bile menü gerekiyor.
+**Yanlış.** Satır basılmıyor, açmak için bile menü gerekiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yap.png" alt="Yap: Her satırın menüsü aynı sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yap.png" alt="Doğru: Her satırın menüsü aynı sırada."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her satırın menüsü aynı sırada.
+**Doğru.** Her satırın menüsü aynı sırada.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yapma.png" alt="Yapma: Sıra satırdan satıra değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yapma.png" alt="Yanlış: Sıra satırdan satıra değişiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıra satırdan satıra değişiyor.
+**Yanlış.** Sıra satırdan satıra değişiyor.
 {% endhint %}
 
 {% endcolumn %}

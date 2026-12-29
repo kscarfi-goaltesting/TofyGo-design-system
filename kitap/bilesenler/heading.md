@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yap.png" alt="Yap: Bir büyük başlık, altında sade yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yap.png" alt="Doğru: Bir büyük başlık, altında sade yazı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir büyük başlık, altında sade yazı.
+**Doğru.** Bir büyük başlık, altında sade yazı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yapma.png" alt="Yapma: Üst üste iki büyük başlık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yapma.png" alt="Yanlış: Üst üste iki büyük başlık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üst üste iki büyük başlık.
+**Yanlış.** Üst üste iki büyük başlık.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yap.png" alt="Yap: Başlık kısa bir ad."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yap.png" alt="Doğru: Başlık kısa bir ad."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık kısa bir ad.
+**Doğru.** Başlık kısa bir ad.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma.png" alt="Yapma: Başlık uzun bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma.png" alt="Yanlış: Başlık uzun bir cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık uzun bir cümle.
+**Yanlış.** Başlık uzun bir cümle.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yap.png" alt="Yap: Küçük görünsün diye `size` değişmiş, düzey sırasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yap.png" alt="Doğru: Küçük görünsün diye `size` değişmiş, düzey sırasında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Küçük görünsün diye `size` değişmiş, düzey sırasında.
+**Doğru.** Küçük görünsün diye `size` değişmiş, düzey sırasında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yapma.png" alt="Yapma: Küçük görünsün diye düzey 2’den 5’e atlanmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yapma.png" alt="Yanlış: Küçük görünsün diye düzey 2’den 5’e atlanmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Küçük görünsün diye düzey 2’den 5’e atlanmış.
+**Yanlış.** Küçük görünsün diye düzey 2’den 5’e atlanmış.
 {% endhint %}
 
 {% endcolumn %}

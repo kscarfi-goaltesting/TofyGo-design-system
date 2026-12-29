@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.
 - İşler sık kullanılıyor ve ikonları tanınıyorsa.
-- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsan.
+- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsanız.
 
 ## Canlı örnek
 
@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.png" alt="Yap: Birlikte kullanılan işler yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.png" alt="Doğru: Birlikte kullanılan işler yan yana."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Birlikte kullanılan işler yan yana.
+**Doğru.** Birlikte kullanılan işler yan yana.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.png" alt="Yapma: Her işin arasında çizgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.png" alt="Yanlış: Her işin arasında çizgi var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her işin arasında çizgi var.
+**Yanlış.** Her işin arasında çizgi var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.png" alt="Yap: Silme sonda, çizginin ardında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.png" alt="Doğru: Silme sonda, çizginin ardında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Silme sonda, çizginin ardında.
+**Doğru.** Silme sonda, çizginin ardında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.png" alt="Yapma: Silme en başta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.png" alt="Yanlış: Silme en başta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Silme en başta.
+**Yanlış.** Silme en başta.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.png" alt="Yap: Ana iş yazılı bir buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.png" alt="Doğru: Ana iş yazılı bir buton."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana iş yazılı bir buton.
+**Doğru.** Ana iş yazılı bir buton.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.png" alt="Yapma: Ana iş küçük ikonların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.png" alt="Yanlış: Ana iş küçük ikonların arasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ana iş küçük ikonların arasında.
+**Yanlış.** Ana iş küçük ikonların arasında.
 {% endhint %}
 
 {% endcolumn %}
@@ -156,7 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Sığmayan işler sondan başlayarak “More” menüsüne geçer. Kap genişleyince geri gelir. |
-| **Sıra** | En çok kullanılanı başa koy: dar ekranda yalnızca baştakiler görünür kalır. |
+| **Sıra** | En çok kullanılanı başa koyun: dar ekranda yalnızca baştakiler görünür kalır. |
 | **Aradaki boşluk** | Her boyda dokunma alanları arasında 8 piksel kalır. Küçük butonların görünen arası bu yüzden daha açıktır. |
 | **Ayraç** | Sıranın ucuna denk gelen ayraç çizilmez. |
 | **Genişlik** | Bulunduğu kabın bütün genişliğini alır. Yanındaki başlıkla aynı satırda kalan yeri kullanır. |

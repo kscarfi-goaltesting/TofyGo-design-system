@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yap.png" alt="Yap: İki sınıf için Select."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yap.png" alt="Doğru: İki sınıf için Select."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki sınıf için Select.
+**Doğru.** İki sınıf için Select.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yapma.png" alt="Yapma: İki sınıf için yazılan alan."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yapma.png" alt="Yanlış: İki sınıf için yazılan alan."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki sınıf için yazılan alan.
+**Yanlış.** İki sınıf için yazılan alan.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yap.png" alt="Yap: Boş sonuç ne deneneceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yap.png" alt="Doğru: Boş sonuç ne deneneceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş sonuç ne deneneceğini söylüyor.
+**Doğru.** Boş sonuç ne deneneceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yapma.png" alt="Yapma: Boş sonuç yalnızca sayıyı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yapma.png" alt="Yanlış: Boş sonuç yalnızca sayıyı söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Boş sonuç yalnızca sayıyı söylüyor.
+**Yanlış.** Boş sonuç yalnızca sayıyı söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yap.png" alt="Yap: Serbest ad TextField ile alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yap.png" alt="Doğru: Serbest ad TextField ile alınıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Serbest ad TextField ile alınıyor.
+**Doğru.** Serbest ad TextField ile alınıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yapma.png" alt="Yapma: Serbest ad listeden isteniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yapma.png" alt="Yanlış: Serbest ad listeden isteniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Serbest ad listeden isteniyor.
+**Yanlış.** Serbest ad listeden isteniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap.png" alt="Yap: Yer tutucu ne yazılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap.png" alt="Doğru: Yer tutucu ne yazılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yer tutucu ne yazılacağını söylüyor.
+**Doğru.** Yer tutucu ne yazılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma.png" alt="Yapma: Yer tutucu alanın nasıl çalıştığını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma.png" alt="Yanlış: Yer tutucu alanın nasıl çalıştığını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yer tutucu alanın nasıl çalıştığını anlatıyor.
+**Yanlış.** Yer tutucu alanın nasıl çalıştığını anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -183,7 +183,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Türkçe harfler** | "istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır. |
 | **Sıra** | Önce yazılanla başlayanlar gelir, sonra içinde geçenler. |
 | **Çok uzun liste** | Bir seferde yüz satır çizilir. Kalanı yazdıkça bulunur, listenin sonunda “Keep typing to see more.” yazar. |
-| **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur. |
+| **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` verin; eski sonuçlar durur. |
 | **Yarım yazı** | Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler. |
 | **Dar pencere** | Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir. |
 | **Uzun metin** | Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar. |

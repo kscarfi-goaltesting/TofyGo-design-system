@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yap.png" alt="Yap: Buton kelimenin hemen altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yap.png" alt="Doğru: Buton kelimenin hemen altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton kelimenin hemen altında.
+**Doğru.** Buton kelimenin hemen altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yapma.png" alt="Yapma: Kelime bir kartta, butonu ötekinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yapma.png" alt="Yanlış: Kelime bir kartta, butonu ötekinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kelime bir kartta, butonu ötekinde.
+**Yanlış.** Kelime bir kartta, butonu ötekinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yap.png" alt="Yap: Yavaş dinleme küçük ve sakin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yap.png" alt="Doğru: Yavaş dinleme küçük ve sakin."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yavaş dinleme küçük ve sakin.
+**Doğru.** Yavaş dinleme küçük ve sakin.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yapma.png" alt="Yapma: İki büyük mor buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yapma.png" alt="Yanlış: İki büyük mor buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki büyük mor buton yan yana.
+**Yanlış.** İki büyük mor buton yan yana.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yap.png" alt="Yap: `label` &quot;Listen to the word&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yap.png" alt="Doğru: `label` &quot;Listen to the word&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** `label` "Listen to the word" diyor.
+**Doğru.** `label` "Listen to the word" diyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma.png" alt="Yapma: Dinleme sorusunda buton cevabı okuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma.png" alt="Yanlış: Dinleme sorusunda buton cevabı okuyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dinleme sorusunda buton cevabı okuyor.
+**Yanlış.** Dinleme sorusunda buton cevabı okuyor.
 {% endhint %}
 
 {% endcolumn %}

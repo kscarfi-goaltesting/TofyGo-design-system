@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yap.png" alt="Yap: Panelde tek bir bilgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yap.png" alt="Doğru: Panelde tek bir bilgi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Panelde tek bir bilgi var.
+**Doğru.** Panelde tek bir bilgi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yapma.png" alt="Yapma: Panelin içinde uzun bir metin var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yapma.png" alt="Yanlış: Panelin içinde uzun bir metin var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Panelin içinde uzun bir metin var.
+**Yanlış.** Panelin içinde uzun bir metin var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yap.png" alt="Yap: Başlık, dokunulan kelimeyi yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yap.png" alt="Doğru: Başlık, dokunulan kelimeyi yineliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık, dokunulan kelimeyi yineliyor.
+**Doğru.** Başlık, dokunulan kelimeyi yineliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yapma.png" alt="Yapma: Başlık &quot;Info&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yapma.png" alt="Yanlış: Başlık &quot;Info&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık "Info" diyor.
+**Yanlış.** Başlık "Info" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yap.png" alt="Yap: Panelde ikinci bir panel açılmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yap.png" alt="Doğru: Panelde ikinci bir panel açılmıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Panelde ikinci bir panel açılmıyor.
+**Doğru.** Panelde ikinci bir panel açılmıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yapma.png" alt="Yapma: Panelin içindeki buton bir panel daha açıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yapma.png" alt="Yanlış: Panelin içindeki buton bir panel daha açıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Panelin içindeki buton bir panel daha açıyor.
+**Yanlış.** Panelin içindeki buton bir panel daha açıyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.png" alt="Yap: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.png" alt="Doğru: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İlk yanlışta doğru şık kapalı kalıyor.
+**Doğru.** İlk yanlışta doğru şık kapalı kalıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.png" alt="Yapma: İlk yanlışta doğru şık açılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.png" alt="Yanlış: İlk yanlışta doğru şık açılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İlk yanlışta doğru şık açılmış.
+**Yanlış.** İlk yanlışta doğru şık açılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.png" alt="Yap: Üç şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.png" alt="Doğru: Üç şık."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç şık.
+**Doğru.** Üç şık.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.png" alt="Yapma: Altı şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.png" alt="Yanlış: Altı şık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Altı şık.
+**Yanlış.** Altı şık.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.png" alt="Yap: Bütün şıklar çizimli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.png" alt="Doğru: Bütün şıklar çizimli."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bütün şıklar çizimli.
+**Doğru.** Bütün şıklar çizimli.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.png" alt="Yapma: Bir şık çizimli, ikisi yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.png" alt="Yanlış: Bir şık çizimli, ikisi yazı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir şık çizimli, ikisi yazı.
+**Yanlış.** Bir şık çizimli, ikisi yazı.
 {% endhint %}
 
 {% endcolumn %}
@@ -156,7 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Çizimli şıklar** | `layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
 | **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
-| **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar. |
+| **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a verin. İkisi aynı anda, doğru sırayla oynar. |
 | **İpucu** | Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar. |
 | **Acele yok** | Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler. |
 | **Dar kap** | Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner. |

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yap.png" alt="Yap: Alt metin görünen şeyi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yap.png" alt="Doğru: Alt metin görünen şeyi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Alt metin görünen şeyi söylüyor.
+**Doğru.** Alt metin görünen şeyi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yapma.png" alt="Yapma: Alt metin dosyanın adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yapma.png" alt="Yanlış: Alt metin dosyanın adı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alt metin dosyanın adı.
+**Yanlış.** Alt metin dosyanın adı.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yap.png" alt="Yap: Saydam çizim bütün olarak sığıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yap.png" alt="Doğru: Saydam çizim bütün olarak sığıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Saydam çizim bütün olarak sığıyor.
+**Doğru.** Saydam çizim bütün olarak sığıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yapma.png" alt="Yapma: Şemsiyenin tepesi kesilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yapma.png" alt="Yanlış: Şemsiyenin tepesi kesilmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Şemsiyenin tepesi kesilmiş.
+**Yanlış.** Şemsiyenin tepesi kesilmiş.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yap.png" alt="Yap: Yazı görselin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yap.png" alt="Doğru: Yazı görselin altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazı görselin altında.
+**Doğru.** Yazı görselin altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yapma.png" alt="Yapma: Yazı görselin üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yapma.png" alt="Yanlış: Yazı görselin üstünde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı görselin üstünde.
+**Yanlış.** Yazı görselin üstünde.
 {% endhint %}
 
 {% endcolumn %}

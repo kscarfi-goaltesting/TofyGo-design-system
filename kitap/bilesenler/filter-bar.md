@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yap.png" alt="Yap: Kalan sayı süzgeçlerin yanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yap.png" alt="Doğru: Kalan sayı süzgeçlerin yanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kalan sayı süzgeçlerin yanında yazıyor.
+**Doğru.** Kalan sayı süzgeçlerin yanında yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yapma.png" alt="Yapma: Seçimden sonra ne kaldığı yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/say-what-is-left-yapma.png" alt="Yanlış: Seçimden sonra ne kaldığı yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Seçimden sonra ne kaldığı yazmıyor.
+**Yanlış.** Seçimden sonra ne kaldığı yazmıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/few-filters-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/few-filters-yap.png" alt="Yap: En çok kullanılan üç süzgeç."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/few-filters-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/few-filters-yap.png" alt="Doğru: En çok kullanılan üç süzgeç."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok kullanılan üç süzgeç.
+**Doğru.** En çok kullanılan üç süzgeç.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/few-filters-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/few-filters-yapma.png" alt="Yapma: Her sütun için bir süzgeç, iki satır buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/few-filters-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/few-filters-yapma.png" alt="Yanlış: Her sütun için bir süzgeç, iki satır buton."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her sütun için bir süzgeç, iki satır buton.
+**Yanlış.** Her sütun için bir süzgeç, iki satır buton.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/plain-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/plain-names-yap.png" alt="Yap: Süzgecin adı tek sözcük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/plain-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/plain-names-yap.png" alt="Doğru: Süzgecin adı tek sözcük."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Süzgecin adı tek sözcük.
+**Doğru.** Süzgecin adı tek sözcük.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/plain-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/plain-names-yapma.png" alt="Yapma: Ad bir cümle: &quot;Select a class&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/filter-bar/plain-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/filter-bar/plain-names-yapma.png" alt="Yanlış: Ad bir cümle: &quot;Select a class&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad bir cümle: "Select a class".
+**Yanlış.** Ad bir cümle: "Select a class".
 {% endhint %}
 
 {% endcolumn %}
@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Kap 600 pikselden darsa süzgeçler tek butona iner: "Filters: 2". Hepsi aynı panelde, başlıklarının altında durur. |
 | **Uzun metin** | Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez. |
 | **Çok süzgeç** | Geniş kapta da iki satırı aşacaksa tek butona iner. |
-| **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır. |
+| **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koyun. Süzgeçler yerinde kalır. |
 | **Hata hâli** | Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez. |
 
 ## Hareket

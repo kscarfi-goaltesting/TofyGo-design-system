@@ -151,6 +151,12 @@
   appearance: none;
 }
 
+/* Ayaklar kenara basar, dokunma alanı basmaz: alttaki karta basan parmak karaktere değmez. Halka içeride durur, sahnenin yanlarında kesilmez. */
+.ds-character-stage:where([data-cropped]) .ds-character-stage__greet {
+  block-size: calc(100% - var(--ds-space-xs));
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
+}
+
 /* Kutunun kendi birimi (`cqi`, `cqb`) yalnızca içindekilerde okunur, bu yüzden kare burada ölçülür. */
 .ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__still, .ds-character-stage__motion > *, .ds-character-stage__pose, .ds-character-stage__greet) {
   --_size: min(var(--ds-character-stage-size-fill), 100cqi * var(--_share) / var(--_across), 100cqb / var(--_down));

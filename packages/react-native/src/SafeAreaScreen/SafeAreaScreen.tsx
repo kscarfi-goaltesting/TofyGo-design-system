@@ -1,10 +1,10 @@
 import { use, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, useWindowDimensions, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
-import { useAtLeast } from '../internal/container.tsx';
+import { SideContext, useAtLeast } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';
 import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -36,6 +36,9 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
   const bar = useMemo(() => ({ width: widths[width], side: padding, leaveHeadroom }), [widths, width, padding]);
   const ground = tone && surfaceThemes[tone];
+  // Ortada duran içeriğin yanındaki pay ekranın kenarına varmaz.
+  const side = useWindowDimensions().width <= widths[width] + padding * 2 ? padding : 0;
+  const inside = <SideContext value={side}>{children}</SideContext>;
   const content = [styles.content, { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, maxWidth: widths[width] + padding * 2 }];
 
   return (
@@ -50,13 +53,13 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
               {scroll ? (
                 <Scroller bottom={bottom}>
                   {banner}
-                  <View style={content}>{children}</View>
+                  <View style={content}>{inside}</View>
                 </Scroller>
               ) : (
                 <>
                   {banner}
                   <ScreenContext value={room}>
-                    <View style={[content, styles.fill, { paddingBottom: bottom }]}>{children}</View>
+                    <View style={[content, styles.fill, { paddingBottom: bottom }]}>{inside}</View>
                   </ScreenContext>
                 </>
               )}

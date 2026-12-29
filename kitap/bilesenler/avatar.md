@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yap.png" alt="Yap: Kişiyi eşyası ve rengi anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yap.png" alt="Doğru: Kişiyi eşyası ve rengi anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kişiyi eşyası ve rengi anlatıyor.
+**Doğru.** Kişiyi eşyası ve rengi anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yapma.png" alt="Yapma: Çocuğun fotoğrafı isteniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yapma.png" alt="Yanlış: Çocuğun fotoğrafı isteniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun fotoğrafı isteniyor.
+**Yanlış.** Çocuğun fotoğrafı isteniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yap.png" alt="Yap: Ad işaretin yanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yap.png" alt="Doğru: Ad işaretin yanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad işaretin yanında yazıyor.
+**Doğru.** Ad işaretin yanında yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yapma.png" alt="Yapma: İki kişi yalnızca renkle ayrılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yapma.png" alt="Yanlış: İki kişi yalnızca renkle ayrılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki kişi yalnızca renkle ayrılıyor.
+**Yanlış.** İki kişi yalnızca renkle ayrılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yap.png" alt="Yap: Ad yazıyorsa işaret susuyor: `decorative`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yap.png" alt="Doğru: Ad yazıyorsa işaret susuyor: `decorative`."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad yazıyorsa işaret susuyor: `decorative`.
+**Doğru.** Ad yazıyorsa işaret susuyor: `decorative`.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yapma.png" alt="Yapma: Ad iki kez okunuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yapma.png" alt="Yanlış: Ad iki kez okunuyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad iki kez okunuyor.
+**Yanlış.** Ad iki kez okunuyor.
 {% endhint %}
 
 {% endcolumn %}

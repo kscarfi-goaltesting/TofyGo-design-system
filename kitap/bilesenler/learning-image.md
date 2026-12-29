@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap.png" alt="Yap: Anlatım ipucu veriyor, kelimeyi söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap.png" alt="Doğru: Anlatım ipucu veriyor, kelimeyi söylemiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Anlatım ipucu veriyor, kelimeyi söylemiyor.
+**Doğru.** Anlatım ipucu veriyor, kelimeyi söylemiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma.png" alt="Yapma: Anlatım cevabın kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma.png" alt="Yanlış: Anlatım cevabın kendisi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Anlatım cevabın kendisi.
+**Yanlış.** Anlatım cevabın kendisi.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yap.png" alt="Yap: Görselin altında tek cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yap.png" alt="Doğru: Görselin altında tek cümle var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Görselin altında tek cümle var.
+**Doğru.** Görselin altında tek cümle var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma.png" alt="Yapma: Bir paragraf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma.png" alt="Yanlış: Bir paragraf var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir paragraf var.
+**Yanlış.** Bir paragraf var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yap.png" alt="Yap: Görsel tek başına."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yap.png" alt="Doğru: Görsel tek başına."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Görsel tek başına.
+**Doğru.** Görsel tek başına.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yapma.png" alt="Yapma: Yanında Tofy bir yeri gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yapma.png" alt="Yanlış: Yanında Tofy bir yeri gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanında Tofy bir yeri gösteriyor.
+**Yanlış.** Yanında Tofy bir yeri gösteriyor.
 {% endhint %}
 
 {% endcolumn %}

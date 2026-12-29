@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/short-link-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/short-link-yap.png" alt="Yap: Bağlantı kısa, kareler iri."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/short-link-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/short-link-yap.png" alt="Doğru: Bağlantı kısa, kareler iri."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bağlantı kısa, kareler iri.
+**Doğru.** Bağlantı kısa, kareler iri.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/short-link-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/short-link-yapma.png" alt="Yapma: Bağlantı uzun, kareler ince."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/short-link-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/short-link-yapma.png" alt="Yanlış: Bağlantı uzun, kareler ince."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bağlantı uzun, kareler ince.
+**Yanlış.** Bağlantı uzun, kareler ince.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/with-caption-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/with-caption-yap.png" alt="Yap: Altında elle yazılacak kod var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/with-caption-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/with-caption-yap.png" alt="Doğru: Altında elle yazılacak kod var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Altında elle yazılacak kod var.
+**Doğru.** Altında elle yazılacak kod var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/with-caption-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/with-caption-yapma.png" alt="Yapma: Kod tek başına."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/with-caption-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/with-caption-yapma.png" alt="Yanlış: Kod tek başına."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kod tek başına.
+**Yanlış.** Kod tek başına.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/say-what-yap.png" alt="Yap: Yanında ne olacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/say-what-yap.png" alt="Doğru: Yanında ne olacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yanında ne olacağı yazıyor.
+**Doğru.** Yanında ne olacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/say-what-yapma.png" alt="Yapma: Kod açıklamasız duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/say-what-yapma.png" alt="Yanlış: Kod açıklamasız duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kod açıklamasız duruyor.
+**Yanlış.** Kod açıklamasız duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -125,20 +125,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/same-phone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/same-phone-yap.png" alt="Yap: Telefonda buton duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/same-phone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/same-phone-yap.png" alt="Doğru: Telefonda buton duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Telefonda buton duruyor.
+**Doğru.** Telefonda buton duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/same-phone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/same-phone-yapma.png" alt="Yapma: Telefonda kare kod duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/qrcode/same-phone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/qrcode/same-phone-yapma.png" alt="Yanlış: Telefonda kare kod duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Telefonda kare kod duruyor.
+**Yanlış.** Telefonda kare kod duruyor.
 {% endhint %}
 
 {% endcolumn %}

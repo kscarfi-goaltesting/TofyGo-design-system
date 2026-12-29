@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yap.png" alt="Yap: Altında ne beklendiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yap.png" alt="Doğru: Altında ne beklendiği yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Altında ne beklendiği yazıyor.
+**Doğru.** Altında ne beklendiği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yapma.png" alt="Yapma: Yalnızca gösterge var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yapma.png" alt="Yanlış: Yalnızca gösterge var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca gösterge var.
+**Yanlış.** Yalnızca gösterge var.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap.png" alt="Yap: Ekranda tek gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap.png" alt="Doğru: Ekranda tek gösterge."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek gösterge.
+**Doğru.** Ekranda tek gösterge.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma.png" alt="Yapma: Her kartta ayrı gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma.png" alt="Yanlış: Her kartta ayrı gösterge."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kartta ayrı gösterge.
+**Yanlış.** Her kartta ayrı gösterge.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yap.png" alt="Yap: Parmaklar doluyor, sayı yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yap.png" alt="Doğru: Parmaklar doluyor, sayı yok."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Parmaklar doluyor, sayı yok.
+**Doğru.** Parmaklar doluyor, sayı yok.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yapma.png" alt="Yapma: Yanında yüzde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yapma.png" alt="Yanlış: Yanında yüzde yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanında yüzde yazıyor.
+**Yanlış.** Yanında yüzde yazıyor.
 {% endhint %}
 
 {% endcolumn %}

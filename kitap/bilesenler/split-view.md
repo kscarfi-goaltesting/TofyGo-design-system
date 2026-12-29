@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap.png" alt="Yap: Açık olan kayıt listede seçili."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap.png" alt="Doğru: Açık olan kayıt listede seçili."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açık olan kayıt listede seçili.
+**Doğru.** Açık olan kayıt listede seçili.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma.png" alt="Yapma: Listede hangisinin açık olduğu belli değil."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma.png" alt="Yanlış: Listede hangisinin açık olduğu belli değil."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Listede hangisinin açık olduğu belli değil.
+**Yanlış.** Listede hangisinin açık olduğu belli değil.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yap.png" alt="Yap: Yazdırma butonu ayrıntının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yap.png" alt="Doğru: Yazdırma butonu ayrıntının içinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazdırma butonu ayrıntının içinde.
+**Doğru.** Yazdırma butonu ayrıntının içinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma.png" alt="Yapma: Yazdırma butonu listenin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma.png" alt="Yanlış: Yazdırma butonu listenin altında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazdırma butonu listenin altında.
+**Yanlış.** Yazdırma butonu listenin altında.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yap.png" alt="Yap: Listenin adı kısa: &quot;Class 4B&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yap.png" alt="Doğru: Listenin adı kısa: &quot;Class 4B&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Listenin adı kısa: "Class 4B".
+**Doğru.** Listenin adı kısa: "Class 4B".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yapma.png" alt="Yapma: Listenin adı bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yapma.png" alt="Yanlış: Listenin adı bir cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Listenin adı bir cümle.
+**Yanlış.** Listenin adı bir cümle.
 {% endhint %}
 
 {% endcolumn %}

@@ -1,11 +1,11 @@
-import { useId, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useId, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { loadScene, sceneAspectRatio } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
+import { guestSpot, HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
+import { characterFrame as frame, characterMotions } from '@ds/motion';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
-import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { usePress } from '../internal/press.ts';
@@ -51,27 +51,35 @@ const spot = ({ x, y, width, height }: HiddenObjectTarget): CSSProperties => ({ 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, className, id, ref }: HiddenObjectProps) {
   const messages = useMessages(HiddenObjectTexts);
   const moment = useMoment();
-  /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
-  const [playing, setPlaying] = useState(false);
+  const picture = useRef<HTMLDivElement>(null);
+  /** Sevinen karakterin yeri. Cümle değişse de o hareketini bitirir. */
+  const [guest, setGuest] = useState<{ spot: CSSProperties; playing: boolean } | null>(null);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
   const game = useHiddenObjects({
     ids: objects.map((object) => object.id),
     onFound: (object) => {
       moment('object-found');
-      setPlaying(true);
+      if (hasCharacter) welcome();
       onFound?.(object);
     },
     onDone,
   });
   const { target, hinted, done, cheer } = game;
+  const here = guest && (guest.playing || cheer !== null || done) ? guest : null;
 
+  const read = (name: string) => parseFloat(getComputedStyle(picture.current!).getPropertyValue(name));
+  const sizesOf = ({ width, height }: DOMRect) => ({ width, height, touch: read('--_touch'), edge: read('--_edge') });
+  /** Ekrandaki karakter yerini değiştirmez: orası aranan nesnelerin hepsine açıktır. */
+  const welcome = () => {
+    const [narrow, wide] = [read('--ds-hidden-object-character-narrow'), read('--ds-hidden-object-character-wide')];
+    const spot = here?.spot ?? guestSpot(objects.filter(({ id }) => !game.found.includes(id)), sizesOf(picture.current!.getBoundingClientRect()), { narrow, wide, frame, trim: characterMotions.found.trim });
+    setGuest(spot ? { spot, playing: true } : null);
+  };
   const touch = (event: MouseEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const [x, y] = [event.clientX - box.x, event.clientY - box.y];
-    const styles = getComputedStyle(event.currentTarget);
-    const read = (name: string) => parseFloat(styles.getPropertyValue(name));
-    const hit = sceneHit(objects, { x, y }, { width: box.width, height: box.height, touch: read('--_touch'), edge: read('--_edge') });
+    const hit = sceneHit(objects, { x, y }, sizesOf(box));
     if (hit === undefined) setTrace((held) => ({ key: (held?.key ?? 0) + 1, x: x / box.width, y: y / box.height }));
     game.tap(hit);
   };
@@ -79,44 +87,48 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const about = cheer ?? target;
   const tell = cheer ? messages.found : done ? () => messages.done : hinted === target ? messages.hint : messages.find;
   return (
-    <div ref={ref} id={id} className={cx('ds-hidden-object', className)} role="group" aria-label={label} data-testid={testID}>
-      {/* Sahneye parmakla ve fareyle dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
-      <div className="ds-hidden-object__scene" style={{ aspectRatio: sceneAspectRatio }} onClick={touch}>
-        {source !== undefined ? <img className="ds-hidden-object__picture" src={String(source)} alt={alt} draggable={false} /> : scene && <SvgArt className="ds-hidden-object__picture" name={scene} load={() => loadScene(scene)} label={alt} />}
-        {objects.map((object) => {
-          const status = game.status(object.id);
-          return (
-            status !== 'hidden' && (
-              <span key={object.id + status} className="ds-hidden-object__spot" data-status={status} style={spot(object)}>
-                <span className="ds-hidden-object__ring" />
-                {status === 'found' && (
-                  <span className="ds-hidden-object__mark">
-                    <Icon icon={CheckIcon} size="sm" tone="inherit" />
-                  </span>
-                )}
-              </span>
-            )
-          );
-        })}
-        {trace && (
-          <span key={trace.key} className="ds-hidden-object__trace" style={{ left: percent(trace.x), top: percent(trace.y) }}>
-            <EmblemGlyph flat />
-          </span>
-        )}
-      </div>
-      <div className="ds-hidden-object__stage" style={hasCharacter ? trimOf('found') : undefined} data-character={hasCharacter || undefined}>
-        <div className="ds-hidden-object__words">
-          <p className="ds-hidden-object__line" role="status">
-            <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>
-          </p>
-          {!done && <p className="ds-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
+    <div ref={ref} id={id} className={cx('ds-hidden-object', className)} style={{ '--_ratio': sceneAspectRatio } as CSSProperties} role="group" aria-label={label} data-testid={testID}>
+      <div className="ds-hidden-object__stage">
+        {/* Sahneye parmakla ve fareyle dokunulur. Klavye ve ekran okuyucu aynı işi listeden yapar. */}
+        <div ref={picture} className="ds-hidden-object__scene" data-pressable="" onClick={touch}>
+          {source !== undefined ? <img className="ds-hidden-object__picture" src={String(source)} alt={alt} draggable={false} /> : scene && <SvgArt className="ds-hidden-object__picture" name={scene} load={() => loadScene(scene)} label={alt} />}
+          {objects.map((object) => {
+            const status = game.status(object.id);
+            return (
+              status !== 'hidden' && (
+                <span key={object.id + status} className="ds-hidden-object__spot" data-status={status} style={spot(object)}>
+                  <span className="ds-hidden-object__ring" />
+                  {status === 'found' && (
+                    <span className="ds-hidden-object__mark">
+                      <Icon icon={CheckIcon} size="sm" tone="inherit" />
+                    </span>
+                  )}
+                </span>
+              )
+            );
+          })}
+          {trace && (
+            <span key={trace.key} className="ds-hidden-object__trace" style={{ left: percent(trace.x), top: percent(trace.y) }}>
+              <EmblemGlyph flat />
+            </span>
+          )}
         </div>
-        {hasCharacter && (playing || cheer !== null || done) && (
+        {here && (
           // Bulunan nesnenin sesi çalar, karakter susar.
           <PlayerContext value={null}>
-            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />
+            <div className="ds-hidden-object__character" style={here.spot}>
+              <CharacterStage size="sm" motion="found" grounded playKey={game.found.length} alt="" onEnd={() => setGuest((held) => held && { ...held, playing: false })} />
+            </div>
           </PlayerContext>
         )}
+      </div>
+      <div className="ds-hidden-object__words">
+        <p className="ds-hidden-object__line" role="status">
+          <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>
+        </p>
+        <p className="ds-hidden-object__remaining" data-done={done || undefined}>
+          {messages.remaining(game.remaining)}
+        </p>
       </div>
       <ul className="ds-hidden-object__list" role="list" aria-label={messages.list}>
         {objects.map((object) => {

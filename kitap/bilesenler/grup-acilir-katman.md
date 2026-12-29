@@ -22,13 +22,13 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | Şunun yerine | Durum buysa | Bunu alın |
 | --- | --- | --- |
 | [Dialog](dialog.md) | Geri alınamayan bir iş onaylanacaksa | [AlertDialog](alert-dialog.md) |
-| [Dialog](dialog.md) | Yalnızca bir şeyin olduğunu söylüyorsan | [Toast](toast.md) |
+| [Dialog](dialog.md) | Yalnızca bir şeyin olduğunu söylüyorsanız | [Toast](toast.md) |
 | [Dialog](dialog.md) | Uzun bir liste ya da seçim gösterilecekse | [Sheet](sheet.md) |
-| [Dialog](dialog.md) | Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın | [IconButton](icon-button.md) |
+| [Dialog](dialog.md) | Çocuk bir ekrandan çıkıyorsa pencere açmayın, doğrudan çıksın | [IconButton](icon-button.md) |
 | [Dialog](dialog.md) | Ayarlar ya da mağaza çocuk ekranından açılacaksa | [ParentGate](parent-gate.md) |
 | [Sheet](sheet.md) | Bir karar isteniyorsa | [Dialog](dialog.md) |
 | [Sheet](sheet.md) | Bir butona bağlı kısa bir açıklamaysa | [Popover](popover.md) |
-| [Sheet](sheet.md) | İçerik başlı başına bir sayfaysa yeni ekran aç | [ScreenTransition](screen-transition.md) |
+| [Sheet](sheet.md) | İçerik başlı başına bir sayfaysa yeni ekran açın | [ScreenTransition](screen-transition.md) |
 | [Popover](popover.md) | Bir karar verilmesi gerekiyorsa | [Dialog](dialog.md) |
 | [Popover](popover.md) | Yalnızca iş listesiyse | [DropdownMenu](dropdown-menu.md) |
 | [Popover](popover.md) | Bir butonun adını söyleyecekse | [Tooltip](tooltip.md) |
@@ -36,10 +36,10 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [DropdownMenu](dropdown-menu.md) | Yalnızca bir ya da iki iş varsa | [Button](button.md) |
 | [DropdownMenu](dropdown-menu.md) | Formda bir değer seçilecekse | [Select](select.md) |
 | [DropdownMenu](dropdown-menu.md) | Kullanıcı sayfadan sayfaya geçecekse | [SideNavigation](side-navigation.md) |
-| [DropdownMenu](dropdown-menu.md) | Çocuk ekranındaysa işi kendi butonuyla göster | [Button](button.md) |
-| [Tooltip](tooltip.md) | Bilgi olmadan iş yapılamıyorsa, onu ekrana yaz | [Text](text.md) |
+| [DropdownMenu](dropdown-menu.md) | Çocuk ekranındaysa işi kendi butonuyla gösterin | [Button](button.md) |
+| [Tooltip](tooltip.md) | Bilgi olmadan iş yapılamıyorsa, onu ekrana yazın | [Text](text.md) |
 | [Tooltip](tooltip.md) | İçinde buton, bağlantı ya da resim olacaksa | [Popover](popover.md) |
-| [Tooltip](tooltip.md) | Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullan | [TextField](text-field.md) |
+| [Tooltip](tooltip.md) | Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullanın | [TextField](text-field.md) |
 | [Toast](toast.md) | Bilgi okunmadan gitmemeliyse | [Alert](alert.md) |
 | [Toast](toast.md) | Sayfanın tamamını ilgilendiriyorsa | [Banner](banner.md) |
 | [Toast](toast.md) | Yanıt bekleniyorsa | [Dialog](dialog.md) |
@@ -57,13 +57,13 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [ContextMenu](context-menu.md) | Menü bir satıra değil sayfaya aitse | [DropdownMenu](dropdown-menu.md) |
 | [ContextMenu](context-menu.md) | Satırın tek işi açılmaksa | [ListItem](list-item.md) |
 | [ContextMenu](context-menu.md) | Telefonda satırı kaydırarak yapılacak tek iş varsa | [SwipeActions](swipe-actions.md) |
-| [AlertDialog](alert-dialog.md) | İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster | [Toast](toast.md) |
+| [AlertDialog](alert-dialog.md) | İş geri alınabiliyorsa sormayın: hemen yapın, "Bring it back" butonunu gösterin | [Toast](toast.md) |
 | [AlertDialog](alert-dialog.md) | Form doldurulacaksa ya da ikiden çok seçenek varsa | [Dialog](dialog.md) |
-| [AlertDialog](alert-dialog.md) | Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın | [IconButton](icon-button.md) |
+| [AlertDialog](alert-dialog.md) | Çocuk bir ekrandan çıkıyorsa soru sormayın, doğrudan çıksın | [IconButton](icon-button.md) |
 | [AlertDialog](alert-dialog.md) | Çocuk ayarlara ya da mağazaya gidiyorsa | [ParentGate](parent-gate.md) |
 | [CoachMark](coach-mark.md) | Soru cevaplanmadan önce sorunun ya da şıkların yanında: cevabı gösterdiği sanılır | [HintButton](hint-button.md) |
 | [CoachMark](coach-mark.md) | Açıklama her gelişte gerekliyse | [Tooltip](tooltip.md) |
-| [CoachMark](coach-mark.md) | Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz | [Text](text.md) |
+| [CoachMark](coach-mark.md) | Bilgi okunmadan devam edilemiyorsa, onu ekrana yazın | [Text](text.md) |
 | [CoachMark](coach-mark.md) | Karar ya da form gerekiyorsa | [Dialog](dialog.md) |
 
 </details>

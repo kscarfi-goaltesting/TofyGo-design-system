@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Doğru: Kapak videonun konusunu gösterir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kapak videonun konusunu gösterir.
+**Doğru.** Kapak videonun konusunu gösterir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yanlış: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kapaksız, yalnızca süslü bir zemin.
+**Yanlış.** Kapaksız, yalnızca süslü bir zemin.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Yap: Ekranda tek video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Doğru: Ekranda tek video."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek video.
+**Doğru.** Ekranda tek video.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yapma: Yan yana iki video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yanlış: Yan yana iki video."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yan yana iki video.
+**Yanlış.** Yan yana iki video.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Doğru: Başlık neyi izleyeceğini söyler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık neyi izleyeceğini söyler.
+**Doğru.** Başlık neyi izleyeceğini söyler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yanlış: Başlık yalnızca bir sıra numarası."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık yalnızca bir sıra numarası.
+**Yanlış.** Başlık yalnızca bir sıra numarası.
 {% endhint %}
 
 {% endcolumn %}
@@ -151,7 +151,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Altyazı** | En az bir dil zorunludur ve açık gelir. Buton sırayla dilleri, en sonda kapalıyı seçer. |
 | **Altyazı dosyası** | WebVTT biçimindedir ve sayfayla aynı adresten gelir. Yer ve renk bilgisi kullanılmaz. |
 | **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
-| **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
+| **`full`** | Kabını doldurur. Kabın yüksekliğini siz verirsiniz. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
 | **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require('./film.mp4')` ile, sunucudaki adresiyle yazılır. |
 | **Tam ekran, native** | Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür. |
@@ -250,7 +250,7 @@ const t = useTokens(); // bileşenin içinde
 - Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.
 - Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.
 - Native'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.
-- Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.
+- Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlatın.
 
 ## Kod
 

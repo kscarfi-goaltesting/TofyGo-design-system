@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap.png" alt="Yap: Günün işi kaydırmanın dışında, altta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap.png" alt="Doğru: Günün işi kaydırmanın dışında, altta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Günün işi kaydırmanın dışında, altta.
+**Doğru.** Günün işi kaydırmanın dışında, altta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma.png" alt="Yapma: Dersi başlatan buton ikinci kartta saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma.png" alt="Yanlış: Dersi başlatan buton ikinci kartta saklı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dersi başlatan buton ikinci kartta saklı.
+**Yanlış.** Dersi başlatan buton ikinci kartta saklı.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yap.png" alt="Yap: Bütün kartlar şehir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yap.png" alt="Doğru: Bütün kartlar şehir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bütün kartlar şehir.
+**Doğru.** Bütün kartlar şehir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yapma.png" alt="Yapma: Şehir, ayar ve kelime yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yapma.png" alt="Yanlış: Şehir, ayar ve kelime yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Şehir, ayar ve kelime yan yana.
+**Yanlış.** Şehir, ayar ve kelime yan yana.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yap.png" alt="Yap: İki kart birlikte görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yap.png" alt="Doğru: İki kart birlikte görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki kart birlikte görünüyor.
+**Doğru.** İki kart birlikte görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma.png" alt="Yapma: İki kart için kaydırma kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma.png" alt="Yanlış: İki kart için kaydırma kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki kart için kaydırma kurulmuş.
+**Yanlış.** İki kart için kaydırma kurulmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -148,8 +148,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **İlerleme** | Kendiliğinden ilerlemez. Son kartta durur, başa sarmaz. |
-| **Dar kap** | Bir kart ve sıradakinin 40 px’lik ucu görünür. |
-| **Geniş kap** | Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Hepsi sığarsa butonlar kalkar. |
+| **Dar kap** | Bir kart ve sıradakinin 40 px’lik ucu görünür. Ekranı boydan boya dolduran sıra kenar boşluğunda değil ekranın kenarında kesilir. |
+| **Geniş kap** | Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Kesilen kartın en az yarısı görünür. Hepsi 240 px’le sığıyorsa hepsi açılır, butonlar kalkar. |
 | **Çok kart** | Sekizden çok durakta noktalar yerine "3 / 12" yazar. |
 | **Değer** | `onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez. |
 | **Ses** | Butonlar dokunma sesi verir, kaydırma sessizdir. |

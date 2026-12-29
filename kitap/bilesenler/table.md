@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yap.png" alt="Yap: Sayılar sütunun sonuna yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yap.png" alt="Doğru: Sayılar sütunun sonuna yaslı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sayılar sütunun sonuna yaslı.
+**Doğru.** Sayılar sütunun sonuna yaslı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yapma.png" alt="Yapma: Sayılar yazı gibi başa yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yapma.png" alt="Yanlış: Sayılar yazı gibi başa yaslı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayılar yazı gibi başa yaslı.
+**Yanlış.** Sayılar yazı gibi başa yaslı.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yap.png" alt="Yap: Tablo konuları gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yap.png" alt="Doğru: Tablo konuları gösteriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tablo konuları gösteriyor.
+**Doğru.** Tablo konuları gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yapma.png" alt="Yapma: Tablo öğrencileri sıraya diziyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yapma.png" alt="Yanlış: Tablo öğrencileri sıraya diziyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tablo öğrencileri sıraya diziyor.
+**Yanlış.** Tablo öğrencileri sıraya diziyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yap.png" alt="Yap: Tek kayıt ad ve değer olarak yazılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yap.png" alt="Doğru: Tek kayıt ad ve değer olarak yazılı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek kayıt ad ve değer olarak yazılı.
+**Doğru.** Tek kayıt ad ve değer olarak yazılı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yapma.png" alt="Yapma: Tek satır için başlıklı tablo kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yapma.png" alt="Yanlış: Tek satır için başlıklı tablo kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek satır için başlıklı tablo kurulmuş.
+**Yanlış.** Tek satır için başlıklı tablo kurulmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -162,7 +162,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Kısa ekran** | 600 px’ten kısa ekranda hiçbir şey yapışmaz: yan yatmış telefonda satırlara yer kalmalıdır. |
 | **Durum** | Sütunun `mark` işlevi değerin yanına kısa bir etiket koyar: “On its way”. Sıkı satırda etiket adın yanında durur, satır uzamaz. |
 | **Boş bilgi** | `none` boş hücrede yazacak kelimedir: “None”. Sıkı satırda boş bilgi hiç yazılmaz ve okunmaz. |
-| **Sütunların eni** | `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz. |
+| **Sütunların eni** | `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` verin. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz. |
 | **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
 | **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Sıralanan tek sütun varsa yerlerinde başlığın kendi butonu durur. Satırları uygulama sıralar. |
 | **Seçme** | `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur. |

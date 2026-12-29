@@ -79,7 +79,7 @@ export const ways: Readonly<Record<string, Way>> = {
   MultiSelect: { at: '.ds-field:has(.ds-option-value[aria-hidden])' },
   NumberInput: { at: '.ds-field:has(> .ds-number-input)', screen: 'FamilyAccount', story: 'last-step', when: 'Kurulumun son adımında durur.' },
   NumberPad: { screen: 'FamilyAccount', press: ['Start'], when: 'Ebeveyn kapısının içinde durur.' },
-  OfflineState: { at: '.ds-empty-state', screen: 'Games', story: 'offline', when: 'Bağlantı yoksa oyunun yerinde durur.' },
+  OfflineState: { screen: 'Games', story: 'offline', when: 'Bağlantı yoksa oyunun yerinde durur.' },
   ParentGate: { screen: 'FamilyAccount', press: ['Start'], when: '“Start” butonuna basınca sorar.' },
   PagePreview: { press: ['To print'], when: '“To print” sayfasında, basılacak kâğıtların ilk yüzüdür.' },
   PassportPage: { screen: 'Passport', story: 'stamped', when: 'Yeni damga yokken pasaportta durur.' },

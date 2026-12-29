@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap.png" alt="Yap: Cihazın ayarı da seçilebiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap.png" alt="Doğru: Cihazın ayarı da seçilebiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cihazın ayarı da seçilebiliyor.
+**Doğru.** Cihazın ayarı da seçilebiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma.png" alt="Yapma: Yalnızca açık ve koyu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma.png" alt="Yanlış: Yalnızca açık ve koyu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca açık ve koyu var.
+**Yanlış.** Yalnızca açık ve koyu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap.png" alt="Yap: Üç adın üçü de görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap.png" alt="Doğru: Üç adın üçü de görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç adın üçü de görünüyor.
+**Doğru.** Üç adın üçü de görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma.png" alt="Yapma: Tema bir anahtarla açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma.png" alt="Yanlış: Tema bir anahtarla açılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tema bir anahtarla açılıyor.
+**Yanlış.** Tema bir anahtarla açılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yap.png" alt="Yap: Tema ayarların içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yap.png" alt="Doğru: Tema ayarların içinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tema ayarların içinde.
+**Doğru.** Tema ayarların içinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma.png" alt="Yapma: Tema sorunun yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma.png" alt="Yanlış: Tema sorunun yanında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tema sorunun yanında.
+**Yanlış.** Tema sorunun yanında.
 {% endhint %}
 
 {% endcolumn %}
@@ -152,8 +152,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak sen verirsin. |
-| **Başlangıç** | İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir. |
+| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak siz verirsiniz. |
+| **Başlangıç** | İlk açılışta `auto` verin. Kişi seçene kadar cihazın ayarı geçerlidir. |
 | **Dar kap** | Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner. |
 | **Uzun metin** | Yoktur: üç kısa sözü bileşenin kendisindedir. |
 | **Boş hâl** | Yoktur: üç seçenekten biri her zaman seçilidir. |
@@ -206,8 +206,8 @@ const t = useTokens(); // bileşenin içinde
 
 ## Metin
 
-- Adlar hazırdır, değiştirme.
-- Etiketi değiştireceksen tek kelime yaz: "Theme".
+- Adlar hazırdır, değiştirmeyin.
+- Etiketi değiştirecekseniz tek kelime yazın: "Theme".
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |

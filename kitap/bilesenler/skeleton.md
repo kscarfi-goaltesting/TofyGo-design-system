@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.png" alt="Yap: Biçim gelecek içeriğe benziyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.png" alt="Doğru: Biçim gelecek içeriğe benziyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Biçim gelecek içeriğe benziyor.
+**Doğru.** Biçim gelecek içeriğe benziyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.png" alt="Yapma: Yerine büyük bir kutu konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.png" alt="Yanlış: Yerine büyük bir kutu konmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yerine büyük bir kutu konmuş.
+**Yanlış.** Yerine büyük bir kutu konmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.png" alt="Yap: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.png" alt="Doğru: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda bir tanesi "Loading reports" diyor.
+**Doğru.** Ekranda bir tanesi "Loading reports" diyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.png" alt="Yapma: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.png" alt="Yanlış: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her parça ayrı ayrı "Loading" diyor.
+**Yanlış.** Her parça ayrı ayrı "Loading" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.png" alt="Yap: Bilinen başlık hemen görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.png" alt="Doğru: Bilinen başlık hemen görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bilinen başlık hemen görünüyor.
+**Doğru.** Bilinen başlık hemen görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.png" alt="Yapma: Başlık da gri çizgi olmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.png" alt="Yanlış: Başlık da gri çizgi olmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık da gri çizgi olmuş.
+**Yanlış.** Başlık da gri çizgi olmuş.
 {% endhint %}
 
 {% endcolumn %}

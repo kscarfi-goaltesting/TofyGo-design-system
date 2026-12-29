@@ -57,20 +57,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yap.png" alt="Yap: Satırın tamamı tek bir yere gidiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yap.png" alt="Doğru: Satırın tamamı tek bir yere gidiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satırın tamamı tek bir yere gidiyor.
+**Doğru.** Satırın tamamı tek bir yere gidiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yapma.png" alt="Yapma: Satırın içinde bir de buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yapma.png" alt="Yanlış: Satırın içinde bir de buton var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırın içinde bir de buton var.
+**Yanlış.** Satırın içinde bir de buton var.
 {% endhint %}
 
 {% endcolumn %}
@@ -81,20 +81,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yap.png" alt="Yap: Ad kısa, ayrıntı açıklamada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yap.png" alt="Doğru: Ad kısa, ayrıntı açıklamada."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad kısa, ayrıntı açıklamada.
+**Doğru.** Ad kısa, ayrıntı açıklamada.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yapma.png" alt="Yapma: Bütün cümle adın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yapma.png" alt="Yanlış: Bütün cümle adın içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün cümle adın içinde.
+**Yanlış.** Bütün cümle adın içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -105,20 +105,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yap.png" alt="Yap: Sonda şu anki değer yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yap.png" alt="Doğru: Sonda şu anki değer yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonda şu anki değer yazıyor.
+**Doğru.** Sonda şu anki değer yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yapma.png" alt="Yapma: Sonda ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yapma.png" alt="Yanlış: Sonda ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sonda ne yapılacağı yazıyor.
+**Yanlış.** Sonda ne yapılacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -129,20 +129,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yap.png" alt="Yap: Satır, yapılan işi anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yap.png" alt="Doğru: Satır, yapılan işi anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satır, yapılan işi anlatıyor.
+**Doğru.** Satır, yapılan işi anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yapma.png" alt="Yapma: Satırlar puana göre sıralanmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yapma.png" alt="Yanlış: Satırlar puana göre sıralanmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırlar puana göre sıralanmış.
+**Yanlış.** Satırlar puana göre sıralanmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -301,7 +301,7 @@ const press: Keyframes = {
 | <kbd>Tab</kbd> | Sıradaki satıra gelir. Yalnızca okunan satırı atlar. |
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Bağlantı olan satırda yalnızca Enter. |
 
-- Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
+- Listeye `label` verin: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
 - Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.
 - Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.
 

@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.png" alt="Yap: Sayfalar listenin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.png" alt="Doğru: Sayfalar listenin altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sayfalar listenin altında.
+**Doğru.** Sayfalar listenin altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.png" alt="Yapma: Sayfalar listeden önce geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.png" alt="Yanlış: Sayfalar listeden önce geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayfalar listeden önce geliyor.
+**Yanlış.** Sayfalar listeden önce geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.png" alt="Yap: Kurulumda tek bir devam butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.png" alt="Doğru: Kurulumda tek bir devam butonu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kurulumda tek bir devam butonu var.
+**Doğru.** Kurulumda tek bir devam butonu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.png" alt="Yapma: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.png" alt="Yanlış: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kurulum adımları sayfa numarasıyla gösteriliyor.
+**Yanlış.** Kurulum adımları sayfa numarasıyla gösteriliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.png" alt="Yap: Listenin tek bir sayfa çubuğu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.png" alt="Doğru: Listenin tek bir sayfa çubuğu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Listenin tek bir sayfa çubuğu var.
+**Doğru.** Listenin tek bir sayfa çubuğu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.png" alt="Yapma: Aynı çubuk üstte de altta da duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.png" alt="Yanlış: Aynı çubuk üstte de altta da duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı çubuk üstte de altta da duruyor.
+**Yanlış.** Aynı çubuk üstte de altta da duruyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/clear-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/clear-names-yap.png" alt="Yap: Başlık sorunun kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/clear-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/clear-names-yap.png" alt="Doğru: Başlık sorunun kendisi."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık sorunun kendisi.
+**Doğru.** Başlık sorunun kendisi.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/clear-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/clear-names-yapma.png" alt="Yapma: Başlıklar &quot;Part 1&quot;, &quot;Part 2&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/clear-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/clear-names-yapma.png" alt="Yanlış: Başlıklar &quot;Part 1&quot;, &quot;Part 2&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlıklar "Part 1", "Part 2".
+**Yanlış.** Başlıklar "Part 1", "Part 2".
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/not-steps-yap.png" alt="Yap: Yapılacak işler ekranda sırayla duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/not-steps-yap.png" alt="Doğru: Yapılacak işler ekranda sırayla duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yapılacak işler ekranda sırayla duruyor.
+**Doğru.** Yapılacak işler ekranda sırayla duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/not-steps-yapma.png" alt="Yapma: Yapılacak işler kapalı bölümlerde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/not-steps-yapma.png" alt="Yanlış: Yapılacak işler kapalı bölümlerde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yapılacak işler kapalı bölümlerde.
+**Yanlış.** Yapılacak işler kapalı bölümlerde.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/flat-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/flat-yap.png" alt="Yap: Bölümün içinde yalnızca içerik var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/flat-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/flat-yap.png" alt="Doğru: Bölümün içinde yalnızca içerik var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bölümün içinde yalnızca içerik var.
+**Doğru.** Bölümün içinde yalnızca içerik var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/flat-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/flat-yapma.png" alt="Yapma: Bölümün içinde bir Accordion daha var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/accordion/flat-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/accordion/flat-yapma.png" alt="Yanlış: Bölümün içinde bir Accordion daha var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bölümün içinde bir Accordion daha var.
+**Yanlış.** Bölümün içinde bir Accordion daha var.
 {% endhint %}
 
 {% endcolumn %}

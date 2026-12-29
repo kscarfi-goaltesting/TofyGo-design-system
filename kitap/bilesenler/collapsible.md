@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yap.png" alt="Yap: Buton neyin açılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yap.png" alt="Doğru: Buton neyin açılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton neyin açılacağını söylüyor.
+**Doğru.** Buton neyin açılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yapma.png" alt="Yapma: Buton yalnızca &quot;More&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yapma.png" alt="Yanlış: Buton yalnızca &quot;More&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton yalnızca "More" diyor.
+**Yanlış.** Buton yalnızca "More" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yap.png" alt="Yap: Gizlenen parça isteğe bağlı bir ayrıntı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yap.png" alt="Doğru: Gizlenen parça isteğe bağlı bir ayrıntı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Gizlenen parça isteğe bağlı bir ayrıntı.
+**Doğru.** Gizlenen parça isteğe bağlı bir ayrıntı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yapma.png" alt="Yapma: Yapılacak iş kapalı parçanın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yapma.png" alt="Yanlış: Yapılacak iş kapalı parçanın içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yapılacak iş kapalı parçanın içinde.
+**Yanlış.** Yapılacak iş kapalı parçanın içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yap.png" alt="Yap: Ekranda bir tane var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yap.png" alt="Doğru: Ekranda bir tane var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda bir tane var.
+**Doğru.** Ekranda bir tane var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yapma.png" alt="Yapma: Üst üste dört tane var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yapma.png" alt="Yanlış: Üst üste dört tane var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üst üste dört tane var.
+**Yanlış.** Üst üste dört tane var.
 {% endhint %}
 
 {% endcolumn %}

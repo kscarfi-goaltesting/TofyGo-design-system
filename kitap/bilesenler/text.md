@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yap.png" alt="Yap: Yapılacak iş koyu, ek bilgi soluk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yap.png" alt="Doğru: Yapılacak iş koyu, ek bilgi soluk."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yapılacak iş koyu, ek bilgi soluk.
+**Doğru.** Yapılacak iş koyu, ek bilgi soluk.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yapma.png" alt="Yapma: Yapılacak iş soluk yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yapma.png" alt="Yanlış: Yapılacak iş soluk yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yapılacak iş soluk yazılmış.
+**Yanlış.** Yapılacak iş soluk yazılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yap.png" alt="Yap: Öğretilen kelime büyük, örneği altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yap.png" alt="Doğru: Öğretilen kelime büyük, örneği altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Öğretilen kelime büyük, örneği altında.
+**Doğru.** Öğretilen kelime büyük, örneği altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yapma.png" alt="Yapma: Öğretilen kelime cümlenin içinde kaybolmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yapma.png" alt="Yanlış: Öğretilen kelime cümlenin içinde kaybolmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Öğretilen kelime cümlenin içinde kaybolmuş.
+**Yanlış.** Öğretilen kelime cümlenin içinde kaybolmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yap.png" alt="Yap: Her cümlede tek iş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yap.png" alt="Doğru: Her cümlede tek iş."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her cümlede tek iş.
+**Doğru.** Her cümlede tek iş.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yapma.png" alt="Yapma: Üç iş tek cümlede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yapma.png" alt="Yanlış: Üç iş tek cümlede."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç iş tek cümlede.
+**Yanlış.** Üç iş tek cümlede.
 {% endhint %}
 
 {% endcolumn %}
@@ -186,7 +186,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 > Listen and pick the picture.
 
 - En küçük yazı 15 px, metin 18 px’tir.
-- Türkçe ekrandaki İngilizce kelimeye `lang="en"` ver. Yoksa okuyucu onu Türkçe gibi söyler.
+- Türkçe ekrandaki İngilizce kelimeye `lang="en"` verin. Yoksa okuyucu onu Türkçe gibi söyler.
 
 ## Kod
 

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yap.png" alt="Yap: Yazı gittiği yerin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yap.png" alt="Doğru: Yazı gittiği yerin adı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazı gittiği yerin adı.
+**Doğru.** Yazı gittiği yerin adı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yapma.png" alt="Yapma: Yazı yalnızca &quot;click here&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yapma.png" alt="Yanlış: Yazı yalnızca &quot;click here&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı yalnızca "click here" diyor.
+**Yanlış.** Yazı yalnızca "click here" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yap.png" alt="Yap: Bağlantı götürüyor, buton iş yapıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yap.png" alt="Doğru: Bağlantı götürüyor, buton iş yapıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bağlantı götürüyor, buton iş yapıyor.
+**Doğru.** Bağlantı götürüyor, buton iş yapıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yapma.png" alt="Yapma: Kaydetme işi bağlantı olarak duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yapma.png" alt="Yanlış: Kaydetme işi bağlantı olarak duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kaydetme işi bağlantı olarak duruyor.
+**Yanlış.** Kaydetme işi bağlantı olarak duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yap.png" alt="Yap: Cümlede tek bağlantı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yap.png" alt="Doğru: Cümlede tek bağlantı var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümlede tek bağlantı var.
+**Doğru.** Cümlede tek bağlantı var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yapma.png" alt="Yapma: Cümlenin yarısı bağlantı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yapma.png" alt="Yanlış: Cümlenin yarısı bağlantı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümlenin yarısı bağlantı.
+**Yanlış.** Cümlenin yarısı bağlantı.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yap.png" alt="Yap: Çocuk ekranı uygulamanın içinde kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yap.png" alt="Doğru: Çocuk ekranı uygulamanın içinde kalıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuk ekranı uygulamanın içinde kalıyor.
+**Doğru.** Çocuk ekranı uygulamanın içinde kalıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yapma.png" alt="Yapma: Çocuk ekranından bir web sitesine çıkılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yapma.png" alt="Yanlış: Çocuk ekranından bir web sitesine çıkılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuk ekranından bir web sitesine çıkılıyor.
+**Yanlış.** Çocuk ekranından bir web sitesine çıkılıyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/three-channels-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/three-channels-yap.png" alt="Yap: Ses, titreşim ve müzik ayrı ayrı açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/three-channels-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/three-channels-yap.png" alt="Doğru: Ses, titreşim ve müzik ayrı ayrı açılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ses, titreşim ve müzik ayrı ayrı açılıyor.
+**Doğru.** Ses, titreşim ve müzik ayrı ayrı açılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/three-channels-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/three-channels-yapma.png" alt="Yapma: Üçü tek anahtara bağlı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/three-channels-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/three-channels-yapma.png" alt="Yanlış: Üçü tek anahtara bağlı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üçü tek anahtara bağlı.
+**Yanlış.** Üçü tek anahtara bağlı.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/hear-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/hear-first-yap.png" alt="Yap: Her satırda deneme butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/hear-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/hear-first-yap.png" alt="Doğru: Her satırda deneme butonu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her satırda deneme butonu var.
+**Doğru.** Her satırda deneme butonu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/hear-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/hear-first-yapma.png" alt="Yapma: Satırda yalnızca anahtar var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/hear-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/hear-first-yapma.png" alt="Yanlış: Satırda yalnızca anahtar var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırda yalnızca anahtar var.
+**Yanlış.** Satırda yalnızca anahtar var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/say-why-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/say-why-yap.png" alt="Yap: Çalışmayan kanalın satırı duruyor, nedeni yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/say-why-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/say-why-yap.png" alt="Doğru: Çalışmayan kanalın satırı duruyor, nedeni yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çalışmayan kanalın satırı duruyor, nedeni yazıyor.
+**Doğru.** Çalışmayan kanalın satırı duruyor, nedeni yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/say-why-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/say-why-yapma.png" alt="Yapma: Çalışmayan kanal listeden silinmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/say-why-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/say-why-yapma.png" alt="Yanlış: Çalışmayan kanal listeden silinmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çalışmayan kanal listeden silinmiş.
+**Yanlış.** Çalışmayan kanal listeden silinmiş.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/starts-off-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/starts-off-yap.png" alt="Yap: Üç kanal da kapalı geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/starts-off-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/starts-off-yap.png" alt="Doğru: Üç kanal da kapalı geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç kanal da kapalı geliyor.
+**Doğru.** Üç kanal da kapalı geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/starts-off-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/starts-off-yapma.png" alt="Yapma: Üç kanal da açık geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-settings/starts-off-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-settings/starts-off-yapma.png" alt="Yanlış: Üç kanal da açık geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç kanal da açık geliyor.
+**Yanlış.** Üç kanal da açık geliyor.
 {% endhint %}
 
 {% endcolumn %}

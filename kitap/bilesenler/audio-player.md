@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yap.png" alt="Yap: Tek kelimede yalnızca dinle butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yap.png" alt="Doğru: Tek kelimede yalnızca dinle butonu."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek kelimede yalnızca dinle butonu.
+**Doğru.** Tek kelimede yalnızca dinle butonu.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yapma.png" alt="Yapma: Tek kelime için koca bir çalıcı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yapma.png" alt="Yanlış: Tek kelime için koca bir çalıcı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek kelime için koca bir çalıcı.
+**Yanlış.** Tek kelime için koca bir çalıcı.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yap.png" alt="Yap: Metin sesin tamamı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yap.png" alt="Doğru: Metin sesin tamamı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Metin sesin tamamı.
+**Doğru.** Metin sesin tamamı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yapma.png" alt="Yapma: Metin yalnızca bir özet."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yapma.png" alt="Yanlış: Metin yalnızca bir özet."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Metin yalnızca bir özet.
+**Yanlış.** Metin yalnızca bir özet.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yap.png" alt="Yap: Başlık hikâyenin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yap.png" alt="Doğru: Başlık hikâyenin adı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık hikâyenin adı.
+**Doğru.** Başlık hikâyenin adı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yapma.png" alt="Yapma: Başlık dosyanın adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yapma.png" alt="Yanlış: Başlık dosyanın adı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık dosyanın adı.
+**Yanlış.** Başlık dosyanın adı.
 {% endhint %}
 
 {% endcolumn %}

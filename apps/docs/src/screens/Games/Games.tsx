@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { FlashcardsIcon, GamepadIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@ds/icons';
-import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, CharacterStage, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type VideoPlayerProps, type WordName } from '@ds/ui';
+import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, CharacterStage, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useLoadingDelay, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type VideoPlayerProps, type WordName } from '@ds/ui';
 
 /** Dersin kelimesi. Kelime oyunlarının hepsi aynı listeden kurulur. */
 export interface GameWord {
@@ -38,7 +38,7 @@ export interface GamesProps {
   /** Dersin kelimeleri, en az altı. */
   words: GameWord[];
   /** Resimde aranacaklar. */
-  hunt: Pick<HiddenObjectProps, 'label' | 'source' | 'alt' | 'objects'>;
+  hunt: Pick<HiddenObjectProps, 'label' | 'scene' | 'source' | 'alt' | 'objects'>;
   /** Sıraya dizilecek kareler ve doğru sıraları. */
   steps: Pick<ProcessFramesProps, 'label' | 'frames'> & { answer: readonly string[] };
   clips: Clip[];
@@ -74,16 +74,18 @@ export function Games({ words, hunt, steps, clips, game, onOpen }: GamesProps) {
         <ClipPage clip={clip} onBack={onBack} />
       ) : (
         <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
-          <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion={played.length > 0 ? 'breathe' : 'hello'} size={!tall ? 'sm' : roomy ? 'lg' : 'md'} grounded interactive />} />
+          <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion={played.length > 0 ? 'breathe' : 'hello'} size={tall ? 'md' : 'sm'} grounded interactive />} />
           <Grid itemWidth="xs" maxColumns={wide ? 6 : 3} gap="sm">
             {games.map(({ id, title, description, icon }, index) => (
               <GameCard key={id} title={title} description={description} icon={icon} color={((index % 4) + 1) as 1 | 2 | 3 | 4} done={played.includes(id)} onPress={() => setPage(id)} />
             ))}
           </Grid>
-          <Heading level={2} size="card">
-            Listen and watch
-          </Heading>
-          <Carousel label="Stories and films" items={clips.map((item) => ({ id: item.id, label: item.title, content: <ClipCard clip={item} onPress={() => setPage(item.id)} /> }))} />
+          <Stack gap="sm">
+            <Heading level={2} size="card">
+              Listen and watch
+            </Heading>
+            <Carousel label="Stories and films" items={clips.map((item) => ({ id: item.id, label: item.title, content: <ClipCard clip={item} onPress={() => setPage(item.id)} /> }))} />
+          </Stack>
         </SafeAreaScreen>
       )}
     </ScreenTransition>
@@ -159,6 +161,8 @@ interface GamePageProps {
   onOpen: () => Promise<Opened>;
   onBack: () => void;
   progress?: Pick<ProgressBarProps, 'label' | 'value' | 'max'>;
+  /** Yatay telefonda oyunun adının altına geçen resim: harfler ilk ekranda kalır. */
+  aside?: ReactNode;
   /** Oyun sürerken altta duran iş. Sonuç çubuğu gelince yerini ona bırakır. */
   footer?: ReactNode;
   /** İş bitince gelen sonuç çubuğu. Başka bir iş yazılmadıysa butonu oyunlara döndürür. */
@@ -167,11 +171,14 @@ interface GamePageProps {
 }
 
 /** Bir oyunun sayfası. Adı ve geri butonu baştan durur: oyun yoldayken de, bağlantı yokken de geri dönülür. */
-function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, children }: GamePageProps) {
-  const [centered, beside] = [layout === 'center', layout === 'beside'];
+function GamePage({ title, task, layout, onOpen, onBack, progress, aside, footer, bar, children }: GamePageProps) {
   const [opened, setOpened] = useState<Opened>();
   const [isTrying, setTrying] = useState(true);
   const ready = opened === 'ready';
+  const [centered, beside] = [layout === 'center', ready && layout === 'beside'];
+  // Beklemenin ve kopuk bağlantının zemini bütün ekrandır. Çabuk gelen oyunda sessiz geçen ilk saniyede renk değişmez.
+  const wait = useLoadingDelay(opened === undefined);
+  const phase = wait === 'loading' || wait === 'long' ? wait : undefined;
   const open = () =>
     onOpen().then((result) => {
       setOpened(result);
@@ -186,7 +193,9 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
 
   return (
     <SafeAreaScreen
-      width={beside ? 'wide' : 'default'}
+      // Oyun gelmeden de aynıdır: gelince adı yana kaymaz.
+      width={layout === 'beside' ? 'wide' : 'default'}
+      tone={ready ? undefined : opened ? (opened === 'failed' ? 'record' : 'notice') : phase && 'calm'}
       scroll
       footer={ready && (bar.kind === null && footer ? footer : <FeedbackBar actionLabel="Back to games" onAction={onBack} keepSpace={centered} {...bar} />)}
     >
@@ -194,14 +203,15 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
         <Stack gap="md" grow={beside}>
           <PageHeader title={title} description={task} onBack={onBack} />
           {ready && progress && <ProgressBar {...progress} hideLabel />}
+          {ready && aside}
         </Stack>
-        <Stack grow align={ready ? 'stretch' : 'center'} justify={centered || !ready ? 'center' : 'start'}>
+        <Stack grow justify={centered ? 'center' : 'start'}>
           {ready ? (
             children
           ) : opened ? (
-            <OfflineState reason={opened === 'failed' ? 'not-loaded' : 'offline'} title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+            <OfflineState size="full" reason={opened === 'failed' ? 'not-loaded' : 'offline'} title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
           ) : (
-            <LoadingState size="md" />
+            <LoadingState phase={phase} />
           )}
         </Stack>
       </Stack>
@@ -310,6 +320,9 @@ function Spell({ words, shell, onDone }: BoardProps) {
   const [written, setWritten] = useState(0);
   const { text, meaning, letters, audio } = rounds[round]!;
   const last = round === rounds.length - 1;
+  const beside = shell.layout === 'beside';
+  // Duymayan çocuk kelimeyi çizimden bulur. Anlatım kelimeyi söylemez.
+  const picture = <LearningImage size="md" word={text} alt={meaning} ratio="16:9" />;
   const write = () => {
     setWritten(written + 1);
     if (last) onDone();
@@ -318,12 +331,12 @@ function Spell({ words, shell, onDone }: BoardProps) {
     <GamePage
       {...shell}
       progress={{ label: 'Words you wrote', value: written, max: rounds.length }}
+      aside={beside && picture}
       bar={{ kind: written > round ? 'correct' : null, title: last ? 'You wrote all the words.' : meaning, ...(!last && { actionLabel: 'Next word', onAction: () => setRound(round + 1) }) }}
     >
       <ScreenTransition screenKey={text}>
         <Stack gap="md" grow align="center" justify={shell.layout === 'center' ? 'center' : 'start'}>
-          {/* Duymayan çocuk kelimeyi çizimden bulur. Anlatım kelimeyi söylemez. */}
-          <LearningImage size="md" word={text} alt={meaning} ratio="16:9" />
+          {!beside && picture}
           <SpellRow word={text} letters={letters} audio={audio} onCorrect={write} />
         </Stack>
       </ScreenTransition>
@@ -338,8 +351,8 @@ function Hidden({ hunt, shell, onDone }: BoardProps) {
     onDone();
   };
   return (
-    // Bulunca karakter resmin altında sevinir, çubukta ikincisi durmaz.
-    <GamePage {...shell} bar={{ kind: done ? 'correct' : null, title: 'You see everything!', character: false }}>
+    // Bulunca karakter resmin kenarında sevinir, çubukta ikincisi durmaz. Yatay telefonda resim ile kelimeleri oyun kendi yan yana dizer.
+    <GamePage {...shell} layout={shell.layout === 'beside' ? 'top' : shell.layout} bar={{ kind: done ? 'correct' : null, title: 'You see everything!', character: false }}>
       <HiddenObject {...hunt} onDone={finish} />
     </GamePage>
   );

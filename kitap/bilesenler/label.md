@@ -1,5 +1,5 @@
 ---
-description: "Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür."
+description: "Kendi kurduğunuz alanın adını yazar ve hazır alanların etiketiyle aynı görünür."
 icon: pen-to-square
 tone: calm
 keywords:
@@ -20,7 +20,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Ne zaman kullanılır
 
-- Sistemde hazırı olmayan bir kontrol kurduysan: rozet seçici, imza kutusu.
+- Sistemde hazırı olmayan bir kontrol kurduysanız: rozet seçici, imza kutusu.
 - Kontrolün adı ekranda görünecekse ve hazır alanlarla aynı hizada duracaksa.
 
 ## Canlı örnek
@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yap.png" alt="Yap: Kontrolün adı üstünde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yap.png" alt="Doğru: Kontrolün adı üstünde yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kontrolün adı üstünde yazıyor.
+**Doğru.** Kontrolün adı üstünde yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yapma.png" alt="Yapma: Kartların ne için olduğu yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yapma.png" alt="Yanlış: Kartların ne için olduğu yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartların ne için olduğu yazmıyor.
+**Yanlış.** Kartların ne için olduğu yazmıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yap.png" alt="Yap: Boş kalabilen alan bunu kelimeyle söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yap.png" alt="Doğru: Boş kalabilen alan bunu kelimeyle söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş kalabilen alan bunu kelimeyle söylüyor.
+**Doğru.** Boş kalabilen alan bunu kelimeyle söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yapma.png" alt="Yapma: Zorunlu alan yıldızla işaretli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yapma.png" alt="Yanlış: Zorunlu alan yıldızla işaretli."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Zorunlu alan yıldızla işaretli.
+**Yanlış.** Zorunlu alan yıldızla işaretli.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yap.png" alt="Yap: Ad iki kelime, ayrıntı `HintText` içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yap.png" alt="Doğru: Ad iki kelime, ayrıntı `HintText` içinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad iki kelime, ayrıntı `HintText` içinde.
+**Doğru.** Ad iki kelime, ayrıntı `HintText` içinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yapma.png" alt="Yapma: Bütün kural etikete yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yapma.png" alt="Yanlış: Bütün kural etikete yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün kural etikete yazılmış.
+**Yanlış.** Bütün kural etikete yazılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -172,7 +172,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 > Class badge, group. Leaf, toggle button, pressed
 
 - Web’de `htmlFor` verilirse gerçek bir `label`, verilmezse yalnızca adı taşıyan yazıdır. Bir şeye bağlı olmayan `label` çizilmez.
-- Android `aria-labelledby` ile gösterilen adı okur. iOS bu bağı bilmez: kontrolün köküne aynı adı `aria-label` ile de ver.
+- Android `aria-labelledby` ile gösterilen adı okur. iOS bu bağı bilmez: kontrolün köküne aynı adı `aria-label` ile de verin.
 
 ## Kod
 
@@ -302,4 +302,4 @@ Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>HintText</strong></td><td>Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="hint-text.md">hint-text.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="fieldset.md">fieldset.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>HintText</strong></td><td>Kendi kurduğunuz alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="hint-text.md">hint-text.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="fieldset.md">fieldset.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>

@@ -8,10 +8,17 @@
   color: var(--ds-hidden-object-text);
 }
 
+/* Karakterin saydam payı resmin dışına taşar, burada kesilir: sayfa yana kaymaz. */
+.ds-hidden-object__stage {
+  position: relative;
+  overflow: clip;
+}
+
 /* İmleç sahnenin her yerinde aynıdır: nesnenin yerini fare ele vermez. */
 .ds-hidden-object__scene {
   position: relative;
   isolation: isolate;
+  aspect-ratio: var(--_ratio);
   overflow: hidden;
   border-radius: var(--ds-hidden-object-radius);
   cursor: pointer;
@@ -119,34 +126,15 @@
   }
 }
 
-.ds-hidden-object__stage {
-  display: flex;
-  gap: var(--ds-hidden-object-gap);
-  align-items: center;
-  justify-content: space-between;
+/* Karakter resmin alt kenarına basar, yer istemez. Dokunuş altındaki sahneye geçer. */
+.ds-hidden-object__character {
+  position: absolute;
+  inset-block-end: 0;
+  pointer-events: none;
 }
 
-/* Karakterin görünen boyu baştan ayrılmıştır: gelince ekran kaymaz. */
-.ds-hidden-object__stage:where([data-character]) {
-  min-block-size: calc(var(--_side) * (1 - var(--_top) - var(--_bottom)) + 1px); /* token-dışı: 1 px yuvarlama payıdır */
-  --_side: var(--ds-hidden-object-character-narrow);
-}
-
-@container (min-width: token(breakpoint.md)) {
-  .ds-hidden-object__stage:where([data-character]) {
-    --_side: var(--ds-hidden-object-character-wide);
-  }
-}
-
-/* Karenin saydam payı kırpılır. Sondaki pay kalır: taşarsa sayfa yana kayar. */
-.ds-hidden-object__stage > .ds-character-stage {
-  inline-size: var(--_side);
-  margin-block: calc(var(--_side) * var(--_top) * -1) calc(var(--_side) * var(--_bottom) * -1);
-  margin-inline-start: calc(var(--_side) * var(--_start) * -1);
-}
-
-.ds-hidden-object__words {
-  min-inline-size: 0;
+.ds-hidden-object__character > .ds-character-stage {
+  inline-size: 100%;
 }
 
 .ds-hidden-object__line,
@@ -157,6 +145,11 @@
 
 .ds-hidden-object__remaining {
   font: var(--ds-hidden-object-remaining);
+}
+
+/* Oyun bitince yeri durur: kelimeler yukarı kaymaz. */
+.ds-hidden-object__remaining:where([data-done]) {
+  visibility: hidden;
 }
 
 .ds-hidden-object__line > :where(span) {
@@ -209,6 +202,27 @@
   cursor: default;
   --_state-fill: var(--ds-hidden-object-item-fill-found);
   --_state-border: var(--ds-hidden-object-item-border-found);
+}
+
+/* Yatay telefon: cümle ve kelimeler resmin yanına geçer, oyun ilk ekranda kalır. Kelimeler alta yaslanır, cümle uzayınca oynamaz. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (max-height: token(breakpoint.sm)) {
+  @container (min-width: token(breakpoint.sm)) {
+    .ds-hidden-object {
+      display: grid;
+      /* token-dışı: ekranın kendi boyu */
+      grid-template: auto 1fr / minmax(0, calc(var(--ds-hidden-object-tallest) * 100dvh * var(--_ratio))) minmax(var(--ds-hidden-object-aside), 1fr);
+    }
+
+    .ds-hidden-object__stage {
+      grid-row: span 2;
+      align-self: start;
+    }
+
+    .ds-hidden-object__list {
+      align-self: end;
+    }
+  }
 }
 
 @media (forced-colors: active) {

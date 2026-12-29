@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yap.png" alt="Yap: Kelime her yerde aynı çizimle duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yap.png" alt="Doğru: Kelime her yerde aynı çizimle duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kelime her yerde aynı çizimle duruyor.
+**Doğru.** Kelime her yerde aynı çizimle duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yapma.png" alt="Yapma: Aynı kelimenin iki ayrı görseli var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yapma.png" alt="Yanlış: Aynı kelimenin iki ayrı görseli var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı kelimenin iki ayrı görseli var.
+**Yanlış.** Aynı kelimenin iki ayrı görseli var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yap.png" alt="Yap: Kartta tek kelime var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yap.png" alt="Doğru: Kartta tek kelime var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartta tek kelime var.
+**Doğru.** Kartta tek kelime var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yapma.png" alt="Yapma: Kartta kelimeyle birlikte açıklaması da yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yapma.png" alt="Yanlış: Kartta kelimeyle birlikte açıklaması da yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartta kelimeyle birlikte açıklaması da yazıyor.
+**Yanlış.** Kartta kelimeyle birlikte açıklaması da yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yap.png" alt="Yap: Kelime çizimin altında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yap.png" alt="Doğru: Kelime çizimin altında yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kelime çizimin altında yazıyor.
+**Doğru.** Kelime çizimin altında yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yapma.png" alt="Yapma: Yazı kutusuz duruyor, çizim ayrı bir yerde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yapma.png" alt="Yanlış: Yazı kutusuz duruyor, çizim ayrı bir yerde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı kutusuz duruyor, çizim ayrı bir yerde.
+**Yanlış.** Yazı kutusuz duruyor, çizim ayrı bir yerde.
 {% endhint %}
 
 {% endcolumn %}

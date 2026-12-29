@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yap.png" alt="Yap: Sırası gelmemiş oyunda ne zaman açılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yap.png" alt="Doğru: Sırası gelmemiş oyunda ne zaman açılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sırası gelmemiş oyunda ne zaman açılacağı yazıyor.
+**Doğru.** Sırası gelmemiş oyunda ne zaman açılacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma.png" alt="Yapma: Kartta yalnızca kapalı olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma.png" alt="Yanlış: Kartta yalnızca kapalı olduğu yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartta yalnızca kapalı olduğu yazıyor.
+**Yanlış.** Kartta yalnızca kapalı olduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yap.png" alt="Yap: Yan yana kartların rengi sırayla değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yap.png" alt="Doğru: Yan yana kartların rengi sırayla değişiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yan yana kartların rengi sırayla değişiyor.
+**Doğru.** Yan yana kartların rengi sırayla değişiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma.png" alt="Yapma: Biten oyunlar yeşil, kalanlar sarı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma.png" alt="Yanlış: Biten oyunlar yeşil, kalanlar sarı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Biten oyunlar yeşil, kalanlar sarı.
+**Yanlış.** Biten oyunlar yeşil, kalanlar sarı.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yap.png" alt="Yap: Açıklama ne yapılacağını kısaca söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yap.png" alt="Doğru: Açıklama ne yapılacağını kısaca söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açıklama ne yapılacağını kısaca söylüyor.
+**Doğru.** Açıklama ne yapılacağını kısaca söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yapma.png" alt="Yapma: Açıklama oyunun bütün kurallarını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yapma.png" alt="Yanlış: Açıklama oyunun bütün kurallarını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Açıklama oyunun bütün kurallarını anlatıyor.
+**Yanlış.** Açıklama oyunun bütün kurallarını anlatıyor.
 {% endhint %}
 
 {% endcolumn %}

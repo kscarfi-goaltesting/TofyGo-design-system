@@ -487,8 +487,45 @@ sinif: [
       ['yapılanlar geçmişte yazar', async (p) => { await press(p, 'History'); await see(p, 'Deniz is back in the class'); await see(p, 'The school trip, part two is ready for Deniz'); }],
     ],
     oyunlar: [
-      ['oyunlar görünür', async (p) => { await see(p, 'Play with today’s words.'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy oyun bitmeden ekranda'); }],
-      ['oyun açılır, geri dönüş yolu hep durur', async (p) => { await press(p, /^Match the Words/); await see(p, 'Tap a picture. Then tap its word.'); await p.getByRole('button', { name: 'Back', exact: true }).waitFor(); }],
+      ['oyunlar ve rafın başlığı ilk ekrandadır', async (p) => {
+        await see(p, 'Play with today’s words.');
+        const { width, height } = p.viewportSize()!;
+        const shelf = (await p.getByText('Listen and watch').last().boundingBox())!;
+        if (height >= 600 && shelf.y + shelf.height > height) throw new Error('rafın başlığı ilk ekranın altında kaldı');
+        if (width >= 1280 && !(await uncovered(p, /How Lake Van was made/))) throw new Error('rafın son kartı ilk ekranda görünmüyor');
+      }],
+      ['harfler ve aranacak kelimeler ilk ekrandadır', async (p) => {
+        for (const [game, task, last] of [[/^Spell Sprint/, 'Listen. Then tap the letters.', /^Letter k/], [/^Hidden Objects/, 'Tap the things in the picture.', /^boat/i]] as const) {
+          await press(p, game);
+          await see(p, task);
+          await p.waitForTimeout(600);
+          if (!(await uncovered(p, last))) throw new Error(`"${task}" oyununda basılacaklar ilk ekranın altında kaldı`);
+          await press(p, 'Back');
+          await see(p, 'Play with today’s words.');
+        }
+      }],
+      ['oyun gelince adı yerinden oynamaz, geri dönüş yolu hep durur', async (p) => {
+        // Adın yeri sayfasına göre ölçülür: sayfa içeri kayarken de değişmez.
+        const places = p.evaluate((name) => new Promise<number[]>((done) => {
+          const seen = new Set<number>();
+          const start = performance.now();
+          const frame = () => {
+            const title = [...document.querySelectorAll('h1')].find((el) => el.textContent === name);
+            let sheet = title?.parentElement;
+            while (sheet && sheet.offsetWidth < innerWidth) sheet = sheet.parentElement;
+            if (title && sheet) seen.add(Math.round(title.getBoundingClientRect().left - sheet.getBoundingClientRect().left));
+            if (performance.now() - start < 2500) requestAnimationFrame(frame);
+            else done([...seen]);
+          };
+          frame();
+        }), 'Match the Words');
+        await press(p, /^Match the Words/);
+        await see(p, 'Tap a picture. Then tap its word.');
+        await p.getByRole('button', { name: 'Back', exact: true }).waitFor();
+        const seen = await places;
+        if (!seen.length || Math.max(...seen) - Math.min(...seen) > 1) throw new Error(`oyun gelince adı kayıyor: ${seen.join(' → ') || 'başlık bulunamadı'} px`);
+        if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy oyun sürerken ekranda');
+      }],
       ['uymayan çift oyunu durdurmaz', async (p) => { await press(p, /^map/); await answer(p, 'hat'); await see(p, 'Not a pair yet.'); }],
       ['bütün çiftler bulunur', async (p) => { for (const word of ['key', 'map', 'hat']) { await p.waitForTimeout(1400); await press(p, new RegExp(`^${word}`)); await hit(p, p.getByRole('button', { name: new RegExp(`^${word}`) }).last()); } await see(p, 'Every picture has its word.'); }],
       ['biten oyun kartında yazar', async (p) => { await answer(p, 'Back to games'); await see(p, 'Done'); }],

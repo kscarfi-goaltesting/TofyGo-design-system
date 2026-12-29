@@ -30,7 +30,7 @@ export default {
     { topic: 'Şeritteki bilgi', text: 'Yapışınca açıklama gider, `note` başlığın yanında belirir: “3 children picked”. Yer kalmazsa yazılmaz, aynısı sayfada da durur.' },
     { topic: 'Kısa ekran', text: '600 px’ten kısa ekranda başlık yapışmaz. Telefonda ana iş zaten ekranın dibindeki `ActionBar` içindedir.' },
     { topic: 'Kenar hizası', text: 'Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.' },
-    { topic: 'Tofy', text: '`character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.' },
+    { topic: 'Tofy', text: '`character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar, başı ekranın üst boşluğuna uzanır: başlığın boyu değişmez. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.' },
     { topic: 'Boylar', text: '`md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.' },
     { topic: 'Boş hâl', text: 'Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.' },
     { topic: 'Hata hâli', text: 'Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır.' },

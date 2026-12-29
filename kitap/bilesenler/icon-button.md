@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.png" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.png" alt="Doğru: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dinle ikonu: ses çıkaran her yerde aynı.
+**Doğru.** Dinle ikonu: ses çıkaran her yerde aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.png" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.png" alt="Yanlış: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Anlamı belirsiz ikon, yazısı yok.
+**Yanlış.** Anlamı belirsiz ikon, yazısı yok.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.png" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.png" alt="Doğru: Adı &quot;Listen to apple&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Adı "Listen to apple".
+**Doğru.** Adı "Listen to apple".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.png" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.png" alt="Yanlış: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Adı "button" ya da "icon".
+**Yanlış.** Adı "button" ya da "icon".
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.png" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.png" alt="Doğru: Seçilince ikon da değişiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçilince ikon da değişiyor.
+**Doğru.** Seçilince ikon da değişiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.png" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.png" alt="Yanlış: Seçilince yalnızca renk değişiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Seçilince yalnızca renk değişiyor.
+**Yanlış.** Seçilince yalnızca renk değişiyor.
 {% endhint %}
 
 {% endcolumn %}

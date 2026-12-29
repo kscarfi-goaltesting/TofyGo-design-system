@@ -37,8 +37,12 @@ describe('PageHeader', () => {
     const { getByTestId } = await render(<PageHeader title="Games" character={<CharacterStage motion="hello" grounded paused testID="character" />} testID="header" />);
     const header = getByTestId('header');
     if (!hasCharacter) return expect(header.children).toHaveLength(1);
-    const { marginBottom } = styleOf(header.children.at(-1) as TestInstance);
-    expect(marginBottom).toBe(-(getTokens().safeAreaScreen.gap + Number(styleOf(header).paddingVertical)));
+    const { safeAreaScreen, pageHeader } = getTokens();
+    const { marginTop, marginBottom, maxWidth } = styleOf(header.children.at(-1) as TestInstance);
+    expect(marginBottom).toBe(-(safeAreaScreen.gap + Number(styleOf(header).paddingVertical)));
+    // Başı ekranın üst payına uzanır, eni sınırlıdır: satırın boyunu karakter belirlemez.
+    expect(marginTop).toBe(-pageHeader.headroom);
+    expect(maxWidth).toBe(pageHeader.character.wide);
   });
 
   it('büyük yazıda geri butonu başlığın ilk satırının ortasında kalır', async () => {

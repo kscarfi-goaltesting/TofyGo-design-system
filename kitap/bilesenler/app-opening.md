@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/once-yap.png" alt="Yap: Açılış bir kez oynar, sonra ilk ekran gelir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/once-yap.png" alt="Doğru: Açılış bir kez oynar, sonra ilk ekran gelir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açılış bir kez oynar, sonra ilk ekran gelir.
+**Doğru.** Açılış bir kez oynar, sonra ilk ekran gelir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/once-yapma.png" alt="Yapma: Her ekran değişiminde logo yeniden oynar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/once-yapma.png" alt="Yanlış: Her ekran değişiminde logo yeniden oynar."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her ekran değişiminde logo yeniden oynar.
+**Yanlış.** Her ekran değişiminde logo yeniden oynar.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/nothing-else-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/nothing-else-yap.png" alt="Yap: Ekranda yalnızca amblem ve ad var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/nothing-else-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/nothing-else-yap.png" alt="Doğru: Ekranda yalnızca amblem ve ad var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda yalnızca amblem ve ad var.
+**Doğru.** Ekranda yalnızca amblem ve ad var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/nothing-else-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/nothing-else-yapma.png" alt="Yapma: Açılışın üstünde slogan, sürüm ya da buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/nothing-else-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/nothing-else-yapma.png" alt="Yanlış: Açılışın üstünde slogan, sürüm ya da buton var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Açılışın üstünde slogan, sürüm ya da buton var.
+**Yanlış.** Açılışın üstünde slogan, sürüm ya da buton var.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yap.png" alt="Yap: Atlamak için ekranın herhangi bir yerine dokunulur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yap.png" alt="Doğru: Atlamak için ekranın herhangi bir yerine dokunulur."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Atlamak için ekranın herhangi bir yerine dokunulur.
+**Doğru.** Atlamak için ekranın herhangi bir yerine dokunulur.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yapma.png" alt="Yapma: Köşede küçük bir &quot;Skip&quot; butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/app-opening/tap-anywhere-yapma.png" alt="Yanlış: Köşede küçük bir &quot;Skip&quot; butonu."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Köşede küçük bir "Skip" butonu.
+**Yanlış.** Köşede küçük bir "Skip" butonu.
 {% endhint %}
 
 {% endcolumn %}

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yap.png" alt="Yap: Yalnızca öğretmenin sayfaları."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yap.png" alt="Doğru: Yalnızca öğretmenin sayfaları."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca öğretmenin sayfaları.
+**Doğru.** Yalnızca öğretmenin sayfaları.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma.png" alt="Yapma: Çocuğun sayfaları da aynı menüde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma.png" alt="Yanlış: Çocuğun sayfaları da aynı menüde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun sayfaları da aynı menüde.
+**Yanlış.** Çocuğun sayfaları da aynı menüde.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap.png" alt="Yap: Menüde yalnızca sayfalar var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap.png" alt="Doğru: Menüde yalnızca sayfalar var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Menüde yalnızca sayfalar var.
+**Doğru.** Menüde yalnızca sayfalar var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma.png" alt="Yapma: Yazdırma butonu menünün altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma.png" alt="Yanlış: Yazdırma butonu menünün altında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazdırma butonu menünün altında.
+**Yanlış.** Yazdırma butonu menünün altında.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yap.png" alt="Yap: Menü açık başlar, isteyen daraltır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yap.png" alt="Doğru: Menü açık başlar, isteyen daraltır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Menü açık başlar, isteyen daraltır.
+**Doğru.** Menü açık başlar, isteyen daraltır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yapma.png" alt="Yapma: Yalnızca ikonlar var, genişletme butonu yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yapma.png" alt="Yanlış: Yalnızca ikonlar var, genişletme butonu yok."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca ikonlar var, genişletme butonu yok.
+**Yanlış.** Yalnızca ikonlar var, genişletme butonu yok.
 {% endhint %}
 
 {% endcolumn %}

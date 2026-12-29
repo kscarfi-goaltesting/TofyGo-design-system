@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yap.png" alt="Yap: Üç çift var, hepsi ekrana sığıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yap.png" alt="Doğru: Üç çift var, hepsi ekrana sığıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç çift var, hepsi ekrana sığıyor.
+**Doğru.** Üç çift var, hepsi ekrana sığıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma.png" alt="Yapma: Yedi çift var, çocuk kaydırarak arıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma.png" alt="Yanlış: Yedi çift var, çocuk kaydırarak arıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yedi çift var, çocuk kaydırarak arıyor.
+**Yanlış.** Yedi çift var, çocuk kaydırarak arıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yap.png" alt="Yap: Kelimeler çizimlerle farklı sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yap.png" alt="Doğru: Kelimeler çizimlerle farklı sırada."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kelimeler çizimlerle farklı sırada.
+**Doğru.** Kelimeler çizimlerle farklı sırada.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma.png" alt="Yapma: Her kelime çiziminin tam karşısında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma.png" alt="Yanlış: Her kelime çiziminin tam karşısında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kelime çiziminin tam karşısında.
+**Yanlış.** Her kelime çiziminin tam karşısında.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yap.png" alt="Yap: Her çizimin tek bir kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yap.png" alt="Doğru: Her çizimin tek bir kelimesi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her çizimin tek bir kelimesi var.
+**Doğru.** Her çizimin tek bir kelimesi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yapma.png" alt="Yapma: Aynı kelime sağda iki kez yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yapma.png" alt="Yanlış: Aynı kelime sağda iki kez yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı kelime sağda iki kez yazıyor.
+**Yanlış.** Aynı kelime sağda iki kez yazıyor.
 {% endhint %}
 
 {% endcolumn %}

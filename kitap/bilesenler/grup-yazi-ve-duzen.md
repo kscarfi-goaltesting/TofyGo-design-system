@@ -48,7 +48,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Avatar](avatar.md) | Tofy gösterilecekse | [CharacterStage](character-stage.md) |
 | [AvatarGroup](avatar-group.md) | Her kişiye ayrı ayrı dokunulacaksa | [ChildRow](child-row.md) |
 | [AvatarGroup](avatar-group.md) | Tek kişi varsa | [Avatar](avatar.md) |
-| [AvatarGroup](avatar-group.md) | Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz | [Text](text.md) |
+| [AvatarGroup](avatar-group.md) | Yalnızca kaç kişi olduğu önemliyse: "24 children" yazın | [Text](text.md) |
 | [Badge](badge.md) | Dokunulacak ya da seçilecekse | [Chip](chip.md) |
 | [Badge](badge.md) | Yalnızca yeni bir şey olduğunu gösterecekse | [Indicator](indicator.md) |
 | [Badge](badge.md) | Çocuğun cevabına karşılık verecekse | [FeedbackBar](feedback-bar.md) |

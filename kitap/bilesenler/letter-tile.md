@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap.png" alt="Yap: Giden harfin yuvası boş duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap.png" alt="Doğru: Giden harfin yuvası boş duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Giden harfin yuvası boş duruyor.
+**Doğru.** Giden harfin yuvası boş duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma.png" alt="Yapma: Giden harfin yeri kapanmış, taşlar kaymış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma.png" alt="Yanlış: Giden harfin yeri kapanmış, taşlar kaymış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Giden harfin yeri kapanmış, taşlar kaymış.
+**Yanlış.** Giden harfin yeri kapanmış, taşlar kaymış.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yap.png" alt="Yap: Her taşta tek harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yap.png" alt="Doğru: Her taşta tek harf var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her taşta tek harf var.
+**Doğru.** Her taşta tek harf var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma.png" alt="Yapma: Taşlarda hece ve kelime var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma.png" alt="Yanlış: Taşlarda hece ve kelime var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Taşlarda hece ve kelime var.
+**Yanlış.** Taşlarda hece ve kelime var.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yap.png" alt="Yap: Harfler kelimedeki gibi küçük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yap.png" alt="Doğru: Harfler kelimedeki gibi küçük."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Harfler kelimedeki gibi küçük.
+**Doğru.** Harfler kelimedeki gibi küçük.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma.png" alt="Yapma: Harfler büyük, kelime küçük yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma.png" alt="Yanlış: Harfler büyük, kelime küçük yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Harfler büyük, kelime küçük yazılıyor.
+**Yanlış.** Harfler büyük, kelime küçük yazılıyor.
 {% endhint %}
 
 {% endcolumn %}

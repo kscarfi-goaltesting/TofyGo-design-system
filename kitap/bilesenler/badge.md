@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yap.png" alt="Yap: Kelime durumu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yap.png" alt="Doğru: Kelime durumu söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kelime durumu söylüyor.
+**Doğru.** Kelime durumu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yapma.png" alt="Yapma: Yeşil zemin bittiğini anlatsın diye bekleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yapma.png" alt="Yanlış: Yeşil zemin bittiğini anlatsın diye bekleniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yeşil zemin bittiğini anlatsın diye bekleniyor.
+**Yanlış.** Yeşil zemin bittiğini anlatsın diye bekleniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yap.png" alt="Yap: Yalnızca yeni olan dolu renkte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yap.png" alt="Doğru: Yalnızca yeni olan dolu renkte."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yeni olan dolu renkte.
+**Doğru.** Yalnızca yeni olan dolu renkte.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yapma.png" alt="Yapma: Üç etiket birden dolu renkte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yapma.png" alt="Yanlış: Üç etiket birden dolu renkte."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç etiket birden dolu renkte.
+**Yanlış.** Üç etiket birden dolu renkte.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yap.png" alt="Yap: Etiket iki kelime, açıklama altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yap.png" alt="Doğru: Etiket iki kelime, açıklama altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Etiket iki kelime, açıklama altında.
+**Doğru.** Etiket iki kelime, açıklama altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yapma.png" alt="Yapma: Etiketin içinde bir cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yapma.png" alt="Yanlış: Etiketin içinde bir cümle var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiketin içinde bir cümle var.
+**Yanlış.** Etiketin içinde bir cümle var.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yap.png" alt="Yap: Yarım kalan iş &quot;Not yet&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yap.png" alt="Doğru: Yarım kalan iş &quot;Not yet&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yarım kalan iş "Not yet" diyor.
+**Doğru.** Yarım kalan iş "Not yet" diyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yapma.png" alt="Yapma: Yarım kalan iş uyarı gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yapma.png" alt="Yanlış: Yarım kalan iş uyarı gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yarım kalan iş uyarı gibi duruyor.
+**Yanlış.** Yarım kalan iş uyarı gibi duruyor.
 {% endhint %}
 
 {% endcolumn %}

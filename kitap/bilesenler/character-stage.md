@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/after-the-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/after-the-answer-yap.png" alt="Yap: Tofy cevaptan sonra, çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/after-the-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/after-the-answer-yap.png" alt="Doğru: Tofy cevaptan sonra, çubukta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tofy cevaptan sonra, çubukta.
+**Doğru.** Tofy cevaptan sonra, çubukta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/after-the-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/after-the-answer-yapma.png" alt="Yapma: Tofy şıkların yanında bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/after-the-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/after-the-answer-yapma.png" alt="Yanlış: Tofy şıkların yanında bekliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tofy şıkların yanında bekliyor.
+**Yanlış.** Tofy şıkların yanında bekliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/one-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/one-character-yap.png" alt="Yap: Ekranda tek Tofy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/one-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/one-character-yap.png" alt="Doğru: Ekranda tek Tofy."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek Tofy.
+**Doğru.** Ekranda tek Tofy.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/one-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/one-character-yapma.png" alt="Yapma: Yan yana iki Tofy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/one-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/one-character-yapma.png" alt="Yanlış: Yan yana iki Tofy."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yan yana iki Tofy.
+**Yanlış.** Yan yana iki Tofy.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/big-enough-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/big-enough-yap.png" alt="Yap: Tofy en az 96 px, tam boy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/big-enough-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/big-enough-yap.png" alt="Doğru: Tofy en az 96 px, tam boy."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tofy en az 96 px, tam boy.
+**Doğru.** Tofy en az 96 px, tam boy.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/big-enough-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/big-enough-yapma.png" alt="Yapma: Tofy bir rozet gibi yazının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/character-stage/big-enough-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/character-stage/big-enough-yapma.png" alt="Yanlış: Tofy bir rozet gibi yazının içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tofy bir rozet gibi yazının içinde.
+**Yanlış.** Tofy bir rozet gibi yazının içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -164,9 +164,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
 | **Hata hâli** | Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir. |
 | **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
-| **Boylar** | `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
-| **Kalan yer** | `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Kabı esnek bir dikey dizidir. |
-| **Kenara basınca** | `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. |
+| **Boylar** | `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez. |
+| **Kalan yer** | `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Verilen poz da kabın enine kadar büyür. Kabı esnek bir dikey dizidir. |
+| **Kenara basınca** | `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. `interactive` de verildiyse dokunma alanı ayaklarından 8 px yukarıda biter: alttaki karta basan parmak ona değmez. |
 | **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
 | **Uzun metin** | Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir. |
 | **Boş hâl** | `motion` verilmezse Tofy durduğu yerde nefes alır. |
@@ -250,7 +250,7 @@ const t = useTokens(); // bileşenin içinde
 | --- | --- |
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | `interactive` ise Tofy’ye selam verdirir. |
 
-- Süs olan yerde `alt=""` ver, okuyucu atlasın.
+- Süs olan yerde `alt=""` verin, okuyucu atlasın.
 - Kendiliğinden başlayan hareket beş saniyeyi geçmez.
 - Saniyede üçten fazla parlama yoktur.
 
@@ -357,12 +357,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `character-stage.size.md` | 200 px | `ref.size.200` |
 | `character-stage.size.lg` | 320 px | `ref.size.320` |
 | `character-stage.size.xl` | 640 px | `ref.size.640` |
-| `character-stage.tallest.narrow` | 0.6 |  |
-| `character-stage.tallest.wide` | 0.62 |  |
+| `character-stage.tallest.narrow` | 0.48 |  |
+| `character-stage.tallest.wide` | 0.496 |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.place` `radius.card` `scale.pressed`
+Doğrudan okuduğu anlamsal değerler: `line-width.focus` `motion.fade` `motion.place` `radius.card` `scale.pressed` `space.xs`
 
 ## Yakın bileşenler
 

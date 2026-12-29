@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yap.png" alt="Yap: Nokta, zemini görünen butonun kenarında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yap.png" alt="Doğru: Nokta, zemini görünen butonun kenarında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Nokta, zemini görünen butonun kenarında.
+**Doğru.** Nokta, zemini görünen butonun kenarında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yapma.png" alt="Yapma: Nokta, zemini olmayan butonun köşesinde havada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yapma.png" alt="Yanlış: Nokta, zemini olmayan butonun köşesinde havada."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Nokta, zemini olmayan butonun köşesinde havada.
+**Yanlış.** Nokta, zemini olmayan butonun köşesinde havada.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yap.png" alt="Yap: Nokta, yeni olanın adının başında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yap.png" alt="Doğru: Nokta, yeni olanın adının başında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Nokta, yeni olanın adının başında.
+**Doğru.** Nokta, yeni olanın adının başında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yapma.png" alt="Yapma: Nokta, yazılı butonun uzak köşesinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yapma.png" alt="Yanlış: Nokta, yazılı butonun uzak köşesinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Nokta, yazılı butonun uzak köşesinde.
+**Yanlış.** Nokta, yazılı butonun uzak köşesinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.png" alt="Yap: Çocuk ekranında yalnızca nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.png" alt="Doğru: Çocuk ekranında yalnızca nokta var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuk ekranında yalnızca nokta var.
+**Doğru.** Çocuk ekranında yalnızca nokta var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yapma.png" alt="Yapma: Çocuk ekranında okunmamış sayısı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yapma.png" alt="Yanlış: Çocuk ekranında okunmamış sayısı var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuk ekranında okunmamış sayısı var.
+**Yanlış.** Çocuk ekranında okunmamış sayısı var.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.png" alt="Yap: Yalnızca yeni şehirde nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.png" alt="Doğru: Yalnızca yeni şehirde nokta var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yeni şehirde nokta var.
+**Doğru.** Yalnızca yeni şehirde nokta var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yapma.png" alt="Yapma: Her şehirde nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yapma.png" alt="Yanlış: Her şehirde nokta var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her şehirde nokta var.
+**Yanlış.** Her şehirde nokta var.
 {% endhint %}
 
 {% endcolumn %}

@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.png" alt="Yap: Karıştırılmış karelerde numara yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.png" alt="Doğru: Karıştırılmış karelerde numara yok."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Karıştırılmış karelerde numara yok.
+**Doğru.** Karıştırılmış karelerde numara yok.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.png" alt="Yapma: Karelerin üstünde adım numarası var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.png" alt="Yanlış: Karelerin üstünde adım numarası var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Karelerin üstünde adım numarası var.
+**Yanlış.** Karelerin üstünde adım numarası var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.png" alt="Yap: Her karede taşıma butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.png" alt="Doğru: Her karede taşıma butonu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her karede taşıma butonu var.
+**Doğru.** Her karede taşıma butonu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.png" alt="Yapma: Yalnızca sürükleme anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.png" alt="Yanlış: Yalnızca sürükleme anlatılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca sürükleme anlatılıyor.
+**Yanlış.** Yalnızca sürükleme anlatılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.png" alt="Yap: Cümleler benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.png" alt="Doğru: Cümleler benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümleler benzer uzunlukta.
+**Doğru.** Cümleler benzer uzunlukta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.png" alt="Yapma: Bir kare uzun, öbürü tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.png" alt="Yanlış: Bir kare uzun, öbürü tek kelime."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir kare uzun, öbürü tek kelime.
+**Yanlış.** Bir kare uzun, öbürü tek kelime.
 {% endhint %}
 
 {% endcolumn %}

@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap.png" alt="Yap: Yanlıştan sonra çubuk yerinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap.png" alt="Doğru: Yanlıştan sonra çubuk yerinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yanlıştan sonra çubuk yerinde.
+**Doğru.** Yanlıştan sonra çubuk yerinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma.png" alt="Yapma: Yanlıştan sonra çubuk geri gitmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma.png" alt="Yanlış: Yanlıştan sonra çubuk geri gitmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlıştan sonra çubuk geri gitmiş.
+**Yanlış.** Yanlıştan sonra çubuk geri gitmiş.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap.png" alt="Yap: &quot;6 / 10&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap.png" alt="Doğru: &quot;6 / 10&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** "6 / 10" yazıyor.
+**Doğru.** "6 / 10" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma.png" alt="Yapma: Yüzde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma.png" alt="Yanlış: Yüzde yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yüzde yazıyor.
+**Yanlış.** Yüzde yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap.png" alt="Yap: Ekranda tek çubuk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap.png" alt="Doğru: Ekranda tek çubuk."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek çubuk.
+**Doğru.** Ekranda tek çubuk.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma.png" alt="Yapma: Üst üste iki çubuk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma.png" alt="Yanlış: Üst üste iki çubuk."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üst üste iki çubuk.
+**Yanlış.** Üst üste iki çubuk.
 {% endhint %}
 
 {% endcolumn %}

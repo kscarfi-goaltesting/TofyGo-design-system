@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yap.png" alt="Yap: Konu tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yap.png" alt="Doğru: Konu tek kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Konu tek kelime.
+**Doğru.** Konu tek kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yapma.png" alt="Yapma: Çipin içinde bir cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yapma.png" alt="Yanlış: Çipin içinde bir cümle var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çipin içinde bir cümle var.
+**Yanlış.** Çipin içinde bir cümle var.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap.png" alt="Yap: Seçenekler alt satıra iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap.png" alt="Doğru: Seçenekler alt satıra iniyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçenekler alt satıra iniyor.
+**Doğru.** Seçenekler alt satıra iniyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma.png" alt="Yapma: Seçenekler yana kayan bir şeritte saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma.png" alt="Yanlış: Seçenekler yana kayan bir şeritte saklı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Seçenekler yana kayan bir şeritte saklı.
+**Yanlış.** Seçenekler yana kayan bir şeritte saklı.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yap.png" alt="Yap: Seçilen çip ve okunan çip farklı görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yap.png" alt="Doğru: Seçilen çip ve okunan çip farklı görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçilen çip ve okunan çip farklı görünüyor.
+**Doğru.** Seçilen çip ve okunan çip farklı görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yapma.png" alt="Yapma: Dokunulmayan bilgi seçenek gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yapma.png" alt="Yanlış: Dokunulmayan bilgi seçenek gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dokunulmayan bilgi seçenek gibi duruyor.
+**Yanlış.** Dokunulmayan bilgi seçenek gibi duruyor.
 {% endhint %}
 
 {% endcolumn %}

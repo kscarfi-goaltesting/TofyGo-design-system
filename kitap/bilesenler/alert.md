@@ -57,20 +57,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.png" alt="Yap: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.png" alt="Doğru: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne olduğu ve ne yapılabileceği yazıyor.
+**Doğru.** Ne olduğu ve ne yapılabileceği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.png" alt="Yapma: Yalnızca sorun yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.png" alt="Yanlış: Yalnızca sorun yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca sorun yazıyor.
+**Yanlış.** Yalnızca sorun yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -81,20 +81,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.png" alt="Yap: İçindeki eylem sessiz buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.png" alt="Doğru: İçindeki eylem sessiz buton."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İçindeki eylem sessiz buton.
+**Doğru.** İçindeki eylem sessiz buton.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.png" alt="Yapma: İçindeki eylem dolu mor buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.png" alt="Yanlış: İçindeki eylem dolu mor buton."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İçindeki eylem dolu mor buton.
+**Yanlış.** İçindeki eylem dolu mor buton.
 {% endhint %}
 
 {% endcolumn %}
@@ -105,20 +105,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.png" alt="Yap: Aynı konudaki bilgiler tek kutuda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.png" alt="Doğru: Aynı konudaki bilgiler tek kutuda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Aynı konudaki bilgiler tek kutuda.
+**Doğru.** Aynı konudaki bilgiler tek kutuda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.png" alt="Yapma: Her cümle kendi kutusunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.png" alt="Yanlış: Her cümle kendi kutusunda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her cümle kendi kutusunda.
+**Yanlış.** Her cümle kendi kutusunda.
 {% endhint %}
 
 {% endcolumn %}
@@ -129,20 +129,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Yap: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Doğru: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.
+**Doğru.** Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yapma: Sıradan bir not da kırmızı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yanlış: Sıradan bir not da kırmızı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradan bir not da kırmızı.
+**Yanlış.** Sıradan bir not da kırmızı.
 {% endhint %}
 
 {% endcolumn %}

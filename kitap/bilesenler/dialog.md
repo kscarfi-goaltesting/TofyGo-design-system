@@ -46,9 +46,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ## Başkasını seçin
 
 - Geri alınamayan bir iş onaylanacaksa: [AlertDialog](alert-dialog.md)
-- Yalnızca bir şeyin olduğunu söylüyorsan: [Toast](toast.md)
+- Yalnızca bir şeyin olduğunu söylüyorsanız: [Toast](toast.md)
 - Uzun bir liste ya da seçim gösterilecekse: [Sheet](sheet.md)
-- Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın: [IconButton](icon-button.md)
+- Çocuk bir ekrandan çıkıyorsa pencere açmayın, doğrudan çıksın: [IconButton](icon-button.md)
 - Ayarlar ya da mağaza çocuk ekranından açılacaksa: [ParentGate](parent-gate.md)
 
 ## Doğru ve yanlış
@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.png" alt="Yap: Başlık ve buton işi söylüyor: &quot;New name for Class 4B&quot;, &quot;Save name&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.png" alt="Doğru: Başlık ve buton işi söylüyor: &quot;New name for Class 4B&quot;, &quot;Save name&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık ve buton işi söylüyor: "New name for Class 4B", "Save name".
+**Doğru.** Başlık ve buton işi söylüyor: "New name for Class 4B", "Save name".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.png" alt="Yapma: &quot;Edit&quot; ve altında &quot;OK&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.png" alt="Yanlış: &quot;Edit&quot; ve altında &quot;OK&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Edit" ve altında "OK".
+**Yanlış.** "Edit" ve altında "OK".
 {% endhint %}
 
 {% endcolumn %}
@@ -80,44 +80,44 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yap.png" alt="Yap: En çok iki buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yap.png" alt="Doğru: En çok iki buton."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok iki buton.
+**Doğru.** En çok iki buton.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yapma.png" alt="Yapma: Yan yana üç dört seçenek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yapma.png" alt="Yanlış: Yan yana üç dört seçenek."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yan yana üç dört seçenek.
+**Yanlış.** Yan yana üç dört seçenek.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullan.
+**Neden?** Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullanın.
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yap.png" alt="Yap: Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yap.png" alt="Doğru: Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor.
+**Doğru.** Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yapma.png" alt="Yapma: Çocuğa çıkarken &quot;Are you sure?&quot; diye soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yapma.png" alt="Yanlış: Çocuğa çıkarken &quot;Are you sure?&quot; diye soruluyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğa çıkarken "Are you sure?" diye soruluyor.
+**Yanlış.** Çocuğa çıkarken "Are you sure?" diye soruluyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -157,7 +157,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar pencere** | 600 px altında alta yaslanır ve ekranın genişliğini alır. |
-| **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver. |
+| **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` verin. |
 | **Uzun içerik** | İçerik kayar, başlık ve butonlar yerinde kalır. |
 | **Kapanırken** | Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez. |
 | **Ekran klavyesi** | Pencere klavyenin üstüne çıkar, yazılan alan görünür. |

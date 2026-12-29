@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.png" alt="Yap: Ekranda tek sarı alan."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.png" alt="Doğru: Ekranda tek sarı alan."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek sarı alan.
+**Doğru.** Ekranda tek sarı alan.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.png" alt="Yapma: İki sarı alan üst üste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.png" alt="Yanlış: İki sarı alan üst üste."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki sarı alan üst üste.
+**Yanlış.** İki sarı alan üst üste.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Yap: Kartlar düz, renkleri yeter."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Doğru: Kartlar düz, renkleri yeter."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartlar düz, renkleri yeter.
+**Doğru.** Kartlar düz, renkleri yeter.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yapma: Her kartın köşesinden bir iz taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yanlış: Her kartın köşesinden bir iz taşıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kartın köşesinden bir iz taşıyor.
+**Yanlış.** Her kartın köşesinden bir iz taşıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.png" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.png" alt="Doğru: İçteki kart başka bir tonda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İçteki kart başka bir tonda.
+**Doğru.** İçteki kart başka bir tonda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.png" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.png" alt="Yanlış: Kart, zeminle aynı tonda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kart, zeminle aynı tonda.
+**Yanlış.** Kart, zeminle aynı tonda.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.png" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.png" alt="Doğru: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
+**Doğru.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.png" alt="Yapma: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.png" alt="Yanlış: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
+**Yanlış.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
 {% endhint %}
 
 {% endcolumn %}

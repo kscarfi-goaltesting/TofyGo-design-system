@@ -84,7 +84,7 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 Ekran 20 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="../bilesenler/city-window.md">../bilesenler/city-window.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="../bilesenler/journey-map.md">../bilesenler/journey-map.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="../bilesenler/learning-image.md">../bilesenler/learning-image.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını ya da sayfanın açılmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="../bilesenler/offline-state.md">../bilesenler/offline-state.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="../bilesenler/passport-page.md">../bilesenler/passport-page.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="../bilesenler/skill-progress.md">../bilesenler/skill-progress.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>StampPress</strong></td><td>Kazanılan damgayı çocuğun kendi eliyle bastığı pasaport sayfası.</td><td><a href="../bilesenler/stamp-press.md">../bilesenler/stamp-press.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="../bilesenler/character-stage.md">../bilesenler/character-stage.md</a></td><td></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="../bilesenler/visited-days.md">../bilesenler/visited-days.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="../bilesenler/city-window.md">../bilesenler/city-window.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>Icon</strong></td><td>Bir işi, bir nesneyi ya da bir durumu tek bakışta anlatan küçük çizim.</td><td><a href="../bilesenler/icon.md">../bilesenler/icon.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="../bilesenler/journey-map.md">../bilesenler/journey-map.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="../bilesenler/learning-image.md">../bilesenler/learning-image.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını ya da sayfanın açılmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="../bilesenler/offline-state.md">../bilesenler/offline-state.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="../bilesenler/passport-page.md">../bilesenler/passport-page.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="../bilesenler/skill-progress.md">../bilesenler/skill-progress.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>StampPress</strong></td><td>Kazanılan damgayı çocuğun kendi eliyle bastığı pasaport sayfası.</td><td><a href="../bilesenler/stamp-press.md">../bilesenler/stamp-press.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="../bilesenler/character-stage.md">../bilesenler/character-stage.md</a></td><td></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="../bilesenler/visited-days.md">../bilesenler/visited-days.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -97,14 +97,16 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 {% code title="Passport.tsx" %}
 ```tsx
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react';
+import { HomeIcon, ListeningIcon, MyJourneyIcon, PassportIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { Button, CityWindow, Heading, Icon, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
   { id: 'passport', label: 'Passport', icon: PassportIcon },
   { id: 'journey', label: 'Journey', icon: MyJourneyIcon },
 ];
+
+const skillIcons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export interface PassportProps {
   /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
@@ -181,7 +183,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, onStamp
               {missing ? (
                 <OfflineState reason="not-loaded" size="full" {...missing} />
               ) : (
-                <Stack gap="md">
+                <Stack gap={roomy ? 'md' : 'sm'}>
                   <PageHeader size="lg" title="My passport" />
                   {newStamp && (isFresh || !mark) ? (
                     <StampPress
@@ -262,26 +264,13 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
           title={`You are in ${city.name}.`}
           art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
           note={
-            layout.beside || layout.roomy ? (
-              <Stack direction="horizontal" align="center" gap="sm">
-                <SkillProgress skills={skills} current={next.skill} />
-                <Text size="question">{next.title}</Text>
-              </Stack>
-            ) : (
-              <Card size="md">
-                <Stack gap="xs">
-                  <Text size="question">{next.title}</Text>
-                  <Stack direction="horizontal" align="center" gap="xs">
-                    <SkillProgress skills={skills} current={next.skill} />
-                    {/* Tofy kalan yeri doldurur: dar telefonda küçülür, karttan taşmaz. */}
-                    <Stack grow align="end">
-                      <CharacterStage motion="breathe" size="md" alt="" />
-                    </Stack>
-                  </Stack>
-                </Stack>
-              </Card>
-            )
+            <Stack direction="horizontal" align="center" gap="sm">
+              {/* Pencerenin kendisi patidir: yanında ikinci pati değil, becerinin ikonu durur. */}
+              {layout.roomy ? <Icon icon={skillIcons[next.skill]} size="lg" tone="primary" /> : <SkillProgress skills={skills} current={next.skill} />}
+              <Text size="question">{next.title}</Text>
+            </Stack>
           }
+          character={!layout.beside && !layout.roomy && <CharacterStage motion="breathe" size="fill" alt="" />}
           action={{ children: `Open ${city.name}`, onPress: onEnter }}
         />
       )}
@@ -293,11 +282,13 @@ interface MomentProps extends TodayLayout {
   title: string;
   art: ReactNode;
   note?: ReactNode;
+  /** Telefonda kalan yeri doldurur, butonun kenarına basar. */
+  character?: ReactNode;
   action: { children: string; onPress: () => void };
 }
 
 /** Başlık boş köşede, şehir altında, tek ana buton en altta. Yan yana dururken söz solda, şehir sağdadır. */
-function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
+function Moment({ beside, roomy, title, art, note, character, action }: MomentProps) {
   const heading = (
     <Heading level={1} size="display">
       {title}
@@ -315,13 +306,17 @@ function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
       </Stack>
     );
   return (
-    <Stack grow justify="between" gap="md">
-      <Stack grow gap="md">
+    <Stack grow gap="md">
+      <Stack grow={!character} gap="md">
         {heading}
         {art}
         {note}
       </Stack>
-      <Button fullWidth {...action} />
+      {/* Markanın karakteri yoksa yeri boş kalır, buton yine en alttadır. */}
+      <Stack grow={!!character} justify="end" gap="none">
+        {character}
+        <Button fullWidth {...action} />
+      </Stack>
     </Stack>
   );
 }
@@ -335,14 +330,16 @@ function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
 {% code title="Passport.tsx" %}
 ```tsx
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react-native';
+import { HomeIcon, ListeningIcon, MyJourneyIcon, PassportIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { Button, CityWindow, Heading, Icon, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react-native';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
   { id: 'passport', label: 'Passport', icon: PassportIcon },
   { id: 'journey', label: 'Journey', icon: MyJourneyIcon },
 ];
+
+const skillIcons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export interface PassportProps {
   /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
@@ -419,7 +416,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, onStamp
               {missing ? (
                 <OfflineState reason="not-loaded" size="full" {...missing} />
               ) : (
-                <Stack gap="md">
+                <Stack gap={roomy ? 'md' : 'sm'}>
                   <PageHeader size="lg" title="My passport" />
                   {newStamp && (isFresh || !mark) ? (
                     <StampPress
@@ -500,26 +497,13 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
           title={`You are in ${city.name}.`}
           art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
           note={
-            layout.beside || layout.roomy ? (
-              <Stack direction="horizontal" align="center" gap="sm">
-                <SkillProgress skills={skills} current={next.skill} />
-                <Text size="question">{next.title}</Text>
-              </Stack>
-            ) : (
-              <Card size="md">
-                <Stack gap="xs">
-                  <Text size="question">{next.title}</Text>
-                  <Stack direction="horizontal" align="center" gap="xs">
-                    <SkillProgress skills={skills} current={next.skill} />
-                    {/* Tofy kalan yeri doldurur: dar telefonda küçülür, karttan taşmaz. */}
-                    <Stack grow align="end">
-                      <CharacterStage motion="breathe" size="md" alt="" />
-                    </Stack>
-                  </Stack>
-                </Stack>
-              </Card>
-            )
+            <Stack direction="horizontal" align="center" gap="sm">
+              {/* Pencerenin kendisi patidir: yanında ikinci pati değil, becerinin ikonu durur. */}
+              {layout.roomy ? <Icon icon={skillIcons[next.skill]} size="lg" tone="primary" /> : <SkillProgress skills={skills} current={next.skill} />}
+              <Text size="question">{next.title}</Text>
+            </Stack>
           }
+          character={!layout.beside && !layout.roomy && <CharacterStage motion="breathe" size="fill" alt="" />}
           action={{ children: `Open ${city.name}`, onPress: onEnter }}
         />
       )}
@@ -531,11 +515,13 @@ interface MomentProps extends TodayLayout {
   title: string;
   art: ReactNode;
   note?: ReactNode;
+  /** Telefonda kalan yeri doldurur, butonun kenarına basar. */
+  character?: ReactNode;
   action: { children: string; onPress: () => void };
 }
 
 /** Başlık boş köşede, şehir altında, tek ana buton en altta. Yan yana dururken söz solda, şehir sağdadır. */
-function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
+function Moment({ beside, roomy, title, art, note, character, action }: MomentProps) {
   const heading = (
     <Heading level={1} size="display">
       {title}
@@ -553,13 +539,17 @@ function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
       </Stack>
     );
   return (
-    <Stack grow justify="between" gap="md">
-      <Stack grow gap="md">
+    <Stack grow gap="md">
+      <Stack grow={!character} gap="md">
         {heading}
         {art}
         {note}
       </Stack>
-      <Button fullWidth {...action} />
+      {/* Markanın karakteri yoksa yeri boş kalır, buton yine en alttadır. */}
+      <Stack grow={!!character} justify="end" gap="none">
+        {character}
+        <Button fullWidth {...action} />
+      </Stack>
     </Stack>
   );
 }

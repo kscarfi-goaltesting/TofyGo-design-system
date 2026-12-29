@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.png" alt="Yap: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.png" alt="Doğru: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad, işaretlenince ne olacağını söylüyor.
+**Doğru.** Ad, işaretlenince ne olacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.png" alt="Yapma: Ad olumsuz kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.png" alt="Yanlış: Ad olumsuz kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad olumsuz kurulmuş.
+**Yanlış.** Ad olumsuz kurulmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.png" alt="Yap: İzin kutusu boş geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.png" alt="Doğru: İzin kutusu boş geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İzin kutusu boş geliyor.
+**Doğru.** İzin kutusu boş geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.png" alt="Yapma: İzin kutusu işaretli geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.png" alt="Yanlış: İzin kutusu işaretli geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İzin kutusu işaretli geliyor.
+**Yanlış.** İzin kutusu işaretli geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.png" alt="Yap: Her kutu tek şey soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.png" alt="Doğru: Her kutu tek şey soruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her kutu tek şey soruyor.
+**Doğru.** Her kutu tek şey soruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.png" alt="Yapma: Bir kutu iki şeyi birden soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.png" alt="Yanlış: Bir kutu iki şeyi birden soruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir kutu iki şeyi birden soruyor.
+**Yanlış.** Bir kutu iki şeyi birden soruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.png" alt="Yap: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.png" alt="Doğru: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton açık, eksik kutunun altında ne yapılacağı yazıyor.
+**Doğru.** Buton açık, eksik kutunun altında ne yapılacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.png" alt="Yanlış: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton kapalı, nedeni yazmıyor.
+**Yanlış.** Buton kapalı, nedeni yazmıyor.
 {% endhint %}
 
 {% endcolumn %}

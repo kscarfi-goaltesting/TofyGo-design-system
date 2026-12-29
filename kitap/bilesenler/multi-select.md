@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/show-few-yap.png" alt="Yap: Üç seçenek göz önünde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/show-few-yap.png" alt="Doğru: Üç seçenek göz önünde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç seçenek göz önünde duruyor.
+**Doğru.** Üç seçenek göz önünde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/show-few-yapma.png" alt="Yapma: Üç seçenek listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/show-few-yapma.png" alt="Yanlış: Üç seçenek listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç seçenek listenin arkasında.
+**Yanlış.** Üç seçenek listenin arkasında.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/say-limit-yap.png" alt="Yap: Sınır listenin altında baştan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/say-limit-yap.png" alt="Doğru: Sınır listenin altında baştan yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sınır listenin altında baştan yazıyor.
+**Doğru.** Sınır listenin altında baştan yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/say-limit-yapma.png" alt="Yapma: Sınır ancak aşıldıktan sonra söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/say-limit-yapma.png" alt="Yanlış: Sınır ancak aşıldıktan sonra söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sınır ancak aşıldıktan sonra söyleniyor.
+**Yanlış.** Sınır ancak aşıldıktan sonra söyleniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/plural-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/plural-label-yap.png" alt="Yap: Etiket ve yer tutucu birden çok seçileceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/plural-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/plural-label-yap.png" alt="Doğru: Etiket ve yer tutucu birden çok seçileceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Etiket ve yer tutucu birden çok seçileceğini söylüyor.
+**Doğru.** Etiket ve yer tutucu birden çok seçileceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/plural-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/plural-label-yapma.png" alt="Yapma: Etiket tek bir gün istiyor gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/plural-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/plural-label-yapma.png" alt="Yanlış: Etiket tek bir gün istiyor gibi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiket tek bir gün istiyor gibi.
+**Yanlış.** Etiket tek bir gün istiyor gibi.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/no-all-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/no-all-row-yap.png" alt="Yap: Bütün okul ayrı bir anahtar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/no-all-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/no-all-row-yap.png" alt="Doğru: Bütün okul ayrı bir anahtar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bütün okul ayrı bir anahtar.
+**Doğru.** Bütün okul ayrı bir anahtar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/no-all-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/no-all-row-yapma.png" alt="Yapma: “All classes” satırı ötekilerle birlikte seçili."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/multi-select/no-all-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/multi-select/no-all-row-yapma.png" alt="Yanlış: “All classes” satırı ötekilerle birlikte seçili."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** “All classes” satırı ötekilerle birlikte seçili.
+**Yanlış.** “All classes” satırı ötekilerle birlikte seçili.
 {% endhint %}
 
 {% endcolumn %}
@@ -189,7 +189,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Sınır** | `max` verilince cümle listenin altında baştan yazar. Dolunca kalan satırlar kapanır, cümle okunur; seçilenler yine bırakılabilir. |
 | **Salt okunur** | Seçimlerin hepsi yan yana yazılır, sığmayan alt satıra iner. Yazı seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Listede olmayan seçim** | `value` içindeki bir değer o an listede yoksa atılmaz ve başta kalır. “Temizle” onu da siler. Seçili ama kapalı bir seçenek silinmez. |
-| **Boş hâl** | Seçim yokken `placeholder` görünür. Aramadan sonuç çıkmazsa ne yapılacağı yazar. Hiç seçenek yoksa alan açılmaz; nedenini `description` ile söyle. |
+| **Boş hâl** | Seçim yokken `placeholder` görünür. Aramadan sonuç çıkmazsa ne yapılacağı yazar. Hiç seçenek yoksa alan açılmaz; nedenini `description` ile söyleyin. |
 | **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
 
 ## Hareket

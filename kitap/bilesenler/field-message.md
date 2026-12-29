@@ -1,5 +1,5 @@
 ---
-description: "Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler."
+description: "Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler."
 icon: pen-to-square
 tone: calm
 keywords:
@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yap.png" alt="Yap: Ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yap.png" alt="Doğru: Ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne yapılacağını söylüyor.
+**Doğru.** Ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yapma.png" alt="Yapma: Yalnızca bir şeyin yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yapma.png" alt="Yanlış: Yalnızca bir şeyin yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bir şeyin yanlış olduğunu söylüyor.
+**Yanlış.** Yalnızca bir şeyin yanlış olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yap.png" alt="Yap: Cümle kendi kontrolünün altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yap.png" alt="Doğru: Cümle kendi kontrolünün altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle kendi kontrolünün altında.
+**Doğru.** Cümle kendi kontrolünün altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yapma.png" alt="Yapma: Cümle iki alanın ortasında, uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yapma.png" alt="Yanlış: Cümle iki alanın ortasında, uzakta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle iki alanın ortasında, uzakta.
+**Yanlış.** Cümle iki alanın ortasında, uzakta.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yap.png" alt="Yap: Çocuğun alanında sarı `not-yet`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yap.png" alt="Doğru: Çocuğun alanında sarı `not-yet`."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuğun alanında sarı `not-yet`.
+**Doğru.** Çocuğun alanında sarı `not-yet`.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma.png" alt="Yapma: Çocuğun alanında kırmızı `danger`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma.png" alt="Yanlış: Çocuğun alanında kırmızı `danger`."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun alanında kırmızı `danger`.
+**Yanlış.** Çocuğun alanında kırmızı `danger`.
 {% endhint %}
 
 {% endcolumn %}
@@ -147,11 +147,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Bağ** | Kontrol onu `aria-describedby` ile gösterir: odak kontrole dönünce cümle yeniden okunur. |
 | **Sonuç** | `danger` yetişkinin, `not-yet` çocuğun alanındadır. `correct` ikisinde de aynıdır. `status` verilmezse cümle ikonsuz durur. |
-| **Ne zaman kalkar** | Alan düzelince cümleyi hemen kaldır. Yazarken yeni hata gösterme: kişi daha bitirmemiştir. |
+| **Ne zaman kalkar** | Alan düzelince cümleyi hemen kaldırın. Yazarken yeni hata göstermeyin: kişi daha bitirmemiştir. |
 | **Aralık** | Dizinin son parçasıdır, kontrolle arasını dizi verir. Hazır alandaki aralık `Stack gap="xs"` ile gelir. Boşken yer açmaz. |
 | **Dar kap** | Kabıyla birlikte daralır, ikon cümlenin önünde kalır. |
 | **Uzun metin** | Cümle alt satıra iner, ikon ilk satırda durur. Bir cümleyi geçmez. |
-| **Boş hâl** | Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çiz. |
+| **Boş hâl** | Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çizin. |
 | **Hata hâli** | Kendisi hata cümlesidir. Yazılan değer silinmez, seçim geri alınmaz. |
 
 ## Hareket
@@ -277,7 +277,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Web’de sürekli duran bir `status` bölgesidir: cümle gelince okunur, odak yerinden kalkmaz.
 - Native’de cümle gelince ekran okuyucuya söylenir. Ekranla birlikte gelen cümle ayrıca söylenmez, sırası gelince okunur.
-- Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile ver.
+- Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile verin.
 
 ## Kod
 
@@ -412,4 +412,4 @@ Doğrudan okuduğu anlamsal değerler: `type.helper`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Label</strong></td><td>Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür.</td><td><a href="label.md">label.md</a></td><td></td></tr><tr><td><strong>HintText</strong></td><td>Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="hint-text.md">hint-text.md</a></td><td></td></tr><tr><td><strong>ErrorSummary</strong></td><td>Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür.</td><td><a href="error-summary.md">error-summary.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Label</strong></td><td>Kendi kurduğunuz alanın adını yazar ve hazır alanların etiketiyle aynı görünür.</td><td><a href="label.md">label.md</a></td><td></td></tr><tr><td><strong>HintText</strong></td><td>Kendi kurduğunuz alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler.</td><td><a href="hint-text.md">hint-text.md</a></td><td></td></tr><tr><td><strong>ErrorSummary</strong></td><td>Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür.</td><td><a href="error-summary.md">error-summary.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr></tbody></table>

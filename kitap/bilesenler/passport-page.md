@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.png" alt="Yap: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.png" alt="Doğru: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damgalar tek bir kâğıt sayfaya basılı.
+**Doğru.** Damgalar tek bir kâğıt sayfaya basılı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.png" alt="Yapma: Her damga kendi kartının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.png" alt="Yanlış: Her damga kendi kartının içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her damga kendi kartının içinde.
+**Yanlış.** Her damga kendi kartının içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.png" alt="Yap: Bir iki boş yer bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.png" alt="Doğru: Bir iki boş yer bekler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir iki boş yer bekler.
+**Doğru.** Bir iki boş yer bekler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.png" alt="Yapma: Sayfada bir damga ve beş boş yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.png" alt="Yanlış: Sayfada bir damga ve beş boş yer var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayfada bir damga ve beş boş yer var.
+**Yanlış.** Sayfada bir damga ve beş boş yer var.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.png" alt="Yap: Yalnızca yeni damga basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.png" alt="Doğru: Yalnızca yeni damga basılır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yeni damga basılır.
+**Doğru.** Yalnızca yeni damga basılır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.png" alt="Yapma: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.png" alt="Yanlış: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayfa her açılınca bütün damgalar yeniden basılıyor.
+**Yanlış.** Sayfa her açılınca bütün damgalar yeniden basılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -445,9 +445,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.md` | 200 px | `ref.size.200` |
-| `passport-page.character.tallest.medium` | 0.3 |  |
-| `passport-page.character.tallest.narrow` | 0.22 |  |
-| `passport-page.character.tallest.wide` | 0.45 |  |
+| `passport-page.character.tallest.medium` | 0.225 |  |
+| `passport-page.character.tallest.narrow` | 0.18 |  |
+| `passport-page.character.tallest.wide` | 0.367 |  |
 | `passport-page.column.md` | 128 px | `ref.size.128` |
 | `passport-page.column.lg` | 160 px | `ref.size.160` |
 | `passport-page.column.xl` | 200 px | `ref.size.200` |
@@ -469,7 +469,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `passport-page.paired.fill` | 0.84 |  |
-| `passport-page.paired.tallest.narrow` | 0.16 |  |
+| `passport-page.paired.tallest.narrow` | 0.14 |  |
 | `passport-page.paired.tallest.short` | 0.2 |  |
 | `passport-page.paired.tallest.wide` | 0.27 |  |
 | `passport-page.pressed` | açık `#ffe7bf`, koyu `#241640` | `tone.record.emblem` |
@@ -490,7 +490,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-ring` `offset.press` `space.xs` `space.sm` `space.md` `space.lg` `text.default` `text.soft` `tilt.stamp`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-ring` `offset.press` `opacity.waiting` `space.xs` `space.sm` `space.md` `space.lg` `text.default` `text.soft` `tilt.stamp`
 
 ## Yakın bileşenler
 

@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Raf kendi ölçüsünü kovaladı.** Carousel kartın enini artık kabına göre hesaplıyor. Eni hemen yazınca sıranın boyu da değişti, onu izleyen gözlemci yeniden uyandı. Safari bunu döngü hatası diye bildirdi; yerel denetim yalnızca Chromium'da koşuyor ve orada kap hiç değişmiyordu. Ölçü artık bir sonraki çizimde yazılır. Kabı değiştiren test eski kodda düşüyor.
+
+**Oyun, başka markada TofyGo'nun resmini gösterdi.** Hidden Objects ve raftaki film kartı çizimi doğrudan adıyla çağırıyordu. Kerte ve Pırpır kendi İstanbul'unu gösterebilirdi. Örnekler artık markanın kendi sahnesinden ve o sahnede gerçekten duran nesnelerden seçer.
+
 **Şehir kutlamasında Tofy telefonda küçük kaldı.** Web'de Tofy damganın 1,2 katıydı, React Native'de 320 pikselde takılıyordu. İki görüntü yan yana konunca görüldü. Boyu artık iki platformda da damga veriyor, testi var.
 
 **Sevinen Tofy yazının üstüne sıçradı.** Pasaportta Tofy'ye duruşu kadar yer ayrılmıştı, sıçrayışı kadar değil. Duran görüntüde kusur yoktu, kare kare filmde şehrin adı örtülüyordu. Yer artık çizimin kendi sıçrayışından ölçülür; markanın çizimi değişince pay da değişir.

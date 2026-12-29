@@ -48,13 +48,14 @@ export function FeedbackBar({ keepSpace = false, testID, className, id, ref, ...
 
 /**
  * Çocuğun son bastığı öğe. Safari basılan butona odak vermez; geri bildirim gelince hangi şıkta olunduğu buradan bilinir.
+ * Dokunulan ama odak almayan parça (nesnelerin arandığı resim) `data-pressable` taşır.
  */
 function useLastPress(): RefObject<Element | null> {
   const pressed = useRef<Element | null>(null);
   useEffect(
     () =>
       listenAll(['pointerdown'], ({ target }) => {
-        pressed.current = target instanceof Element ? target.closest('button, a[href], [tabindex]') : null;
+        pressed.current = target instanceof Element ? target.closest('button, a[href], [tabindex], [data-pressable]') : null;
       }),
     [],
   );

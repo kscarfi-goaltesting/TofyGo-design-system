@@ -2,6 +2,7 @@ import { poses } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { characterMotionNames, enMessages, type CharacterMotion } from '@ds/core';
 import { characterMotions, loadCharacterStill } from '@ds/motion';
+import { userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SceneContext } from '../internal/scene.ts';
@@ -193,6 +194,20 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     await getByRole('button', { name: enMessages.CharacterStage.greet }).click();
     await expect.poll(() => container.querySelector('.ds-character-stage')!.getAttribute('data-motion-name')).toBe('hello');
     await expectNoAxeProblems(container);
+  });
+
+  it('kenara basan karakterin dokunma alanı bastığı karta değmez, odak halkası sahnenin yanlarında kesilmez', async () => {
+    const { container, getByRole } = await render(<CharacterStage motion="breathe" grounded interactive />);
+    const stage = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
+    const greet = getByRole('button').element();
+    const area = greet.getBoundingClientRect();
+    expect(area.top).toBeCloseTo(stage.top, 0);
+    expect(stage.bottom - area.bottom).toBeCloseTo(8, 0);
+    await userEvent.tab();
+    expect(document.activeElement).toBe(greet);
+    const { outlineOffset, outlineWidth } = getComputedStyle(greet);
+    expect(parseFloat(outlineWidth)).toBeGreaterThan(0);
+    expect(parseFloat(outlineOffset) + parseFloat(outlineWidth)).toBeLessThanOrEqual(0);
   });
 
   it('ekranda aynı anda tek karakter oynar', async () => {
