@@ -41,8 +41,8 @@ export interface FamilyAccountProps {
   site?: ComponentType<{ language: Locale; children: ReactNode }>;
 }
 
-/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. */
-const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'site' | 'onOpen'> & { language: Locale; wide: boolean; low: boolean }>({ language: 'en', wide: false, low: false, onOpen: () => {} });
+/** Her sahnenin bildiği: dil, yerleşim ve adımın kabı. `roomy`: tablet ve bilgisayar. `low`: yan tutulan telefon, enine yer vardır, boyuna yoktur. */
+const SetupContext = createContext<Pick<FamilyAccountProps, 'body' | 'onOpen'> & { language: Locale; wide: boolean; roomy: boolean; low: boolean }>({ language: 'en', wide: false, roomy: false, low: false, onOpen: () => {} });
 
 /** Ekranın iki dildeki sözü yan yana durur. Uygulamada bunun yerini çeviri dosyası alır. */
 function useWords() {
@@ -69,9 +69,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
   // Kapı 0, adımlar 1, 2 ve 3; sonrası hazır hesap.
   const { step, next, previous, isDone } = useStepper({ count: 4, defaultStep: saved?.step ?? 0 });
   const wide = useAtLeast('lg');
-  const tall = useAtLeast('md', 'height');
-  // Yan tutulan telefon: enine yer vardır, boyuna yoktur.
-  const low = useAtLeast('md') && !tall;
+  const [broad, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
   const go = (way: 'forward' | 'back') => () => {
     setDirection(way);
     if (way === 'forward') next();
@@ -93,7 +91,7 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
 
   return (
     <AppProvider locale={language} theme={draft.theme === 'auto' ? undefined : draft.theme}>
-      <SetupContext value={{ ...page, language, wide, low }}>
+      <SetupContext value={{ ...page, language, wide, roomy: broad && tall, low: broad && !tall }}>
         {Site ? <Site language={language}>{scenes}</Site> : scenes}
         {/* Kapıya ve sona çocuk da bakar: sitenin bağlantıları yalnızca adımların altında durur. */}
         {Site && isSetup && <SiteFooter />}
@@ -112,67 +110,81 @@ function SiteFooter() {
   return <Footer logo groups={[{ title: say('For parents', 'Ebeveynler için'), links: [link(say('Help', 'Yardım'), 'help'), link(say('Privacy notice', 'Gizlilik yazısı'), 'privacy'), link(say('Terms of use', 'Kullanım koşulları'), 'terms')] }]} legal="© 2026" />;
 }
 
-interface PageProps {
+interface SceneProps {
   title: string;
   text: string;
-  /** Kapıda ve sonda verilmez. */
-  step?: number;
-  /** Kapının ve sonun ana butonu. Adımlarda buton formundur. */
-  action?: ButtonProps;
   onBack?: () => void;
   children: ReactNode;
 }
 
 /**
- * Bütün sahnelerin çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, içerik sağa geçer.
+ * Üç adımın çatısı. Telefonda tek sütun. Geniş ekranda başlık solda durur, form sağa geçer.
  * İki düzen aynı ağaçtır: ekran çevrilince form yeniden kurulmaz, yazılan alan odağını, açık bölüm yerini korur.
  */
-function Page({ title, text, step, action, onBack, children }: PageProps) {
-  const { body: Body = Fragment, site, wide, low } = use(SetupContext);
-  // Küçük telefon yan tutulunca yalnızca kapı ve son ikiye ayrılır, butonları görünür kalır. Formda yarım genişlik alanlara dar gelir.
-  const split = wide || (low && !!action);
+function Page({ title, text, step, onBack, children }: SceneProps & { step: number }) {
+  const { body: Body = Fragment, wide } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
-  const gap = split ? 'lg' : 'md';
-  const header = <PageHeader title={title} description={text} onBack={onBack} size={action ? 'lg' : 'md'} />;
-  const button = action && <Button size="xl" fullWidth={!split} {...action} />;
-  // Uygulamada telefonun altında durur. Geniş ekranda ve sitede içeriğin hemen ardından gelir: orada sayfa kayar.
-  const isLast = !split && !site;
+  const gap = wide ? 'lg' : 'md';
+  const header = <PageHeader title={title} description={text} onBack={onBack} />;
   return (
-    // Tek işi olan sahne tam renktir, form sakin zeminde beyaz kartta durur.
-    <SafeAreaScreen tone={action ? 'calm' : 'page'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
-      {!split && header}
+    <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll={Body === Fragment}>
+      {!wide && header}
       <Body>
-        <Stack direction={split ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
-          {(split || step) && (
-            <Stack gap={gap} grow={split}>
-              {split && header}
-              {step && <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />}
-            </Stack>
-          )}
+        <Stack direction={wide ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
+          <Stack gap={gap} grow={wide}>
+            {wide && header}
+            <Stepper label={say('Set up', 'Kurulum')} steps={steps} current={String(step)} />
+          </Stack>
           <Stack gap="md" grow>
             {children}
-            {!isLast && button}
           </Stack>
         </Stack>
       </Body>
-      {isLast && button}
+    </SafeAreaScreen>
+  );
+}
+
+/**
+ * Kapı ve son: zemin tam renktir. Başlık, içerik ve tek iş bir bloktur, okuma eninde ekranın ortasında durur.
+ * Yan tutulan telefonda blok ikiye ayrılır: buton orada da kaydırmadan görünür.
+ */
+function Cover({ title, text, action, onBack, children }: SceneProps & { action: ButtonProps }) {
+  const { body: Body = Fragment, roomy, low } = use(SetupContext);
+  return (
+    <SafeAreaScreen tone="calm" width={low ? 'wide' : 'default'} scroll={Body === Fragment}>
+      <Body>
+        <Stack direction={low ? 'horizontal' : 'vertical'} align={low ? 'center' : 'stretch'} justify="center" gap={low ? 'lg' : 'md'} grow>
+          <Stack grow={low}>
+            <PageHeader title={title} description={text} onBack={onBack} size="lg" />
+          </Stack>
+          <Stack grow={low}>
+            <Card size={low ? 'md' : 'lg'}>
+              <Stack gap={low ? 'sm' : 'md'}>
+                {children}
+                <Button size="xl" fullWidth={!roomy} {...action} />
+              </Stack>
+            </Card>
+          </Stack>
+        </Stack>
+      </Body>
     </SafeAreaScreen>
   );
 }
 
 /** Kapı: ne sorulacağı baştan yazar. Çocuk buradan öteye geçmez. */
 function Door({ onStart, onBack }: { onStart: () => void; onBack: () => void }) {
+  const { roomy } = use(SetupContext);
   const say = useWords();
   const steps = useSteps();
   return (
-    <Page title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
-      <List label={say('The steps', 'Adımlar')}>
+    <Cover title={say('Family account', 'Aile hesabı')} text={say('Three short steps for a grown-up.', 'Bir yetişkin için üç kısa adım.')} onBack={onBack} action={{ children: say('Start', 'Başla'), onPress: onStart }}>
+      <List label={say('The steps', 'Adımlar')} divided>
         {steps.map(({ id, icon, label, text }) => (
-          <ListItem key={id} icon={icon} title={label} description={text} />
+          <ListItem key={id} size={roomy ? 'lg' : 'md'} icon={icon} title={label} description={text} />
         ))}
       </List>
-    </Page>
+    </Cover>
   );
 }
 
@@ -521,8 +533,8 @@ function Ready({ draft, onDone }: { draft: AccountDraft; onDone: () => void }) {
   const say = useWords();
   const name = draft.nickname.trim();
   return (
-    <Page title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
+    <Cover title={say('The account is ready.', 'Hesap hazır.')} text={say(`${name} is next.`, `Sırada ${name} var.`)} action={{ children: say('Open the map', 'Haritayı aç'), onPress: onDone }}>
       <ChildRow size="lg" name={name} activity={say('This picture is on the map.', 'Haritada bu resim durur.')} avatar={avatarOf(draft.picture)} />
-    </Page>
+    </Cover>
   );
 }
