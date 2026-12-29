@@ -139,7 +139,8 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{inner.sm}"
+        "$value": "{inner.xs}",
+        "$description": "Dar tutulur: en uzun ay adı, yıl ve aralarındaki 8 px 390 px telefonda tek satıra sığar"
       },
       "gap": {
         "$type": "dimension",

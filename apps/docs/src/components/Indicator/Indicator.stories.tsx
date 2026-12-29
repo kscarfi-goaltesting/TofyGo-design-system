@@ -113,14 +113,17 @@ export const Overview: Story = {
             </Indicator>
           ))}
       </Stack>
+      {/* Büyük yazıda rozet köşeden taşar: kartın iç boşluğu satırın ucundakine yer bırakır. */}
       <AdultOnly>
-        <Stack direction="horizontal" gap="md" wrap>
-          {indicatorTones.map((tone) => (
-            <Indicator key={tone} tone={tone} count={3} label={`New messages, ${tone}`}>
-              <IconButton icon={InboxIcon} label={`Inbox, ${tone}`} variant="secondary" />
-            </Indicator>
-          ))}
-        </Stack>
+        <Card>
+          <Stack direction="horizontal" gap="md" wrap>
+            {indicatorTones.map((tone) => (
+              <Indicator key={tone} tone={tone} count={3} label={`New messages, ${tone}`}>
+                <IconButton icon={InboxIcon} label={`Inbox, ${tone}`} variant="secondary" />
+              </Indicator>
+            ))}
+          </Stack>
+        </Card>
       </AdultOnly>
       <Card>
         <Stack gap="sm">

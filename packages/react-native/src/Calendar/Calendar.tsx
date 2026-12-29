@@ -88,7 +88,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
               </Heading>
             ) : (
               // Ayın ve yılın adı iki butondur: basınca günlerin yerinde aylar ya da yıllar açılır.
-              <View style={[styles.row, styles.switches]}>
+              <View style={[styles.row, styles.switches, { gap: token.gap }]}>
                 <Switch name={messages.month} label={monthNames(locale)[month - 1]!} open={part === 'month'} onPress={() => view.setPart(part === 'month' ? 'day' : 'month')} />
                 <Switch name={messages.year} label={String(year)} open={part === 'year'} onPress={() => view.setPart(part === 'year' ? 'day' : 'year')} />
               </View>

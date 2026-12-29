@@ -246,4 +246,16 @@ describe('Calendar', () => {
     await update(<Calendar label="Report day" value="2027-03-02" />);
     await expect.element(getByRole('heading', { name: 'March 2027' })).toBeVisible();
   });
+
+  it('ay ile yıl en dar geniş biçimde bile tek satırdadır, aralarında en az 8 px vardır', async () => {
+    for (const locale of ['en', 'tr'] as const) {
+      for (const month of ['02', '09', '12']) {
+        const { container, unmount } = await render(<div style={{ inlineSize: 336 }}><Calendar label="Day" value={`2026-${month}-10`} onChange={() => {}} /></div>, { audience: 'adult', locale });
+        const [name, year] = [...container.querySelectorAll('.ds-calendar__switch')].map((button) => button.getBoundingClientRect());
+        expect([locale, month, year!.top]).toEqual([locale, month, name!.top]);
+        expect(year!.left - name!.right).toBeGreaterThanOrEqual(8);
+        await unmount();
+      }
+    }
+  });
 });

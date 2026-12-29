@@ -31,7 +31,7 @@ export const Tiles: Story = {
 
 export const Overview: Story = {
   render: () => (
-    <Stack gap="xs">
+    <Stack gap="md">
       {answerOptionStatuses.map((status) => (
         <AnswerOption key={status} value={status} label={`a cat (${status})`} status={status} onChoose={() => {}} />
       ))}

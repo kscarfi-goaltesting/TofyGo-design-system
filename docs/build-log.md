@@ -2,6 +2,16 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## On yedi maddelik geri bildirim (29 Aralık)
+
+**Büyüyen Tofy şıkkın kelimesini örttü.** Çubuğun arkasından çıkan Tofy ilk denemede hep aynı oranda görünüyordu. 844 piksellik ekranda iyiydi, 640'ta son şıkkın üstüne bindi. Fotoğrafta görüldü. Görünen boy artık ekranın yüksekliğinden hesaplanıyor, uzun ekranda şıkla çubuk arasına yer ekleniyor.
+
+**Yumuşak kenar renkli kutuda kayboldu.** Kenarlar yumuşayınca renkli haberin içindeki sessiz buton kutudan ayrılmaz oldu. Renkli kutu içindeki yumuşak kenara artık kendi tonunun kenarını veriyor.
+
+**Zaman çizgisi kırmızısını kaybetti.** Haber kutusunda `danger` hep renkli olunca yastığın kırmızı kuralı gereksiz görünüp silindi. Oysa `Timeline` aynı yastığı kutusuz kullanır ve web'de o satır griye döndü. "Her token'ı bir bileşen okur" testi iki sahipsiz token'ı söyleyince bulundu. Timeline artık kendi rengini test eder.
+
+**Dikey adımların testi yanlış kutuyu ölçtü.** Satırlar `display: contents` olduğu için kutu çizmez, üçünün de yeri sıfır çıktı. Görünüş doğruydu. Test artık daireleri ölçüyor.
+
 ## Seçilen öneriler (28-29 Aralık)
 
 **Kitabın yumuşak geçişi yavaş ağda bazen bırakılıyordu.** Geçişin izni (`@view-transition`) stil dosyasındaydı. Dosya geç gelince Chromium sayfayı izni görmeden açıyor, geçişi bırakıp konsola hata yazıyordu: 300 ms gecikmede 65 geçişin 5'inde. İzin artık sayfanın başında yazılı, aynı koşulda 117 geçişte hata yok.
@@ -888,3 +898,10 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Ortak kural, uzaktaki bileşen.** 26 Aralık'ta iki ortak kuralı değiştirdim: yan yana dizide kim daralır ve basılan parça dışarıdan ne alır. Bütün birim testleri geçti. Önceki ve sonraki görüntüleri karşılaştırınca iki bileşenin bozulduğunu gördüm: `Skeleton` avatarı bir noktaya inmişti, `MemoryTile` kenarını yitirmişti. Aynı kusuru bütün hikâyelerde aratınca iki tane daha çıktı: silinebilen `Chip` basılınca ton göstermiyordu, basılabilen pasaport sayfası çizgi kalınlığını alamıyordu. Kural: ortak bir kural değişince görüntüler karşılaştırılmadan iş bitmiş sayılmaz. Aramanın kendisi de artık denetçide duruyor (`lost`).
 
 **Gerçek ekran, bileşen denemesinin görmediğini buldu.** Aile hesabı ekranını kurarken on dört kusur çıktı, on beşincisini onları düzeltirken kodda gördüm. Hiçbiri tek bileşenin sayfasında görünmüyordu: koyu temada renkli zeminin üstünde kaybolan kart, kapalı bölümde kalan hatalı alan, pencerenin içindeki formun arkadaki ekranı kaydırması. Kural: yeni bileşen, kullanılacağı ekranın içinde de denenir.
+
+### Takvimin iki yeni butonu birbirine bitişikti
+
+- **Ne oldu:** Ay ile yıl butonunun dokunma alanları arasında 0 px vardı. `AnswerOption` örneklerinde de şıkların alanı büyüyünce aralık 1 px'e indi.
+- **Neden kaçtı:** Birim testi iki butonun çalıştığına baktı, aralarındaki boşluğa bakmadı. Bunu `audit.ts` hikâyeleri gezince buldu.
+- **Ne yaptık:** Butonların arasına 8 px kondu, iç payları daraldı. Yalnız boşluk eklemek yılı alt satıra indiriyordu.
+- **Tekrarını ne yakalar:** `Calendar.test.tsx` en dar geniş biçimde iki dilde üç ayın adını ölçer: aynı satır ve en az 8 px.

@@ -6,13 +6,13 @@ const choose = () => undefined;
 export default {
   'similar-length': {
     do: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="a" label="She has a hat." onChoose={choose} />
         <AnswerOption value="b" label="She has a key." onChoose={choose} />
       </Stack>
     ),
     dont: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="a" label="A hat." onChoose={choose} />
         <AnswerOption value="b" label="She has a small key in her left hand." onChoose={choose} />
       </Stack>
@@ -20,13 +20,13 @@ export default {
   },
   'word-with-picture': {
     do: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="hat" label="a hat" word="hat" onChoose={choose} />
         <AnswerOption value="key" label="a key" word="key" onChoose={choose} />
       </Stack>
     ),
     dont: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="hat" label="1" word="hat" onChoose={choose} />
         <AnswerOption value="key" label="2" word="key" onChoose={choose} />
       </Stack>
@@ -34,13 +34,13 @@ export default {
   },
   'no-trick': {
     do: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="a" label="a hat" status="not-yet" />
         <AnswerOption value="b" label="a key" onChoose={choose} />
       </Stack>
     ),
     dont: (
-      <Stack gap="xs">
+      <Stack gap="md">
         <AnswerOption value="a" label="a hat" status="disabled" />
         <AnswerOption value="b" label="a key" onChoose={choose} />
       </Stack>

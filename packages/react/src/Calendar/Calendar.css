@@ -52,6 +52,7 @@
 .ds-calendar__switches {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--ds-calendar-gap);
   grid-column: 2;
   align-items: center;
   justify-content: center;
