@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**İki Tofy birlikte göründü.** Oyun bitince sonuç çubuğunda bir Tofy durur, oyunlar sayfasının başlığına da bir Tofy geldi. Sayfa kayarken ikisi 280 milisaniye boyunca birlikte ekrandaydı. Akışı kare kare izleyen kabul denetimi yakaladı. Yeni ekranda karakter varsa giden ekrandaki eşi artık hemen çekilir. Kural: bir ekrana Tofy eklenince o ekrana gelen ve ondan giden yollar da izlenir.
+
+**Telefon denemesi kalkan başlığı bekledi.** Ebeveyn raporu artık haftanın cümlesiyle açılıyor, Android denemesi eski "Tasks finished" başlığını iki dakika bekleyip düştü. Denemelerin beklediği söz, telefon açılmadan önce önizlemede de aranır.
+
+**Gizlenen resim hâlâ yer kaplıyordu.** Sahne kartı dar kapta resmi `clip-path` ile gizliyordu. Göze görünmüyordu, ama içindekiler karttan taşıyor sayılıyordu. `overflow: hidden` ile kendi kutusunda kaldı.
+
+**Uyumluluk sözü fazla genişti.** Sürüm notu "hiçbir ad kalkmadı" diyordu, 27 bileşen token'ı kalkmıştı. Bağımsız gözden geçirme iki sürümün token listelerini karşılaştırıp buldu. Not artık bileşen, prop ve işlev adları için söz veriyor, kalkan token'ları tek tek yazıyor.
+
 **Kopyala butonunda iki söz yan yana duruyordu.** Buton "Copy class code" ile "Copied" yazısını aynı yerde üst üste tutar, basınca eni değişmez. Satırda daralan butonu düzeltirken ortak düzen ızgaradan satıra çevrildi. Bu düzeni kullanan kopyala butonuna bakılmadı: buton 209 yerine 300 piksel oldu. Üç tarayıcı motoru ve eskiyen kitap resimleri söyledi. Kural: ortak parçanın düzeni değişince onu kullanan bütün bileşenlere bakılır.
 
 **Harfin sonucu ekran geçişinde erken geldi.** Harf, inişini bekleyeceği süreyi `--_way` adıyla dışarıdan okuyordu. Ekran geçişi aynı adı başka bir iş için kullanır. Geçişin içinde duran harfte süre geçersiz kaldı, renk beklemeden açıldı. Süre artık harfin kendisindedir. Kural: iç değişken, ilk değerini kendi öğesinde alır.
