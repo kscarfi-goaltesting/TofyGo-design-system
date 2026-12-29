@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.png" alt="Yap: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.png" alt="Doğru: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dört yanında bir "o" kadar boşluk var.
+**Doğru.** Dört yanında bir "o" kadar boşluk var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.png" alt="Yapma: Yazı logoya yapışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.png" alt="Yanlış: Yazı logoya yapışmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı logoya yapışmış.
+**Yanlış.** Yazı logoya yapışmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.png" alt="Yap: Logo ekranda bir kez duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.png" alt="Doğru: Logo ekranda bir kez duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Logo ekranda bir kez duruyor.
+**Doğru.** Logo ekranda bir kez duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.png" alt="Yapma: Her kartın başında logo var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.png" alt="Yanlış: Her kartın başında logo var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kartın başında logo var.
+**Yanlış.** Her kartın başında logo var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.png" alt="Yap: Logo dosyadan geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.png" alt="Doğru: Logo dosyadan geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Logo dosyadan geliyor.
+**Doğru.** Logo dosyadan geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.png" alt="Yapma: Logo klavyeyle yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.png" alt="Yanlış: Logo klavyeyle yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Logo klavyeyle yazılmış.
+**Yanlış.** Logo klavyeyle yazılmış.
 {% endhint %}
 
 {% endcolumn %}

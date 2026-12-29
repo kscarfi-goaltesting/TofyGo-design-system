@@ -11,7 +11,7 @@
       },
       "fill": {
         "$value": "{size.control.lg}",
-        "$description": "Kalan yeri dolduran şıkkın en alçak hâli. Web'de `lg` ile aynı yoldan gelir",
+        "$description": "Kalan yeri dolduran şıkkın en alçak hâli. Web'de varsayılan boydur",
         "$extensions": {
           "ds.platform": "native"
         }

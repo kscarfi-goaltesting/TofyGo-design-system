@@ -28,6 +28,8 @@ const tested = (...settings: string[]) => [
 const empty = join(root, '.gorsel/bos-marka');
 const audit = (base: string, ...rest: string[]) => node('scripts/audit.ts', '--base', base, '--jobs', values.jobs, ...rest);
 const everyMode = ['--every-mode', '--rules', 'axe'];
+/** Karakterin boyu ve yeri markanın çiziminden gelir: onunla kurulan ekranlar her markada oynanır. */
+const brandScreens = (id: string) => node('scripts/acceptance.ts', '--base', `{site}/marka/${id}`, '--jobs', values.jobs, '--only', 'ekranlar', '--yalniz', 'pasaport,gun-sonu');
 const steps: Step[] = [
   // Ölçtüğü boyları `docs/boyutlar.json` dosyasına yazar, kitap o dosyadan üretilir: tazelik ondan sonra denetlenir.
   { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
@@ -52,7 +54,7 @@ const steps: Step[] = [
   { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: shared([[audit('{site}/native', '--native')], [audit('{site}/native', '--native', ...everyMode)]]) },
   { id: 'her', what: 'Her bileşene aynı sorular: iç içe mod, tema değişimi, boşta çizim, geride kalan iz, tek harf', needsSite: true, run: shared([[node('scripts/every.ts', '--base', '{site}/storybook', '--jobs', values.jobs)], [node('scripts/every.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)]]), separate: true },
-  { id: 'marka-axe', what: 'Öbür markalar: iki platformda axe dört modda, taşma, dokunma alanı', needsSite: true, run: shared(others.flatMap((id) => [[`{site}/marka/${id}/storybook`], [`{site}/marka/${id}/native`, '--native']].map(([base = '', ...rest]) => [audit(base, ...rest), audit(base, ...rest, ...everyMode)]))), separate: true },
+  { id: 'marka-axe', what: 'Öbür markalar: iki platformda axe dört modda, taşma, dokunma alanı, karakterli ekranlar oynanıyor', needsSite: true, run: shared(others.flatMap((id) => [[`{site}/marka/${id}/storybook`], [`{site}/marka/${id}/native`, '--native']].map(([base = '', ...rest]) => [audit(base, ...rest), audit(base, ...rest, ...everyMode), ...(rest.length > 0 ? [] : [brandScreens(id)])]))), separate: true },
   { id: 'kabul', what: 'Uçtan uca: token, boylar, renk körlüğü, klavye, araç çubuğu', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--haric', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'kabul-akis', what: 'Uçtan uca: ekranlar oynanıyor, belgenin her bölümü çalışıyor, uzun metin taşmıyor', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--only', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },

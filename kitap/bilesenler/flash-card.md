@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yap.png" alt="Yap: Arkada tek kısa cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yap.png" alt="Doğru: Arkada tek kısa cümle var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Arkada tek kısa cümle var.
+**Doğru.** Arkada tek kısa cümle var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yapma.png" alt="Yapma: Arkada üç cümlelik bir tanım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yapma.png" alt="Yanlış: Arkada üç cümlelik bir tanım var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Arkada üç cümlelik bir tanım var.
+**Yanlış.** Arkada üç cümlelik bir tanım var.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yap.png" alt="Yap: Ekranda tek kart var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yap.png" alt="Doğru: Ekranda tek kart var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek kart var.
+**Doğru.** Ekranda tek kart var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yapma.png" alt="Yapma: İki kart yan yana sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yapma.png" alt="Yanlış: İki kart yan yana sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki kart yan yana sıkışmış.
+**Yanlış.** İki kart yan yana sıkışmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yap.png" alt="Yap: Anlam yalnızca arka yüzde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yap.png" alt="Doğru: Anlam yalnızca arka yüzde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Anlam yalnızca arka yüzde.
+**Doğru.** Anlam yalnızca arka yüzde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma.png" alt="Yapma: Türkçesi ön yüzde kelimeyle birlikte yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma.png" alt="Yanlış: Türkçesi ön yüzde kelimeyle birlikte yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Türkçesi ön yüzde kelimeyle birlikte yazıyor.
+**Yanlış.** Türkçesi ön yüzde kelimeyle birlikte yazıyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -9,6 +9,9 @@ import { standIn } from '@ds/motion';
  */
 export const SceneContext = createContext<CharacterMotion | null>(null);
 
+/** Tam ekran karakterin sığacağı boy: cümle ile butondan kalan yer. Verilmezse karakter yalnızca ekrandaki payına bakar. */
+export const RoomContext = createContext<number | undefined>(undefined);
+
 const percent = (part: number) => `${Math.round(part * 1e4) / 100}%` as const;
 /** Çizimi sahnedeki karakterin boyuna ve yerine getirir. `drawn` yoksa pozdur. */
 export function inScene(scene: CharacterMotion, drawn?: CharacterMotion): Pick<ViewStyle, 'transform'> | undefined {

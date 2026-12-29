@@ -28,6 +28,7 @@ export default {
     { topic: 'Düzen', text: 'Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır.' },
     { topic: 'Tema', text: 'Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer.' },
     { topic: 'Dar kap', text: 'Alanı doldurur, buton altta kalır.' },
+    { topic: 'Alçak pencere', text: 'Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.' },
     { topic: 'Yatay telefon', text: 'Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır.' },
     { topic: 'Uzun metin', text: 'Cümle alt satıra iner, alan içeriğiyle uzar.' },
     { topic: 'Maskotu olmayan marka', text: 'Maskotun yerinde bir ay durur. Düzen aynıdır.' },

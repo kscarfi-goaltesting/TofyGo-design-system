@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yap.png" alt="Yap: Gören de duyan da üç yıldızı biliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yap.png" alt="Doğru: Gören de duyan da üç yıldızı biliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Gören de duyan da üç yıldızı biliyor.
+**Doğru.** Gören de duyan da üç yıldızı biliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma.png" alt="Yapma: Bilgi yalnızca ekran okuyucuya veriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma.png" alt="Yanlış: Bilgi yalnızca ekran okuyucuya veriliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bilgi yalnızca ekran okuyucuya veriliyor.
+**Yanlış.** Bilgi yalnızca ekran okuyucuya veriliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap.png" alt="Yap: Ekranda yazanı yinelemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap.png" alt="Doğru: Ekranda yazanı yinelemiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda yazanı yinelemiyor.
+**Doğru.** Ekranda yazanı yinelemiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma.png" alt="Yapma: Ekrandaki yazı bir kez de gizli yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma.png" alt="Yanlış: Ekrandaki yazı bir kez de gizli yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekrandaki yazı bir kez de gizli yazılmış.
+**Yanlış.** Ekrandaki yazı bir kez de gizli yazılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap.png" alt="Yap: Ne olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap.png" alt="Doğru: Ne olduğunu söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne olduğunu söylüyor.
+**Doğru.** Ne olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma.png" alt="Yapma: Nereye basılacağını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma.png" alt="Yanlış: Nereye basılacağını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Nereye basılacağını anlatıyor.
+**Yanlış.** Nereye basılacağını anlatıyor.
 {% endhint %}
 
 {% endcolumn %}

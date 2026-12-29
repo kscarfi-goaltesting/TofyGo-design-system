@@ -1,7 +1,7 @@
 import { use, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
-import { loadPose, poses } from '@ds/art';
+import { loadPose, poseRatios } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { loadCharacterMotion, loadCharacterStill, characterMotions, widePoses } from '@ds/motion';
+import { loadCharacterMotion, loadCharacterStill, characterClips, widePoses } from '@ds/motion';
 import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { frameOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
@@ -22,13 +22,13 @@ const calm: readonly CharacterMotion[] = ['breathe', 'think', 'rest'];
 const stays: readonly CharacterMotion[] = ['peek-in', 'stamp', 'jump', 'pass-by'];
 
 /** Çizimi karenin kenarına dayanan hareket: karakter kenardan gelir. */
-const fromEdge = (motion: CharacterMotion) => characterMotions[motion].trim.start === 0;
+const fromEdge = (motion: CharacterMotion) => characterClips[motion].trim.start === 0;
 
 /**
  * Hareketin başladığı duruş. Çizim inene ve sırası gelene kadar bu kare durur, hareket onun üstünden başlar: karakter duruş atlamaz.
  * Bir kez oynayan hareket ayakta başlar, döngü kendi duruşunda. Kenardan gelen karakter baştan görünmez.
  */
-const startOf = (motion: CharacterMotion): CharacterMotion | undefined => (fromEdge(motion) ? undefined : characterMotions[motion].loop && motion !== 'speak' ? motion : 'breathe');
+const startOf = (motion: CharacterMotion): CharacterMotion | undefined => (fromEdge(motion) ? undefined : characterClips[motion].loop && motion !== 'speak' ? motion : 'breathe');
 
 /** Ekran dışındaki ve arka sekmedeki karakter durur. */
 function useVisible(target: RefObject<HTMLElement | null>): boolean {
@@ -92,7 +92,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   /** Kendi bitip son karesinde kalan tur. */
   const [rested, setRested] = useState<string | null>(null);
   const goes = shouldCharacterPlay({ isVisible: true, reducedMotion, paused }) && halted !== turn;
-  const moves = goes && (greets > 0 || (wanted !== undefined && !characterMotions[wanted].loop));
+  const moves = goes && (greets > 0 || (wanted !== undefined && !characterClips[wanted].loop));
   const posed = pose !== undefined && (!moves || ended === turn);
 
   const canPlay = goes && isVisible && !posed;
@@ -111,7 +111,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
   const outer = use(SceneContext);
   const scene = outer ?? played;
-  const { loop, moment: own, cues } = characterMotions[now];
+  const { loop, moment: own, cues } = characterClips[now];
   /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: karakter iki hareket arasında kaybolmaz. */
   const shown = useRef<AbortController | null>(null);
   /** Ekrandaki karakterin boyunu veren sahne. Damga ve zıplama karakteri küçük çizer: yenisi eski boyda belirir, sonra oturur. */
@@ -185,7 +185,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
 
   // Azaltılmış harekette hiçbir şey oynamaz, ama bekleyen uygulama takılmaz.
   const finish = useEffectEvent(() => onEnd?.(motion));
-  const skips = reducedMotion && !characterMotions[motion].loop;
+  const skips = reducedMotion && !characterClips[motion].loop;
   useEffect(() => {
     if (!skips) return;
     const timer = setTimeout(finish, delay + timing.reduced);
@@ -206,7 +206,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
       id={id}
       className={cx('ds-character-stage', className)}
       // Dokununca gelen selam pencereyi değiştirmez: ölçü, uygulamanın istediği harekettendir.
-      style={cropped || fills || pose ? frameOf(outer ?? motion, fills && pose ? poses[pose].aspectRatio : undefined) : undefined}
+      style={cropped || fills || pose ? frameOf(outer ?? motion, fills && pose ? poseRatios[pose] : undefined) : undefined}
       data-size={size}
       data-cropped={cropped || undefined}
       data-motion-name={now}

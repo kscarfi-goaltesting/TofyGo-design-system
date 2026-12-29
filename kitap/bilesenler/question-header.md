@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.png" alt="Yap: Dört kelimelik soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.png" alt="Doğru: Dört kelimelik soru."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dört kelimelik soru.
+**Doğru.** Dört kelimelik soru.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.png" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.png" alt="Yanlış: İki satırı aşan yönerge."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki satırı aşan yönerge.
+**Yanlış.** İki satırı aşan yönerge.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yap.png" alt="Yap: Soru tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yap.png" alt="Doğru: Soru tek başına duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Soru tek başına duruyor.
+**Doğru.** Soru tek başına duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yapma.png" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yapma.png" alt="Yanlış: Sorunun yanında Tofy var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sorunun yanında Tofy var.
+**Yanlış.** Sorunun yanında Tofy var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.png" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.png" alt="Doğru: Soru Atkinson ile yazılmış."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Soru Atkinson ile yazılmış.
+**Doğru.** Soru Atkinson ile yazılmış.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.png" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.png" alt="Yanlış: Soru başlık yazısıyla yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Soru başlık yazısıyla yazılmış.
+**Yanlış.** Soru başlık yazısıyla yazılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.png" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.png" alt="Doğru: Çocuk istediği kadar dinler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuk istediği kadar dinler.
+**Doğru.** Çocuk istediği kadar dinler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.png" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.png" alt="Yanlış: Kalan dinleme sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kalan dinleme sayısı yazıyor.
+**Yanlış.** Kalan dinleme sayısı yazıyor.
 {% endhint %}
 
 {% endcolumn %}

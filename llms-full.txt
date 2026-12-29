@@ -2845,7 +2845,7 @@ Related: Card, Celebration, DayDone, EmptyState
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
-| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
+| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -2869,6 +2869,7 @@ Also takes: testID, className, id, ref, style.
 - İç içe: En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.
 - Aynı tonun içinde: Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.
 - Tam ekran: `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.
+- Çentik ve alt çizgi: Tam ekran yüzeyde içerik telefonun güvenli alanında kalır, zemin kenara kadar uzanır. `SafeAreaScreen` içindeyse payı o verir, ikinci kez eklenmez.
 - Uzun metin: Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.
 - Boş hâl: Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.
 - Hata hâli: Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler.
@@ -14307,7 +14308,7 @@ Related: QuestionHeader, AudioButton, Waveform, FeedbackBar, LearningImage
 | onListen | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | playing | `boolean` |  | Uygulama sesi çalarken `true`. |
 | alt | `string` |  | Kim, nerede: ekran okuyucunun cümlesi. Verilmezse çizimin kendi anlatımı okunur. O cümle cevabı söylüyorsa sizinki verilir. |
-| size | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: en çok `lg` kadar, en az buton kadar. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
+| size | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: yer varsa 4:3'e kadar uzar, yanları kırpılır; en az buton kadardır. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
 
 #### SharedAudio
 
@@ -14341,7 +14342,7 @@ Also takes: testID, className, id, ref, style.
 - Ses: `audio` dosyanın yeridir, kart kendisi çalar. Telefonda `require` de olur.
 - Çubukla aynı ses: Çubuktaki “Listen” aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. Hangi butona basılırsa basılsın komşu konuşur.
 - Kendi çalıcınız: Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.
-- Üç boy: `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Yer iyice azalınca resim dinle butonunun yanına geçer.
+- Üç boy: `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Uzun telefonda 4:3’e kadar uzar, yanları kırpılır. Yer iyice azalınca resim dinle butonunun yanına geçer.
 - Yeni soru: Kartı ScreenTransition’ın dışına koyun. Soru değişirken sahne ve konuşan yerinde kalır.
 - Dar kap: Kart 240 px’ten darsa resim çekilir, dinle butonu kalır. Sınır yazıyla büyür: %200 yazıda telefonda yer şıklara kalır.
 - Uzun metin: Kartta yazı durmaz. Tek cümlesi ses hatasıdır, o da kartın altında alt satıra iner.
@@ -15109,7 +15110,7 @@ Also takes: testID, className, id, ref, style.
 - Alçak ekran: İpucu ekranın altında kalırsa ekran ona iner. Yatay telefonda Tofy en küçük boyuna iner, ipucu sorunun altına sığar.
 - Kapatma: Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.
 - Boylar: `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.
-- Dar kap: Dar kapta Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.
+- Dar kap: Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.
 - Uzun metin: İpucu alt satıra iner ve kutu uzar. Çocuğa en fazla iki kısa cümle verin.
 - Boş hâl: Yoktur: ipucu olmayan soruda buton konmaz.
 - Hata hâli: Yoktur: ipucu yazıyla birlikte gelir, sonradan inmez.
@@ -17966,7 +17967,7 @@ Also takes: testID, className, id, ref, style.
 - Okurken: `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.
 - Hata hâli: Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir.
 - Poz: `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.
-- Boylar: `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez.
+- Boylar: `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Kutlama, veda ve beklemede cümle ile butondan kalan yere sığar. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez.
 - Kalan yer: `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Verilen poz da kabın enine kadar büyür. Kabı esnek bir dikey dizidir.
 - Kenara basınca: `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. `interactive` de verildiyse dokunma alanı ayaklarından 8 px yukarıda biter: alttaki karta basan parmak ona değmez.
 - Dar kap: Kabını aşmaz, oranını koruyarak küçülür.
@@ -18186,6 +18187,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Ekranı doldurur, buton altta başparmağın yanındadır.
 - Geniş kap: 600 px üstünde buton yazının altına gelir.
 - Boş hâl: `stars` ya da `ink` verilmezse yeri de ayrılmaz.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır.
 - Hata hâli: Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir.
@@ -18309,7 +18311,7 @@ Also takes: testID, className, id, ref, style.
 - Gece: `kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır.
 - Büyüyen parça: Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar.
 - Başka marka: Maskotu pasaport tutmayan markada kapak, kendi amblemi olmayan markada gece oynamaz. Yeni ekran 150 ms içinde belirir.
-- Öbür karakterler: Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar.
+- Öbür karakterler: Ekranda aynı anda tek Tofy vardır. Sayfa kayarken yeni ekranda da Tofy varsa eskisi hemen çekilir. Tofy yürürken iki ekrandaki de bekler, yenisi o geçince başlar.
 - Boy: Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.
 - Dar kap: Alanı ne kadarsa sayfa o kadar kayar.
 - Uzun metin: Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır.
@@ -18431,6 +18433,7 @@ Also takes: testID, className, id, ref, style.
 - Geri: "You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu.
 - `phase`: Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez.
 - Dar kap: Ortalı durur, cümle kalan yere sarılır. Pati küçülmez.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa çizim başlığın yanına geçer.
 - Uzun metin: Başlık ve yardım cümlesi alt satıra iner, kesilmez.
 
@@ -18662,6 +18665,7 @@ Also takes: testID, className, id, ref, style.
 - Düzen: Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır.
 - Tema: Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer.
 - Dar kap: Alanı doldurur, buton altta kalır.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Cümle alt satıra iner, alan içeriğiyle uzar.
 - Maskotu olmayan marka: Maskotun yerinde bir ay durur. Düzen aynıdır.
@@ -19209,7 +19213,7 @@ Related: ReportCard, SkillProgress, ProgressBar, DescriptionList
 | caption (required) | `string` |  | Neyin sayısı: "Minutes this week". |
 | items (required) | `readonly { id: string; label: string; value: number; valueLabel?: string \| undefined }[]` |  | Çubuklar: kimlik, ad ve değer. |
 | max | `number` |  | Çubukların ölçeği. Verilmezse en büyük değer. |
-| marks | `'bar' \| 'count' \| 'emblem'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| marks | `'bar' \| 'count'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. `emblem` eskidir, yerine `count` yazın. |
 | selected | `string \| null` |  | Seçili satırın kimliği, yoksa `null`. Verilirse satırlar basılır. |
 | onSelectedChange | `(id: string \| null) => void` |  | Satıra basılınca kimliğiyle çalışır. `detail` varken açık satıra yeniden basınca `null` verir. |
 | detail | `(id: string) => ReactNode` |  | Seçili satırın hemen altında açılan parça. Ayrıntı yandaki kartta duruyorsa verilmez. |

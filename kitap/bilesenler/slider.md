@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yap.png" alt="Yap: Değer birimiyle yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yap.png" alt="Doğru: Değer birimiyle yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Değer birimiyle yazıyor.
+**Doğru.** Değer birimiyle yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yapma.png" alt="Yapma: Yalnızca bir sayı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yapma.png" alt="Yanlış: Yalnızca bir sayı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bir sayı yazıyor.
+**Yanlış.** Yalnızca bir sayı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yap.png" alt="Yap: Sınıf mevcudu için sayı alanı kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yap.png" alt="Doğru: Sınıf mevcudu için sayı alanı kullanılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sınıf mevcudu için sayı alanı kullanılıyor.
+**Doğru.** Sınıf mevcudu için sayı alanı kullanılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yapma.png" alt="Yapma: Doğum yılı şeritle seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yapma.png" alt="Yanlış: Doğum yılı şeritle seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Doğum yılı şeritle seçiliyor.
+**Yanlış.** Doğum yılı şeritle seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yap.png" alt="Yap: Sağa gidince değer artıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yap.png" alt="Doğru: Sağa gidince değer artıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sağa gidince değer artıyor.
+**Doğru.** Sağa gidince değer artıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yapma.png" alt="Yapma: Sağa gidince değer azalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yapma.png" alt="Yanlış: Sağa gidince değer azalıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sağa gidince değer azalıyor.
+**Yanlış.** Sağa gidince değer azalıyor.
 {% endhint %}
 
 {% endcolumn %}

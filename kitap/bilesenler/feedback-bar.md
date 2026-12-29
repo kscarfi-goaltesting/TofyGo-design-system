@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.png" alt="Yap: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.png" alt="Doğru: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** "Not yet. Listen once more." ve Listen.
+**Doğru.** "Not yet. Listen once more." ve Listen.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.png" alt="Yapma: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.png" alt="Yanlış: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Wrong!" ve yalnızca Next.
+**Yanlış.** "Wrong!" ve yalnızca Next.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.png" alt="Yap: İpucu kısa ve cevabı söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.png" alt="Doğru: İpucu kısa ve cevabı söylemiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İpucu kısa ve cevabı söylemiyor.
+**Doğru.** İpucu kısa ve cevabı söylemiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.png" alt="Yapma: İpucu cevabın kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.png" alt="Yanlış: İpucu cevabın kendisi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İpucu cevabın kendisi.
+**Yanlış.** İpucu cevabın kendisi.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.png" alt="Yap: Sade bir &quot;Yes!&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.png" alt="Doğru: Sade bir &quot;Yes!&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sade bir "Yes!".
+**Doğru.** Sade bir "Yes!".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.png" alt="Yapma: Her doğruda büyük övgü."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.png" alt="Yanlış: Her doğruda büyük övgü."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her doğruda büyük övgü.
+**Yanlış.** Her doğruda büyük övgü.
 {% endhint %}
 
 {% endcolumn %}
@@ -376,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.control.lg` `size.icon.md` `space.xs` `space.md` `text.default` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.control.lg` `size.icon.md` `space.xs` `space.sm` `space.md` `text.default` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 

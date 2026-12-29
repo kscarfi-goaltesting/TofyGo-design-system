@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: center;
   container-type: inline-size;
+  contain-intrinsic-inline-size: var(--ds-grid-item-xs);
   inline-size: 100%;
   min-inline-size: 0;
   color: var(--ds-text-default);

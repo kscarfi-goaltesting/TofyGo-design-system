@@ -37,6 +37,7 @@ Var olanlara eklenenler:
 | Bileşen | Yeni |
 | --- | --- |
 | [CharacterStage](bilesenler/character-stage.md) | `size="fill"` kalan yeri alır, `grounded` ayağını alttaki kenara bastırır |
+| [AnswerGroup](bilesenler/answer-group.md), [AnswerOption](bilesenler/answer-option.md) | `size="fill"` kalan yeri doldurur, dört çizimli şık da ekranda kalır |
 | [WordCard](bilesenler/word-card.md) | `parts` ve `spokenPart` ile hece hece okunur |
 | [ScreenTransition](bilesenler/screen-transition.md) | `kind="cover"` pasaportu açar, `kind="night"` günü kapatır |
 | [Table](bilesenler/table.md) | `stickyHeader`, `narrow="rows"` ve hücrede `mark` |

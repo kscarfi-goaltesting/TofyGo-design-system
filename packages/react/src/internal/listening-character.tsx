@@ -1,7 +1,7 @@
 import { use, useLayoutEffect, useState, type CSSProperties } from 'react';
 import { hasCharacter } from '@ds/brand';
 import { CharacterHoldContext, isSpeechBusy, PlayerContext, roomBeside, timing, usePresence, type SpeechPhase } from '@ds/core';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { useApp } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 
@@ -42,7 +42,7 @@ function usePlace(box: HTMLElement | null, on: boolean): CSSProperties | null {
   const [place, setPlace] = useState<CSSProperties | null>(null);
   useLayoutEffect(() => {
     if (!on || !box) return;
-    const { top, end, bottom, start } = characterMotions.listen.trim;
+    const { top, end, bottom, start } = characterClips.listen.trim;
     const across = 1 - start - end;
     const measure = () => {
       const style = getComputedStyle(box);

@@ -12,7 +12,7 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 
 ## Karar
 
-**1. Dev iz yalnızca kapaktadır.** Uygulamada bu, karşılamanın ilk ekranıdır. Belgede kitabın kapağıdır. Başka hiçbir ekranın, kartın, formun ve belge sayfasının zemininde iz yoktur. Storybook'un ilk sayfası da izsizdir, orada Tofy durur.
+**1. Dev iz yalnızca kapaktadır.** Uygulamada bu, karşılamanın ilk ekranıdır; iz orada da yalnızca geniş ekranda (840 piksel ve üstü) durur, dar ekranda Tofy'nin arkasında pati olarak okunmaz. Belgede kitabın kapağıdır. Başka hiçbir ekranın, kartın, formun ve belge sayfasının zemininde iz yoktur. Storybook'un ilk sayfası da izsizdir, orada Tofy durur.
 
 Kapakta da iz ancak bütünüyle göründüğü yerde durur: geniş ekranda. Telefonda ve dikey tablette parmakları kesiliyordu, pati diye okunmuyordu.
 
@@ -21,7 +21,7 @@ Kapakta da iz ancak bütünüyle göründüğü yerde durur: geniş ekranda. Tel
 | Kalan yer | İşi |
 |---|---|
 | `SkillProgress` | Şehrin dört becerisi, dört parça |
-| `CityWindow` | Şehrin kapısı: parmaklarından şehirler görünür, dokununca içine girilir |
+| `CityWindow` | Şehrin kapısı: parmaklarından şehirler görünür, dokununca içine girilir. Yanında ikinci bir pati durmaz, becerinin kendi ikonu gelir |
 | `JourneyMap` | İki şehir arasındaki yol |
 | `LessonProgress` | Çubuğun ucunda tek pati: çocuğun bulunduğu yer |
 | `HiddenObject` | Bulunan nesnenin izi |

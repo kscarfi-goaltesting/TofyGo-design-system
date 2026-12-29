@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.png" alt="Yap: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.png" alt="Doğru: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açıklama, zaten anlaşılan şeye ek bilgi veriyor.
+**Doğru.** Açıklama, zaten anlaşılan şeye ek bilgi veriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.png" alt="Yapma: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.png" alt="Yanlış: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bilmeden devam edilemeyecek kural balonda saklı.
+**Yanlış.** Bilmeden devam edilemeyecek kural balonda saklı.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.png" alt="Yap: Balon yeni bir şey söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.png" alt="Doğru: Balon yeni bir şey söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Balon yeni bir şey söylüyor.
+**Doğru.** Balon yeni bir şey söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.png" alt="Yapma: Balon, butonun yazısını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.png" alt="Yanlış: Balon, butonun yazısını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Balon, butonun yazısını yineliyor.
+**Yanlış.** Balon, butonun yazısını yineliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.png" alt="Yap: Tek kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.png" alt="Doğru: Tek kısa cümle."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek kısa cümle.
+**Doğru.** Tek kısa cümle.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.png" alt="Yapma: Bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.png" alt="Yanlış: Bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir paragraf.
+**Yanlış.** Bir paragraf.
 {% endhint %}
 
 {% endcolumn %}

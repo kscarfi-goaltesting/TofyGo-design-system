@@ -27,6 +27,13 @@ describe('WordCard', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('içeriği kadar yer tutan sırada sıfıra büzülmez, dar yerde yine daralır', async () => {
+    const own = await render(<div style={{ display: 'inline-flex' }}><WordCard text="umbrella" word="umbrella" /></div>);
+    expect(own.container.querySelector('.ds-word-card')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(128);
+    const narrow = await render(<div style={{ display: 'flex', inlineSize: 100 }}><WordCard text="map" word="map" /></div>);
+    expect(narrow.container.querySelector('.ds-word-card')!.getBoundingClientRect().width).toBeLessThanOrEqual(100);
+  });
+
   it.skipIf(!wordNames.length)('uzun ve geniş çizim aynı yuvarlak lekenin içindedir', async () => {
     for (const size of ['md', 'lg'] as const) {
       for (const word of ['ice-cream', 'bread', 'key'] as const) {

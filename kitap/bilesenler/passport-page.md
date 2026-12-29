@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.png" alt="Yap: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.png" alt="Doğru: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damgalar tek bir kâğıt sayfaya basılı.
+**Doğru.** Damgalar tek bir kâğıt sayfaya basılı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.png" alt="Yapma: Her damga kendi kartının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.png" alt="Yanlış: Her damga kendi kartının içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her damga kendi kartının içinde.
+**Yanlış.** Her damga kendi kartının içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.png" alt="Yap: Bir iki boş yer bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.png" alt="Doğru: Bir iki boş yer bekler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir iki boş yer bekler.
+**Doğru.** Bir iki boş yer bekler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.png" alt="Yapma: Sayfada bir damga ve beş boş yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.png" alt="Yanlış: Sayfada bir damga ve beş boş yer var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayfada bir damga ve beş boş yer var.
+**Yanlış.** Sayfada bir damga ve beş boş yer var.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.png" alt="Yap: Yalnızca yeni damga basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.png" alt="Doğru: Yalnızca yeni damga basılır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca yeni damga basılır.
+**Doğru.** Yalnızca yeni damga basılır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.png" alt="Yapma: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.png" alt="Yanlış: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sayfa her açılınca bütün damgalar yeniden basılıyor.
+**Yanlış.** Sayfa her açılınca bütün damgalar yeniden basılıyor.
 {% endhint %}
 
 {% endcolumn %}

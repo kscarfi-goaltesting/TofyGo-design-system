@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.png" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.png" alt="Doğru: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad ve açıklama günün neye yaradığını söylüyor.
+**Doğru.** Ad ve açıklama günün neye yaradığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.png" alt="Yanlış: Ad yalnızca &quot;Date&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad yalnızca "Date".
+**Yanlış.** Ad yalnızca "Date".
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.png" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.png" alt="Doğru: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle hangi günden sonrasının olduğunu yazıyor.
+**Doğru.** Cümle hangi günden sonrasının olduğunu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.png" alt="Yanlış: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle yalnızca tarihin geçersiz olduğunu söylüyor.
+**Yanlış.** Cümle yalnızca tarihin geçersiz olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.png" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.png" alt="Doğru: İki hafta arasında parçalı seçim var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki hafta arasında parçalı seçim var.
+**Doğru.** İki hafta arasında parçalı seçim var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.png" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.png" alt="Yanlış: Hafta seçmek için takvim açılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Hafta seçmek için takvim açılıyor.
+**Yanlış.** Hafta seçmek için takvim açılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.png" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.png" alt="Doğru: Tarih kendi alanında duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tarih kendi alanında duruyor.
+**Doğru.** Tarih kendi alanında duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.png" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.png" alt="Yanlış: Tarih düz yazı alanına yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tarih düz yazı alanına yazılıyor.
+**Yanlış.** Tarih düz yazı alanına yazılıyor.
 {% endhint %}
 
 {% endcolumn %}

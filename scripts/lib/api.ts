@@ -240,6 +240,20 @@ export function readApi(names = components.map((c) => c.name)): Record<string, C
   return Object.fromEntries(names.map((name) => [name, read(name, core.get(name)!)]));
 }
 
+/** Eski seçenekler kitapta ve yapay zekâ dosyalarında seçilecekler arasında durmaz, prop'un sözünde yerine ne yazılacağı durur. Kod onları çalıştırmayı sürdürür. */
+export const withoutRetired = (api: ComponentApi, retired: Record<string, Record<string, string>> = {}): ComponentApi => ({
+  ...api,
+  parts: api.parts.map((part) => ({
+    ...part,
+    props: part.props.map((prop) => {
+      const old = retired[prop.name];
+      if (!old || !prop.values) return prop;
+      const values = prop.values.filter((value) => !(value.replaceAll("'", '') in old));
+      return { ...prop, values, type: values.join(' | '), text: [prop.text, ...Object.entries(old).map(([was, now]) => `\`${was}\` eskidir, yerine \`${now}\` yazın.`)].filter(Boolean).join(' ') };
+    }),
+  })),
+});
+
 /**
  * İki kütüphane aynı mı? Aynı prop'un varsayılanı farklıysa ya da ortak bir prop bir platformda hiç okunmuyorsa yazar.
  */

@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.png" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.png" alt="Doğru: Tür ve en büyük boy alanda yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tür ve en büyük boy alanda yazıyor.
+**Doğru.** Tür ve en büyük boy alanda yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.png" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.png" alt="Yanlış: Alan neyi aldığını söylemiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alan neyi aldığını söylemiyor.
+**Yanlış.** Alan neyi aldığını söylemiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.png" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.png" alt="Doğru: Satır ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satır ne yapılacağını söylüyor.
+**Doğru.** Satır ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.png" alt="Yapma: Satırda hata kodu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.png" alt="Yanlış: Satırda hata kodu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırda hata kodu var.
+**Yanlış.** Satırda hata kodu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.png" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.png" alt="Doğru: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad dosyanın ne olduğunu, açıklama içini söylüyor.
+**Doğru.** Ad dosyanın ne olduğunu, açıklama içini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.png" alt="Yanlış: Ad yalnızca &quot;Upload&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad yalnızca "Upload".
+**Yanlış.** Ad yalnızca "Upload".
 {% endhint %}
 
 {% endcolumn %}

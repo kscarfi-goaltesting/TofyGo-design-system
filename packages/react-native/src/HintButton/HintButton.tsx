@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { hasCharacter } from '@ds/brand';
 import { HintButtonTexts, PlayerContext, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@ds/core';
 import { LightbulbIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
@@ -29,7 +29,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const rowItem = useRowItem(!isMounted);
   // Yatay telefon: karakter en küçük boyuna iner, ipucu sorunun altında ekrana sığar.
   const side = t.characterStage.size[useShort() ? 'sm' : 'md'];
-  const trim = hasCharacter && characterMotions.think.trim;
+  const trim = hasCharacter && characterClips.think.trim;
   const closing = phase === 'closing';
   const { type, paddingInline } = t.speechBubble;
   const least = useWordWidth()(hint, type[size]) + 2 * paddingInline[size];

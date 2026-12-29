@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.png" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.png" alt="Doğru: En çok seçilen hazır geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok seçilen hazır geliyor.
+**Doğru.** En çok seçilen hazır geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.png" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.png" alt="Yanlış: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her seçenek boş, kişi her seferinde seçiyor.
+**Yanlış.** Her seçenek boş, kişi her seferinde seçiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.png" alt="Yap: Her cevaba yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.png" alt="Doğru: Her cevaba yer var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her cevaba yer var.
+**Doğru.** Her cevaba yer var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.png" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.png" alt="Yanlış: Bazı çocuklara uyan seçenek yok."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bazı çocuklara uyan seçenek yok.
+**Yanlış.** Bazı çocuklara uyan seçenek yok.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.png" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.png" alt="Doğru: Seçenekler farkını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçenekler farkını söylüyor.
+**Doğru.** Seçenekler farkını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.png" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.png" alt="Yanlış: Seçenekler sayı ve harf."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Seçenekler sayı ve harf.
+**Yanlış.** Seçenekler sayı ve harf.
 {% endhint %}
 
 {% endcolumn %}

@@ -36,7 +36,7 @@ export interface GuestFigure {
   wide: number;
   /** Kutusundan hep kırpılan pay: `characterFrame`. */
   frame: { inline: number; bottom: number };
-  /** Hareketin kendi çiziminin payı: `characterMotions` içindeki `trim`. */
+  /** Hareketin kendi çiziminin payı: `characterClips` içindeki `trim`. */
   trim: { top: number; start: number; end: number };
 }
 

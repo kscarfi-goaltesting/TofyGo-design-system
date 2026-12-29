@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yap.png" alt="Yap: Ne geleceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yap.png" alt="Doğru: Ne geleceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne geleceğini söylüyor.
+**Doğru.** Ne geleceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yapma.png" alt="Yapma: &quot;No data&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yapma.png" alt="Yanlış: &quot;No data&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "No data" yazıyor.
+**Yanlış.** "No data" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yap.png" alt="Yap: Tek buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yap.png" alt="Doğru: Tek buton var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek buton var.
+**Doğru.** Tek buton var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yapma.png" alt="Yapma: Üç yol birden sunuluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yapma.png" alt="Yanlış: Üç yol birden sunuluyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç yol birden sunuluyor.
+**Yanlış.** Üç yol birden sunuluyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yap.png" alt="Yap: Yetişkin ekranında ikon var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yap.png" alt="Doğru: Yetişkin ekranında ikon var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yetişkin ekranında ikon var.
+**Doğru.** Yetişkin ekranında ikon var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma.png" alt="Yapma: Yetişkin raporunda Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma.png" alt="Yanlış: Yetişkin raporunda Tofy var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yetişkin raporunda Tofy var.
+**Yanlış.** Yetişkin raporunda Tofy var.
 {% endhint %}
 
 {% endcolumn %}

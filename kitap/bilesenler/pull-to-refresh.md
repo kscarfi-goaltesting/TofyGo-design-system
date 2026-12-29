@@ -48,20 +48,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap.png" alt="Yap: Yalnızca bu bileşenin göstergesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap.png" alt="Doğru: Yalnızca bu bileşenin göstergesi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca bu bileşenin göstergesi var.
+**Doğru.** Yalnızca bu bileşenin göstergesi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma.png" alt="Yapma: Listenin üstünde ikinci bir gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma.png" alt="Yanlış: Listenin üstünde ikinci bir gösterge."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Listenin üstünde ikinci bir gösterge.
+**Yanlış.** Listenin üstünde ikinci bir gösterge.
 {% endhint %}
 
 {% endcolumn %}
@@ -72,20 +72,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap.png" alt="Yap: Yenilenen şey bir liste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap.png" alt="Doğru: Yenilenen şey bir liste."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yenilenen şey bir liste.
+**Doğru.** Yenilenen şey bir liste.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma.png" alt="Yapma: Yenilenen sayfada yazı alanı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma.png" alt="Yanlış: Yenilenen sayfada yazı alanı var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yenilenen sayfada yazı alanı var.
+**Yanlış.** Yenilenen sayfada yazı alanı var.
 {% endhint %}
 
 {% endcolumn %}
@@ -96,20 +96,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap.png" alt="Yap: Başlık yenilenen alanın dışında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap.png" alt="Doğru: Başlık yenilenen alanın dışında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık yenilenen alanın dışında.
+**Doğru.** Başlık yenilenen alanın dışında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma.png" alt="Yapma: Başlık listeyle birlikte iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma.png" alt="Yanlış: Başlık listeyle birlikte iniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık listeyle birlikte iniyor.
+**Yanlış.** Başlık listeyle birlikte iniyor.
 {% endhint %}
 
 {% endcolumn %}

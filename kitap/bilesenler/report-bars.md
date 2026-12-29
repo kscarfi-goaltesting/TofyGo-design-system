@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yap.png" alt="Yap: Yalnızca en uzun çubuk koyu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yap.png" alt="Doğru: Yalnızca en uzun çubuk koyu."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca en uzun çubuk koyu.
+**Doğru.** Yalnızca en uzun çubuk koyu.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma.png" alt="Yapma: Çubukların arasında &quot;best&quot; ve &quot;worst&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma.png" alt="Yanlış: Çubukların arasında &quot;best&quot; ve &quot;worst&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çubukların arasında "best" ve "worst" yazıyor.
+**Yanlış.** Çubukların arasında "best" ve "worst" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yap.png" alt="Yap: Neyin sayıldığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yap.png" alt="Doğru: Neyin sayıldığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Neyin sayıldığı yazıyor.
+**Doğru.** Neyin sayıldığı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yapma.png" alt="Yapma: Yalnızca &quot;Results&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yapma.png" alt="Yanlış: Yalnızca &quot;Results&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca "Results" yazıyor.
+**Yanlış.** Yalnızca "Results" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yap.png" alt="Yap: Satırlar soru türleri."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yap.png" alt="Doğru: Satırlar soru türleri."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satırlar soru türleri.
+**Doğru.** Satırlar soru türleri.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yapma.png" alt="Yapma: Satırlar çocukların adları."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yapma.png" alt="Yanlış: Satırlar çocukların adları."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satırlar çocukların adları.
+**Yanlış.** Satırlar çocukların adları.
 {% endhint %}
 
 {% endcolumn %}
@@ -439,7 +439,7 @@ export default function Example() {
 | `caption` (zorunlu) | `string` |  | Neyin sayısı: "Minutes this week". |
 | `items` (zorunlu) | `readonly { id: string; label: string; value: number; valueLabel?: string \| undefined }[]` |  | Çubuklar: kimlik, ad ve değer. |
 | `max` | `number` |  | Çubukların ölçeği. Verilmezse en büyük değer. |
-| `marks` | `'bar' \| 'count' \| 'emblem'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| `marks` | `'bar' \| 'count'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. `emblem` eskidir, yerine `count` yazın. |
 | `selected` | `string \| null` |  | Seçili satırın kimliği, yoksa `null`. Verilirse satırlar basılır. |
 | `onSelectedChange` | `(id: string \| null) => void` |  | Satıra basılınca kimliğiyle çalışır. `detail` varken açık satıra yeniden basınca `null` verir. |
 | `detail` | `(id: string) => ReactNode` |  | Seçili satırın hemen altında açılan parça. Ayrıntı yandaki kartta duruyorsa verilmez. |

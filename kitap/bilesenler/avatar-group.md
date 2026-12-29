@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yap.png" alt="Yap: Sıra alfabetik."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yap.png" alt="Doğru: Sıra alfabetik."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sıra alfabetik.
+**Doğru.** Sıra alfabetik.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma.png" alt="Yapma: Öne en çok yıldız alan konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma.png" alt="Yanlış: Öne en çok yıldız alan konmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Öne en çok yıldız alan konmuş.
+**Yanlış.** Öne en çok yıldız alan konmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yap.png" alt="Yap: Beş kişi ve kalan sayı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yap.png" alt="Doğru: Beş kişi ve kalan sayı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Beş kişi ve kalan sayı.
+**Doğru.** Beş kişi ve kalan sayı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yapma.png" alt="Yapma: Yirmi dört işaret arka arkaya."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yapma.png" alt="Yanlış: Yirmi dört işaret arka arkaya."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yirmi dört işaret arka arkaya.
+**Yanlış.** Yirmi dört işaret arka arkaya.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yap.png" alt="Yap: Hangi sınıf olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yap.png" alt="Doğru: Hangi sınıf olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Hangi sınıf olduğu yazıyor.
+**Doğru.** Hangi sınıf olduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yapma.png" alt="Yapma: İşaretler tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yapma.png" alt="Yanlış: İşaretler tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İşaretler tek başına duruyor.
+**Yanlış.** İşaretler tek başına duruyor.
 {% endhint %}
 
 {% endcolumn %}

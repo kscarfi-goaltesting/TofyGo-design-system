@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yap.png" alt="Yap: Sayaç yalnızca toplamı gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yap.png" alt="Doğru: Sayaç yalnızca toplamı gösterir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sayaç yalnızca toplamı gösterir.
+**Doğru.** Sayaç yalnızca toplamı gösterir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yapma.png" alt="Yapma: Yanlış cevapta &quot;2 drops gone&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yapma.png" alt="Yanlış: Yanlış cevapta &quot;2 drops gone&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlış cevapta "2 drops gone" yazıyor.
+**Yanlış.** Yanlış cevapta "2 drops gone" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yap.png" alt="Yap: Mürekkep tek başına durur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yap.png" alt="Doğru: Mürekkep tek başına durur."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Mürekkep tek başına durur.
+**Doğru.** Mürekkep tek başına durur.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yapma.png" alt="Yapma: Yanında &quot;Buy&quot; butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yapma.png" alt="Yanlış: Yanında &quot;Buy&quot; butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanında "Buy" butonu var.
+**Yanlış.** Yanında "Buy" butonu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yap.png" alt="Yap: Ekranda tek sayaç var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yap.png" alt="Doğru: Ekranda tek sayaç var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek sayaç var.
+**Doğru.** Ekranda tek sayaç var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yapma.png" alt="Yapma: Mürekkep, yıldız ve gün sayısı yan yana dizilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yapma.png" alt="Yanlış: Mürekkep, yıldız ve gün sayısı yan yana dizilmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Mürekkep, yıldız ve gün sayısı yan yana dizilmiş.
+**Yanlış.** Mürekkep, yıldız ve gün sayısı yan yana dizilmiş.
 {% endhint %}
 
 {% endcolumn %}

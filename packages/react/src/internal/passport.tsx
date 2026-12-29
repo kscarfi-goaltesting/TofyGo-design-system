@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { hasCharacter } from '@ds/brand';
 import { stampBox, stampColumn, stampOutline, stampRoom, stampRow, stampRows, stampSpot, stampTurn, useCityName, type CharacterMotion, type CharacterPose, type PassportPageProps, type PassportStamp, type StampPlace } from '@ds/core';
-import { characterMotions, trimIn } from '@ds/motion';
+import { characterClips, trimIn } from '@ds/motion';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -38,7 +38,7 @@ export interface PassportProps extends Pick<PassportPageProps, 'newStamp' | 'onP
 }
 
 /** Sevincin en yüksek ve en geniş anı: duran karesi sıçrayışın tepesidir. Karakterin yeri buna göre baştan ayrılır. */
-const leap = hasCharacter ? characterMotions.jump.trim : undefined;
+const leap = hasCharacter ? characterClips.jump.trim : undefined;
 
 /** Pasaportun sayfası. PassportPage ve StampPress aynı kâğıdı kullanır: damga basılınca hiçbir şey yerinden oynamaz. */
 export function Passport({ head, labelledBy, stamps, paired = false, waiting = false, newStamp, onPressStamp, size, settled, over, work, cheers, pose, tabIndex, testID, className, id, ref }: PassportProps) {

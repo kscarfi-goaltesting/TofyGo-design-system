@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yap.png" alt="Yap: Kontrolün adı üstünde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yap.png" alt="Doğru: Kontrolün adı üstünde yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kontrolün adı üstünde yazıyor.
+**Doğru.** Kontrolün adı üstünde yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yapma.png" alt="Yapma: Kartların ne için olduğu yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/name-stays-yapma.png" alt="Yanlış: Kartların ne için olduğu yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartların ne için olduğu yazmıyor.
+**Yanlış.** Kartların ne için olduğu yazmıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yap.png" alt="Yap: Boş kalabilen alan bunu kelimeyle söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yap.png" alt="Doğru: Boş kalabilen alan bunu kelimeyle söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş kalabilen alan bunu kelimeyle söylüyor.
+**Doğru.** Boş kalabilen alan bunu kelimeyle söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yapma.png" alt="Yapma: Zorunlu alan yıldızla işaretli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/word-not-star-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/word-not-star-yapma.png" alt="Yanlış: Zorunlu alan yıldızla işaretli."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Zorunlu alan yıldızla işaretli.
+**Yanlış.** Zorunlu alan yıldızla işaretli.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yap.png" alt="Yap: Ad iki kelime, ayrıntı `HintText` içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yap.png" alt="Doğru: Ad iki kelime, ayrıntı `HintText` içinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad iki kelime, ayrıntı `HintText` içinde.
+**Doğru.** Ad iki kelime, ayrıntı `HintText` içinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yapma.png" alt="Yapma: Bütün kural etikete yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/label/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/label/short-name-yapma.png" alt="Yanlış: Bütün kural etikete yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün kural etikete yazılmış.
+**Yanlış.** Bütün kural etikete yazılmış.
 {% endhint %}
 
 {% endcolumn %}

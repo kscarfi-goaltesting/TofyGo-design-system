@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.png" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.png" alt="Doğru: &quot;No internet right now.&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** "No internet right now." yazıyor.
+**Doğru.** "No internet right now." yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.png" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.png" alt="Yanlış: &quot;Connection error 503&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Connection error 503" yazıyor.
+**Yanlış.** "Connection error 503" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.png" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.png" alt="Doğru: Damgaların durduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damgaların durduğu yazıyor.
+**Doğru.** Damgaların durduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.png" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.png" alt="Yanlış: Neyin kaybolabileceği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Neyin kaybolabileceği yazıyor.
+**Yanlış.** Neyin kaybolabileceği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.png" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.png" alt="Doğru: Denerken aynı buton bekliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Denerken aynı buton bekliyor.
+**Doğru.** Denerken aynı buton bekliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.png" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.png" alt="Yanlış: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.
+**Yanlış.** Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.
 {% endhint %}
 
 {% endcolumn %}

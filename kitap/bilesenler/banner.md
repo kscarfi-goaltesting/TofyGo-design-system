@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yap.png" alt="Yap: Neyin hâlâ çalıştığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yap.png" alt="Doğru: Neyin hâlâ çalıştığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Neyin hâlâ çalıştığını söylüyor.
+**Doğru.** Neyin hâlâ çalıştığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yapma.png" alt="Yapma: Yalnızca bağlantının koptuğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yapma.png" alt="Yanlış: Yalnızca bağlantının koptuğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bağlantının koptuğunu söylüyor.
+**Yanlış.** Yalnızca bağlantının koptuğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yap.png" alt="Yap: Kişinin şu an işine yarayan bir haber."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yap.png" alt="Doğru: Kişinin şu an işine yarayan bir haber."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kişinin şu an işine yarayan bir haber.
+**Doğru.** Kişinin şu an işine yarayan bir haber.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yapma.png" alt="Yapma: Abonelik duyurusu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yapma.png" alt="Yanlış: Abonelik duyurusu."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Abonelik duyurusu.
+**Yanlış.** Abonelik duyurusu.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yap.png" alt="Yap: Üstte tek şerit, en önemli haber."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yap.png" alt="Doğru: Üstte tek şerit, en önemli haber."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üstte tek şerit, en önemli haber.
+**Doğru.** Üstte tek şerit, en önemli haber.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma.png" alt="Yapma: Üst üste iki şerit."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma.png" alt="Yanlış: Üst üste iki şerit."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üst üste iki şerit.
+**Yanlış.** Üst üste iki şerit.
 {% endhint %}
 
 {% endcolumn %}

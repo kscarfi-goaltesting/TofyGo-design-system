@@ -83,20 +83,20 @@ Logo dosyasından gelir. Hangi zeminde hangisinin duracağını [Logo](../bilese
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/cizimler/damga-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/cizimler/damga-yap.png" alt="Yap: Damga hafif eğik, kendi renginde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/cizimler/damga-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/cizimler/damga-yap.png" alt="Doğru: Damga hafif eğik, kendi renginde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damga hafif eğik, kendi renginde.
+**Doğru.** Damga hafif eğik, kendi renginde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/cizimler/damga-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/cizimler/damga-yapma.png" alt="Yapma: Damgaya renk ve gölge eklenmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/cizimler/damga-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/cizimler/damga-yapma.png" alt="Yanlış: Damgaya renk ve gölge eklenmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Damgaya renk ve gölge eklenmiş.
+**Yanlış.** Damgaya renk ve gölge eklenmiş.
 {% endhint %}
 
 {% endcolumn %}

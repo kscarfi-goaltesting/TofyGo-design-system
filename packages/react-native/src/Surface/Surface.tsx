@@ -1,5 +1,6 @@
 import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { emblemShape } from '@ds/brand';
 import { cardTones, denseTones, litTones, solidTones, surfaceThemes, type SurfaceEmblem, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
@@ -54,6 +55,9 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
   const [box, setBox] = useState({ width: 0, height: 0 });
   // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
   const plain = use(SurfaceContext) === tone && padding !== 'none';
+  const pad = padding === 'none' || plain ? 0 : outerTokens.surface.padding[padding];
+  // Ekranı kaplayan yüzeyde içerik çentiğin ve alt çizginin altına girmez. `SafeAreaScreen` içinde bu payı o verir, buraya sıfır gelir.
+  const insets = use(SafeAreaInsetsContext);
   const lit = !fill && !plain && litTones.includes(tone);
   const theme = lit ? 'light' : surfaceThemes[tone];
   const inner = useMemo(() => (theme ? { ...outer, theme } : outer), [outer, theme]);
@@ -88,7 +92,7 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
         <TokensContext value={tone === 'page' ? tokens : withArt(tokens, colors.emblem)}>
           <InkContext value={tokens.text.default}>
             <ContainerScope reached={reached}>
-              <View style={[{ padding: padding === 'none' || plain ? 0 : outerTokens.surface.padding[padding] }, fill && styles.fill]}>
+              <View style={[{ padding: pad }, fill && [styles.fill, pad > 0 && insets && { paddingTop: Math.max(pad, insets.top), paddingRight: Math.max(pad, insets.right), paddingBottom: Math.max(pad, insets.bottom), paddingLeft: Math.max(pad, insets.left) }]]}>
                 <SurfaceContext value={tone}>{children}</SurfaceContext>
               </View>
             </ContainerScope>

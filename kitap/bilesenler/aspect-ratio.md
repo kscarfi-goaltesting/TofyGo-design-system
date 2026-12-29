@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap.png" alt="Yap: Yan yana kartlar aynı oranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap.png" alt="Doğru: Yan yana kartlar aynı oranda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yan yana kartlar aynı oranda.
+**Doğru.** Yan yana kartlar aynı oranda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma.png" alt="Yapma: Her kart başka oranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma.png" alt="Yanlış: Her kart başka oranda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kart başka oranda.
+**Yanlış.** Her kart başka oranda.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yap.png" alt="Yap: Kare çizim kare çerçevede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yap.png" alt="Doğru: Kare çizim kare çerçevede."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kare çizim kare çerçevede.
+**Doğru.** Kare çizim kare çerçevede.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma.png" alt="Yapma: Kare çizim çok geniş bir çerçevede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma.png" alt="Yanlış: Kare çizim çok geniş bir çerçevede."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kare çizim çok geniş bir çerçevede.
+**Yanlış.** Kare çizim çok geniş bir çerçevede.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap.png" alt="Yap: Yazı kendi yüksekliğini buluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap.png" alt="Doğru: Yazı kendi yüksekliğini buluyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazı kendi yüksekliğini buluyor.
+**Doğru.** Yazı kendi yüksekliğini buluyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma.png" alt="Yapma: Yazı oranlı bir kutuya hapsedilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma.png" alt="Yanlış: Yazı oranlı bir kutuya hapsedilmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı oranlı bir kutuya hapsedilmiş.
+**Yanlış.** Yazı oranlı bir kutuya hapsedilmiş.
 {% endhint %}
 
 {% endcolumn %}

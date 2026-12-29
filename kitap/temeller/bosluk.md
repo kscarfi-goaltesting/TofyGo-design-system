@@ -68,20 +68,20 @@ Sıra token’la verilir. Kimse 9999 yazmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yap.png" alt="Yap: Yan yana duran kontroller aynı boyda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yap.png" alt="Doğru: Yan yana duran kontroller aynı boyda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yan yana duran kontroller aynı boyda.
+**Doğru.** Yan yana duran kontroller aynı boyda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yapma.png" alt="Yapma: Her kontrol başka boyda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yapma.png" alt="Yanlış: Her kontrol başka boyda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kontrol başka boyda.
+**Yanlış.** Her kontrol başka boyda.
 {% endhint %}
 
 {% endcolumn %}

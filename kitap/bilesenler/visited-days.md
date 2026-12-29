@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.png" alt="Yap: Toplam gün yazılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.png" alt="Doğru: Toplam gün yazılır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Toplam gün yazılır.
+**Doğru.** Toplam gün yazılır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.png" alt="Yapma: &quot;3 day streak&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.png" alt="Yanlış: &quot;3 day streak&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "3 day streak" yazıyor.
+**Yanlış.** "3 day streak" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.png" alt="Yap: Gelinmeyen gün soluk kalır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.png" alt="Doğru: Gelinmeyen gün soluk kalır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Gelinmeyen gün soluk kalır.
+**Doğru.** Gelinmeyen gün soluk kalır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.png" alt="Yapma: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.png" alt="Yanlış: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Altında "You missed Tuesday" yazıyor.
+**Yanlış.** Altında "You missed Tuesday" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Yap: Bugünün damgası ilk görev bitince basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Doğru: Bugünün damgası ilk görev bitince basılır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bugünün damgası ilk görev bitince basılır.
+**Doğru.** Bugünün damgası ilk görev bitince basılır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yapma: Bugün gelinmiş ama damgası günün sonunu bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yanlış: Bugün gelinmiş ama damgası günün sonunu bekliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bugün gelinmiş ama damgası günün sonunu bekliyor.
+**Yanlış.** Bugün gelinmiş ama damgası günün sonunu bekliyor.
 {% endhint %}
 
 {% endcolumn %}

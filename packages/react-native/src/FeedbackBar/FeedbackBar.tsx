@@ -5,7 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { hasCharacter } from '@ds/brand';
 import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
@@ -130,16 +130,20 @@ const Panel = memo(
     const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { room } = token.character;
     const drop = wide ? 0 : token.gap;
-    const trim = motion && characterMotions[motion].trim;
+    const trim = motion && characterClips[motion].trim;
+    const row = across ?? window.width;
+    const words = token.textRoom * textScale(t.type.card.narrow.fontSize, window.fontScale);
+    const body = trim ? 1 - trim.start - trim.end : 0;
     // Dar kapta cümle iki satırda kalsın diye küçülür. En küçük boyun altına inmez, orada yüzü okunmaz.
-    const free = trim ? ((across ?? window.width) - token.textRoom * textScale(t.type.card.narrow.fontSize, window.fontScale)) / (1 - trim.start - trim.end) : Infinity;
-    const side = Math.max(t.characterStage.size.sm, Math.min(figure[vast ? 'beside' : spacious ? 'wide' : 'narrow'], share[vast ? 'beside' : 'inRow'] * window.height, free));
+    const side = Math.max(t.characterStage.size.sm, Math.min(figure[vast ? 'beside' : spacious ? 'wide' : 'narrow'], share[vast ? 'beside' : 'inRow'] * window.height, trim ? (row - words) / body : Infinity));
+    // En küçük boyda söze yer kalmıyorsa karakter kenar payına girer. O pay da yetmiyorsa yerinde durur.
+    const lack = side * body + words - row;
     // Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar.
-    const aside = trim && spacious ? Math.min(side * (1 - trim.start - trim.end) + token.gap, Math.max(0, ((across ?? window.width) - most) / 2 - t.space.md)) : 0;
+    const aside = !trim ? 0 : spacious ? Math.min(side * body + token.gap, Math.max(0, (row - most) / 2 - t.space.md)) : lack > 0 && lack <= t.space.sm ? lack : 0;
     // Basılan şık karakterin arkasında kalıyorsa ekran onu çıkarır, kalmıyorsa kımıldamaz.
     const report = useEffectEvent(() => {
-      const start = Math.max(place?.side ?? token.padding, insets?.left ?? 0, ((across ?? window.width) - most) / 2);
-      place?.onOpen?.(trim ? { over: side * (1 - trim.top - trim.bottom) - room - drop - padding - t.lineWidth.divider, right: start - aside + side * (1 - trim.start - trim.end) } : { over: 0, right: 0 });
+      const start = Math.max(place?.side ?? token.padding, insets?.left ?? 0, (row - most) / 2);
+      place?.onOpen?.(trim ? { over: side * (1 - trim.top - trim.bottom) - room - drop - padding - t.lineWidth.divider, right: start - aside + side * body } : { over: 0, right: 0 });
     });
     const onOpen = place?.onOpen;
     useEffect(() => {

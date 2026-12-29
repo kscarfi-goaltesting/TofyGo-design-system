@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.png" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.png" alt="Doğru: Tek dolu buton, yanındaki sessiz."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek dolu buton, yanındaki sessiz.
+**Doğru.** Tek dolu buton, yanındaki sessiz.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.png" alt="Yapma: İki dolu buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.png" alt="Yanlış: İki dolu buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki dolu buton yan yana.
+**Yanlış.** İki dolu buton yan yana.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.png" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.png" alt="Doğru: Buton olacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton olacak işi söylüyor.
+**Doğru.** Buton olacak işi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.png" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.png" alt="Yanlış: Buton yalnızca onaylıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton yalnızca onaylıyor.
+**Yanlış.** Buton yalnızca onaylıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.png" alt="Yap: Ana buton hep sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.png" alt="Doğru: Ana buton hep sonda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana buton hep sonda.
+**Doğru.** Ana buton hep sonda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.png" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.png" alt="Yanlış: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ana buton başta, "Skip" sonda.
+**Yanlış.** Ana buton başta, "Skip" sonda.
 {% endhint %}
 
 {% endcolumn %}

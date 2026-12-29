@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/one-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/one-thing-yap.png" alt="Yap: Ekranda tek balon, tek öğe."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/one-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/one-thing-yap.png" alt="Doğru: Ekranda tek balon, tek öğe."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek balon, tek öğe.
+**Doğru.** Ekranda tek balon, tek öğe.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/one-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/one-thing-yapma.png" alt="Yapma: Bir ekranda iki balon birden açık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/one-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/one-thing-yapma.png" alt="Yanlış: Bir ekranda iki balon birden açık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir ekranda iki balon birden açık.
+**Yanlış.** Bir ekranda iki balon birden açık.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yap.png" alt="Yap: Balon dinleme butonunu gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yap.png" alt="Doğru: Balon dinleme butonunu gösteriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Balon dinleme butonunu gösteriyor.
+**Doğru.** Balon dinleme butonunu gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yapma.png" alt="Yapma: Cevaplanmamış soruda bir şıkkı gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/not-the-answer-yapma.png" alt="Yanlış: Cevaplanmamış soruda bir şıkkı gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cevaplanmamış soruda bir şıkkı gösteriyor.
+**Yanlış.** Cevaplanmamış soruda bir şıkkı gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yap.png" alt="Yap: Cümle ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yap.png" alt="Doğru: Cümle ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle ne yapılacağını söylüyor.
+**Doğru.** Cümle ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yapma.png" alt="Yapma: Cümle öğenin ne olduğunu anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/say-what-to-do-yapma.png" alt="Yanlış: Cümle öğenin ne olduğunu anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle öğenin ne olduğunu anlatıyor.
+**Yanlış.** Cümle öğenin ne olduğunu anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/three-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/three-steps-yap.png" alt="Yap: Gezi iki adım."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/three-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/three-steps-yap.png" alt="Doğru: Gezi iki adım."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Gezi iki adım.
+**Doğru.** Gezi iki adım.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/three-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/three-steps-yapma.png" alt="Yapma: Gezi dokuz adım."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/coach-mark/three-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/coach-mark/three-steps-yapma.png" alt="Yanlış: Gezi dokuz adım."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Gezi dokuz adım.
+**Yanlış.** Gezi dokuz adım.
 {% endhint %}
 
 {% endcolumn %}

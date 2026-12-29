@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yap.png" alt="Yap: Çizgi iki grubun arasında, bir kez."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yap.png" alt="Doğru: Çizgi iki grubun arasında, bir kez."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çizgi iki grubun arasında, bir kez.
+**Doğru.** Çizgi iki grubun arasında, bir kez.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yapma.png" alt="Yapma: Çizgi her satırın arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yapma.png" alt="Yanlış: Çizgi her satırın arasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çizgi her satırın arasında.
+**Yanlış.** Çizgi her satırın arasında.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yap.png" alt="Yap: Kartların arasında yalnızca boşluk var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yap.png" alt="Doğru: Kartların arasında yalnızca boşluk var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartların arasında yalnızca boşluk var.
+**Doğru.** Kartların arasında yalnızca boşluk var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yapma.png" alt="Yapma: İki kartın arasına çizgi konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yapma.png" alt="Yanlış: İki kartın arasına çizgi konmuş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki kartın arasına çizgi konmuş.
+**Yanlış.** İki kartın arasına çizgi konmuş.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yap.png" alt="Yap: Yeni bölümü başlık söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yap.png" alt="Doğru: Yeni bölümü başlık söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yeni bölümü başlık söylüyor.
+**Doğru.** Yeni bölümü başlık söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yapma.png" alt="Yapma: Yeni bölümü yalnızca çizgi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yapma.png" alt="Yanlış: Yeni bölümü yalnızca çizgi gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yeni bölümü yalnızca çizgi gösteriyor.
+**Yanlış.** Yeni bölümü yalnızca çizgi gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yap.png" alt="Yap: İki bilginin arasında dikey çizgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yap.png" alt="Doğru: İki bilginin arasında dikey çizgi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki bilginin arasında dikey çizgi var.
+**Doğru.** İki bilginin arasında dikey çizgi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yapma.png" alt="Yapma: Araya klavyeden çubuk işareti yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yapma.png" alt="Yanlış: Araya klavyeden çubuk işareti yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Araya klavyeden çubuk işareti yazılmış.
+**Yanlış.** Araya klavyeden çubuk işareti yazılmış.
 {% endhint %}
 
 {% endcolumn %}

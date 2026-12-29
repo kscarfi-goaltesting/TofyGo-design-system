@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Doğru: Kapak videonun konusunu gösterir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kapak videonun konusunu gösterir.
+**Doğru.** Kapak videonun konusunu gösterir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yanlış: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kapaksız, yalnızca süslü bir zemin.
+**Yanlış.** Kapaksız, yalnızca süslü bir zemin.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Yap: Ekranda tek video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Doğru: Ekranda tek video."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek video.
+**Doğru.** Ekranda tek video.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yapma: Yan yana iki video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yanlış: Yan yana iki video."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yan yana iki video.
+**Yanlış.** Yan yana iki video.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Doğru: Başlık neyi izleyeceğini söyler."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık neyi izleyeceğini söyler.
+**Doğru.** Başlık neyi izleyeceğini söyler.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yanlış: Başlık yalnızca bir sıra numarası."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık yalnızca bir sıra numarası.
+**Yanlış.** Başlık yalnızca bir sıra numarası.
 {% endhint %}
 
 {% endcolumn %}

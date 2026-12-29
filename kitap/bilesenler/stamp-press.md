@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/own-hand-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/own-hand-yap.png" alt="Yap: Damgayı çocuk basar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/own-hand-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/own-hand-yap.png" alt="Doğru: Damgayı çocuk basar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damgayı çocuk basar.
+**Doğru.** Damgayı çocuk basar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/own-hand-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/own-hand-yapma.png" alt="Yapma: Damga kendiliğinden basılıyor, çocuk izliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/own-hand-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/own-hand-yapma.png" alt="Yanlış: Damga kendiliğinden basılıyor, çocuk izliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Damga kendiliğinden basılıyor, çocuk izliyor.
+**Yanlış.** Damga kendiliğinden basılıyor, çocuk izliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/no-redo-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/no-redo-yap.png" alt="Yap: Basılan iz kalır, sıradaki iş gelir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/no-redo-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/no-redo-yap.png" alt="Doğru: Basılan iz kalır, sıradaki iş gelir."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Basılan iz kalır, sıradaki iş gelir.
+**Doğru.** Basılan iz kalır, sıradaki iş gelir.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/no-redo-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/no-redo-yapma.png" alt="Yapma: İzin altında “Try again” butonu duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/no-redo-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/no-redo-yapma.png" alt="Yanlış: İzin altında “Try again” butonu duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İzin altında “Try again” butonu duruyor.
+**Yanlış.** İzin altında “Try again” butonu duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/one-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/one-job-yap.png" alt="Yap: Damga basılana kadar tek iş odur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/one-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/one-job-yap.png" alt="Doğru: Damga basılana kadar tek iş odur."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damga basılana kadar tek iş odur.
+**Doğru.** Damga basılana kadar tek iş odur.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/one-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/one-job-yapma.png" alt="Yapma: Sıradaki şehrin butonu baştan duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/one-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/one-job-yapma.png" alt="Yanlış: Sıradaki şehrin butonu baştan duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradaki şehrin butonu baştan duruyor.
+**Yanlış.** Sıradaki şehrin butonu baştan duruyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -60,20 +60,20 @@ Yukarıdaki, alttakini her zaman yener.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.png" alt="Yap: Tek ana iş, sakin bir çıkış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.png" alt="Doğru: Tek ana iş, sakin bir çıkış."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek ana iş, sakin bir çıkış.
+**Doğru.** Tek ana iş, sakin bir çıkış.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.png" alt="Yapma: Çıkarken suçlayan soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.png" alt="Yanlış: Çıkarken suçlayan soru."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çıkarken suçlayan soru.
+**Yanlış.** Çıkarken suçlayan soru.
 {% endhint %}
 
 {% endcolumn %}
@@ -84,20 +84,20 @@ Yukarıdaki, alttakini her zaman yener.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yap.png" alt="Yap: Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yap.png" alt="Doğru: Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor.
+**Doğru.** Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma.png" alt="Yapma: Yanlış deyip cevabı hemen açıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma.png" alt="Yanlış: Yanlış deyip cevabı hemen açıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlış deyip cevabı hemen açıyor.
+**Yanlış.** Yanlış deyip cevabı hemen açıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -108,20 +108,20 @@ Yukarıdaki, alttakini her zaman yener.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yap.png" alt="Yap: Damga pasaportta kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yap.png" alt="Doğru: Damga pasaportta kalıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Damga pasaportta kalıyor.
+**Doğru.** Damga pasaportta kalıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yapma.png" alt="Yapma: Soru işareti ve eksik sayısı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yapma.png" alt="Yanlış: Soru işareti ve eksik sayısı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Soru işareti ve eksik sayısı.
+**Yanlış.** Soru işareti ve eksik sayısı.
 {% endhint %}
 
 {% endcolumn %}

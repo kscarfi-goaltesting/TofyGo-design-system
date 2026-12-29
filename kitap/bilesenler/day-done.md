@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yap.png" alt="Yap: Tek buton var, o da kapatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yap.png" alt="Doğru: Tek buton var, o da kapatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek buton var, o da kapatıyor.
+**Doğru.** Tek buton var, o da kapatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yapma.png" alt="Yapma: &quot;One more&quot; butonu öne çıkıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yapma.png" alt="Yanlış: &quot;One more&quot; butonu öne çıkıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "One more" butonu öne çıkıyor.
+**Yanlış.** "One more" butonu öne çıkıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yap.png" alt="Yap: Bugün ne yaptığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yap.png" alt="Doğru: Bugün ne yaptığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bugün ne yaptığı yazıyor.
+**Doğru.** Bugün ne yaptığı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yapma.png" alt="Yapma: Üst üste kaç gün geldiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yapma.png" alt="Yanlış: Üst üste kaç gün geldiği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üst üste kaç gün geldiği yazıyor.
+**Yanlış.** Üst üste kaç gün geldiği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yap.png" alt="Yap: Mola öneriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yap.png" alt="Doğru: Mola öneriliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Mola öneriliyor.
+**Doğru.** Mola öneriliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yapma.png" alt="Yapma: Süre doldu deniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yapma.png" alt="Yanlış: Süre doldu deniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Süre doldu deniyor.
+**Yanlış.** Süre doldu deniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -150,6 +150,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Düzen** | Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır. |
 | **Tema** | Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer. |
 | **Dar kap** | Alanı doldurur, buton altta kalır. |
+| **Alçak pencere** | Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Cümle alt satıra iner, alan içeriğiyle uzar. |
 | **Maskotu olmayan marka** | Maskotun yerinde bir ay durur. Düzen aynıdır. |

@@ -384,6 +384,8 @@ const jobs = components
     const opening = component.name in openers ? (openStories[component.name] ?? plain) : undefined;
     return [...new Set([plain, opening, overview])].filter((id) => id !== undefined).map((story) => ({ component, story, plain: story === plain, open: story === opening }));
   });
+const unknown = wanted.filter((id) => !components.some((component) => component[platform] && component.id === id));
+if (unknown.length) throw new Error(`Bileşen bulunamadı: ${unknown.join(', ')}. Ad belge adresindeki gibi yazılır: date-picker`);
 const silent = components.filter((component) => component[platform] && (wanted.length === 0 || wanted.includes(component.id)) && !stories.some((id) => id.startsWith(`${component.id}--`)));
 
 const browser = await chromium.launch(chromiumOptions);

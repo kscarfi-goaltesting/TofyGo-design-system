@@ -12,7 +12,7 @@ import { Waveform } from '../Waveform/Waveform.tsx';
 
 export interface SceneCardProps extends CoreSceneCardProps, WebProps<HTMLDivElement> {}
 
-/** Sahne kartı doldurur: alçak kartta göğün üstü ve yerin altı eşit kırpılır. */
+/** Sahne kartı doldurur: alçak kartta göğün üstü ve yerin altı, uzun kartta iki yanı eşit kırpılır. */
 const cover = (svg: string) => svg.replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"');
 
 /** Oyuğun üstündeki ve yanındaki köşe. Bir piksel, oyuğun resimden taştığı kadardır. */
@@ -38,7 +38,7 @@ export function SceneCard({ city, speaker, audio, onListen, playing, alt, size =
       className={cx('ds-scene-card ds-wide', className)}
       data-size={size}
       data-testid={testID}
-      style={{ '--_ratio': size === 'md' ? 'var(--ds-scene-card-ratio-md)' : sceneAspectRatio, '--_ground': `var(--ds-tone-${ground}-surface)` } as CSSProperties}
+      style={{ '--_ratio': size === 'lg' ? sceneAspectRatio : `var(--ds-scene-card-ratio-${size})`, '--_ground': `var(--ds-tone-${ground}-surface)` } as CSSProperties}
     >
       {card.scene && (
         <div className="ds-scene-card__picture" role="img" aria-label={card.label}>

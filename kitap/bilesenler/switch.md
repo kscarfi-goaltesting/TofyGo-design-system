@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yap.png" alt="Yap: Ad, açılan şeyi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yap.png" alt="Doğru: Ad, açılan şeyi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad, açılan şeyi söylüyor.
+**Doğru.** Ad, açılan şeyi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yapma.png" alt="Yapma: Ad bir emir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yapma.png" alt="Yanlış: Ad bir emir."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad bir emir.
+**Yanlış.** Ad bir emir.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yap.png" alt="Yap: Anahtar dokununca uygulanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yap.png" alt="Doğru: Anahtar dokununca uygulanıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Anahtar dokununca uygulanıyor.
+**Doğru.** Anahtar dokununca uygulanıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yapma.png" alt="Yapma: Anahtarın altında &quot;Save&quot; butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yapma.png" alt="Yanlış: Anahtarın altında &quot;Save&quot; butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Anahtarın altında "Save" butonu var.
+**Yanlış.** Anahtarın altında "Save" butonu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yap.png" alt="Yap: Hatırlatma kapalı geliyor, ebeveyn açıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yap.png" alt="Doğru: Hatırlatma kapalı geliyor, ebeveyn açıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Hatırlatma kapalı geliyor, ebeveyn açıyor.
+**Doğru.** Hatırlatma kapalı geliyor, ebeveyn açıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yapma.png" alt="Yapma: Hatırlatma çocuğa açtırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yapma.png" alt="Yanlış: Hatırlatma çocuğa açtırılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Hatırlatma çocuğa açtırılıyor.
+**Yanlış.** Hatırlatma çocuğa açtırılıyor.
 {% endhint %}
 
 {% endcolumn %}

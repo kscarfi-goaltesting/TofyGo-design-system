@@ -129,7 +129,7 @@ export function StartPage() {
         </ol>
       </Section>
 
-      <Section id="bilesenler" title="Bütün bileşenler">
+      <Section id="bilesenler" title="Bileşenler">
         <div className="doc-index">
           {groups.map((group) => (
             <Surface key={group} tone={groupTones[group] ?? 'record'} rounded padding="md">

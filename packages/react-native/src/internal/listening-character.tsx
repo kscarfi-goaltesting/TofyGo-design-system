@@ -3,7 +3,7 @@ import { I18nManager, StyleSheet, useWindowDimensions, type HostInstance } from 
 import Animated from 'react-native-reanimated';
 import { hasCharacter } from '@ds/brand';
 import { CharacterHoldContext, PlayerContext, roomBeside, timing, usePresence, type BesideOptions, type SpeechPhase } from '@ds/core';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { useApp, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { animate, fade, fadeOut, rise } from './motion.ts';
@@ -29,7 +29,7 @@ function Listener({ phase, stage, side }: ListeningCharacterProps) {
   const t = useTokens();
   // Söz duyulunca renkle aynı sürede söner: çubuktaki karakter geldiğinde burada kimse yoktur.
   const { isMounted, phase: presence } = usePresence(phase === 'listening' || phase === 'processing', timing.answerColor);
-  const { top, end, bottom, start } = characterMotions.listen.trim;
+  const { top, end, bottom, start } = characterClips.listen.trim;
   const { ringFull, character } = t.speakButton;
   const across = 1 - start - end;
   const inset = (side * (ringFull - 1)) / 2;

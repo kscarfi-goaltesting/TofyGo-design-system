@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/says-what-yap.png" alt="Yap: Yazı neyi kopyaladığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/says-what-yap.png" alt="Doğru: Yazı neyi kopyaladığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazı neyi kopyaladığını söylüyor.
+**Doğru.** Yazı neyi kopyaladığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/says-what-yapma.png" alt="Yapma: İki butonda da yalnızca &quot;Copy&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/says-what-yapma.png" alt="Yanlış: İki butonda da yalnızca &quot;Copy&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki butonda da yalnızca "Copy" yazıyor.
+**Yanlış.** İki butonda da yalnızca "Copy" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/icon-by-value-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/icon-by-value-yap.png" alt="Yap: İkon, kopyaladığı kodun yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/icon-by-value-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/icon-by-value-yap.png" alt="Doğru: İkon, kopyaladığı kodun yanında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İkon, kopyaladığı kodun yanında.
+**Doğru.** İkon, kopyaladığı kodun yanında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/icon-by-value-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/icon-by-value-yapma.png" alt="Yapma: İkon tek başına."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/icon-by-value-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/icon-by-value-yapma.png" alt="Yanlış: İkon tek başına."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İkon tek başına.
+**Yanlış.** İkon tek başına.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/no-toast-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/no-toast-yap.png" alt="Yap: Sonucu butonun kendisi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/no-toast-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/no-toast-yap.png" alt="Doğru: Sonucu butonun kendisi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonucu butonun kendisi söylüyor.
+**Doğru.** Sonucu butonun kendisi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/no-toast-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/no-toast-yapma.png" alt="Yapma: Aynı sonucu bir de Toast söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/copy-button/no-toast-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/copy-button/no-toast-yapma.png" alt="Yanlış: Aynı sonucu bir de Toast söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı sonucu bir de Toast söylüyor.
+**Yanlış.** Aynı sonucu bir de Toast söylüyor.
 {% endhint %}
 
 {% endcolumn %}

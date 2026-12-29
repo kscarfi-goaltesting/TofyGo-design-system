@@ -33,7 +33,7 @@ function Question({ onNext }: { onNext?: () => void }) {
 }
 
 describe('AnswerGroup', () => {
-  it('kalan yeri dolduran çizimli şıklarda çizim kutusu kadardır, 48 pikselin altına inmez; yatay telefonda kelimenin yanına geçer', async () => {
+  (wordNames.length ? it : it.skip)('kalan yeri dolduran çizimli şıklarda çizim kutusu kadardır, 48 pikselin altına inmez; yatay telefonda kelimenin yanına geçer', async () => {
     const { pictureLeast, pictureWide } = getTokens().answerOption;
     const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
     const things = [{ value: 'hat', label: 'hat', word: 'hat' }] as const;

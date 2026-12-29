@@ -57,20 +57,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.png" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.png" alt="Doğru: Her ekranın bir başlığı var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her ekranın bir başlığı var.
+**Doğru.** Her ekranın bir başlığı var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.png" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.png" alt="Yanlış: Ekran başlıksız geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekran başlıksız geliyor.
+**Yanlış.** Ekran başlıksız geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -81,20 +81,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.png" alt="Yap: Hazır ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.png" alt="Doğru: Hazır ekran geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Hazır ekran geliyor.
+**Doğru.** Hazır ekran geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.png" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.png" alt="Yanlış: Dönen bir işaret kayarak geliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dönen bir işaret kayarak geliyor.
+**Yanlış.** Dönen bir işaret kayarak geliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -105,20 +105,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.png" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.png" alt="Doğru: Ekranın bütünü kayıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranın bütünü kayıyor.
+**Doğru.** Ekranın bütünü kayıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.png" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.png" alt="Yanlış: Yalnızca bir buton kayıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bir buton kayıyor.
+**Yanlış.** Yalnızca bir buton kayıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -156,7 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Gece** | `kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır. |
 | **Büyüyen parça** | Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar. |
 | **Başka marka** | Maskotu pasaport tutmayan markada kapak, kendi amblemi olmayan markada gece oynamaz. Yeni ekran 150 ms içinde belirir. |
-| **Öbür karakterler** | Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar. |
+| **Öbür karakterler** | Ekranda aynı anda tek Tofy vardır. Sayfa kayarken yeni ekranda da Tofy varsa eskisi hemen çekilir. Tofy yürürken iki ekrandaki de bekler, yenisi o geçince başlar. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
 | **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
 | **Uzun metin** | Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır. |

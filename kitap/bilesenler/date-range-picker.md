@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/name-days-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/name-days-yap.png" alt="Yap: Ad, günlerin neyi kapsadığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/name-days-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/name-days-yap.png" alt="Doğru: Ad, günlerin neyi kapsadığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad, günlerin neyi kapsadığını söylüyor.
+**Doğru.** Ad, günlerin neyi kapsadığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/name-days-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/name-days-yapma.png" alt="Yapma: Ad yalnızca &quot;Dates&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/name-days-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/name-days-yapma.png" alt="Yanlış: Ad yalnızca &quot;Dates&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad yalnızca "Dates".
+**Yanlış.** Ad yalnızca "Dates".
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/one-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/one-field-yap.png" alt="Yap: Başlangıç ve bitiş tek alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/one-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/one-field-yap.png" alt="Doğru: Başlangıç ve bitiş tek alanda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlangıç ve bitiş tek alanda.
+**Doğru.** Başlangıç ve bitiş tek alanda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/one-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/one-field-yapma.png" alt="Yapma: Aralık için iki ayrı gün alanı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/one-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/one-field-yapma.png" alt="Yanlış: Aralık için iki ayrı gün alanı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aralık için iki ayrı gün alanı.
+**Yanlış.** Aralık için iki ayrı gün alanı.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/say-limit-yap.png" alt="Yap: Cümle en çok kaç gün seçilebileceğini yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/say-limit-yap.png" alt="Doğru: Cümle en çok kaç gün seçilebileceğini yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle en çok kaç gün seçilebileceğini yazıyor.
+**Doğru.** Cümle en çok kaç gün seçilebileceğini yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca aralığın olmadığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/say-limit-yapma.png" alt="Yanlış: Cümle yalnızca aralığın olmadığını söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle yalnızca aralığın olmadığını söylüyor.
+**Yanlış.** Cümle yalnızca aralığın olmadığını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/few-presets-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/few-presets-yap.png" alt="Yap: Üç hazır aralık, adları kısa."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/few-presets-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/few-presets-yap.png" alt="Doğru: Üç hazır aralık, adları kısa."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç hazır aralık, adları kısa.
+**Doğru.** Üç hazır aralık, adları kısa.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/few-presets-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/few-presets-yapma.png" alt="Yapma: Birbirine benzeyen yedi hazır aralık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-range-picker/few-presets-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-range-picker/few-presets-yapma.png" alt="Yanlış: Birbirine benzeyen yedi hazır aralık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Birbirine benzeyen yedi hazır aralık.
+**Yanlış.** Birbirine benzeyen yedi hazır aralık.
 {% endhint %}
 
 {% endcolumn %}

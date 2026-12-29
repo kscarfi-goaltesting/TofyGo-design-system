@@ -20,6 +20,8 @@ export const words = own.words as Readonly<Record<WordName, Word>>;
 export const neighbours = own.neighbours as Readonly<Record<NeighbourName, Neighbour>>;
 /** Karakterin duran pozları. */
 export const poses = own.poses as Readonly<Record<PoseName, Pose>>;
+/** Pozların eni bölü boyu. Yalnızca oranı isteyen, pozların metinlerini indirmez. */
+export const poseRatios = own.poseRatios as Readonly<Record<PoseName, number>>;
 /** Örnek öğretim çizimleri. Uygulamada soru görselleri içerikle birlikte gelir. */
 export const teachingPictures = own.teachingPictures as Readonly<Record<TeachingName, TeachingPicture>>;
 /** Sırası olan kareler: dizinin adı → karelerin adı. */

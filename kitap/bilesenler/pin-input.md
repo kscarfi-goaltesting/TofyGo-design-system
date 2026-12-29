@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.png" alt="Yap: Kodun nerede olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.png" alt="Doğru: Kodun nerede olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kodun nerede olduğu yazıyor.
+**Doğru.** Kodun nerede olduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.png" alt="Yapma: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.png" alt="Yanlış: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca "Code" yazıyor.
+**Yanlış.** Yalnızca "Code" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.png" alt="Yap: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.png" alt="Doğru: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Son karakterden sonra kendiliğinden devam ediyor.
+**Doğru.** Son karakterden sonra kendiliğinden devam ediyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.png" alt="Yapma: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.png" alt="Yanlış: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kod dolunca ayrıca bir butona basılıyor.
+**Yanlış.** Kod dolunca ayrıca bir butona basılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.png" alt="Yap: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.png" alt="Doğru: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor.
+**Doğru.** Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.png" alt="Yapma: Yanlış kod silinip alan boşalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.png" alt="Yanlış: Yanlış kod silinip alan boşalıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yanlış kod silinip alan boşalıyor.
+**Yanlış.** Yanlış kod silinip alan boşalıyor.
 {% endhint %}
 
 {% endcolumn %}

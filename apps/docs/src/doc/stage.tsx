@@ -180,11 +180,13 @@ const smallest = 280;
 /** Kenarından tutulup daraltılan kap. Tutamak klavyeyle de çalışır. */
 function Resizable({ width, onWidth, children }: { width: number | null; onWidth: (width: number | null) => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
+  const grip = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0);
   useEffect(() => {
     const parent = box.current?.parentElement;
     if (!parent) return;
-    const observer = new ResizeObserver(([entry]) => setRoom(Math.floor(entry!.contentRect.width)));
+    // Tutamak örneğin yanındadır: "390" seçilince 390 piksel örneğindir.
+    const observer = new ResizeObserver(([entry]) => setRoom(Math.floor(entry!.contentRect.width) - grip.current!.offsetWidth));
     observer.observe(parent);
     return () => observer.disconnect();
   }, []);
@@ -192,9 +194,10 @@ function Resizable({ width, onWidth, children }: { width: number | null; onWidth
   const set = (next: number) => onWidth(next >= room ? null : Math.max(smallest, Math.round(next)));
   const start = useRef({ x: 0, width: 0 });
   return (
-    <div ref={box} className="doc-stage__view doc-resize" style={{ inlineSize: width === null ? '100%' : `${width}px` } as CSSProperties}>
+    <div ref={box} className="doc-stage__view doc-resize" style={{ inlineSize: width === null ? '100%' : `calc(${width}px + var(--ds-space-md))` } as CSSProperties}>
       <div className="doc-resize__content">{children}</div>
       <div
+        ref={grip}
         className="doc-resize__handle"
         role="slider"
         tabIndex={0}

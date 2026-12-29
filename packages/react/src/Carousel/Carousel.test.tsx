@@ -109,6 +109,25 @@ describe('Carousel', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('kabın eni değişince kart da boyunu alır, tarayıcı ölçü döngüsü hatası vermez', async () => {
+    const onError = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener('error', onError);
+    // Boyu enine bağlı kart: sıranın boyu da kabın eniyle değişir.
+    const squares = items.map((item) => ({ ...item, content: <div style={{ aspectRatio: 1 }}>{item.label}</div> }));
+    const shelf = (width: number) => (
+      <div style={{ width }}>
+        <Carousel label="Cities" items={squares} />
+      </div>
+    );
+    const { container, update } = await render(shelf(280));
+    const card = () => container.querySelector('.ds-carousel__slide')!.getBoundingClientRect().width;
+    const before = card();
+    await update(shelf(340));
+    await expect.poll(card).toBe(before + 60);
+    window.removeEventListener('error', onError);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it('dışarıdan verilen kart öne gelir', async () => {
     const App = () => {
       const [at, setAt] = useState(0);

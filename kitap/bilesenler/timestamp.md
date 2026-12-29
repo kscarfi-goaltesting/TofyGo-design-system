@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/near-in-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/near-in-words-yap.png" alt="Yap: Yakın an sözle yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/near-in-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/near-in-words-yap.png" alt="Doğru: Yakın an sözle yazılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yakın an sözle yazılıyor.
+**Doğru.** Yakın an sözle yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/near-in-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/near-in-words-yapma.png" alt="Yapma: Her an rakamla yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/near-in-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/near-in-words-yapma.png" alt="Yanlış: Her an rakamla yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her an rakamla yazılıyor.
+**Yanlış.** Her an rakamla yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/exact-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/exact-yap.png" alt="Yap: Ödeme günü tam tarihle yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/exact-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/exact-yap.png" alt="Doğru: Ödeme günü tam tarihle yazılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ödeme günü tam tarihle yazılıyor.
+**Doğru.** Ödeme günü tam tarihle yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/exact-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/exact-yapma.png" alt="Yapma: Ödeme günü göreli yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/exact-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/exact-yapma.png" alt="Yanlış: Ödeme günü göreli yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ödeme günü göreli yazılıyor.
+**Yanlış.** Ödeme günü göreli yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/one-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/one-way-yap.png" alt="Yap: Bir listede bütün anlar aynı düzende."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/one-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/one-way-yap.png" alt="Doğru: Bir listede bütün anlar aynı düzende."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir listede bütün anlar aynı düzende.
+**Doğru.** Bir listede bütün anlar aynı düzende.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/one-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/one-way-yapma.png" alt="Yapma: Her satır başka düzende."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/one-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/one-way-yapma.png" alt="Yanlış: Her satır başka düzende."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her satır başka düzende.
+**Yanlış.** Her satır başka düzende.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/words-around-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/words-around-yap.png" alt="Yap: Yanında ne olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/words-around-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/words-around-yap.png" alt="Doğru: Yanında ne olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yanında ne olduğu yazıyor.
+**Doğru.** Yanında ne olduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/words-around-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/words-around-yapma.png" alt="Yapma: Zaman tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timestamp/words-around-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timestamp/words-around-yapma.png" alt="Yanlış: Zaman tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Zaman tek başına duruyor.
+**Yanlış.** Zaman tek başına duruyor.
 {% endhint %}
 
 {% endcolumn %}

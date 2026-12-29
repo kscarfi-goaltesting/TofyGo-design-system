@@ -183,6 +183,7 @@ export function artFiles(brand: Brand): Files {
     words: pictures.words,
     neighbours: Object.fromEntries(Object.entries(pictures.neighbours ?? {}).map(([name, neighbour]) => [name, { ...neighbour, aspectRatio: ratioOf(name) }])),
     poses: Object.fromEntries(Object.entries(character?.poses ?? {}).map(([name, { file: _, passport: __, ...pose }]) => [name, pose])),
+    poseRatios: Object.fromEntries(Object.entries(character?.poses ?? {}).map(([name, { aspectRatio }]) => [name, aspectRatio])),
     teachingPictures: pictures.teaching ?? {},
     teachingSeries: pictures.teachingSeries ?? {},
     logoColors: logo.colors,

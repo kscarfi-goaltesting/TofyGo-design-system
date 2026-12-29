@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.png" alt="Yap: Ekranda tek pencere var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.png" alt="Doğru: Ekranda tek pencere var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek pencere var.
+**Doğru.** Ekranda tek pencere var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.png" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.png" alt="Yanlış: İki pencere üst üste duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki pencere üst üste duruyor.
+**Yanlış.** İki pencere üst üste duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.png" alt="Yap: Zemin düz bir renk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.png" alt="Doğru: Zemin düz bir renk."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Zemin düz bir renk.
+**Doğru.** Zemin düz bir renk.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.png" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.png" alt="Yanlış: Pencere bir kartın içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Pencere bir kartın içinde.
+**Yanlış.** Pencere bir kartın içinde.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.png" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.png" alt="Doğru: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Butonun adı ne olacağını söyler: "Open London".
+**Doğru.** Butonun adı ne olacağını söyler: "Open London".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.png" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.png" alt="Yanlış: Altında uzun bir açıklama var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Altında uzun bir açıklama var.
+**Yanlış.** Altında uzun bir açıklama var.
 {% endhint %}
 
 {% endcolumn %}

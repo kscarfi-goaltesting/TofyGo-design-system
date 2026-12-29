@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/four-skills-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/four-skills-yap.png" alt="Yap: Her parmak bir beceriyi anlatır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/four-skills-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/four-skills-yap.png" alt="Doğru: Her parmak bir beceriyi anlatır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her parmak bir beceriyi anlatır.
+**Doğru.** Her parmak bir beceriyi anlatır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/four-skills-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/four-skills-yapma.png" alt="Yapma: Pati beş sorunun ilerlemesini gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/four-skills-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/four-skills-yapma.png" alt="Yanlış: Pati beş sorunun ilerlemesini gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Pati beş sorunun ilerlemesini gösteriyor.
+**Yanlış.** Pati beş sorunun ilerlemesini gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/no-percent-yap.png" alt="Yap: Pati tek başına yeter."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/no-percent-yap.png" alt="Doğru: Pati tek başına yeter."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Pati tek başına yeter.
+**Doğru.** Pati tek başına yeter.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/no-percent-yapma.png" alt="Yapma: Patinin altında &quot;50%&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/no-percent-yapma.png" alt="Yanlış: Patinin altında &quot;50%&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Patinin altında "50%" yazıyor.
+**Yanlış.** Patinin altında "50%" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/one-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/one-next-yap.png" alt="Yap: Sıradaki parmak kesik kenarla bekliyor, adı kalın."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/one-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/one-next-yap.png" alt="Doğru: Sıradaki parmak kesik kenarla bekliyor, adı kalın."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sıradaki parmak kesik kenarla bekliyor, adı kalın.
+**Doğru.** Sıradaki parmak kesik kenarla bekliyor, adı kalın.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/one-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/one-next-yapma.png" alt="Yapma: Sıradaki işi patinin altındaki bir cümle anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/one-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/one-next-yapma.png" alt="Yanlış: Sıradaki işi patinin altındaki bir cümle anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradaki işi patinin altındaki bir cümle anlatıyor.
+**Yanlış.** Sıradaki işi patinin altındaki bir cümle anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/labels-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/labels-yap.png" alt="Yap: İlk karşılaşmada beceri adları yazılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/labels-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/labels-yap.png" alt="Doğru: İlk karşılaşmada beceri adları yazılı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İlk karşılaşmada beceri adları yazılı.
+**Doğru.** İlk karşılaşmada beceri adları yazılı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/labels-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/labels-yapma.png" alt="Yapma: Yalnızca pati var, ne olduğu yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skill-progress/labels-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skill-progress/labels-yapma.png" alt="Yanlış: Yalnızca pati var, ne olduğu yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca pati var, ne olduğu yazmıyor.
+**Yanlış.** Yalnızca pati var, ne olduğu yazmıyor.
 {% endhint %}
 
 {% endcolumn %}

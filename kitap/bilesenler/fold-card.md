@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/say-the-choice-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/say-the-choice-yap.png" alt="Yap: Özet kişinin seçtiğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/say-the-choice-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/say-the-choice-yap.png" alt="Doğru: Özet kişinin seçtiğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Özet kişinin seçtiğini söylüyor.
+**Doğru.** Özet kişinin seçtiğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/say-the-choice-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/say-the-choice-yapma.png" alt="Yapma: Özet yalnızca kaydedildiğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/say-the-choice-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/say-the-choice-yapma.png" alt="Yanlış: Özet yalnızca kaydedildiğini söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Özet yalnızca kaydedildiğini söylüyor.
+**Yanlış.** Özet yalnızca kaydedildiğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/two-or-three-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/two-or-three-yap.png" alt="Yap: Özette iki söz var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/two-or-three-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/two-or-three-yap.png" alt="Doğru: Özette iki söz var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Özette iki söz var.
+**Doğru.** Özette iki söz var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/two-or-three-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/two-or-three-yapma.png" alt="Yapma: Formun bütün alanları özette."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/two-or-three-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/two-or-three-yapma.png" alt="Yanlış: Formun bütün alanları özette."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Formun bütün alanları özette.
+**Yanlış.** Formun bütün alanları özette.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/next-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/next-first-yap.png" alt="Yap: Katlı kartın altında sıradaki iş var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/next-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/next-first-yap.png" alt="Doğru: Katlı kartın altında sıradaki iş var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Katlı kartın altında sıradaki iş var.
+**Doğru.** Katlı kartın altında sıradaki iş var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/next-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/next-first-yapma.png" alt="Yapma: Katlı kartın altında silme butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fold-card/next-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fold-card/next-first-yapma.png" alt="Yanlış: Katlı kartın altında silme butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Katlı kartın altında silme butonu var.
+**Yanlış.** Katlı kartın altında silme butonu var.
 {% endhint %}
 
 {% endcolumn %}

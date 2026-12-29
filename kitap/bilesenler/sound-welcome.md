@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yap.png" alt="Yap: İki cevap aynı boyda ve aynı renkte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yap.png" alt="Doğru: İki cevap aynı boyda ve aynı renkte."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki cevap aynı boyda ve aynı renkte.
+**Doğru.** İki cevap aynı boyda ve aynı renkte.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yapma.png" alt="Yapma: Sesi açan cevap büyük ve dolu, öbürü küçük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/two-equal-answers-yapma.png" alt="Yanlış: Sesi açan cevap büyük ve dolu, öbürü küçük."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sesi açan cevap büyük ve dolu, öbürü küçük.
+**Yanlış.** Sesi açan cevap büyük ve dolu, öbürü küçük.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yap.png" alt="Yap: Cevaplardan önce bir örnek duyulabiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yap.png" alt="Doğru: Cevaplardan önce bir örnek duyulabiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cevaplardan önce bir örnek duyulabiliyor.
+**Doğru.** Cevaplardan önce bir örnek duyulabiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yapma.png" alt="Yapma: Örnek yok, yalnızca iki cevap var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/hear-it-first-yapma.png" alt="Yanlış: Örnek yok, yalnızca iki cevap var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Örnek yok, yalnızca iki cevap var.
+**Yanlış.** Örnek yok, yalnızca iki cevap var.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/ask-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/ask-once-yap.png" alt="Yap: Sonradan değiştirmek için ayarlarda SoundSettings."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/ask-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/ask-once-yap.png" alt="Doğru: Sonradan değiştirmek için ayarlarda SoundSettings."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonradan değiştirmek için ayarlarda SoundSettings.
+**Doğru.** Sonradan değiştirmek için ayarlarda SoundSettings.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/ask-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/ask-once-yapma.png" alt="Yapma: Her açılışta yeniden sorulan soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sound-welcome/ask-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sound-welcome/ask-once-yapma.png" alt="Yanlış: Her açılışta yeniden sorulan soru."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her açılışta yeniden sorulan soru.
+**Yanlış.** Her açılışta yeniden sorulan soru.
 {% endhint %}
 
 {% endcolumn %}

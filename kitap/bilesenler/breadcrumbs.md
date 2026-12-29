@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap.png" alt="Yap: Yol, sayfanın yerini gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap.png" alt="Doğru: Yol, sayfanın yerini gösteriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yol, sayfanın yerini gösteriyor.
+**Doğru.** Yol, sayfanın yerini gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma.png" alt="Yapma: Yol, gezilen sayfaları sıralıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma.png" alt="Yanlış: Yol, gezilen sayfaları sıralıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yol, gezilen sayfaları sıralıyor.
+**Yanlış.** Yol, gezilen sayfaları sıralıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap.png" alt="Yap: Yoldaki ad ile başlık aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap.png" alt="Doğru: Yoldaki ad ile başlık aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yoldaki ad ile başlık aynı.
+**Doğru.** Yoldaki ad ile başlık aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma.png" alt="Yapma: Yolda &quot;Profile&quot;, başlıkta &quot;Deniz&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma.png" alt="Yanlış: Yolda &quot;Profile&quot;, başlıkta &quot;Deniz&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yolda "Profile", başlıkta "Deniz".
+**Yanlış.** Yolda "Profile", başlıkta "Deniz".
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap.png" alt="Yap: Tek üst sayfada yalnızca geri butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap.png" alt="Doğru: Tek üst sayfada yalnızca geri butonu."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek üst sayfada yalnızca geri butonu.
+**Doğru.** Tek üst sayfada yalnızca geri butonu.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma.png" alt="Yapma: Hem yol hem geri butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma.png" alt="Yanlış: Hem yol hem geri butonu."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Hem yol hem geri butonu.
+**Yanlış.** Hem yol hem geri butonu.
 {% endhint %}
 
 {% endcolumn %}

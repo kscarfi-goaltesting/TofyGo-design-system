@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yap.png" alt="Yap: Yıldızlar görev bitince görünür."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yap.png" alt="Doğru: Yıldızlar görev bitince görünür."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yıldızlar görev bitince görünür.
+**Doğru.** Yıldızlar görev bitince görünür.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yapma.png" alt="Yapma: Yıldızlar soru sorulurken ekranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yapma.png" alt="Yanlış: Yıldızlar soru sorulurken ekranda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yıldızlar soru sorulurken ekranda.
+**Yanlış.** Yıldızlar soru sorulurken ekranda.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yap.png" alt="Yap: Kaç yıldız olduğu yazmaz ya da &quot;3 stars&quot; yazar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yap.png" alt="Doğru: Kaç yıldız olduğu yazmaz ya da &quot;3 stars&quot; yazar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kaç yıldız olduğu yazmaz ya da "3 stars" yazar.
+**Doğru.** Kaç yıldız olduğu yazmaz ya da "3 stars" yazar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yapma.png" alt="Yapma: &quot;1 star missing&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yapma.png" alt="Yanlış: &quot;1 star missing&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "1 star missing" yazıyor.
+**Yanlış.** "1 star missing" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yap.png" alt="Yap: Yıldızlar yalnızca kazanıldığı anda oynar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yap.png" alt="Doğru: Yıldızlar yalnızca kazanıldığı anda oynar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yıldızlar yalnızca kazanıldığı anda oynar.
+**Doğru.** Yıldızlar yalnızca kazanıldığı anda oynar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yapma.png" alt="Yapma: Listede her açılışta yıldızlar yeniden dökülüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yapma.png" alt="Yanlış: Listede her açılışta yıldızlar yeniden dökülüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Listede her açılışta yıldızlar yeniden dökülüyor.
+**Yanlış.** Listede her açılışta yıldızlar yeniden dökülüyor.
 {% endhint %}
 
 {% endcolumn %}

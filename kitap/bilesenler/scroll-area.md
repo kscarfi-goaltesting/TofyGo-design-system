@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap.png" alt="Yap: Son satır yarım görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap.png" alt="Doğru: Son satır yarım görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Son satır yarım görünüyor.
+**Doğru.** Son satır yarım görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma.png" alt="Yapma: Alan tam satır arasında bitiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma.png" alt="Yanlış: Alan tam satır arasında bitiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alan tam satır arasında bitiyor.
+**Yanlış.** Alan tam satır arasında bitiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap.png" alt="Yap: Ekranda tek kayan alan var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap.png" alt="Doğru: Ekranda tek kayan alan var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek kayan alan var.
+**Doğru.** Ekranda tek kayan alan var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma.png" alt="Yapma: Kayan sayfanın içinde iki kayan alan var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma.png" alt="Yanlış: Kayan sayfanın içinde iki kayan alan var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kayan sayfanın içinde iki kayan alan var.
+**Yanlış.** Kayan sayfanın içinde iki kayan alan var.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yap.png" alt="Yap: Soru ekranda, liste alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yap.png" alt="Doğru: Soru ekranda, liste alanda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Soru ekranda, liste alanda.
+**Doğru.** Soru ekranda, liste alanda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yapma.png" alt="Yapma: Sorunun kendisi kayan alanın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yapma.png" alt="Yanlış: Sorunun kendisi kayan alanın içinde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sorunun kendisi kayan alanın içinde.
+**Yanlış.** Sorunun kendisi kayan alanın içinde.
 {% endhint %}
 
 {% endcolumn %}

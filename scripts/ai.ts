@@ -13,7 +13,7 @@ import type { ComponentInfo, Data, GuideInfo, HookInfo, ScreenInfo, TokenInfo } 
 import { componentLine, componentPage, iconLine, motionLine, recipePage, screenPage, table, tokenLine, valueText } from '../packages/mcp-server/src/render.ts';
 import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
 import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
-import { readApi } from './lib/api.ts';
+import { readApi, withoutRetired } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
 import { branded, defaultBrand, release, site as address, tarball, version, type PackageName } from './lib/site.ts';
 
@@ -43,7 +43,7 @@ async function readComponents(): Promise<ComponentInfo[]> {
     rows.map(async ({ name, group, web, native, audience, sizes }) => {
       const base = `apps/docs/src/components/${name}/${name}`;
       const { default: doc } = (await import(`${root}${base}.doc.ts`)) as { default: ComponentDoc };
-      const { parts, types, vars } = must(api[name], `${name} prop'ları`);
+      const { parts, types, vars } = withoutRetired(must(api[name], `${name} prop'ları`), doc.retired);
       const [text, words] = must(catalog[name], `scripts/lib/ai-catalog.ts içinde ${name}`);
       const turkish = must(turkishWords[name], `scripts/lib/ai-catalog.ts içinde ${name} için Türkçe arama sözleri`);
       return {

@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { hasCharacter } from '@ds/brand';
 import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useHeldMoment, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
 import { InkIcon } from '@ds/icons';
-import { characterFrame, characterMotions } from '@ds/motion';
+import { characterFrame, characterClips } from '@ds/motion';
 import type { Tokens } from '@ds/tokens/native';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -60,7 +60,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
   const playing = runs && !reduced;
   const cheer = () => moment(isCity ? 'city-done' : 'task-done');
-  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
+  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterClips[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
   const past = (step: Parameters<typeof arrived>[0]) => !held && arrived(step);
   // Sırası gelene ve damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
   const waits = held || (isCity && !past('first'));
@@ -89,6 +89,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
         tone={tone}
         width="default"
         style={styles.clear}
+        figure={hasCharacter && !isCity}
         art={
           // Şehirde karakter damganın bir adım önünde, köşesinde durur ve onunla birlikte küçülür.
           <View style={isCity ? (short ? { width: widest } : { width: '100%', maxWidth: widest }) : styles.scene}>

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.png" alt="Yap: Üç adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.png" alt="Doğru: Üç adım var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç adım var.
+**Doğru.** Üç adım var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.png" alt="Yapma: Sekiz adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.png" alt="Yanlış: Sekiz adım var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sekiz adım var.
+**Yanlış.** Sekiz adım var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.png" alt="Yap: Adımlar yapılacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.png" alt="Doğru: Adımlar yapılacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Adımlar yapılacak işi söylüyor.
+**Doğru.** Adımlar yapılacak işi söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.png" alt="Yapma: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.png" alt="Yanlış: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Adımlar "Step 1", "Step 2".
+**Yanlış.** Adımlar "Step 1", "Step 2".
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.png" alt="Yap: Kurulum için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.png" alt="Doğru: Kurulum için kullanılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kurulum için kullanılıyor.
+**Doğru.** Kurulum için kullanılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.png" alt="Yapma: Dersin soruları için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.png" alt="Yanlış: Dersin soruları için kullanılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dersin soruları için kullanılıyor.
+**Yanlış.** Dersin soruları için kullanılıyor.
 {% endhint %}
 
 {% endcolumn %}

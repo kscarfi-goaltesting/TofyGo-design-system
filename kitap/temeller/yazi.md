@@ -60,20 +60,20 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yap.png" alt="Yap: Soru Atkinson ile, sola yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yap.png" alt="Doğru: Soru Atkinson ile, sola yaslı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Soru Atkinson ile, sola yaslı.
+**Doğru.** Soru Atkinson ile, sola yaslı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yapma.png" alt="Yapma: Soru başlık yazısıyla, ortalı ve büyük harf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yapma.png" alt="Yanlış: Soru başlık yazısıyla, ortalı ve büyük harf."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Soru başlık yazısıyla, ortalı ve büyük harf.
+**Yanlış.** Soru başlık yazısıyla, ortalı ve büyük harf.
 {% endhint %}
 
 {% endcolumn %}
@@ -84,20 +84,20 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yap.png" alt="Yap: Uzun yazı alt satıra iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yap.png" alt="Doğru: Uzun yazı alt satıra iniyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Uzun yazı alt satıra iniyor.
+**Doğru.** Uzun yazı alt satıra iniyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yapma.png" alt="Yapma: Uzun yazı üç noktayla kesiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yapma.png" alt="Yanlış: Uzun yazı üç noktayla kesiliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Uzun yazı üç noktayla kesiliyor.
+**Yanlış.** Uzun yazı üç noktayla kesiliyor.
 {% endhint %}
 
 {% endcolumn %}

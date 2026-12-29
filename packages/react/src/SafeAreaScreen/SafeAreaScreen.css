@@ -37,6 +37,15 @@
   --_width: var(--ds-safe-area-screen-width-wide);
 }
 
+/* Ekranın verdiği payı içindeki tam ekran yüzey ikinci kez vermez. */
+.ds-safe-area-screen__content:where([data-edges~='top']) {
+  --ds-safe-top: 0px;
+}
+
+.ds-safe-area-screen__content:where([data-edges~='bottom']) {
+  --ds-safe-bottom: 0px;
+}
+
 .ds-safe-area-screen__content:where([data-edges~='top']:not([data-banner])) {
   padding-block-start: calc(var(--_padding) + env(safe-area-inset-top));
 }
@@ -53,10 +62,12 @@
 
 .ds-safe-area-screen__content:where([data-edges~='left']) {
   padding-inline-start: max(var(--_padding), env(safe-area-inset-left));
+  --ds-safe-left: 0px;
 }
 
 .ds-safe-area-screen__content:where([data-edges~='right']) {
   padding-inline-end: max(var(--_padding), env(safe-area-inset-right));
+  --ds-safe-right: 0px;
 }
 
 /* Tek çubuk kendisi yapışır, kap araya girmez. Birden çok çubuk varsa kap yapışır: çubuklar alt alta durur, üst üste binmez. */

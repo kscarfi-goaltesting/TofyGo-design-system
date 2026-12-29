@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yap.png" alt="Yap: Kartın tamamı dokunuluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yap.png" alt="Doğru: Kartın tamamı dokunuluyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartın tamamı dokunuluyor.
+**Doğru.** Kartın tamamı dokunuluyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yapma.png" alt="Yapma: Dokunulan kartın içinde bir buton daha var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yapma.png" alt="Yanlış: Dokunulan kartın içinde bir buton daha var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dokunulan kartın içinde bir buton daha var.
+**Yanlış.** Dokunulan kartın içinde bir buton daha var.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yap.png" alt="Yap: Bir ad, bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yap.png" alt="Doğru: Bir ad, bir cümle."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir ad, bir cümle.
+**Doğru.** Bir ad, bir cümle.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yapma.png" alt="Yapma: Kartın içi paragraf dolu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yapma.png" alt="Yanlış: Kartın içi paragraf dolu."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartın içi paragraf dolu.
+**Yanlış.** Kartın içi paragraf dolu.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yap.png" alt="Yap: Kartın içinde boşlukla ayrılmış satırlar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yap.png" alt="Doğru: Kartın içinde boşlukla ayrılmış satırlar."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartın içinde boşlukla ayrılmış satırlar.
+**Doğru.** Kartın içinde boşlukla ayrılmış satırlar.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yapma.png" alt="Yapma: Kartın içinde kart."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yapma.png" alt="Yanlış: Kartın içinde kart."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartın içinde kart.
+**Yanlış.** Kartın içinde kart.
 {% endhint %}
 
 {% endcolumn %}

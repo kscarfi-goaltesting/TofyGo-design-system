@@ -18,7 +18,7 @@ import {
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
 import { CheckIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
@@ -45,7 +45,7 @@ export interface JourneyMapProps extends CoreJourneyMapProps, NativeProps {}
 const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeholder': t.text.default }));
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 /** Karakterin boyu ve bastığı çizgi kendi çiziminden gelir. */
-const stands = hasCharacter ? characterMotions.breathe.trim : undefined;
+const stands = hasCharacter ? characterClips.breathe.trim : undefined;
 
 export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
   const place = useBasisItem(useTokens().size.content.narrow);

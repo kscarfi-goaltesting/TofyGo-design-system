@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/real-first-page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/real-first-page-yap.png" alt="Yap: Kâğıtta basılacak kelimeler var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/real-first-page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/real-first-page-yap.png" alt="Doğru: Kâğıtta basılacak kelimeler var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kâğıtta basılacak kelimeler var.
+**Doğru.** Kâğıtta basılacak kelimeler var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/real-first-page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/real-first-page-yapma.png" alt="Yapma: Kâğıtta boş kartlar var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/real-first-page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/real-first-page-yapma.png" alt="Yanlış: Kâğıtta boş kartlar var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kâğıtta boş kartlar var.
+**Yanlış.** Kâğıtta boş kartlar var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/say-the-pages-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/say-the-pages-yap.png" alt="Yap: Altında adı ve sayfa sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/say-the-pages-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/say-the-pages-yap.png" alt="Doğru: Altında adı ve sayfa sayısı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Altında adı ve sayfa sayısı yazıyor.
+**Doğru.** Altında adı ve sayfa sayısı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/say-the-pages-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/say-the-pages-yapma.png" alt="Yapma: Kâğıt tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/say-the-pages-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/say-the-pages-yapma.png" alt="Yanlış: Kâğıt tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kâğıt tek başına duruyor.
+**Yanlış.** Kâğıt tek başına duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/button-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/button-below-yap.png" alt="Yap: Altında bir yazdırma butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/button-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/button-below-yap.png" alt="Doğru: Altında bir yazdırma butonu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Altında bir yazdırma butonu var.
+**Doğru.** Altında bir yazdırma butonu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/button-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/button-below-yapma.png" alt="Yapma: Kâğıda dokunulması isteniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-preview/button-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-preview/button-below-yapma.png" alt="Yanlış: Kâğıda dokunulması isteniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kâğıda dokunulması isteniyor.
+**Yanlış.** Kâğıda dokunulması isteniyor.
 {% endhint %}
 
 {% endcolumn %}

@@ -49,20 +49,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yap.png" alt="Yap: Ana buton klavyenin üstünde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yap.png" alt="Doğru: Ana buton klavyenin üstünde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana buton klavyenin üstünde duruyor.
+**Doğru.** Ana buton klavyenin üstünde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yapma.png" alt="Yapma: Ana buton alanların altında kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/button-in-footer-yapma.png" alt="Yanlış: Ana buton alanların altında kalıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ana buton alanların altında kalıyor.
+**Yanlış.** Ana buton alanların altında kalıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -73,20 +73,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yap.png" alt="Yap: Başlık formun üstünde, yerinde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yap.png" alt="Doğru: Başlık formun üstünde, yerinde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık formun üstünde, yerinde duruyor.
+**Doğru.** Başlık formun üstünde, yerinde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yapma.png" alt="Yapma: Başlık alanlarla birlikte kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/title-outside-yapma.png" alt="Yanlış: Başlık alanlarla birlikte kayıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık alanlarla birlikte kayıyor.
+**Yanlış.** Başlık alanlarla birlikte kayıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -97,20 +97,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yap.png" alt="Yap: Altta yalnızca ana buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yap.png" alt="Doğru: Altta yalnızca ana buton var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Altta yalnızca ana buton var.
+**Doğru.** Altta yalnızca ana buton var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yapma.png" alt="Yapma: Altta açıklama ve buton birlikte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/keyboard-aware-form/only-action-in-footer-yapma.png" alt="Yanlış: Altta açıklama ve buton birlikte."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Altta açıklama ve buton birlikte.
+**Yanlış.** Altta açıklama ve buton birlikte.
 {% endhint %}
 
 {% endcolumn %}

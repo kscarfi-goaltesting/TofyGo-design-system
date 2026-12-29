@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.png" alt="Yap: İki seçenek göz önünde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.png" alt="Doğru: İki seçenek göz önünde duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki seçenek göz önünde duruyor.
+**Doğru.** İki seçenek göz önünde duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.png" alt="Yapma: İki seçenek listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.png" alt="Yanlış: İki seçenek listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki seçenek listenin arkasında.
+**Yanlış.** İki seçenek listenin arkasında.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.png" alt="Yap: Sınıflar bilinen sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.png" alt="Doğru: Sınıflar bilinen sırada."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sınıflar bilinen sırada.
+**Doğru.** Sınıflar bilinen sırada.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.png" alt="Yapma: Sınıflar eklendikleri sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.png" alt="Yanlış: Sınıflar eklendikleri sırada."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sınıflar eklendikleri sırada.
+**Yanlış.** Sınıflar eklendikleri sırada.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.png" alt="Yap: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.png" alt="Doğru: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yer tutucu ve mesaj ne yapılacağını söylüyor.
+**Doğru.** Yer tutucu ve mesaj ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.png" alt="Yapma: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.png" alt="Yanlış: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor.
+**Yanlış.** Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.png" alt="Yap: Şıklar soruyla birlikte görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.png" alt="Doğru: Şıklar soruyla birlikte görünüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Şıklar soruyla birlikte görünüyor.
+**Doğru.** Şıklar soruyla birlikte görünüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.png" alt="Yapma: Şıklar açılan listede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.png" alt="Yanlış: Şıklar açılan listede."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Şıklar açılan listede.
+**Yanlış.** Şıklar açılan listede.
 {% endhint %}
 
 {% endcolumn %}

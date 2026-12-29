@@ -2,7 +2,7 @@ import { Fragment, memo, useEffect, useEffectEvent, useRef, useState, type RefOb
 import { hasCharacter } from '@ds/brand';
 import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
@@ -73,7 +73,7 @@ function isCovered(part: Element, panel: HTMLElement, bar: Element): boolean {
   const character = panel.querySelector('[data-covers]');
   if (!character || bottom > edge) return bottom > edge;
   const { top, right, width, height } = character.getBoundingClientRect();
-  const { trim } = characterMotions[panel.dataset.kind as 'correct' | 'not-yet'];
+  const { trim } = characterClips[panel.dataset.kind as 'correct' | 'not-yet'];
   const hair = edge + top - panel.getBoundingClientRect().top + trim.top * height;
   return left < right - trim.end * width && bottom - parseFloat(getComputedStyle(part).paddingInlineStart) > hair;
 }

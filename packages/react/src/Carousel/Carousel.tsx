@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { carouselFit, carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -30,7 +30,9 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const common = useMessages(commonTexts);
   const reduced = useReducedMotion();
   const scroller = useRef<HTMLDivElement>(null);
-  const [perView, setPerView] = useState(1);
+  /** Kabın enine göre kart: ölçülene kadar 0'dır, eni stil verir. */
+  const [fit, setFit] = useState({ card: 0, edge: 0, perView: 1 });
+  const { perView } = fit;
   const { index, last, canPrevious, canNext, go } = useCarousel({ count: items.length, perView, index: value, defaultIndex: defaultValue, onIndexChange: onChange });
   /** Parmak kaydırırken önünden geçilen kart. Uygulamaya ancak durunca söylenir. */
   const [passing, setPassing] = useState<number | null>(null);
@@ -39,7 +41,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const [stops, setStops] = useState(0);
   const target = useRef<number | null>(null);
   const still = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const placed = useRef(0);
+  const placed = useRef<typeof fit>(undefined);
   const at = passing ?? index;
 
   /** Bir karttan sıradakine kaç piksel. Kart sayısı ve kap değişince değişir, her seferinde ölçülür. */
@@ -85,13 +87,9 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       width = root.clientWidth;
       const style = getComputedStyle(box);
       const [item, least, peek, gap] = ['--ds-carousel-item', '--ds-carousel-least', '--ds-carousel-peek', 'column-gap'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number, number, number];
-      const fit = carouselFit({ count: items.length, room: width, item, least, gap, peek });
-      if (fit.card <= 0) return;
-      box.style.setProperty('--_card', `${fit.card}px`);
-      box.style.setProperty('--_edge', `${edgeOf(root)}px`);
-      setPerView(fit.perView);
-      // Telefon dönünce ya da gizliyken açılınca kart yerinde kalır.
-      place('instant');
+      const next = carouselFit({ count: items.length, room: width, item, least, gap, peek });
+      // Kartın eni sıranın boyunu da değiştirir. Hemen yazılsa gözlemci kendi değişikliğini görür, tarayıcı döngü hatası verir.
+      if (next.card > 0) setFit({ ...next, edge: edgeOf(root) });
     };
     // Pencere tek karede daralıp eski boyuna dönerse kap değişmemiş görünür, tarayıcı ise kartı kaydırmıştır.
     const restore = () => place('instant');
@@ -106,10 +104,10 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   }, [items.length]);
 
   useLayoutEffect(() => {
-    // İlk çizimde ve sütun sayısı değişince kart yerine konur; yalnızca kart değişince kayarak gelir.
-    place(placed.current === perView && !reduced ? 'smooth' : 'instant');
-    placed.current = perView;
-  }, [index, stops, perView, reduced]);
+    // İlk çizimde ve kabın eni değişince (telefon dönünce, gizliyken açılınca) kart yerine konur; yalnızca kart değişince kayarak gelir.
+    place(placed.current === fit && !reduced ? 'smooth' : 'instant');
+    placed.current = fit;
+  }, [index, stops, fit, reduced]);
 
   useEffect(() => () => clearTimeout(still.current), []);
 
@@ -124,6 +122,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       <div
         ref={scroller}
         className="ds-carousel__track"
+        style={fit.card ? ({ '--_card': `${fit.card}px`, '--_edge': `${fit.edge}px` } as CSSProperties) : undefined}
         // Kart yalnızca yazıysa kaydırılan alana klavyeyle gelmenin başka yolu yoktur.
         tabIndex={last > 0 ? 0 : undefined}
         role="group"

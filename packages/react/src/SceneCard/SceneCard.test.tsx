@@ -68,9 +68,9 @@ describe('SceneCard', () => {
     expect(picture.top - top).toBeCloseTo(bottom - picture.bottom, 0);
   });
 
-  it('kalan yeri dolduran kart en çok sahnenin tamamı, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
+  it.skipIf(!drawn)('kalan yeri dolduran kart uzadıkça büyür, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
     const halo = tokens.audioButton.halo.lg;
-    for (const [room, tall, beside] of [[600, 342 / sceneAspectRatio, false], [150, 150, false], [40, button, true]] as const) {
+    for (const [room, tall, beside] of [[600, 342 / tokens.sceneCard.ratio.fill, false], [230, 230, false], [150, 150, false], [40, button, true]] as const) {
       const { container, getByRole, unmount } = await render(
         <div style={{ display: 'flex', flexDirection: 'column', inlineSize: 342, blockSize: room }}>
           <SceneCard city="cairo" size="fill" onListen={noop} />

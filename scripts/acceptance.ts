@@ -341,12 +341,12 @@ async function screens(): Promise<Outcome> {
   /** Çubuktaki düğme: ekranda aynı adı taşıyanların sonuncusu. */
   const answer = (page: Page, name: string) => hit(page, page.getByRole('button', { name, exact: true }).last());
   const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 8000 });
+  /** Sayfa ya da içindeki kayan kutu kaç piksel kaymış? */
+  const scrolled = (page: Page) => page.evaluate(() => Math.round(Math.max(window.scrollY, ...[...document.querySelectorAll('body *')].map((el) => el.scrollTop))));
   /** Kaydırmadan bakılınca öğenin ortası görünüyor mu? */
   const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
   /** Sayfa ekrandan kaç piksel uzun? Kaydıran kutu hangisiyse onunki. */
   const tooTall = (page: Page) => page.evaluate(() => Math.max(...[...document.querySelectorAll('*')].filter((box) => box === document.scrollingElement || /auto|scroll/.test(getComputedStyle(box).overflowY)).map((box) => box.scrollHeight - box.clientHeight)));
-  /** Sayfa ya da içindeki kayan kutu kaç piksel kaymış? */
-  const scrolled = (page: Page) => page.evaluate(() => Math.round(Math.max(window.scrollY, ...[...document.querySelectorAll('body *')].map((el) => el.scrollTop))));
   /** Ana buton kaydırmadan bütünüyle görünür: alt kenarı menünün ya da ekranın altında kalmaz. `also`: o genişlikteki akışta bakılan öbür pencereler. */
   const onFirst = async (page: Page, name: string, also: Record<number, [number, number][]>) => {
     const { width, height } = page.viewportSize()!;

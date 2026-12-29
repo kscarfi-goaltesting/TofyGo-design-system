@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yap.png" alt="Yap: Listedeki cümle alanın altındakiyle aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yap.png" alt="Doğru: Listedeki cümle alanın altındakiyle aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Listedeki cümle alanın altındakiyle aynı.
+**Doğru.** Listedeki cümle alanın altındakiyle aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma.png" alt="Yapma: Aynı hata iki yerde iki ayrı cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/same-sentence-yapma.png" alt="Yanlış: Aynı hata iki yerde iki ayrı cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Aynı hata iki yerde iki ayrı cümle.
+**Yanlış.** Aynı hata iki yerde iki ayrı cümle.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yap.png" alt="Yap: Liste alanların üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yap.png" alt="Doğru: Liste alanların üstünde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Liste alanların üstünde.
+**Doğru.** Liste alanların üstünde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yapma.png" alt="Yapma: Liste butonun altında, gözden uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/above-fields-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/above-fields-yapma.png" alt="Yanlış: Liste butonun altında, gözden uzakta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Liste butonun altında, gözden uzakta.
+**Yanlış.** Liste butonun altında, gözden uzakta.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yap.png" alt="Yap: Tek hatada yalnızca alanın kendi cümlesi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yap.png" alt="Doğru: Tek hatada yalnızca alanın kendi cümlesi."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek hatada yalnızca alanın kendi cümlesi.
+**Doğru.** Tek hatada yalnızca alanın kendi cümlesi.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yapma.png" alt="Yapma: Tek hata için bir liste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/only-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/only-many-yapma.png" alt="Yanlış: Tek hata için bir liste."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek hata için bir liste.
+**Yanlış.** Tek hata için bir liste.
 {% endhint %}
 
 {% endcolumn %}
@@ -125,20 +125,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yap.png" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yap.png" alt="Doğru: Satır ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Satır ne yapılacağını söylüyor.
+**Doğru.** Satır ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma.png" alt="Yapma: Satır yalnızca geçersiz diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/error-summary/what-to-do-yapma.png" alt="Yanlış: Satır yalnızca geçersiz diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Satır yalnızca geçersiz diyor.
+**Yanlış.** Satır yalnızca geçersiz diyor.
 {% endhint %}
 
 {% endcolumn %}

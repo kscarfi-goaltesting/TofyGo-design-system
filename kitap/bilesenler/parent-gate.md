@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.png" alt="Yap: Kime sorulacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.png" alt="Doğru: Kime sorulacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kime sorulacağı yazıyor.
+**Doğru.** Kime sorulacağı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.png" alt="Yapma: &quot;Locked&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.png" alt="Yanlış: &quot;Locked&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Locked" yazıyor.
+**Yanlış.** "Locked" yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.png" alt="Yap: Tutmayınca yeni soru geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.png" alt="Doğru: Tutmayınca yeni soru geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tutmayınca yeni soru geliyor.
+**Doğru.** Tutmayınca yeni soru geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.png" alt="Yapma: Tutmayınca kalan deneme sayılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.png" alt="Yanlış: Tutmayınca kalan deneme sayılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tutmayınca kalan deneme sayılıyor.
+**Yanlış.** Tutmayınca kalan deneme sayılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.png" alt="Yap: Kapı sade."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.png" alt="Doğru: Kapı sade."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kapı sade.
+**Doğru.** Kapı sade.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.png" alt="Yapma: Kapıda Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.png" alt="Yanlış: Kapıda Tofy var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kapıda Tofy var.
+**Yanlış.** Kapıda Tofy var.
 {% endhint %}
 
 {% endcolumn %}

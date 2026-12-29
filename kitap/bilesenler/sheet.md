@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yap.png" alt="Yap: Panelin içinde tek bir iş var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yap.png" alt="Doğru: Panelin içinde tek bir iş var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Panelin içinde tek bir iş var.
+**Doğru.** Panelin içinde tek bir iş var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yapma.png" alt="Yapma: Panel içinden ikinci bir panel açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yapma.png" alt="Yanlış: Panel içinden ikinci bir panel açılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Panel içinden ikinci bir panel açılıyor.
+**Yanlış.** Panel içinden ikinci bir panel açılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yap.png" alt="Yap: İçerik kısaysa panel de kısa."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yap.png" alt="Doğru: İçerik kısaysa panel de kısa."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İçerik kısaysa panel de kısa.
+**Doğru.** İçerik kısaysa panel de kısa.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yapma.png" alt="Yapma: Tek cümle için bütün ekran kaplanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yapma.png" alt="Yanlış: Tek cümle için bütün ekran kaplanıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek cümle için bütün ekran kaplanıyor.
+**Yanlış.** Tek cümle için bütün ekran kaplanıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yap.png" alt="Yap: Başlık içeriği söylüyor: &quot;New words&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yap.png" alt="Doğru: Başlık içeriği söylüyor: &quot;New words&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık içeriği söylüyor: "New words".
+**Doğru.** Başlık içeriği söylüyor: "New words".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yapma.png" alt="Yapma: Başlık &quot;Options&quot; ya da &quot;Menu&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yapma.png" alt="Yanlış: Başlık &quot;Options&quot; ya da &quot;Menu&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık "Options" ya da "Menu".
+**Yanlış.** Başlık "Options" ya da "Menu".
 {% endhint %}
 
 {% endcolumn %}

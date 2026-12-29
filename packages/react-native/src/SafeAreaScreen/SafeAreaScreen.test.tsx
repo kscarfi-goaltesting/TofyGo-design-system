@@ -193,7 +193,7 @@ describe('SafeAreaScreen', () => {
     const phone = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
     // Ekranın boyu çubukla değişmez: kayan kutu 0'dan 666'ya kadardır.
     const screen = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 0, 390, 666));
-    for (const [left, end, moves] of [[24, 618, false], [24, 660, hasCharacter], [203, 660, false], [203, 700, true]] as const) {
+    for (const [left, end, by] of [[24, 618, 0], [203, 660, 0], [203, 700, 34], [24, 660, hasCharacter ? 6 : 0]] as const) {
       const part = createRef<HostInstance>();
       const page = (kind: 'not-yet' | null) => (
         <SafeAreaScreen scroll footer={<FeedbackBar kind={kind} onAction={() => {}} keepSpace />}>
@@ -207,7 +207,10 @@ describe('SafeAreaScreen', () => {
       await fireEvent(getByRole('button', { name: 'hat' }), 'touchStart', { nativeEvent: { changedTouches: [{ pageY: end - 20 }] } });
       await fireEvent.press(getByRole('button', { name: 'hat' }));
       await update(page('not-yet'));
-      expect(scrollTo.mock.calls.length > 0).toBe(moves);
+      const moved = (scrollTo.mock.lastCall?.[0] as { y: number } | undefined)?.y ?? 0;
+      // Karakterin arkasında kalan şık onun başı kadar daha kayar.
+      if (left < 100 && by) expect(moved).toBeGreaterThan(by);
+      else expect(moved).toBe(by);
       scrollTo.mockClear();
       await unmount();
     }

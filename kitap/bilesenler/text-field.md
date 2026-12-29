@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.png" alt="Yap: Etiket kutunun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.png" alt="Doğru: Etiket kutunun üstünde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Etiket kutunun üstünde.
+**Doğru.** Etiket kutunun üstünde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.png" alt="Yapma: Etiket yok, yalnızca örnek yazı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.png" alt="Yanlış: Etiket yok, yalnızca örnek yazı var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiket yok, yalnızca örnek yazı var.
+**Yanlış.** Etiket yok, yalnızca örnek yazı var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.png" alt="Yap: Mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.png" alt="Doğru: Mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Mesaj ne yapılacağını söylüyor.
+**Doğru.** Mesaj ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.png" alt="Yapma: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.png" alt="Yanlış: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Mesaj yalnızca "geçersiz" diyor.
+**Yanlış.** Mesaj yalnızca "geçersiz" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.png" alt="Yap: Birim kutunun içinde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.png" alt="Doğru: Birim kutunun içinde yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Birim kutunun içinde yazıyor.
+**Doğru.** Birim kutunun içinde yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.png" alt="Yapma: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.png" alt="Yanlış: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Birim etikette unutulmuş, sayı çıplak.
+**Yanlış.** Birim etikette unutulmuş, sayı çıplak.
 {% endhint %}
 
 {% endcolumn %}

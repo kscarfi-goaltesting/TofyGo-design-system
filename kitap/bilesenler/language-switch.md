@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.png" alt="Yap: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.png" alt="Doğru: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Türkçe’nin adı Türkçe yazıyor.
+**Doğru.** Türkçe’nin adı Türkçe yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.png" alt="Yapma: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.png" alt="Yanlış: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Türkçe’nin adı İngilizce yazıyor.
+**Yanlış.** Türkçe’nin adı İngilizce yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.png" alt="Yap: Dilin adı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.png" alt="Doğru: Dilin adı yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dilin adı yazıyor.
+**Doğru.** Dilin adı yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.png" alt="Yapma: Dilin yerine bayrak duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.png" alt="Yanlış: Dilin yerine bayrak duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dilin yerine bayrak duruyor.
+**Yanlış.** Dilin yerine bayrak duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.png" alt="Yap: Uygulamanın dili seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.png" alt="Doğru: Uygulamanın dili seçiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Uygulamanın dili seçiliyor.
+**Doğru.** Uygulamanın dili seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.png" alt="Yapma: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.png" alt="Yanlış: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Öğrenilen dil aynı parçayla seçiliyor.
+**Yanlış.** Öğrenilen dil aynı parçayla seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.png" alt="Yap: İki dil yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.png" alt="Doğru: İki dil yan yana."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki dil yan yana.
+**Doğru.** İki dil yan yana.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.png" alt="Yapma: İki dil listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.png" alt="Yanlış: İki dil listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki dil listenin arkasında.
+**Yanlış.** İki dil listenin arkasında.
 {% endhint %}
 
 {% endcolumn %}

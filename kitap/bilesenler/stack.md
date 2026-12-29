@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.png" alt="Yap: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.png" alt="Doğru: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad ile açıklaması yakın, iki grup uzak.
+**Doğru.** Ad ile açıklaması yakın, iki grup uzak.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.png" alt="Yapma: Bütün satırların arası aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.png" alt="Yanlış: Bütün satırların arası aynı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bütün satırların arası aynı.
+**Yanlış.** Bütün satırların arası aynı.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.png" alt="Yap: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.png" alt="Doğru: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sığmayan buton alt satıra iniyor: `wrap`.
+**Doğru.** Sığmayan buton alt satıra iniyor: `wrap`.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.png" alt="Yapma: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.png" alt="Yanlış: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Butonlar sıkışmış, yazıları bölünmüş.
+**Yanlış.** Butonlar sıkışmış, yazıları bölünmüş.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.png" alt="Yap: Butonların arası 16 px."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.png" alt="Doğru: Butonların arası 16 px."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Butonların arası 16 px.
+**Doğru.** Butonların arası 16 px.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.png" alt="Yapma: Butonlar birbirine değiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.png" alt="Yanlış: Butonlar birbirine değiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Butonlar birbirine değiyor.
+**Yanlış.** Butonlar birbirine değiyor.
 {% endhint %}
 
 {% endcolumn %}

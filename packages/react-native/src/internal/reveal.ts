@@ -20,8 +20,8 @@ export function useReveal(room?: number): {
   /** Görünür kılınan parçanın altında kalan yer: çubuktan taşan karakterin başı ve bir nefes. İçeriğin sonundaki pay kadardır. */
   clear: number;
   reveal: Reveal;
-  /** Parçanın altı kutunun dışında ya da karakterin arkasında kalıyorsa haber verir, kutuyu kaydırmaz. */
-  whenCovered: (part: HostInstance | null, then: () => void, head?: Head | null) => void;
+  /** Parçanın altı kutunun dışında ya da karakterin arkasında kalıyorsa ne kadar kaydırılacağını söyler, kutuyu kaydırmaz. */
+  whenCovered: (part: HostInstance | null, then: (by: number) => void, head?: Head | null) => void;
 } {
   const t = useTokens();
   const reduced = useReducedMotion();
@@ -47,15 +47,16 @@ export function useReveal(room?: number): {
     [above, clear, reduced],
   );
   const whenCovered = useCallback(
-    (part: HostInstance | null, then: () => void, head?: Head | null) =>
+    (part: HostInstance | null, then: (by: number) => void, head?: Head | null) =>
       part?.measureInWindow((left, top, _width, height) => {
         ref.current?.measureInWindow((_left: number, start: number, _across: number, tall: number) => {
+          const over = head && left < head.right ? Math.max(0, head.over) : 0;
+          const below = top + height + over - (start + tall);
           // Karakterin saçı kartın iç payına girebilir, kelimeye değmez.
-          const hair = head && left < head.right ? Math.max(0, head.over - inset) : 0;
-          if (top + height > start + tall - hair) then();
+          if (below > Math.min(over, inset)) then(Math.min(below, top - above - start));
         });
       }),
-    [inset],
+    [above, inset],
   );
   return { ref, at, clear, reveal, whenCovered };
 }

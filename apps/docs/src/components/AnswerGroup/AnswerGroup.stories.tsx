@@ -49,7 +49,7 @@ export const WithFeedback: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      {answerOptionSizes.map((size) => (
+      {answerOptionSizes.filter((size) => size !== 'fill').map((size) => (
         <AnswerGroup key={size} label="Which one is a cat?" options={plain} answer="cat" size={size} />
       ))}
       <AnswerGroup label="Which one can you ride?" options={words} answer="bicycle" layout="grid" />

@@ -4,6 +4,38 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Uzun telefonda soru sahnesinden koptu.** Sahne kalan yeri alıyordu ama en çok kendi boyu kadar uzuyordu. 430 piksellik telefonda artan 110 piksel sahne ile sorunun arasında kaldı. 390 pikselde fark edilmiyordu. Sahne artık 4:3'e kadar uzuyor, on sahnenin kırpılmış hâline tek tek bakıldı. Kural: telefonun en küçüğü kadar en uzunu da denenir.
+
+**Birleşen iki düzeltme lekeyi ezdi.** Safari için çizimin kutusu genişletildi, arkasındaki yuvarlak leke ovalleşti. Denemeler çizimin sığdığına bakıyordu, lekeye bakmıyordu. Kusuru göz buldu, deneme artık kutunun kare kaldığını ölçüyor.
+
+**Alçak pencerede buton ekranın altında kaldı.** Tam ekran kutlamada Tofy'nin boyu pencerenin yarısıydı, cümle ile butona kalan yere bakmıyordu. 650 piksellik dizüstü penceresinde kutlamanın butonu 18, uzun beklemenin 42 piksel kesikti. Telefon ve tablet görüntülerinde kusur yoktu. Tofy artık kalan yere sığar, iki platformda alçak pencerelerle denenir. Kural: tam ekran düzen dizüstünün alçak penceresinde de denenir.
+
+**Boş şerit şıkka dokunmayı yuttu.** Tofy'nin başı taşsın diye sonuç çubuğunun kutusu panelden 24 piksel uzundur. Firefox'taki deneme, yatay telefonda şıkkın alt sırasının bu görünmeyen şeridin altında kaldığını buldu. Şerit artık dokunuşu her zaman geçirir.
+
+**Önizleme yana kaydı.** Tofy'nin çiziminin çevresi saydamdır, kalan yeri doldururken bu pay ekranın dışına taşar. Telefonda taşan çizim yer tutmaz, tarayıcıdaki önizlemede sayfayı yana kaydırıyordu. Sahne artık taşan payı kendi içinde sayar, yana taşma denetimi 13 hikâyede sıfır buluyor.
+
+**Tofy'nin saçı kamera adasına değdi.** Ses sorusu ekranı bir `SafeAreaScreen` içinde durmaz, zeminini kendisi kaplar. Tofy büyüyüp kalan yeri doldurunca iPhone'da başı saatin hizasına çıktı. Tarayıcıda çentik olmadığı için hiçbir denetim görmedi, iPhone simülatörünün görüntüsü gösterdi. Tam ekran yüzey artık içeriği güvenli alanda tutar, iki platformda denemesi var. Kural: ekranı dolduran parça gerçek telefon görüntüsünde de okunur.
+
+**Sıfır deneme "geçti" yazdı.** Bütün bileşenlere aynı soruları soran denetim, tanımadığı adı sessizce geçiyordu. Adı yanlış yazınca hiçbir şey denemedi ve yeşil yandı; sonundaki "0 deneme" okununca anlaşıldı. Artık tanımadığı adda durur, öbür iki denetim zaten böyleydi. Kural: denetimin yalnız sonucuna değil, kaç şeye baktığına da bakılır.
+
+**Örnek yeniden yazılınca bileşenin kimliği düştü.** ScreenTransition'ın ilk örneği dört geçişi oynatır oldu. Kendisine verilen `testID`, `id` ve `className` değerlerini geçişe iletmiyordu. Bileşen doğruydu, okur örnekte onları deneyemezdi. Ortak soruları soran denetim iki platformda da söyledi.
+
+**Parça taşındı, belgedeki işareti yerinde kaldı.** Öğretmenin yeni sınıfı artık katılma kodunu gösteriyor. Oradaki `EmptyState` rapor sekmesine geçti, belgesi onu eski yerinde aradı ve halkasız ekran gösterdi. Yolu artık yazılı. Kural: örnek ekrandan parça kalkınca `screen-ways.ts` de okunur.
+
+**Aynı sayfa iki makinede iki ağırlıkta çıktı.** Kitabın bileşen duvarı yerelde 164, GitHub'da 350 KB ölçüldü. Chromium sıradaki resimleri bağlantının hızına göre 1250 ya da 2500 piksel önceden ister. Denetim artık her makinede ilk ekranı ve altındaki 1250 pikseli sayar, sınır aynı kaldı.
+
+**Raf kendi ölçüsünü kovaladı.** Carousel kartın enini artık kabına göre hesaplıyor. Eni hemen yazınca sıranın boyu da değişti, onu izleyen gözlemci yeniden uyandı. Safari bunu döngü hatası diye bildirdi; yerel denetim yalnızca Chromium'da koşuyor ve orada kap hiç değişmiyordu. Ölçü artık bir sonraki çizimde yazılır. Kabı değiştiren test eski kodda düşüyor.
+
+**Oyun, başka markada TofyGo'nun resmini gösterdi.** Hidden Objects ve raftaki film kartı çizimi doğrudan adıyla çağırıyordu. Kerte ve Pırpır kendi İstanbul'unu gösterebilirdi. Örnekler artık markanın kendi sahnesinden ve o sahnede gerçekten duran nesnelerden seçer.
+
+**Şehir kutlamasında Tofy telefonda küçük kaldı.** Web'de Tofy damganın 1,2 katıydı, React Native'de 320 pikselde takılıyordu. İki görüntü yan yana konunca görüldü. Boyu artık iki platformda da damga veriyor, testi var.
+
+**Sevinen Tofy yazının üstüne sıçradı.** Pasaportta Tofy'ye duruşu kadar yer ayrılmıştı, sıçrayışı kadar değil. Duran görüntüde kusur yoktu, kare kare filmde şehrin adı örtülüyordu. Yer artık çizimin kendi sıçrayışından ölçülür; markanın çizimi değişince pay da değişir.
+
+**Kelime kartı örnekte sıfıra büzüldü.** WordCard'ın "Doğru" çiziminde kartlar 40 piksel kalmış, kelime ve resim görünmüyordu. Kartın içi genişliğini kabından alır; örneğin sırası da genişliğini karttan bekliyordu. Kartın artık kendi en küçük eni var, sahne satırın enini ölçüyor, belge denetimi eni kapanan parçada düşüyor.
+
+**Belge okura iki türlü seslendi.** Bileşen sayfalarında 68, temel sayfalarda 19 cümle "sen" diyordu, kalanı "siz". Kural yazılıydı ama kimse saymıyordu. Metin denetimi artık "sen" biçimlerini arıyor.
+
 **Safari harfin rengini beklemeden açtı.** Sonucun rengi, harf yuvasına inince gelen gecikmeli bir harekettir. Aynı katmanda ortak bir geçiş de vardı. Safari geçişi hareketin önüne koyar, Chromium koymaz: renk Safari'de harf daha yoldayken geliyordu. Geçiş o anda artık kapalı. Bütün stiller aynı kalıp için tarandı: bir de ses dalgasında var, orada beklenen bir an yok.
 
 **Doğru örnek yarım duruyordu.** Tarih aralığı seçicinin "Doğru" çizimi dar bir karttaydı. Açık panel geniş düzenini kurdu, takvimin yarısı kartın dışında kaldı. Sayfa denetimi parçaların ve ölçülerin çizimine bakıyor, kuralların çizimine bakmıyordu. İki çizim artık alt alta geniş durur, denetim "Doğru" çizimde kesik yazı da arar.

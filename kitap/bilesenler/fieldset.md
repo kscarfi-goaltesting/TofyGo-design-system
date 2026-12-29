@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.png" alt="Yap: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.png" alt="Doğru: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık iki kelime, alanlar kendi adını taşıyor.
+**Doğru.** Başlık iki kelime, alanlar kendi adını taşıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.png" alt="Yapma: Her alan grubun adını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.png" alt="Yanlış: Her alan grubun adını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her alan grubun adını yineliyor.
+**Yanlış.** Her alan grubun adını yineliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.png" alt="Yap: Bir grupta tek konu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.png" alt="Doğru: Bir grupta tek konu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir grupta tek konu var.
+**Doğru.** Bir grupta tek konu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.png" alt="Yapma: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.png" alt="Yanlış: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun adı ile ödeme aynı grupta.
+**Yanlış.** Çocuğun adı ile ödeme aynı grupta.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.png" alt="Yap: Kapalı grup nedenini yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.png" alt="Doğru: Kapalı grup nedenini yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kapalı grup nedenini yazıyor.
+**Doğru.** Kapalı grup nedenini yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.png" alt="Yapma: Alanlar soluk, nedeni yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.png" alt="Yanlış: Alanlar soluk, nedeni yok."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alanlar soluk, nedeni yok.
+**Yanlış.** Alanlar soluk, nedeni yok.
 {% endhint %}
 
 {% endcolumn %}

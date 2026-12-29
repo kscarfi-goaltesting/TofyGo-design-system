@@ -54,20 +54,20 @@ Kesik çizgi, parmağın basabileceği yeri gösterir. Küçük görünen kontro
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/sonuc-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/sonuc-yap.png" alt="Yap: Sonuç renk, ikon ve kelimeyle anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/sonuc-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/sonuc-yap.png" alt="Doğru: Sonuç renk, ikon ve kelimeyle anlatılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonuç renk, ikon ve kelimeyle anlatılıyor.
+**Doğru.** Sonuç renk, ikon ve kelimeyle anlatılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/sonuc-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/sonuc-yapma.png" alt="Yapma: Sonuç yalnızca renkle anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/sonuc-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/sonuc-yapma.png" alt="Yanlış: Sonuç yalnızca renkle anlatılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sonuç yalnızca renkle anlatılıyor.
+**Yanlış.** Sonuç yalnızca renkle anlatılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ Kesik çizgi, parmağın basabileceği yeri gösterir. Küçük görünen kontro
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/ad-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/ad-yap.png" alt="Yap: Alanın adı hep görünür."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/ad-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/ad-yap.png" alt="Doğru: Alanın adı hep görünür."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Alanın adı hep görünür.
+**Doğru.** Alanın adı hep görünür.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/ad-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/ad-yapma.png" alt="Yapma: Alanın adı yalnızca içindeki soluk yazıda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/erisilebilirlik/ad-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/erisilebilirlik/ad-yapma.png" alt="Yanlış: Alanın adı yalnızca içindeki soluk yazıda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alanın adı yalnızca içindeki soluk yazıda.
+**Yanlış.** Alanın adı yalnızca içindeki soluk yazıda.
 {% endhint %}
 
 {% endcolumn %}

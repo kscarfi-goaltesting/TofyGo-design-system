@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yap.png" alt="Yap: Son yaptığı iş yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yap.png" alt="Doğru: Son yaptığı iş yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Son yaptığı iş yazıyor.
+**Doğru.** Son yaptığı iş yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yapma.png" alt="Yapma: Puanı ve sırası yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yapma.png" alt="Yanlış: Puanı ve sırası yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Puanı ve sırası yazıyor.
+**Yanlış.** Puanı ve sırası yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yap.png" alt="Yap: Sırada ne olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yap.png" alt="Doğru: Sırada ne olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sırada ne olduğu yazıyor.
+**Doğru.** Sırada ne olduğu yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yapma.png" alt="Yapma: Kaç gündür gelmediği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yapma.png" alt="Yanlış: Kaç gündür gelmediği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kaç gündür gelmediği yazıyor.
+**Yanlış.** Kaç gündür gelmediği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yap.png" alt="Yap: Şehir damgası var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yap.png" alt="Doğru: Şehir damgası var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Şehir damgası var.
+**Doğru.** Şehir damgası var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma.png" alt="Yapma: Çocuğun baş harfi uyarı işaretiyle değişmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma.png" alt="Yanlış: Çocuğun baş harfi uyarı işaretiyle değişmiş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun baş harfi uyarı işaretiyle değişmiş.
+**Yanlış.** Çocuğun baş harfi uyarı işaretiyle değişmiş.
 {% endhint %}
 
 {% endcolumn %}

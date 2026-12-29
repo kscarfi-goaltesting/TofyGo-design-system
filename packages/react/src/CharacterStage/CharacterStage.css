@@ -16,10 +16,10 @@
   --_size: var(--ds-character-stage-size-lg);
 }
 
-/* Tam ekran. Kısa ekranda başlık ve buton da sığsın diye küçülür: ölçü karenin değil, pencerenin boyudur. */
+/* Tam ekran. Kısa ekranda başlık ve buton da sığsın diye küçülür: ölçü karenin değil, pencerenin boyudur. Boyunu veren bir kutudaysa (`cqb`) onu da aşmaz. */
 .ds-character-stage:where([data-size='xl']) {
   --_tallest: var(--ds-character-stage-tallest-narrow);
-  --_size: min(var(--ds-character-stage-size-xl), var(--_tallest) * 100dvh / var(--_down)); /* token-dışı: ekranın kendi boyu */
+  --_size: min(var(--ds-character-stage-size-xl), min(var(--_tallest) * 100dvh, 100cqb) / var(--_down)); /* token-dışı: ekranın kendi boyu */
 }
 
 /* Karenin saydam payı yer tutmaz, sayfayı da uzatmaz: figür kutusunu doldurur, ayakları alt kenardadır. */
@@ -177,4 +177,5 @@
 .ds-character-stage:where([data-size='fill']) .ds-character-stage__greet {
   inset-block-end: var(--ds-space-xs);
   block-size: calc(var(--_size) * (1 - var(--_top) - var(--_bottom)) - var(--ds-space-xs));
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
 }

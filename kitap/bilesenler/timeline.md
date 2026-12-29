@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/what-happened-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/what-happened-yap.png" alt="Yap: Başlık olanı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/what-happened-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/what-happened-yap.png" alt="Doğru: Başlık olanı söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık olanı söylüyor.
+**Doğru.** Başlık olanı söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/what-happened-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/what-happened-yapma.png" alt="Yapma: Başlık olayın türünü söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/what-happened-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/what-happened-yapma.png" alt="Yanlış: Başlık olayın türünü söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık olayın türünü söylüyor.
+**Yanlış.** Başlık olayın türünü söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/newest-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/newest-first-yap.png" alt="Yap: En yenisi en üstte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/newest-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/newest-first-yap.png" alt="Doğru: En yenisi en üstte."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En yenisi en üstte.
+**Doğru.** En yenisi en üstte.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/newest-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/newest-first-yapma.png" alt="Yapma: En eskisi en üstte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/newest-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/newest-first-yapma.png" alt="Yanlış: En eskisi en üstte."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** En eskisi en üstte.
+**Yanlış.** En eskisi en üstte.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/one-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/one-tone-yap.png" alt="Yap: Yalnızca dikkat isteyen olay renkli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/one-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/one-tone-yap.png" alt="Doğru: Yalnızca dikkat isteyen olay renkli."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca dikkat isteyen olay renkli.
+**Doğru.** Yalnızca dikkat isteyen olay renkli.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/one-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/one-tone-yapma.png" alt="Yapma: Her olay renkli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/one-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/one-tone-yapma.png" alt="Yanlış: Her olay renkli."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her olay renkli.
+**Yanlış.** Her olay renkli.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/not-steps-yap.png" alt="Yap: Yapılacaklar Stepper ile duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/not-steps-yap.png" alt="Doğru: Yapılacaklar Stepper ile duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yapılacaklar Stepper ile duruyor.
+**Doğru.** Yapılacaklar Stepper ile duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/not-steps-yapma.png" alt="Yapma: Yapılacaklar Timeline ile duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/timeline/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/timeline/not-steps-yapma.png" alt="Yanlış: Yapılacaklar Timeline ile duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yapılacaklar Timeline ile duruyor.
+**Yanlış.** Yapılacaklar Timeline ile duruyor.
 {% endhint %}
 
 {% endcolumn %}

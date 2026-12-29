@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yap.png" alt="Yap: Sağda yalnızca yazdırma var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yap.png" alt="Doğru: Sağda yalnızca yazdırma var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sağda yalnızca yazdırma var.
+**Doğru.** Sağda yalnızca yazdırma var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yapma.png" alt="Yapma: Sağda iki ikon yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yapma.png" alt="Yanlış: Sağda iki ikon yan yana."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sağda iki ikon yan yana.
+**Yanlış.** Sağda iki ikon yan yana.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yap.png" alt="Yap: Başlık yerin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yap.png" alt="Doğru: Başlık yerin adı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık yerin adı.
+**Doğru.** Başlık yerin adı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yapma.png" alt="Yapma: Başlık sayfayı anlatan bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yapma.png" alt="Yanlış: Başlık sayfayı anlatan bir cümle."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Başlık sayfayı anlatan bir cümle.
+**Yanlış.** Başlık sayfayı anlatan bir cümle.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yap.png" alt="Yap: Ana buton ekranın altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yap.png" alt="Doğru: Ana buton ekranın altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana buton ekranın altında.
+**Doğru.** Ana buton ekranın altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yapma.png" alt="Yapma: Ana buton başlığın yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yapma.png" alt="Yanlış: Ana buton başlığın yanında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ana buton başlığın yanında.
+**Yanlış.** Ana buton başlığın yanında.
 {% endhint %}
 
 {% endcolumn %}

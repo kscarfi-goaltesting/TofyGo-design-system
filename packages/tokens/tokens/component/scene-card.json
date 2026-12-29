@@ -23,6 +23,10 @@
       "md": {
         "$value": 2.5,
         "$description": "Alçak kartın eni bölü boyu. `lg` kart sahnenin kendi oranındadır"
+      },
+      "fill": {
+        "$value": 1.33,
+        "$description": "Kalan yeri dolduran kartın en uzun hâli: yanları kırpılır, şehir ve konuşan büyür"
       }
     },
     "speaker": {

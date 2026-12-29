@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yap.png" alt="Yap: Seçilebilecek günler `min` ve `max` ile verilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yap.png" alt="Doğru: Seçilebilecek günler `min` ve `max` ile verilmiş."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçilebilecek günler `min` ve `max` ile verilmiş.
+**Doğru.** Seçilebilecek günler `min` ve `max` ile verilmiş.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yapma.png" alt="Yapma: Her gün açık, uymayanı form sonradan söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yapma.png" alt="Yanlış: Her gün açık, uymayanı form sonradan söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her gün açık, uymayanı form sonradan söylüyor.
+**Yanlış.** Her gün açık, uymayanı form sonradan söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yap.png" alt="Yap: Formda tek satırlık DatePicker duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yap.png" alt="Doğru: Formda tek satırlık DatePicker duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Formda tek satırlık DatePicker duruyor.
+**Doğru.** Formda tek satırlık DatePicker duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yapma.png" alt="Yapma: Form satırının yerinde koca bir takvim açık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yapma.png" alt="Yanlış: Form satırının yerinde koca bir takvim açık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Form satırının yerinde koca bir takvim açık.
+**Yanlış.** Form satırının yerinde koca bir takvim açık.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yap.png" alt="Yap: Ad, günün ne günü olduğunu söylüyor: &quot;Report day&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yap.png" alt="Doğru: Ad, günün ne günü olduğunu söylüyor: &quot;Report day&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad, günün ne günü olduğunu söylüyor: "Report day".
+**Doğru.** Ad, günün ne günü olduğunu söylüyor: "Report day".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yapma.png" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yapma.png" alt="Yanlış: Ad yalnızca &quot;Date&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad yalnızca "Date".
+**Yanlış.** Ad yalnızca "Date".
 {% endhint %}
 
 {% endcolumn %}

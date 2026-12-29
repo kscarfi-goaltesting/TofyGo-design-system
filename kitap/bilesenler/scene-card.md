@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yap.png" alt="Yap: Komşunun elinde cevap yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yap.png" alt="Doğru: Komşunun elinde cevap yok."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Komşunun elinde cevap yok.
+**Doğru.** Komşunun elinde cevap yok.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yapma.png" alt="Yapma: Soru şemsiyeyi soruyor, komşu şemsiye tutuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-clue-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-clue-yapma.png" alt="Yanlış: Soru şemsiyeyi soruyor, komşu şemsiye tutuyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Soru şemsiyeyi soruyor, komşu şemsiye tutuyor.
+**Yanlış.** Soru şemsiyeyi soruyor, komşu şemsiye tutuyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yap.png" alt="Yap: Aynı konuşmanın iki sorusunda sahne aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yap.png" alt="Doğru: Aynı konuşmanın iki sorusunda sahne aynı."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Aynı konuşmanın iki sorusunda sahne aynı.
+**Doğru.** Aynı konuşmanın iki sorusunda sahne aynı.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yapma.png" alt="Yapma: Her soruda başka bir şehir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/same-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/same-place-yapma.png" alt="Yanlış: Her soruda başka bir şehir."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her soruda başka bir şehir.
+**Yanlış.** Her soruda başka bir şehir.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yap.png" alt="Yap: Dinle butonu kartta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yap.png" alt="Doğru: Dinle butonu kartta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dinle butonu kartta.
+**Doğru.** Dinle butonu kartta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yapma.png" alt="Yapma: Kartta da soruda da dinle butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/one-button-yapma.png" alt="Yanlış: Kartta da soruda da dinle butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartta da soruda da dinle butonu var.
+**Yanlış.** Kartta da soruda da dinle butonu var.
 {% endhint %}
 
 {% endcolumn %}
@@ -126,20 +126,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yap.png" alt="Yap: Kartta yalnızca şehrin komşusu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yap.png" alt="Doğru: Kartta yalnızca şehrin komşusu var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartta yalnızca şehrin komşusu var.
+**Doğru.** Kartta yalnızca şehrin komşusu var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yapma.png" alt="Yapma: Komşunun yanında Tofy de duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scene-card/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scene-card/no-character-yapma.png" alt="Yanlış: Komşunun yanında Tofy de duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Komşunun yanında Tofy de duruyor.
+**Yanlış.** Komşunun yanında Tofy de duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -174,7 +174,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Ses** | `audio` dosyanın yeridir, kart kendisi çalar. Telefonda `require` de olur. |
 | **Çubukla aynı ses** | Çubuktaki “Listen” aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. Hangi butona basılırsa basılsın komşu konuşur. |
 | **Kendi çalıcınız** | Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir. |
-| **Üç boy** | `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Yer iyice azalınca resim dinle butonunun yanına geçer. |
+| **Üç boy** | `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Uzun telefonda 4:3’e kadar uzar, yanları kırpılır. Yer iyice azalınca resim dinle butonunun yanına geçer. |
 | **Yeni soru** | Kartı ScreenTransition’ın dışına koyun. Soru değişirken sahne ve konuşan yerinde kalır. |
 | **Dar kap** | Kart 240 px’ten darsa resim çekilir, dinle butonu kalır. Sınır yazıyla büyür: %200 yazıda telefonda yer şıklara kalır. |
 | **Uzun metin** | Kartta yazı durmaz. Tek cümlesi ses hatasıdır, o da kartın altında alt satıra iner. |
@@ -366,7 +366,7 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `onListen` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
 | `alt` | `string` |  | Kim, nerede: ekran okuyucunun cümlesi. Verilmezse çizimin kendi anlatımı okunur. O cümle cevabı söylüyorsa sizinki verilir. |
-| `size` | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: en çok `lg` kadar, en az buton kadar. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
+| `size` | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: yer varsa 4:3'e kadar uzar, yanları kırpılır; en az buton kadardır. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
 
 ### SharedAudio
 

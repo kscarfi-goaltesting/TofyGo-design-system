@@ -53,6 +53,7 @@ export const ways: Readonly<Record<string, Way>> = {
   Dialog: { press: ['Give a task'], when: 'Görev verirken açılır.' },
   Divider: { press: ['Invite'], when: '“Invite” penceresinde iki okuru ayırır.' },
   DropdownMenu: { at: '.ds-menu', press: ['.ds-icon-button[aria-haspopup="menu"]'], wide: true, when: 'Yazıcı butonuna basınca açılır.' },
+  EmptyState: { screen: 'TeacherPanel', story: 'new-class', press: ['Report'], when: 'Yeni sınıfta, ilk dersten önce “Report” sekmesinde durur.' },
   ErrorSummary: { press: ['Save the class'], when: 'Eksik formu kaydederken gelir.' },
   FieldMessage: { screen: 'FamilyAccount', story: 'last-step', press: [...week, '.ds-safe-area-screen:has(.ds-collapsible) .ds-page-header button'], when: 'Doğrulanmış adrese geri dönülünce yazar.' },
   Fieldset: { screen: 'FamilyAccount', story: 'offline', when: 'Kurulumun ilk adımında durur.' },

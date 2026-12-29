@@ -1,5 +1,7 @@
 import type { ReactElement } from 'react';
+import { fireEvent } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
+import { hasCharacter } from '@ds/brand';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
@@ -33,5 +35,19 @@ describe('Tam ekran durumlar', () => {
     expect(await drawn(ui, 390, 844)).toEqual({ way: undefined, basis: undefined, grow: 1 });
     // Tablette ikisi de değildir: buton cümlenin altında durur.
     expect(await drawn(ui, 820, 1180)).toEqual({ way: undefined, basis: undefined, grow: undefined });
+  });
+
+  (hasCharacter ? it : it.skip)('alçak pencerede küçülen karakterdir: cümle ile butondan kalan yere sığar', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1366, height: 650, scale: 2, fontScale: 1 });
+    const { getByRole } = await render(<DayDone onClose={nothing} />, { motion: 'reduce' });
+    const { size, tallest } = getTokens().characterStage;
+    const art = getByRole('img').parent!;
+    expect(styleOf(art)).toMatchObject({ flexGrow: 1000, flexShrink: 0, flexBasis: size.sm, maxHeight: tallest.wide * 650 });
+    for (const height of [300, 180]) {
+      await fireEvent(art, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 480, height } } });
+      const stage = getByRole('img');
+      const [frame] = stage.children;
+      expect(Number(styleOf(stage).width) / Number(styleOf(frame as typeof stage).aspectRatio)).toBeCloseTo(height);
+    }
   });
 });

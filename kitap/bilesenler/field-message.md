@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yap.png" alt="Yap: Ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yap.png" alt="Doğru: Ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ne yapılacağını söylüyor.
+**Doğru.** Ne yapılacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yapma.png" alt="Yapma: Yalnızca bir şeyin yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/says-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/says-next-step-yapma.png" alt="Yanlış: Yalnızca bir şeyin yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca bir şeyin yanlış olduğunu söylüyor.
+**Yanlış.** Yalnızca bir şeyin yanlış olduğunu söylüyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yap.png" alt="Yap: Cümle kendi kontrolünün altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yap.png" alt="Doğru: Cümle kendi kontrolünün altında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cümle kendi kontrolünün altında.
+**Doğru.** Cümle kendi kontrolünün altında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yapma.png" alt="Yapma: Cümle iki alanın ortasında, uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/under-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/under-control-yapma.png" alt="Yanlış: Cümle iki alanın ortasında, uzakta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Cümle iki alanın ortasında, uzakta.
+**Yanlış.** Cümle iki alanın ortasında, uzakta.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yap.png" alt="Yap: Çocuğun alanında sarı `not-yet`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yap.png" alt="Doğru: Çocuğun alanında sarı `not-yet`."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çocuğun alanında sarı `not-yet`.
+**Doğru.** Çocuğun alanında sarı `not-yet`.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma.png" alt="Yapma: Çocuğun alanında kırmızı `danger`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/field-message/child-not-yet-yapma.png" alt="Yanlış: Çocuğun alanında kırmızı `danger`."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuğun alanında kırmızı `danger`.
+**Yanlış.** Çocuğun alanında kırmızı `danger`.
 {% endhint %}
 
 {% endcolumn %}

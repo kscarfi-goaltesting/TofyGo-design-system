@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Image, ScrollView, StyleSheet, type ImageSourcePropType, type ScrollViewInstance, type ScrollViewProps } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppProvider, type AppProviderProps } from '@ds/react-native';
 import { audienceFor } from '../../docs/src/audience.ts';
 import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
@@ -35,13 +35,15 @@ export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onConten
 
 /** Hikâyenin ekranı: sağlayıcı, güvenli alan ve kaydırma. Storybook da tur da bunu kullanır. */
 export function Stage({ id, theme, parameters: { audience, bleed = false, screen }, children, ref, ...scroll }: StageProps) {
-  const { top, bottom } = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+  const { top, bottom } = insets;
   const whole = screen !== undefined || screens.some((name) => id.startsWith(name));
   const page = whole ? { flex: 1 } : bleed ? { flexGrow: 1, paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
   return (
     <AppProvider theme={theme} audience={audience ?? audienceFor(id, 'child')} contrast="auto" motion="auto" locale="en" player={player} createVideo={createVideo}>
       <ScrollView ref={ref} scrollEnabled={!whole} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={page} {...scroll}>
-        {children}
+        {/* Payı burada verilen kenar içeride sıfırdır: tam ekran yüzey onu ikinci kez vermez. */}
+        <SafeAreaInsetsContext value={whole ? insets : { ...insets, top: 0, bottom: bleed ? bottom : 0 }}>{children}</SafeAreaInsetsContext>
       </ScrollView>
     </AppProvider>
   );

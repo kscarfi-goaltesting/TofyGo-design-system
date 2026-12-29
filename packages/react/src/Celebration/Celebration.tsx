@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react';
 import { loadPrintedStamp } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { characterMotions, loadCharacterMotion, loadCharacterStill } from '@ds/motion';
+import { characterClips, loadCharacterMotion, loadCharacterStill } from '@ds/motion';
 import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useHeldMoment, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
 import { InkIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
@@ -42,7 +42,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
   const playing = runs && !reduced;
   const cheer = () => moment(isCity ? 'city-done' : 'task-done');
-  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
+  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterClips[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
   const past = (step: Parameters<typeof arrived>[0]) => !held && arrived(step);
   // Sırası gelene ve damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
   const waits = held || (isCity && !past('first'));
@@ -84,6 +84,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       tone={isCity ? 'record' : 'brand'}
       width="default"
       labelledBy={titleId}
+      figure={hasCharacter && !isCity}
       art={
         <div className="ds-celebration__scene" data-kind={kind}>
           {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}

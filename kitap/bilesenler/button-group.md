@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/same-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/same-thing-yap.png" alt="Yap: İki buton da yazının boyunu değiştiriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/same-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/same-thing-yap.png" alt="Doğru: İki buton da yazının boyunu değiştiriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki buton da yazının boyunu değiştiriyor.
+**Doğru.** İki buton da yazının boyunu değiştiriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/same-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/same-thing-yapma.png" alt="Yapma: Yapışık iki buton ayrı işler yapıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/same-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/same-thing-yapma.png" alt="Yanlış: Yapışık iki buton ayrı işler yapıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yapışık iki buton ayrı işler yapıyor.
+**Yanlış.** Yapışık iki buton ayrı işler yapıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/one-main-yap.png" alt="Yap: Bir ana buton, yanında ikincil buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/one-main-yap.png" alt="Doğru: Bir ana buton, yanında ikincil buton."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir ana buton, yanında ikincil buton.
+**Doğru.** Bir ana buton, yanında ikincil buton.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/one-main-yapma.png" alt="Yapma: Yan yana iki ana buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/one-main-yapma.png" alt="Yanlış: Yan yana iki ana buton."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yan yana iki ana buton.
+**Yanlış.** Yan yana iki ana buton.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/not-a-choice-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/not-a-choice-yap.png" alt="Yap: Hız SegmentedControl ile seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/not-a-choice-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/not-a-choice-yap.png" alt="Doğru: Hız SegmentedControl ile seçiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Hız SegmentedControl ile seçiliyor.
+**Doğru.** Hız SegmentedControl ile seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/not-a-choice-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/not-a-choice-yapma.png" alt="Yapma: Hız iki yapışık butonla seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/not-a-choice-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/not-a-choice-yapma.png" alt="Yanlış: Hız iki yapışık butonla seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Hız iki yapışık butonla seçiliyor.
+**Yanlış.** Hız iki yapışık butonla seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/delete-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/delete-apart-yap.png" alt="Yap: Silme butonu gruptan ayrı duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/delete-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/delete-apart-yap.png" alt="Doğru: Silme butonu gruptan ayrı duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Silme butonu gruptan ayrı duruyor.
+**Doğru.** Silme butonu gruptan ayrı duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/delete-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/delete-apart-yapma.png" alt="Yapma: Silme butonu komşusuna yapışık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button-group/delete-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button-group/delete-apart-yapma.png" alt="Yanlış: Silme butonu komşusuna yapışık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Silme butonu komşusuna yapışık.
+**Yanlış.** Silme butonu komşusuna yapışık.
 {% endhint %}
 
 {% endcolumn %}

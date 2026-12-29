@@ -1,12 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { AspectRatio, Button, CharacterStage, Grid, Heading, QuestionHeader, SafeAreaScreen, ScreenTransition, SkillProgress, Stack, Stamp, Surface, Text, type SurfaceTone } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
-/** `small`: dört geçiş yan yana dururken ekran küçük bir karedir. */
-interface SceneProps { small?: boolean }
+interface PageProps { small?: boolean; tone: SurfaceTone; title: ReactNode; action: ReactNode; children?: ReactNode }
 
 /** Başlık üstte, buton altta. Aradaki yer çizimindir. */
-function Page({ tone, title, small, action, children }: SceneProps & { tone: SurfaceTone; title: ReactNode; action: ReactNode; children?: ReactNode }) {
+function Page({ tone, title, small, action, children }: PageProps) {
   const parts = (
     <Stack grow justify="between" gap={small ? 'sm' : 'lg'}>
       {typeof title === 'string' ? (
@@ -31,13 +30,16 @@ function Page({ tone, title, small, action, children }: SceneProps & { tone: Sur
   );
 }
 
+/** `small`: dört geçiş yan yana dururken ekran küçük bir karedir. Kalanı geçişin kendisinindir. */
+type SceneProps = Pick<PageProps, 'small'> & Omit<ComponentProps<typeof ScreenTransition>, 'screenKey' | 'kind' | 'direction' | 'children'>;
+
 const questions = ['Where is the red bus?', 'What does Mia buy?', 'Who is at the station?'];
 
-function Questions({ small }: SceneProps) {
+function Questions({ small, ...own }: SceneProps) {
   const [{ at, direction }, setPlace] = useState<{ at: number; direction: 'forward' | 'back' }>({ at: 0, direction: 'forward' });
   const go = (by: 1 | -1) => setPlace({ at: at + by, direction: by > 0 ? 'forward' : 'back' });
   return (
-    <ScreenTransition screenKey={String(at)} direction={direction}>
+    <ScreenTransition {...own} screenKey={String(at)} direction={direction}>
       <Page
         small={small}
         tone={at % 2 ? 'record' : 'calm'}
@@ -59,10 +61,10 @@ function Questions({ small }: SceneProps) {
 
 const names = { london: 'London', istanbul: 'Istanbul' } as const;
 
-function Cities({ small }: SceneProps) {
+function Cities({ small, ...own }: SceneProps) {
   const [city, setCity] = useState<keyof typeof names>('london');
   return (
-    <ScreenTransition screenKey={city} kind="city">
+    <ScreenTransition {...own} screenKey={city} kind="city">
       <Page small={small} tone={city === 'london' ? 'record' : 'notice'} title={names[city]} action={<Button fullWidth onPress={() => setCity(city === 'london' ? 'istanbul' : 'london')}>Next city</Button>}>
         <Stack align="center">
           <Stamp city={city} size={small ? 'md' : 'xl'} />
@@ -72,10 +74,10 @@ function Cities({ small }: SceneProps) {
   );
 }
 
-function Opening({ small }: SceneProps) {
+function Opening({ small, ...own }: SceneProps) {
   const [isOpen, setOpen] = useState(false);
   return (
-    <ScreenTransition screenKey={isOpen ? 'first' : 'cover'} kind={isOpen ? 'cover' : 'page'} direction={isOpen ? 'forward' : 'back'}>
+    <ScreenTransition {...own} screenKey={isOpen ? 'first' : 'cover'} kind={isOpen ? 'cover' : 'page'} direction={isOpen ? 'forward' : 'back'}>
       <Page
         small={small}
         tone={isOpen ? 'record' : 'welcome'}
@@ -98,10 +100,10 @@ function Opening({ small }: SceneProps) {
   );
 }
 
-function Closing({ small }: SceneProps) {
+function Closing({ small, ...own }: SceneProps) {
   const [isDone, setDone] = useState(false);
   return (
-    <ScreenTransition screenKey={isDone ? 'done' : 'today'} kind={isDone ? 'night' : 'page'} direction={isDone ? 'forward' : 'back'}>
+    <ScreenTransition {...own} screenKey={isDone ? 'done' : 'today'} kind={isDone ? 'night' : 'page'} direction={isDone ? 'forward' : 'back'}>
       <Page small={small} tone={isDone ? 'finale' : 'record'} title={isDone ? 'That’s all for today!' : 'Today in London'} action={<Button fullWidth onPress={() => setDone(!isDone)}>{isDone ? 'Back' : 'Finish the day'}</Button>}>
         {isDone ? (
           <Text align="center">Your steps stay on the map.</Text>
@@ -164,9 +166,9 @@ export const Overview: Story = {
 export const Default: Story = {
   args: { kind: 'page' },
   parameters: { controls: { include: ['kind'] } },
-  render: ({ kind = 'page' }) => {
+  render: ({ kind = 'page', screenKey: _screenKey, direction: _direction, children: _children, ...own }) => {
     const Scene = scenes[kind];
-    return <Scene key={kind} />;
+    return <Scene key={kind} {...own} />;
   },
 };
 /** Yeni şehre geçerken dar ekranda Tofy yürür. Geniş ekranda sayfa kayar. */

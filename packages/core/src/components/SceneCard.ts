@@ -20,7 +20,7 @@ export interface SceneCardProps extends CommonProps {
   alt?: string | undefined;
   /**
    * Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır:
-   * en çok `lg` kadar, en az buton kadar. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`).
+   * yer varsa 4:3'e kadar uzar, yanları kırpılır; en az buton kadardır. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`).
    * @default 'lg'
    */
   size?: SceneCardSize | undefined;

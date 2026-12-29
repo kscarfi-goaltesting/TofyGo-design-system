@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.png" alt="Yap: Grubun adı bir soru ya da istek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.png" alt="Doğru: Grubun adı bir soru ya da istek."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Grubun adı bir soru ya da istek.
+**Doğru.** Grubun adı bir soru ya da istek.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.png" alt="Yapma: Grubun adı yok, kutular ortada duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.png" alt="Yanlış: Grubun adı yok, kutular ortada duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Grubun adı yok, kutular ortada duruyor.
+**Yanlış.** Grubun adı yok, kutular ortada duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.png" alt="Yap: Kaç tane seçileceği başta yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.png" alt="Doğru: Kaç tane seçileceği başta yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kaç tane seçileceği başta yazıyor.
+**Doğru.** Kaç tane seçileceği başta yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.png" alt="Yapma: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.png" alt="Yanlış: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sınır ancak yanlış yapınca söyleniyor.
+**Yanlış.** Sınır ancak yanlış yapınca söyleniyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.png" alt="Yap: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.png" alt="Doğru: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçenekler kısa ve benzer uzunlukta.
+**Doğru.** Seçenekler kısa ve benzer uzunlukta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.png" alt="Yapma: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.png" alt="Yanlış: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir seçenek iki soruyu birden taşıyor.
+**Yanlış.** Bir seçenek iki soruyu birden taşıyor.
 {% endhint %}
 
 {% endcolumn %}

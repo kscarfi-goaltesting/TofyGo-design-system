@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.png" alt="Yap: Yapılacak iş tek ve belli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.png" alt="Doğru: Yapılacak iş tek ve belli."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yapılacak iş tek ve belli.
+**Doğru.** Yapılacak iş tek ve belli.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.png" alt="Yapma: Üç öneri birden var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.png" alt="Yanlış: Üç öneri birden var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Üç öneri birden var.
+**Yanlış.** Üç öneri birden var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.png" alt="Yap: Neyin öğrenildiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.png" alt="Doğru: Neyin öğrenildiği yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Neyin öğrenildiği yazıyor.
+**Doğru.** Neyin öğrenildiği yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.png" alt="Yapma: Yüzde kaç düştüğü yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.png" alt="Yanlış: Yüzde kaç düştüğü yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yüzde kaç düştüğü yazıyor.
+**Yanlış.** Yüzde kaç düştüğü yazıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.png" alt="Yap: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.png" alt="Doğru: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kart yalnızca bir çocuğu anlatıyor.
+**Doğru.** Kart yalnızca bir çocuğu anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.png" alt="Yapma: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.png" alt="Yanlış: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Çocuk sınıfla karşılaştırılıyor.
+**Yanlış.** Çocuk sınıfla karşılaştırılıyor.
 {% endhint %}
 
 {% endcolumn %}

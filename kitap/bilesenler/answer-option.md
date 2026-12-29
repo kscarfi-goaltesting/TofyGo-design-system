@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yap.png" alt="Yap: Şıklar benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yap.png" alt="Doğru: Şıklar benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Şıklar benzer uzunlukta.
+**Doğru.** Şıklar benzer uzunlukta.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yapma.png" alt="Yapma: Doğru şık ötekilerden uzun ve ayrıntılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yapma.png" alt="Yanlış: Doğru şık ötekilerden uzun ve ayrıntılı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Doğru şık ötekilerden uzun ve ayrıntılı.
+**Yanlış.** Doğru şık ötekilerden uzun ve ayrıntılı.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap.png" alt="Yap: Çizimin altında kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap.png" alt="Doğru: Çizimin altında kelimesi var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Çizimin altında kelimesi var.
+**Doğru.** Çizimin altında kelimesi var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma.png" alt="Yapma: Şıklarda yalnızca numara var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma.png" alt="Yanlış: Şıklarda yalnızca numara var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Şıklarda yalnızca numara var.
+**Yanlış.** Şıklarda yalnızca numara var.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yap.png" alt="Yap: Sonuç bir işaret ve &quot;Not yet&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yap.png" alt="Doğru: Sonuç bir işaret ve &quot;Not yet&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sonuç bir işaret ve "Not yet".
+**Doğru.** Sonuç bir işaret ve "Not yet".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yapma.png" alt="Yapma: Denenmiş şık kapalı ve nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yapma.png" alt="Yanlış: Denenmiş şık kapalı ve nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Denenmiş şık kapalı ve nedeni yazmıyor.
+**Yanlış.** Denenmiş şık kapalı ve nedeni yazmıyor.
 {% endhint %}
 
 {% endcolumn %}

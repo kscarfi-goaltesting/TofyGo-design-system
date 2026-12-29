@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yap.png" alt="Yap: Bütün parçalar aynı türden."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yap.png" alt="Doğru: Bütün parçalar aynı türden."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bütün parçalar aynı türden.
+**Doğru.** Bütün parçalar aynı türden.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yapma.png" alt="Yapma: Kart, buton ve yazı aynı ızgarada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yapma.png" alt="Yanlış: Kart, buton ve yazı aynı ızgarada."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kart, buton ve yazı aynı ızgarada.
+**Yanlış.** Kart, buton ve yazı aynı ızgarada.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yap.png" alt="Yap: Parça, içindekini rahat gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yap.png" alt="Doğru: Parça, içindekini rahat gösteriyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Parça, içindekini rahat gösteriyor.
+**Doğru.** Parça, içindekini rahat gösteriyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yapma.png" alt="Yapma: Kartlar sıkışmış, kelime ikiye bölünmüş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yapma.png" alt="Yanlış: Kartlar sıkışmış, kelime ikiye bölünmüş."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kartlar sıkışmış, kelime ikiye bölünmüş.
+**Yanlış.** Kartlar sıkışmış, kelime ikiye bölünmüş.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yap.png" alt="Yap: Tek kalan kart sütununda duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yap.png" alt="Doğru: Tek kalan kart sütununda duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek kalan kart sütununda duruyor.
+**Doğru.** Tek kalan kart sütununda duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yapma.png" alt="Yapma: Tek kalan kart bütün satırı kaplıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yapma.png" alt="Yanlış: Tek kalan kart bütün satırı kaplıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek kalan kart bütün satırı kaplıyor.
+**Yanlış.** Tek kalan kart bütün satırı kaplıyor.
 {% endhint %}
 
 {% endcolumn %}

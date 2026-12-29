@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.png" alt="Yap: Ekranda tek sarı alan."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.png" alt="Doğru: Ekranda tek sarı alan."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek sarı alan.
+**Doğru.** Ekranda tek sarı alan.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.png" alt="Yapma: İki sarı alan üst üste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.png" alt="Yanlış: İki sarı alan üst üste."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki sarı alan üst üste.
+**Yanlış.** İki sarı alan üst üste.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Yap: Kartlar düz, renkleri yeter."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Doğru: Kartlar düz, renkleri yeter."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Kartlar düz, renkleri yeter.
+**Doğru.** Kartlar düz, renkleri yeter.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yapma: Her kartın köşesinden bir iz taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yanlış: Her kartın köşesinden bir iz taşıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her kartın köşesinden bir iz taşıyor.
+**Yanlış.** Her kartın köşesinden bir iz taşıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.png" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.png" alt="Doğru: İçteki kart başka bir tonda."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İçteki kart başka bir tonda.
+**Doğru.** İçteki kart başka bir tonda.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.png" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.png" alt="Yanlış: Kart, zeminle aynı tonda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kart, zeminle aynı tonda.
+**Yanlış.** Kart, zeminle aynı tonda.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.png" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.png" alt="Doğru: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
+**Doğru.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.png" alt="Yapma: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.png" alt="Yanlış: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
+**Yanlış.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -181,6 +181,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
 | **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
 | **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
+| **Çentik ve alt çizgi** | Tam ekran yüzeyde içerik telefonun güvenli alanında kalır, zemin kenara kadar uzanır. `SafeAreaScreen` içindeyse payı o verir, ikinci kez eklenmez. |
 | **Uzun metin** | Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar. |
 | **Boş hâl** | Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur. |
 | **Hata hâli** | Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler. |
@@ -279,7 +280,7 @@ export default function Example() {
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
-| `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
+| `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. |
 
 <details>
 

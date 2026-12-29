@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.png" alt="Yap: Üçü de pasaportun parçası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.png" alt="Doğru: Üçü de pasaportun parçası."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üçü de pasaportun parçası.
+**Doğru.** Üçü de pasaportun parçası.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.png" alt="Yapma: Pasaportun yanında ayarlar duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.png" alt="Yanlış: Pasaportun yanında ayarlar duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Pasaportun yanında ayarlar duruyor.
+**Yanlış.** Pasaportun yanında ayarlar duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.png" alt="Yap: Sekmeler tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.png" alt="Doğru: Sekmeler tek kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sekmeler tek kelime.
+**Doğru.** Sekmeler tek kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.png" alt="Yapma: Sekmeler cümle gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.png" alt="Yanlış: Sekmeler cümle gibi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sekmeler cümle gibi.
+**Yanlış.** Sekmeler cümle gibi.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.png" alt="Yap: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.png" alt="Doğru: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana buton panelin altında, her sekmede yerinde.
+**Doğru.** Ana buton panelin altında, her sekmede yerinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.png" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.png" alt="Yanlış: Yazdır butonu yalnızca son sekmede."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazdır butonu yalnızca son sekmede.
+**Yanlış.** Yazdır butonu yalnızca son sekmede.
 {% endhint %}
 
 {% endcolumn %}

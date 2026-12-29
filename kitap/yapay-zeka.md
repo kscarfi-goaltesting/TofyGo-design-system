@@ -40,7 +40,7 @@ https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/button.md
 {% column width="50%" %}
 
 {% hint style="success" %}
-**Yap.** Bileşenin adını, kitleyi ve kuralı söyleyin. “`AGENTS.md` dosyasını oku. Çocuk için bir dinleme sorusu yaz; `AnswerGroup` ve `FeedbackBar` kullan.”
+**Doğru.** Bileşenin adını, kitleyi ve kuralı söyleyin. “`AGENTS.md` dosyasını oku. Çocuk için bir dinleme sorusu yaz; `AnswerGroup` ve `FeedbackBar` kullan.”
 {% endhint %}
 
 {% endcolumn %}
@@ -48,7 +48,7 @@ https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/button.md
 {% column width="50%" %}
 
 {% hint style="danger" %}
-**Yapma.** Yalnızca görünüşü tarif etmek. “Mor, tatlı bir quiz ekranı yap.”
+**Yanlış.** Yalnızca görünüşü tarif etmek. “Mor, tatlı bir quiz ekranı yap.”
 {% endhint %}
 
 {% endcolumn %}

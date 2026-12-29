@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/right-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/right-step-yap.png" alt="Yap: Adım işin ölçüsünde: 5 dakika."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/right-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/right-step-yap.png" alt="Doğru: Adım işin ölçüsünde: 5 dakika."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Adım işin ölçüsünde: 5 dakika.
+**Doğru.** Adım işin ölçüsünde: 5 dakika.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/right-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/right-step-yapma.png" alt="Yapma: Adım 1 dakika, 20 basış gerekiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/right-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/right-step-yapma.png" alt="Yanlış: Adım 1 dakika, 20 basış gerekiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Adım 1 dakika, 20 basış gerekiyor.
+**Yanlış.** Adım 1 dakika, 20 basış gerekiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/unit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/unit-yap.png" alt="Yap: Birim sayının yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/unit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/unit-yap.png" alt="Doğru: Birim sayının yanında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Birim sayının yanında.
+**Doğru.** Birim sayının yanında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/unit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/unit-yapma.png" alt="Yapma: Birim yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/unit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/unit-yapma.png" alt="Yanlış: Birim yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Birim yazmıyor.
+**Yanlış.** Birim yazmıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/not-for-codes-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/not-for-codes-yap.png" alt="Yap: Okul numarası düz yazı alanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/not-for-codes-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/not-for-codes-yap.png" alt="Doğru: Okul numarası düz yazı alanında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Okul numarası düz yazı alanında.
+**Doğru.** Okul numarası düz yazı alanında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/not-for-codes-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/not-for-codes-yapma.png" alt="Yapma: Okul numarasının yanında artır butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-input/not-for-codes-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-input/not-for-codes-yapma.png" alt="Yanlış: Okul numarasının yanında artır butonu var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Okul numarasının yanında artır butonu var.
+**Yanlış.** Okul numarasının yanında artır butonu var.
 {% endhint %}
 
 {% endcolumn %}

@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.png" alt="Yap: Birlikte kullanılan işler yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.png" alt="Doğru: Birlikte kullanılan işler yan yana."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Birlikte kullanılan işler yan yana.
+**Doğru.** Birlikte kullanılan işler yan yana.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.png" alt="Yapma: Her işin arasında çizgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.png" alt="Yanlış: Her işin arasında çizgi var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Her işin arasında çizgi var.
+**Yanlış.** Her işin arasında çizgi var.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.png" alt="Yap: Silme sonda, çizginin ardında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.png" alt="Doğru: Silme sonda, çizginin ardında."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Silme sonda, çizginin ardında.
+**Doğru.** Silme sonda, çizginin ardında.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.png" alt="Yapma: Silme en başta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.png" alt="Yanlış: Silme en başta."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Silme en başta.
+**Yanlış.** Silme en başta.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.png" alt="Yap: Ana iş yazılı bir buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.png" alt="Doğru: Ana iş yazılı bir buton."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ana iş yazılı bir buton.
+**Doğru.** Ana iş yazılı bir buton.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.png" alt="Yapma: Ana iş küçük ikonların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.png" alt="Yanlış: Ana iş küçük ikonların arasında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ana iş küçük ikonların arasında.
+**Yanlış.** Ana iş küçük ikonların arasında.
 {% endhint %}
 
 {% endcolumn %}

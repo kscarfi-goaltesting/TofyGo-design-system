@@ -95,8 +95,8 @@ function useTouchedInView(opened: RefObject<BarPlace['onOpen']>) {
   const head = useRef<Head>(null);
   const uncover = (part: PressedPart) => {
     if (part.leave) return whenCovered(part.box, part.leave);
-    // Örtülmeyen şık yerinde kalır: ekran boşuna kaymaz.
-    if (head.current) return whenCovered(part.box, () => reveal(part.box), head.current);
+    // Örtülmeyen şık yerinde kalır, örtülen yalnız örtüldüğü kadar kayar.
+    if (head.current) return whenCovered(part.box, (by) => ref.current?.scrollTo({ y: at.current + by, animated: !reduced }), head.current);
     reveal(part.box);
   };
   useImperativeHandle(opened, () => (now) => {

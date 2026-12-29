@@ -58,8 +58,12 @@ describe('FeedbackBar', () => {
         const box = getByTestId('bar').element();
         const empty = box.getBoundingClientRect().height;
         expect(getComputedStyle(box).pointerEvents).toBe('none');
+        // Sözün yazı tipi çubuk açılmadan iner: yedek yazıyla bir an üç satıra inip ekranı kaydırmaz.
+        const { content, fontFamily } = getComputedStyle(box, '::before');
+        expect(content).toMatch(/\w/);
         await update(bar(kind));
         await expect.element(getByTestId('bar').getByRole('button')).toBeVisible();
+        expect(fontFamily).toBe(getComputedStyle(box.querySelector('.ds-feedback-bar__title')!).fontFamily);
         expect(Math.abs(box.getBoundingClientRect().height - empty), `${kind} ${width}`).toBeLessThanOrEqual(1);
         await unmount();
       }

@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yap.png" alt="Yap: Onay tuşu tuş takımının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yap.png" alt="Doğru: Onay tuşu tuş takımının içinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Onay tuşu tuş takımının içinde.
+**Doğru.** Onay tuşu tuş takımının içinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yapma.png" alt="Yapma: Hem onay tuşu hem ayrı bir buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yapma.png" alt="Yanlış: Hem onay tuşu hem ayrı bir buton var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Hem onay tuşu hem ayrı bir buton var.
+**Yanlış.** Hem onay tuşu hem ayrı bir buton var.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yap.png" alt="Yap: Cevap iki rakamsa sınır iki."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yap.png" alt="Doğru: Cevap iki rakamsa sınır iki."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Cevap iki rakamsa sınır iki.
+**Doğru.** Cevap iki rakamsa sınır iki.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yapma.png" alt="Yapma: Sınır yok, çocuk uzun bir sayı yazabiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yapma.png" alt="Yanlış: Sınır yok, çocuk uzun bir sayı yazabiliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sınır yok, çocuk uzun bir sayı yazabiliyor.
+**Yanlış.** Sınır yok, çocuk uzun bir sayı yazabiliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yap.png" alt="Yap: Tuşlar en az 56 px yüksek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yap.png" alt="Doğru: Tuşlar en az 56 px yüksek."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tuşlar en az 56 px yüksek.
+**Doğru.** Tuşlar en az 56 px yüksek.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yapma.png" alt="Yapma: Tuşlar küçültülmüş ve sıkışık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yapma.png" alt="Yanlış: Tuşlar küçültülmüş ve sıkışık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tuşlar küçültülmüş ve sıkışık.
+**Yanlış.** Tuşlar küçültülmüş ve sıkışık.
 {% endhint %}
 
 {% endcolumn %}

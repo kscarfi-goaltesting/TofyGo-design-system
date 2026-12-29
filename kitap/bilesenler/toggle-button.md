@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/name-stays-yap.png" alt="Yap: Ad açılan şeyin adı: &quot;Captions&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/name-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/name-stays-yap.png" alt="Doğru: Ad açılan şeyin adı: &quot;Captions&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ad açılan şeyin adı: "Captions".
+**Doğru.** Ad açılan şeyin adı: "Captions".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/name-stays-yapma.png" alt="Yapma: Ad açılınca değişmiş: &quot;Hide captions&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/name-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/name-stays-yapma.png" alt="Yanlış: Ad açılınca değişmiş: &quot;Hide captions&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ad açılınca değişmiş: "Hide captions".
+**Yanlış.** Ad açılınca değişmiş: "Hide captions".
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/icon-changes-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/icon-changes-yap.png" alt="Yap: Açılınca ikon da değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/icon-changes-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/icon-changes-yap.png" alt="Doğru: Açılınca ikon da değişiyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açılınca ikon da değişiyor.
+**Doğru.** Açılınca ikon da değişiyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/icon-changes-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/icon-changes-yapma.png" alt="Yapma: Açılınca yalnızca renk değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/icon-changes-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/icon-changes-yapma.png" alt="Yanlış: Açılınca yalnızca renk değişiyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Açılınca yalnızca renk değişiyor.
+**Yanlış.** Açılınca yalnızca renk değişiyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/one-of-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/one-of-many-yap.png" alt="Yap: İki hızdan biri SegmentedControl ile seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/one-of-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/one-of-many-yap.png" alt="Doğru: İki hızdan biri SegmentedControl ile seçiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** İki hızdan biri SegmentedControl ile seçiliyor.
+**Doğru.** İki hızdan biri SegmentedControl ile seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/one-of-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/one-of-many-yapma.png" alt="Yapma: İki hız iki ayrı buton, ikisi birden açık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/one-of-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/one-of-many-yapma.png" alt="Yanlış: İki hız iki ayrı buton, ikisi birden açık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki hız iki ayrı buton, ikisi birden açık.
+**Yanlış.** İki hız iki ayrı buton, ikisi birden açık.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/not-an-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/not-an-action-yap.png" alt="Yap: Tek seferlik iş düz butonla başlıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/not-an-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/not-an-action-yap.png" alt="Doğru: Tek seferlik iş düz butonla başlıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek seferlik iş düz butonla başlıyor.
+**Doğru.** Tek seferlik iş düz butonla başlıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/not-an-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/not-an-action-yapma.png" alt="Yapma: Tek seferlik iş açık kalan butonla başlıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toggle-button/not-an-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toggle-button/not-an-action-yapma.png" alt="Yanlış: Tek seferlik iş açık kalan butonla başlıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek seferlik iş açık kalan butonla başlıyor.
+**Yanlış.** Tek seferlik iş açık kalan butonla başlıyor.
 {% endhint %}
 
 {% endcolumn %}

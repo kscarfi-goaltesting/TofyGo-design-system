@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.png" alt="Yap: Etiketler bir iki kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.png" alt="Doğru: Etiketler bir iki kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Etiketler bir iki kelime.
+**Doğru.** Etiketler bir iki kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.png" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.png" alt="Yanlış: Etiketler cümle uzunluğunda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiketler cümle uzunluğunda.
+**Yanlış.** Etiketler cümle uzunluğunda.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.png" alt="Yap: Belli günler işaretleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.png" alt="Doğru: Belli günler işaretleniyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Belli günler işaretleniyor.
+**Doğru.** Belli günler işaretleniyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.png" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.png" alt="Yanlış: Belli günler elle yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Belli günler elle yazılıyor.
+**Yanlış.** Belli günler elle yazılıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.png" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.png" alt="Doğru: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** En çok kaç etiket olduğu baştan yazıyor.
+**Doğru.** En çok kaç etiket olduğu baştan yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.png" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.png" alt="Yanlış: Sınır ancak aşınca öğreniliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sınır ancak aşınca öğreniliyor.
+**Yanlış.** Sınır ancak aşınca öğreniliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.png" alt="Yap: Tek değer için TextField."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.png" alt="Doğru: Tek değer için TextField."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Tek değer için TextField.
+**Doğru.** Tek değer için TextField.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.png" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.png" alt="Yanlış: Tek değer için etiket alanı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Tek değer için etiket alanı.
+**Yanlış.** Tek değer için etiket alanı.
 {% endhint %}
 
 {% endcolumn %}

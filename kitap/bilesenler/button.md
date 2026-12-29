@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.png" alt="Yap: Ekranda tek ana buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.png" alt="Doğru: Ekranda tek ana buton var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek ana buton var.
+**Doğru.** Ekranda tek ana buton var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.png" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.png" alt="Yanlış: İki ana buton yan yana duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki ana buton yan yana duruyor.
+**Yanlış.** İki ana buton yan yana duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.png" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.png" alt="Doğru: Yazı ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yazı ne olacağını söylüyor.
+**Doğru.** Yazı ne olacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.png" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.png" alt="Yanlış: Yazı yalnızca onay veriyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yazı yalnızca onay veriyor.
+**Yanlış.** Yazı yalnızca onay veriyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.png" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.png" alt="Doğru: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton açık, eksik olan alanın altında yazıyor.
+**Doğru.** Buton açık, eksik olan alanın altında yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.png" alt="Yanlış: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton kapalı, nedeni yazmıyor.
+**Yanlış.** Buton kapalı, nedeni yazmıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -128,20 +128,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.png" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.png" alt="Doğru: Sarı buton koyu yüzeyde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Sarı buton koyu yüzeyde.
+**Doğru.** Sarı buton koyu yüzeyde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.png" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.png" alt="Yanlış: Sarı buton açık yüzeyde."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sarı buton açık yüzeyde.
+**Yanlış.** Sarı buton açık yüzeyde.
 {% endhint %}
 
 {% endcolumn %}

@@ -54,20 +54,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/before-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/before-control-yap.png" alt="Yap: Açıklama kontrolden önce geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/before-control-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/before-control-yap.png" alt="Doğru: Açıklama kontrolden önce geliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Açıklama kontrolden önce geliyor.
+**Doğru.** Açıklama kontrolden önce geliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/before-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/before-control-yapma.png" alt="Yapma: Açıklama kontrolün altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/before-control-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/before-control-yapma.png" alt="Yanlış: Açıklama kontrolün altında."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Açıklama kontrolün altında.
+**Yanlış.** Açıklama kontrolün altında.
 {% endhint %}
 
 {% endcolumn %}
@@ -78,20 +78,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/new-information-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/new-information-yap.png" alt="Yap: Rozetin nerede görüneceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/new-information-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/new-information-yap.png" alt="Doğru: Rozetin nerede görüneceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Rozetin nerede görüneceğini söylüyor.
+**Doğru.** Rozetin nerede görüneceğini söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/new-information-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/new-information-yapma.png" alt="Yapma: Etiketin söylediğini yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/new-information-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/new-information-yapma.png" alt="Yanlış: Etiketin söylediğini yineliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Etiketin söylediğini yineliyor.
+**Yanlış.** Etiketin söylediğini yineliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -102,20 +102,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/stays-on-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/stays-on-error-yap.png" alt="Yap: Hata alta geliyor, açıklama yerinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/stays-on-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/stays-on-error-yap.png" alt="Doğru: Hata alta geliyor, açıklama yerinde."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Hata alta geliyor, açıklama yerinde.
+**Doğru.** Hata alta geliyor, açıklama yerinde.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/stays-on-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/stays-on-error-yapma.png" alt="Yapma: Açıklama silinmiş, yerine hata yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-text/stays-on-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-text/stays-on-error-yapma.png" alt="Yanlış: Açıklama silinmiş, yerine hata yazılmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Açıklama silinmiş, yerine hata yazılmış.
+**Yanlış.** Açıklama silinmiş, yerine hata yazılmış.
 {% endhint %}
 
 {% endcolumn %}

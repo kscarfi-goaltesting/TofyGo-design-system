@@ -56,20 +56,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yap.png" alt="Yap: Üç seçenek yan yana duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yap.png" alt="Doğru: Üç seçenek yan yana duruyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Üç seçenek yan yana duruyor.
+**Doğru.** Üç seçenek yan yana duruyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yapma.png" alt="Yapma: Yedi seçenek üst üste sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yapma.png" alt="Yanlış: Yedi seçenek üst üste sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Yedi seçenek üst üste sıkışmış.
+**Yanlış.** Yedi seçenek üst üste sıkışmış.
 {% endhint %}
 
 {% endcolumn %}
@@ -80,20 +80,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yap.png" alt="Yap: Seçeneklerin hepsi düzey."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yap.png" alt="Doğru: Seçeneklerin hepsi düzey."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Seçeneklerin hepsi düzey.
+**Doğru.** Seçeneklerin hepsi düzey.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma.png" alt="Yapma: Düzey ile ayar aynı satırda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma.png" alt="Yanlış: Düzey ile ayar aynı satırda."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Düzey ile ayar aynı satırda.
+**Yanlış.** Düzey ile ayar aynı satırda.
 {% endhint %}
 
 {% endcolumn %}
@@ -104,20 +104,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yap.png" alt="Yap: Her parça tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yap.png" alt="Doğru: Her parça tek kelime."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Her parça tek kelime.
+**Doğru.** Her parça tek kelime.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yapma.png" alt="Yapma: Parçalar cümle gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yapma.png" alt="Yanlış: Parçalar cümle gibi."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Parçalar cümle gibi.
+**Yanlış.** Parçalar cümle gibi.
 {% endhint %}
 
 {% endcolumn %}

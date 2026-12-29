@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap.png" alt="Yap: Bir taşta çizim, eşinde kelime var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap.png" alt="Doğru: Bir taşta çizim, eşinde kelime var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir taşta çizim, eşinde kelime var.
+**Doğru.** Bir taşta çizim, eşinde kelime var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma.png" alt="Yapma: İki taşta da aynı çizim var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma.png" alt="Yanlış: İki taşta da aynı çizim var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İki taşta da aynı çizim var.
+**Yanlış.** İki taşta da aynı çizim var.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yap.png" alt="Yap: Bulunan çift yeşil olarak yerinde kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yap.png" alt="Doğru: Bulunan çift yeşil olarak yerinde kalıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bulunan çift yeşil olarak yerinde kalıyor.
+**Doğru.** Bulunan çift yeşil olarak yerinde kalıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma.png" alt="Yapma: Bulunan çift yeniden kapalı gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma.png" alt="Yanlış: Bulunan çift yeniden kapalı gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bulunan çift yeniden kapalı gibi duruyor.
+**Yanlış.** Bulunan çift yeniden kapalı gibi duruyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yap.png" alt="Yap: Dört taş var, hepsi parmakla rahat basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yap.png" alt="Doğru: Dört taş var, hepsi parmakla rahat basılıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Dört taş var, hepsi parmakla rahat basılıyor.
+**Doğru.** Dört taş var, hepsi parmakla rahat basılıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yapma.png" alt="Yapma: Dar yere küçük küçük taşlar sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yapma.png" alt="Yanlış: Dar yere küçük küçük taşlar sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Dar yere küçük küçük taşlar sıkışmış.
+**Yanlış.** Dar yere küçük küçük taşlar sıkışmış.
 {% endhint %}
 
 {% endcolumn %}

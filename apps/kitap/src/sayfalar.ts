@@ -13,7 +13,7 @@ import { enMessages, trMessages } from '../../../packages/core/src/messages/all.
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 /* eslint-enable ds/no-deep-import */
 import { catalog, rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
-import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
+import { readApi, withoutRetired, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
 import { pictureOf } from './kesimler.ts';
@@ -193,7 +193,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     '## Doğru ve yanlış',
     ...doc.rules.map(
       ({ id: rule, do: good, dont, why }) =>
-        `{% columns %}\n{% column width="50%" %}\n\n${picture(`${rule}-yap`, `Yap: ${good}`)}{% hint style="success" %}\n**Yap.** ${good}\n{% endhint %}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n${picture(`${rule}-yapma`, `Yapma: ${dont}`)}{% hint style="danger" %}\n**Yapma.** ${dont}\n{% endhint %}\n\n{% endcolumn %}\n{% endcolumns %}\n\n**Neden?** ${why}`,
+        `{% columns %}\n{% column width="50%" %}\n\n${picture(`${rule}-yap`, `Doğru: ${good}`)}{% hint style="success" %}\n**Doğru.** ${good}\n{% endhint %}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n${picture(`${rule}-yapma`, `Yanlış: ${dont}`)}{% hint style="danger" %}\n**Yanlış.** ${dont}\n{% endhint %}\n\n{% endcolumn %}\n{% endcolumns %}\n\n**Neden?** ${why}`,
     ),
 
     '## Parçaları',
@@ -586,7 +586,7 @@ export async function pages(): Promise<Map<string, string>> {
   for (const [name, { summary }] of docs) summaries.set(name, summary);
   const api = readApi();
   const files = new Map<string, string>();
-  for (const component of components) files.set(`bilesenler/${component.id}.md`, componentPage(component, docs.get(component.name)!, api[component.name]!));
+  for (const component of components) files.set(`bilesenler/${component.id}.md`, componentPage(component, docs.get(component.name)!, withoutRetired(api[component.name]!, docs.get(component.name)!.retired)));
   for (const group of groups) files.set(groupPath(group.name), groupPage(group, docs));
   files.set(
     'bilesenler/README.md',

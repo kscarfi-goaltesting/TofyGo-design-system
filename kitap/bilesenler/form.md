@@ -55,20 +55,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/button-open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/button-open-yap.png" alt="Yap: Buton hep basılabilir, eksik olanı form söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/button-open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/button-open-yap.png" alt="Doğru: Buton hep basılabilir, eksik olanı form söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton hep basılabilir, eksik olanı form söylüyor.
+**Doğru.** Buton hep basılabilir, eksik olanı form söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/button-open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/button-open-yapma.png" alt="Yapma: Alanlar dolana kadar buton kapalı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/button-open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/button-open-yapma.png" alt="Yanlış: Alanlar dolana kadar buton kapalı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alanlar dolana kadar buton kapalı.
+**Yanlış.** Alanlar dolana kadar buton kapalı.
 {% endhint %}
 
 {% endcolumn %}
@@ -79,20 +79,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/one-column-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/one-column-yap.png" alt="Yap: Alanlar alt alta, tek sütun."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/one-column-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/one-column-yap.png" alt="Doğru: Alanlar alt alta, tek sütun."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Alanlar alt alta, tek sütun.
+**Doğru.** Alanlar alt alta, tek sütun.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/one-column-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/one-column-yapma.png" alt="Yapma: Alanlar yan yana, dar ve sıkışık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/one-column-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/one-column-yapma.png" alt="Yanlış: Alanlar yan yana, dar ve sıkışık."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Alanlar yan yana, dar ve sıkışık.
+**Yanlış.** Alanlar yan yana, dar ve sıkışık.
 {% endhint %}
 
 {% endcolumn %}
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/short-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/short-button-yap.png" alt="Yap: Buton ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/short-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/short-button-yap.png" alt="Doğru: Buton ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Buton ne olacağını söylüyor.
+**Doğru.** Buton ne olacağını söylüyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/short-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/short-button-yapma.png" alt="Yapma: Buton &quot;Submit&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/short-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/short-button-yapma.png" alt="Yanlış: Buton &quot;Submit&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Buton "Submit" diyor.
+**Yanlış.** Buton "Submit" diyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -127,20 +127,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/mark-optional-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/mark-optional-yap.png" alt="Yap: Boş bırakılabilen alan işaretli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/mark-optional-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/mark-optional-yap.png" alt="Doğru: Boş bırakılabilen alan işaretli."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Boş bırakılabilen alan işaretli.
+**Doğru.** Boş bırakılabilen alan işaretli.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/form/mark-optional-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/mark-optional-yapma.png" alt="Yapma: Zorunlu alanlarda yıldız var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/form/mark-optional-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/form/mark-optional-yapma.png" alt="Yanlış: Zorunlu alanlarda yıldız var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Zorunlu alanlarda yıldız var.
+**Yanlış.** Zorunlu alanlarda yıldız var.
 {% endhint %}
 
 {% endcolumn %}

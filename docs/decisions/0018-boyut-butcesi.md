@@ -20,10 +20,12 @@ Kütüphanenin toplamı 190 KB'ta, stillerin toplamı 50 KB'ta donmuştu. İki s
 
 Donan şey toplam değil, bileşen başına paydır:
 
-| Ölçü | Pay | 117 bileşende | 137 bileşende |
-|---|---|---|---|
-| Kütüphanenin tamamı | Bileşen başına 1,63 KB | 190,7 KB | 223,3 KB |
-| Bütün stiller, token'lar dahil | Bileşen başına 0,44 KB | 51,5 KB | 60,3 KB |
+| Ölçü | Pay | 117 bileşende | 137 bileşende | 141 bileşende |
+|---|---|---|---|---|
+| Kütüphanenin tamamı | Bileşen başına 1,63 KB | 190,7 KB | 223,3 KB | 229,8 KB |
+| Bütün stiller, token'lar dahil | Bileşen başına 0,47 KB | 55,0 KB | 64,4 KB | 66,3 KB |
+
+Stil payı önce 0,43, sonra 0,44 KB'tı. Neden arttığı aşağıda iki bölümde durur.
 
 Kütüphanenin payı eski sınırın 117'ye bölünmüş hâlidir. Yeni bileşen kendi payını getirir. Var olan bileşen büyürse sınır yine düşer.
 
@@ -55,6 +57,38 @@ Bu yüzden pay 0,01 KB arttı. Dosya bir kez iner ve önbellekte kalır.
 **Ad kısaltma son düzeltmelerden sonra geldi.** Jüri gezisinin düzeltmeleri stilleri 60,5 KB'a çıkarınca sınır yeniden düştü. Sınır gevşetilmedi: kısaltmayla dosya 59,7 KB'a indi. JavaScript küçültücü yerel değişkenlere aynı şeyi yapar. Kodun `style` ile verdiği adlar kısalmaz, derleme de sonucu geri açıp aslıyla karşılaştırır (`packages/react/build/css.ts`). Bedeli: tarayıcının geliştirici araçlarında bu iç adlar kısa görünür. Dışa açık `--tg-…` token'larına dokunulmaz.
 
 **Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Web'de kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
+
+## Stil payı neden 0,44 değil 0,47 (29 Aralık 2026)
+
+Seçilen 23 öneri dört bileşen ve yeni düzenler getirdi. Pay 0,44 KB'ta kalırsa 141 bileşenin sınırı 62,0 KB'tır. Stiller 65,5 KB geldi.
+
+**Büyüme nereden geldi.** 2.0.1'den beri dosya dosya, her biri tek başına sıkıştırılmış:
+
+| Parça | Fark |
+|---|---|
+| Yeni bileşenler: `StampPress`, `PagePreview`, `SceneCard`, `FoldCard` | +3,1 KB |
+| Yeni işi olanlar: `Table`, `ScreenTransition`, `PassportPage`, `ReportBars`, `PageHeader` ve damganın ortak kenarı | +3,2 KB |
+| Tofy'nin yeri, kalan yeri dolduran soru ekranı ve %200 yazıda bölünmeyen kelime | +1,9 KB |
+| Kalkan patiler ve eski boylar | −1,0 KB |
+
+**Önce küçültmeye bakıldı:**
+
+| Denenen | Sonuç |
+|---|---|
+| Yön adlarını kısa yazmak (`inset-block-start` yerine `top`) | Uygulandı, 210 bayt. Sağdan sola yazıda anlamı değişmeyen yerlerde |
+| Aynı adımları taşıyan hareketleri tek ada toplamak | Uygulandı, 159 bayt |
+| Kural içindeki satırları en iyi sıkışan sıraya koymak | Uygulandı, 1.095 bayt. Derleme, çizimi değiştiren sırayı reddeder |
+| Hiç okunmayan token ve sınıf aramak | Yok |
+| Token satırlarını başka sırayla dizmek | 80 bayt. Kaynağın okunurluğunu bozduğu için alınmadı |
+| Dosyaların sırasını değiştirmek | 1.150 bayt. Kuralların basamağını bozabilir, alınmadı |
+
+Sıralama değişikliği iki derlemede 873 hikâyenin 180.466 öğesinde karşılaştırıldı: hesaplanan stilde fark yok.
+
+Bu yüzden pay 0,47 KB oldu, sınır 66,3 KB. Dosya bir kez iner ve önbellekte kalır.
+
+**Kütüphanenin payı 1,63 KB'ta kaldı.** Orada küçültmeler yetti. React Aria'nın kullanılmayan dalları derlemede atıldı: 230,2 KB'tan 223,6 KB'a. Hatalar düzeldikçe 230,3 KB'a çıkınca bir tekrar bulundu: Tofy'nin cümleleri hem dil dosyalarında hem hareket listesinde iniyordu. Ayrılınca 229,4 KB oldu, sınır 229,8.
+
+## Telefonda ve kitapta
 
 **Telefonda hesap başkadır (28 Aralık 2026).** Metro kullanılmayan bileşeni atmaz, tek buton alan uygulamaya da kütüphanenin tamamı girer. Boş Expo projesinde ölçüldü, sıkıştırılmamış Android dosyaları:
 

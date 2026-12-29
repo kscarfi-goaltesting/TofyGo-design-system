@@ -53,20 +53,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yap.png" alt="Yap: Nesneler sahnede kolayca seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yap.png" alt="Doğru: Nesneler sahnede kolayca seçiliyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Nesneler sahnede kolayca seçiliyor.
+**Doğru.** Nesneler sahnede kolayca seçiliyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma.png" alt="Yapma: Pencere gibi sahnede defalarca geçen bir şey aranıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma.png" alt="Yanlış: Pencere gibi sahnede defalarca geçen bir şey aranıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Pencere gibi sahnede defalarca geçen bir şey aranıyor.
+**Yanlış.** Pencere gibi sahnede defalarca geçen bir şey aranıyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -77,20 +77,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yap.png" alt="Yap: Bir sahnede üç dört nesne var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yap.png" alt="Doğru: Bir sahnede üç dört nesne var."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bir sahnede üç dört nesne var.
+**Doğru.** Bir sahnede üç dört nesne var.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma.png" alt="Yapma: Bir sahnede dokuz nesne var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma.png" alt="Yanlış: Bir sahnede dokuz nesne var."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bir sahnede dokuz nesne var.
+**Yanlış.** Bir sahnede dokuz nesne var.
 {% endhint %}
 
 {% endcolumn %}
@@ -101,20 +101,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yap.png" alt="Yap: Listede tek kelime yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yap.png" alt="Doğru: Listede tek kelime yazıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Listede tek kelime yazıyor.
+**Doğru.** Listede tek kelime yazıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yapma.png" alt="Yapma: Listede nesnenin yeri de yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yapma.png" alt="Yanlış: Listede nesnenin yeri de yazıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Listede nesnenin yeri de yazıyor.
+**Yanlış.** Listede nesnenin yeri de yazıyor.
 {% endhint %}
 
 {% endcolumn %}
