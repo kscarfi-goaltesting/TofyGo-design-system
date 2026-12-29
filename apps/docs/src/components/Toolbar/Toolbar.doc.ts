@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında.',
-  when: ['Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.', 'İşler sık kullanılıyor ve ikonları tanınıyorsa.', 'Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsan.'],
+  when: ['Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.', 'İşler sık kullanılıyor ve ikonları tanınıyorsa.', 'Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsanız.'],
   whenNot: [
     { text: 'Ekranda tek ana iş varsa', use: 'ActionBar' },
     { text: 'İşler seyrek kullanılıyorsa', use: 'DropdownMenu' },
@@ -26,7 +26,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Sığmayan işler sondan başlayarak “More” menüsüne geçer. Kap genişleyince geri gelir.' },
-    { topic: 'Sıra', text: 'En çok kullanılanı başa koy: dar ekranda yalnızca baştakiler görünür kalır.' },
+    { topic: 'Sıra', text: 'En çok kullanılanı başa koyun: dar ekranda yalnızca baştakiler görünür kalır.' },
     { topic: 'Aradaki boşluk', text: 'Her boyda dokunma alanları arasında 8 piksel kalır. Küçük butonların görünen arası bu yüzden daha açıktır.' },
     { topic: 'Ayraç', text: 'Sıranın ucuna denk gelen ayraç çizilmez.' },
     { topic: 'Genişlik', text: 'Bulunduğu kabın bütün genişliğini alır. Yanındaki başlıkla aynı satırda kalan yeri kullanır.' },

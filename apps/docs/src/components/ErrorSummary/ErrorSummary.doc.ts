@@ -5,7 +5,7 @@ export default {
   when: ['Gönderilen formda iki ya da daha çok alan düzeltilecekse.', 'Sunucu, sayfada alanı olmayan bir hata döndürdüyse.'],
   whenNot: [
     { text: 'Tek hata varsa: odak alana gider, cümle orada okunur', use: 'FieldMessage' },
-    { text: 'Form bileşenini kullanıyorsan: listeyi o çizer', use: 'Form' },
+    { text: 'Form bileşenini kullanıyorsanız: listeyi o çizer', use: 'Form' },
     { text: 'Haber bir forma ait değilse', use: 'Alert' },
   ],
   anatomy: {

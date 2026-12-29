@@ -152,8 +152,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak sen verirsin. |
-| **Başlangıç** | İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir. |
+| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak siz verirsiniz. |
+| **Başlangıç** | İlk açılışta `auto` verin. Kişi seçene kadar cihazın ayarı geçerlidir. |
 | **Dar kap** | Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner. |
 | **Uzun metin** | Yoktur: üç kısa sözü bileşenin kendisindedir. |
 | **Boş hâl** | Yoktur: üç seçenekten biri her zaman seçilidir. |
@@ -206,8 +206,8 @@ const t = useTokens(); // bileşenin içinde
 
 ## Metin
 
-- Adlar hazırdır, değiştirme.
-- Etiketi değiştireceksen tek kelime yaz: "Theme".
+- Adlar hazırdır, değiştirmeyin.
+- Etiketi değiştirecekseniz tek kelime yazın: "Theme".
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |

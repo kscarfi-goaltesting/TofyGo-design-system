@@ -1118,7 +1118,7 @@ interface VerdictProps {
 }
 /** Şeritlerin sözü: ölçülen vuruşlar ve aralarındaki fark. */
 function Verdict({ phase, strip, meeting, beats, device }: VerdictProps) {
-  if (phase === 'failed') return <p role="status">Sahne açılamadı. Başka bir an seç, sonra buna dön.</p>;
+  if (phase === 'failed') return <p role="status">Sahne açılamadı. Başka bir an seçin, sonra buna dönün.</p>;
   if (!strip || !meeting) return <p role="status">Ölçülüyor</p>;
   const { image, sound, haptic, gap } = meeting;
   const empty = emptyOf(strip, beats);
@@ -1186,7 +1186,7 @@ function Rail({ value, onPick, onPlay }: { value: MomentName; onPick: (moment: M
     onPick(moments[(next + moments.length) % moments.length]!);
   };
   return (
-    <div ref={list} role="listbox" aria-label="An seç. Ok tuşları anı değiştirir, Boşluk oynatır." className="doc-studio__rail" onKeyDown={move}>
+    <div ref={list} role="listbox" aria-label="An seçin. Ok tuşları anı değiştirir, Boşluk oynatır." className="doc-studio__rail" onKeyDown={move}>
       {groups.map((group, index) => (
         <div key={group.name} role="group" aria-labelledby={`${root}${index}`}>
           <p id={`${root}${index}`}>{group.name}</p>

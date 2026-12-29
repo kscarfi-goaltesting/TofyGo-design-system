@@ -17,8 +17,8 @@ export interface PageHeaderProps extends CommonProps {
   /** Sağdaki tek iş. */
   action?: ReactNode | undefined;
   /**
-   * Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar:
-   * başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır.
+   * Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar,
+   * başı ekranın üst payına uzanır: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. Eni sınırlıdır, satırı uzatmaz.
    */
   character?: ReactNode | undefined;
   /** Sayfa kayarken başlık ve sağdaki iş ekranın üstünde kalır, açıklama gider. 600 pikselden kısa ekranda, iş başlığın altına inince ve `character` varken yapışmaz. */

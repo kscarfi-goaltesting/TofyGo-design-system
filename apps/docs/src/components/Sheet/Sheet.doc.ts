@@ -6,7 +6,7 @@ export default {
   whenNot: [
     { text: 'Bir karar isteniyorsa', use: 'Dialog' },
     { text: 'Bir butona bağlı kısa bir açıklamaysa', use: 'Popover' },
-    { text: 'İçerik başlı başına bir sayfaysa yeni ekran aç', use: 'ScreenTransition' },
+    { text: 'İçerik başlı başına bir sayfaysa yeni ekran açın', use: 'ScreenTransition' },
   ],
   anatomy: {
     story: 'Overview',
@@ -19,7 +19,7 @@ export default {
     ],
   },
   rules: [
-    { id: 'one-layer', do: 'Panelin içinde tek bir iş var.', dont: 'Panel içinden ikinci bir panel açılıyor.', why: 'Üst üste iki panelde çocuk nereye döneceğini bilemez. İkinci adım gerekiyorsa içeriği değiştir.' },
+    { id: 'one-layer', do: 'Panelin içinde tek bir iş var.', dont: 'Panel içinden ikinci bir panel açılıyor.', why: 'Üst üste iki panelde çocuk nereye döneceğini bilemez. İkinci adım gerekiyorsa içeriği değiştirin.' },
     { id: 'short-first', do: 'İçerik kısaysa panel de kısa.', dont: 'Tek cümle için bütün ekran kaplanıyor.', why: 'Arkadaki ekran göründükçe çocuk nerede olduğunu bilir.' },
     { id: 'title-says', do: 'Başlık içeriği söylüyor: "New words".', dont: 'Başlık "Options" ya da "Menu".', why: 'Panel ekranın bir bölümünü kapatır. Başlık, neden geldiğini tek bakışta anlatmalı.' },
   ],

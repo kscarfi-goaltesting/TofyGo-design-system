@@ -10,7 +10,7 @@ import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { RowContext, useRowItem } from '../internal/container.tsx';
+import { RowContext, useRowItem, useShort } from '../internal/container.tsx';
 import { animate, fade, fadeOut } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useTight } from '../internal/room.tsx';
@@ -27,7 +27,8 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const { phase, isMounted } = usePresence(isOpen, timing.close);
   // Yan yana dizide buton yazısını korur; açılınca yer isteyen balondur, o daralır.
   const rowItem = useRowItem(!isMounted);
-  const side = t.characterStage.size.md;
+  // Yatay telefon: karakter en küçük boyuna iner, ipucu sorunun altında ekrana sığar.
+  const side = t.characterStage.size[useShort() ? 'sm' : 'md'];
   const trim = hasCharacter && characterMotions.think.trim;
   const closing = phase === 'closing';
   const { type, paddingInline } = t.speechBubble;
@@ -45,7 +46,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
       {isMounted && (
         <Animated.View ref={bubble} onLayout={() => isOpen && reveal?.(bubble.current)} aria-hidden={closing} style={[styles.hint, tight && styles.wrap, animate(closing ? [fadeOut, t.motion.close] : [fade, t.motion.fade])]}>
           {/* İpucunun sesi çalar, karakter susar. */}
-          <PlayerContext value={null}>{trim && <CharacterStage motion="think" alt="" style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: t.hintButton.beside - side * trim.end, flexShrink: 0 }} />}</PlayerContext>
+          <PlayerContext value={null}>{trim && <CharacterStage motion="think" alt="" style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: t.hintButton.beside - side * trim.end, flexShrink: 0, width: side }} />}</PlayerContext>
           {/* Uzun kelime karakterin yanına sığmıyorsa balon altına iner. */}
           <View style={tight ? wordOrBelow(least) : styles.bubble}>
             {probe}

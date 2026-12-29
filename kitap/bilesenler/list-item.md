@@ -301,7 +301,7 @@ const press: Keyframes = {
 | <kbd>Tab</kbd> | Sıradaki satıra gelir. Yalnızca okunan satırı atlar. |
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Bağlantı olan satırda yalnızca Enter. |
 
-- Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
+- Listeye `label` verin: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
 - Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.
 - Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.
 

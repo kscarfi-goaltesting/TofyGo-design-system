@@ -173,8 +173,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Ne zaman denetler** | Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner. |
 | **Odak** | Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur. |
-| **Alanın bağı** | Alana `name` ver: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur. |
-| **Kendi kurduğun alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |
+| **Alanın bağı** | Alana `name` verin: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur. |
+| **Kendi kurduğunuz alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |
 | **Kayıt sürerken** | `onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz. |
 | **Kaydederken yazan söz** | "Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…". |
 | **Sonucu ekran söylüyorsa** | Kaydedilen form katlanıyor ya da yerini başka bir ekrana bırakıyorsa `savedMessage=""` verilir. Sonucu gelen parça duyurur. |
@@ -307,7 +307,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Formun adı `label` ile verilir. Ekran okuyucu formu bu adla listeler.
 - Sonuç cümlesi sürekli duran bir `status` bölgesidir: gelince okunur, odak butonda kalır.
-- Sayfa hatayla açıldıysa odak yerinden oynamaz. Sayfanın başlığına da hata olduğunu yaz.
+- Sayfa hatayla açıldıysa odak yerinden oynamaz. Sayfanın başlığına da hata olduğunu yazın.
 
 ## Kod
 
@@ -440,4 +440,4 @@ Doğrudan okuduğu anlamsal değerler: `type.helper`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ErrorSummary</strong></td><td>Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür.</td><td><a href="error-summary.md">error-summary.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="fieldset.md">fieldset.md</a></td><td></td></tr><tr><td><strong>KeyboardAwareForm</strong></td><td>iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı.</td><td><a href="keyboard-aware-form.md">keyboard-aware-form.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ErrorSummary</strong></td><td>Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür.</td><td><a href="error-summary.md">error-summary.md</a></td><td></td></tr><tr><td><strong>FieldMessage</strong></td><td>Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler.</td><td><a href="field-message.md">field-message.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="fieldset.md">fieldset.md</a></td><td></td></tr><tr><td><strong>KeyboardAwareForm</strong></td><td>iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı.</td><td><a href="keyboard-aware-form.md">keyboard-aware-form.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>

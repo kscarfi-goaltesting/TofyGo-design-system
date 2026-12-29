@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ## Ne zaman kullanılır
 
 - Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.
-- Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.
+- Telefonda iki, tablette dört sütun istiyorsanız ve kırılım yazmak istemiyorsanız.
 
 ## Canlı örnek
 

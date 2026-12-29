@@ -22,8 +22,8 @@ export default {
     { id: 'in-settings', do: 'Tema ayarların içinde.', dont: 'Tema sorunun yanında.', why: 'Tema bir kez seçilir. Oyunun yanında durursa çocuk oynarken ekranı karartır.' },
   ],
   behavior: [
-    { topic: 'Değer', text: 'Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak sen verirsin.' },
-    { topic: 'Başlangıç', text: 'İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir.' },
+    { topic: 'Değer', text: 'Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak siz verirsiniz.' },
+    { topic: 'Başlangıç', text: 'İlk açılışta `auto` verin. Kişi seçene kadar cihazın ayarı geçerlidir.' },
     { topic: 'Dar kap', text: 'Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner.' },
     { topic: 'Uzun metin', text: 'Yoktur: üç kısa sözü bileşenin kendisindedir.' },
     { topic: 'Boş hâl', text: 'Yoktur: üç seçenekten biri her zaman seçilidir.' },
@@ -34,7 +34,7 @@ export default {
     moments: [{ when: 'Tema seçilince', what: 'Zemin seçilenin altına kayar, ikonu bir kez kıpırdar.', tokens: ['motion.slide'] }],
   },
   writing: {
-    rules: ['Adlar hazırdır, değiştirme.', 'Etiketi değiştireceksen tek kelime yaz: "Theme".'],
+    rules: ['Adlar hazırdır, değiştirmeyin.', 'Etiketi değiştirecekseniz tek kelime yazın: "Theme".'],
     examples: [{ audience: 'adult', good: 'Theme', bad: 'Choose your display mode' }],
   },
   accessibility: {

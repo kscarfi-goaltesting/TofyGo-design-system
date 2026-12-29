@@ -445,9 +445,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.md` | 200 px | `ref.size.200` |
-| `passport-page.character.tallest.medium` | 0.3 |  |
-| `passport-page.character.tallest.narrow` | 0.22 |  |
-| `passport-page.character.tallest.wide` | 0.45 |  |
+| `passport-page.character.tallest.medium` | 0.225 |  |
+| `passport-page.character.tallest.narrow` | 0.18 |  |
+| `passport-page.character.tallest.wide` | 0.367 |  |
 | `passport-page.column.md` | 128 px | `ref.size.128` |
 | `passport-page.column.lg` | 160 px | `ref.size.160` |
 | `passport-page.column.xl` | 200 px | `ref.size.200` |
@@ -469,7 +469,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `passport-page.paired.fill` | 0.84 |  |
-| `passport-page.paired.tallest.narrow` | 0.16 |  |
+| `passport-page.paired.tallest.narrow` | 0.14 |  |
 | `passport-page.paired.tallest.short` | 0.2 |  |
 | `passport-page.paired.tallest.wide` | 0.27 |  |
 | `passport-page.pressed` | açık `#ffe7bf`, koyu `#241640` | `tone.record.emblem` |
@@ -490,7 +490,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-ring` `offset.press` `space.xs` `space.sm` `space.md` `space.lg` `text.default` `text.soft` `tilt.stamp`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-ring` `offset.press` `opacity.waiting` `space.xs` `space.sm` `space.md` `space.lg` `text.default` `text.soft` `tilt.stamp`
 
 ## Yakın bileşenler
 

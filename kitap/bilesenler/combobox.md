@@ -183,7 +183,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Türkçe harfler** | "istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır. |
 | **Sıra** | Önce yazılanla başlayanlar gelir, sonra içinde geçenler. |
 | **Çok uzun liste** | Bir seferde yüz satır çizilir. Kalanı yazdıkça bulunur, listenin sonunda “Keep typing to see more.” yazar. |
-| **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur. |
+| **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` verin; eski sonuçlar durur. |
 | **Yarım yazı** | Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler. |
 | **Dar pencere** | Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir. |
 | **Uzun metin** | Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar. |

@@ -34,8 +34,8 @@ interface FrameProps extends Pick<PassportPageProps, 'newStamp' | 'onPressStamp'
   stamps: readonly (PassportStamp & Partial<StampPlace>)[];
   /** Çocuğun bastığı sayfa: her damga kendi yerinde, ikişer. Verilmezse damgalar sıraya dizilir. */
   paired?: boolean | undefined;
-  /** Sayfadaki yer sayısı. Çocuk basmadan önce boş yerler çizilmez ama kâğıt onların yerini de tutar: ölçü damgalardan çıkmaz. */
-  places?: number | undefined;
+  /** Çocuk daha basmadı: basacağı yerin dışındaki boş yerler silik durur, adları yazılmaz. Sayfa boş görünmez, iş yine tektir. */
+  waiting?: boolean | undefined;
   size: 'md' | 'lg';
   /** Kâğıt yatıştı mı? Yeni damga ondan sonra iner. */
   settled: boolean;
@@ -81,7 +81,7 @@ export function Passport({ label, testID, style, ref, ...frame }: PassportProps)
 }
 
 /** Ayrı parçadır, çünkü damganın boyunu en yakın kap, yani sayfanın kendisi belirler. */
-function Frame({ head, stamps, paired = false, places = stamps.length, newStamp, onPressStamp, size, settled, over, work, cheers, pose, landing, room }: FrameProps & { landing: boolean; room: number }) {
+function Frame({ head, stamps, paired = false, waiting = false, newStamp, onPressStamp, size, settled, over, work, cheers, pose, landing, room }: FrameProps & { landing: boolean; room: number }) {
   const messages = useMessages(StampTexts);
   const nameOf = useCityName();
   const t = useTokens();
@@ -93,7 +93,7 @@ function Frame({ head, stamps, paired = false, places = stamps.length, newStamp,
   // Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz.
   const [isSmall, isWide, isWidest, isShort] = [useAtLeast('sm'), useAtLeast('md'), useAtLeast('lg'), useShort()];
   // Dört damgaya kadar sayfa tablette de dolar: damgalar ikişer durur ve büyür.
-  const pairs = size === 'lg' && places <= 4 && isWide && !isWidest;
+  const pairs = size === 'lg' && stamps.length <= 4 && isWide && !isWidest;
   const step = isWidest || pairs ? 'xl' : isWide ? 'lg' : size;
   // Yatay ekranda iş damgaların yanına geçer. Yatay telefonda yazı da küçülür, iki sıra ilk ekrana sığar.
   const beside = !!work && isSmall && window.width > window.height;
@@ -115,10 +115,11 @@ function Frame({ head, stamps, paired = false, places = stamps.length, newStamp,
   // İkişer duran sayfada basamak yarıya iner: satırların arası açılıp altındakini ekranın dışına itmez.
   const fall = paired ? stampRoom * side : token.drop[isWide && !pairs ? 'wide' : 'narrow'] * t.stamp.size[step];
 
-  // Ölçülene kadar ad ve gün birer satırdır.
+  // Ölçülene kadar ad ve gün birer satırdır. Hiçbir damganın günü yoksa yeri de yoktur.
   const [name, note] = [token.name[text], token.note[text]];
-  const lines = name.lineHeight * useTextScale(name.fontSize) + note.lineHeight * useTextScale(note.fontSize);
-  const rows = stampRows(places);
+  const noteLine = note.lineHeight * useTextScale(note.fontSize);
+  const lines = name.lineHeight * useTextScale(name.fontSize) + (stamps.some(({ note: day }) => day) ? noteLine : 0);
+  const rows = stampRows(stamps.length);
   const row = side + fall + token.textGap[text] + Math.max(lines, ...stamps.map(({ city }) => labels[city] ?? 0)) + t.space.xs;
   const height = rows * row - t.space.xs;
   const spot = (seat: number) => ({ x: stampColumn(seat) * (cell + gap), y: stampRow(seat) * row });
@@ -131,12 +132,13 @@ function Frame({ head, stamps, paired = false, places = stamps.length, newStamp,
       style={beside && { paddingLeft: Math.max(across + (small ? t.space.md : t.space.lg), width - token.work.width), minHeight: height }}
     >
       {head}
-      <View style={beside ? [styles.first, { width: across }] : { marginTop: paired ? t.space.sm : token.rowGap }}>
+      <View style={beside ? [styles.first, { width: across }] : { marginTop: paired ? t.space.xs : token.rowGap }}>
         <View role="list" style={paired ? { height } : [styles.stamps, { columnGap: gap, rowGap: token.rowGap }]}>
           {stamps.map(({ city, stamped, note: day, mark, seat = 0, ...own }, index) => {
             const { drop, shift } = { ...stampSpot(index), ...own };
             const isNew = stamped && city === newStamp;
             const printed = stamped && (settled || !isNew);
+            const isLater = waiting && !stamped && !mark;
             const face = (
               <View style={[styles.print, { gap: token.textGap[text] }]}>
                 <View style={styles.stamp}>
@@ -152,7 +154,7 @@ function Frame({ head, stamps, paired = false, places = stamps.length, newStamp,
                 </View>
                 {/* Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: “Istanbul” bölünmez, “24 May” iki satıra düşmez. Taşan pay sayfanın kenar boşluğunda kalır. `maxWidth` yetmez: Yoga yazıyı kabın eninde ölçer, sınır onu genişletmez. */}
                 <View
-                  style={{ width: Math.min(1.3 * side, side + 2 * t.space.sm) }}
+                  style={[{ width: Math.min(1.3 * side, side + 2 * t.space.sm) }, isLater && styles.unseen]}
                   onLayout={paired ? (({ nativeEvent: { layout } }) => setLabels((known) => (known[city] === layout.height ? known : { ...known, [city]: layout.height }))) : undefined}
                 >
                   <Name type={name}>{nameOf(city)}</Name>
@@ -164,8 +166,9 @@ function Frame({ head, stamps, paired = false, places = stamps.length, newStamp,
               <View
                 key={city}
                 role="listitem"
-                // Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur.
-                style={[{ width: cell, paddingTop: drop * fall, paddingLeft: (cell - side) * shift }, paired && [styles.spot, { left: spot(seat).x, top: spot(seat).y }]]}
+                aria-hidden={isLater}
+                // Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur. Çocuk basmadan önce öbür boş yerler geride kalır.
+                style={[{ width: cell, paddingTop: drop * fall, paddingLeft: (cell - side) * shift }, paired && [styles.spot, { left: spot(seat).x, top: spot(seat).y }], isLater && { opacity: t.opacity.waiting }]}
               >
                 {stamped && onPressStamp ? (
                   <PressBox onPress={() => onPressStamp(city)} aria-label={day ? `${nameOf(city)}, ${day}` : messages.stamped(nameOf(city))} pressedFill={token.pressed} radius={token.radius} style={{ width: side }}>
@@ -197,10 +200,12 @@ function Work({ beside, cheers, pose, tall, style, children }: Pick<FrameProps, 
   const t = useTokens();
   const { width, textWidth } = t.passportPage.work;
   const room = textWidth * useTextScale(t.button.type.default.fontSize);
-  const box = Math.min(width, tall);
-  // Karakterin saydam payı yer tutmaz: ayakları tam satıra basar. Kutusunda yalnızca sevinirken açılan kollara yer kalır, gerisi kırpılır.
+  // Karakterin yeri ayağından sıçrayışının tepesine kadardır: sevinirken üstündeki yazıya değmez, iş her markada aynı satırda kalır.
+  // Yanda yalnızca açılan kollara yer vardır, gerisi kırpılır.
   const trim = hasCharacter && trimIn('jump', 'breathe');
-  const arms = trim ? box * (trim.end - characterMotions.jump.trim.end) : 0;
+  const leap = characterMotions.jump?.trim;
+  const box = trim ? Math.min(width, tall / (1 - leap.top - trim.bottom)) : 0;
+  const arms = trim ? box * (trim.end - leap.end) : 0;
   const leaving = use(LeavingContext);
   return (
     <View style={[beside ? [styles.above, { maxWidth: width }] : styles.along, style]}>
@@ -210,7 +215,7 @@ function Work({ beside, cheers, pose, tall, style, children }: Pick<FrameProps, 
         <View
           style={[
             styles.character,
-            { width: box * (1 - trim.start - trim.end) + 2 * arms, height: box, marginTop: -box * trim.top, marginBottom: -box * trim.bottom, marginLeft: (beside ? 0 : t.space.xs) - arms, marginRight: -arms },
+            { width: box * (1 - trim.start - trim.end) + 2 * arms, height: box, marginTop: -box * leap.top, marginBottom: -box * trim.bottom, marginLeft: (beside ? 0 : t.space.xs) - arms, marginRight: -arms },
           ]}
         >
           {/* Ekran değişirken ikinci karakter görünmez: sayfayla gelen kayma süresi dolunca belirir, sayfayla giden hemen çekilir. */}
@@ -243,6 +248,7 @@ const styles = StyleSheet.create({
   first: { position: 'absolute', left: 0, top: 0 },
   stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   spot: { position: 'absolute' },
+  unseen: { opacity: 0 },
   print: { alignItems: 'center' },
   stamp: { width: '100%', alignItems: 'center' },
   over: { overflow: 'visible' },

@@ -22,7 +22,8 @@ export interface AnswerGroupProps extends CommonProps, AnswerFlowConfig {
   /** Görselli şıkta yan yana durur, dar kapta ikişer iner. */
   layout?: 'list' | 'grid' | undefined;
   /**
-   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` telefonda sorudan ve alttaki çubuktan kalan yeri doldurur: yer
+   * darsa çizimler küçülür, dört kart kaydırmadan görünür. Kabı esnek bir dikey dizidir (`Stack grow`).
    * @default 'lg'
    */
   size?: AnswerOptionSize | undefined;

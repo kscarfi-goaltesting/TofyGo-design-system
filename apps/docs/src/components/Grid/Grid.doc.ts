@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.',
-  when: ['Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.', 'Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.'],
+  when: ['Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.', 'Telefonda iki, tablette dört sütun istiyorsanız ve kırılım yazmak istemiyorsanız.'],
   whenNot: [
     { text: 'Parçalar farklı işlerse ve alt alta duracaksa', use: 'Stack' },
     { text: 'Satırlarda karşılaştırılacak sayı varsa', use: 'Table' },

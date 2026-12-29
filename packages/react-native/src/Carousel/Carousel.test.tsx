@@ -1,9 +1,10 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
-import { FlatList, Text } from 'react-native';
+import { FlatList, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { Card } from '../Card/Card.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { Carousel } from './Carousel.tsx';
 
 const items = ['Istanbul', 'London', 'Tokyo', 'Cairo'].map((city) => ({ id: city, label: city, content: <Text>{city}</Text> }));
@@ -64,6 +65,41 @@ describe('Carousel', () => {
     await act(async () => jest.advanceTimersByTime(200));
     expect(onChange).toHaveBeenCalledWith(2);
     expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
+
+  it('kesilen kartın yarısı görünür; hepsi sığıyorsa hepsi açıktır, buton kalmaz', async () => {
+    const { getByTestId, getByText, queryByRole } = await render(<Carousel testID="cities" label="Cities" items={items} />);
+    const box = () => getByTestId('cities').children[0] as never;
+    const lay = (width: number) => fireEvent(box(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 200 } } });
+    const slide = () => styleOf(getByText('Tokyo', hidden).parent as never).width;
+    await lay(680);
+    expect(slide()).toBe(259);
+    await lay(1216);
+    expect(slide()).toBe(292);
+    expect(getByText('Cairo')).toBeTruthy();
+    expect(queryByRole('button', { name: 'Next' })).toBeNull();
+  });
+
+  it('ekranın içinde kart ekranın kenarında kesilir; kartın içinde yalnızca odak payı kadar taşar', async () => {
+    const { carousel, safeAreaScreen } = getTokens();
+    const inset = async (testID: string) => {
+      const box = getByTestId(testID).children[0] as Parameters<typeof fireEvent>[0];
+      await fireEvent(box, 'layout', measure);
+      const scroller = box.children[0] as typeof box;
+      const paddingHorizontal = StyleSheet.flatten(scroller.props.contentContainerStyle as ViewStyle)?.paddingHorizontal;
+      expect(styleOf(scroller).marginHorizontal).toBe(-Number(paddingHorizontal));
+      return paddingHorizontal;
+    };
+    const { getByTestId } = await render(
+      <SafeAreaScreen width="wide" scroll>
+        <Carousel testID="screen" label="Cities" items={items} />
+        <Card>
+          <Carousel testID="card" label="Cities" items={items} />
+        </Card>
+      </SafeAreaScreen>,
+    );
+    expect(await inset('screen')).toBe(safeAreaScreen.padding.wide);
+    expect(await inset('card')).toBe(carousel.bleed);
   });
 
   it('klavye odağının halkası kartların üstünde durur', async () => {

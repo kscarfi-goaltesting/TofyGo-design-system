@@ -47,7 +47,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 - Bir karar isteniyorsa: [Dialog](dialog.md)
 - Bir butona bağlı kısa bir açıklamaysa: [Popover](popover.md)
-- İçerik başlı başına bir sayfaysa yeni ekran aç: [ScreenTransition](screen-transition.md)
+- İçerik başlı başına bir sayfaysa yeni ekran açın: [ScreenTransition](screen-transition.md)
 
 ## Doğru ve yanlış
 
@@ -73,7 +73,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Üst üste iki panelde çocuk nereye döneceğini bilemez. İkinci adım gerekiyorsa içeriği değiştir.
+**Neden?** Üst üste iki panelde çocuk nereye döneceğini bilemez. İkinci adım gerekiyorsa içeriği değiştirin.
 
 {% columns %}
 {% column width="50%" %}

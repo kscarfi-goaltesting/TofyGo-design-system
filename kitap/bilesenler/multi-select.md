@@ -189,7 +189,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Sınır** | `max` verilince cümle listenin altında baştan yazar. Dolunca kalan satırlar kapanır, cümle okunur; seçilenler yine bırakılabilir. |
 | **Salt okunur** | Seçimlerin hepsi yan yana yazılır, sığmayan alt satıra iner. Yazı seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Listede olmayan seçim** | `value` içindeki bir değer o an listede yoksa atılmaz ve başta kalır. “Temizle” onu da siler. Seçili ama kapalı bir seçenek silinmez. |
-| **Boş hâl** | Seçim yokken `placeholder` görünür. Aramadan sonuç çıkmazsa ne yapılacağı yazar. Hiç seçenek yoksa alan açılmaz; nedenini `description` ile söyle. |
+| **Boş hâl** | Seçim yokken `placeholder` görünür. Aramadan sonuç çıkmazsa ne yapılacağı yazar. Hiç seçenek yoksa alan açılmaz; nedenini `description` ile söyleyin. |
 | **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
 
 ## Hareket

@@ -174,7 +174,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **sm** | 48 px |  |
 | **md** | 96 px | Her ekranda |
 | **lg** | 160 px |  |
-| **xl** | 280 px |  |
+| **xl** | 400 px |  |
 
 ## Davranış
 
@@ -182,7 +182,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Geri gitmez** | Dolan parmak boşalmaz. Yeni şehirde `cityId` değişir ve pati baştan başlar. |
 | **Sıradaki** | `current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır. |
-| **Boylar** | 48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur. |
+| **Boylar** | 48 px satırın içinde, 96 px kartta, 160 px ve üstü ekranın ortasında durur. En büyüğü ekran boyunun üçte biridir, en çok 400 px. |
 | **İlk açılış** | Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar. |
 | **Dar kap** | Pati kabın genişliğine küçülür. Adlar tek sıraya sığmazsa ikişer iner, hiçbiri tek kalmaz. |
 | **Uzun metin** | Becerinin adı alt satıra iner. Patinin boyu değişmez. |
@@ -357,7 +357,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `skills` (zorunlu) | `SkillSet` |  | Biten beceriler: `{ reading: true }`. Dolan parça boşalmaz. |
 | `current` | `'reading' \| 'listening' \| 'speaking' \| 'writing'` |  | Sıradaki beceri. Parçasının kenarı kesik çizilir, adı kalın yazılır. Verilmezse biri öne çıkmaz. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 48, 96, 160 ya da 280 px. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 48, 96 ya da 160 px. `xl` ekran boyunun üçte biridir, en çok 400 px. |
 | `city` | `string` |  | Şehrin adı. Ekran okuyucu "London: reading and listening done" der. |
 | `cityId` | `string \| number` |  | Yeni şehre geçince değişir; amblem baştan başlar. |
 | `showLabels` | `boolean` |  | Parçaların altına beceri adlarını yazar. |
@@ -394,7 +394,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SkillProgress okur: 18 bileşen token'ı</summary>
+<summary>SkillProgress okur: 19 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -415,7 +415,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `skill-progress.size.sm` | 48 px | `ref.size.48` |
 | `skill-progress.size.md` | 96 px | `ref.size.96` |
 | `skill-progress.size.lg` | 160 px | `ref.size.160` |
-| `skill-progress.size.xl` | 280 px | `ref.size.280` |
+| `skill-progress.size.xl` | 400 px | `ref.size.400` |
+| `skill-progress.tallest` | 0.33 |  |
 
 </details>
 

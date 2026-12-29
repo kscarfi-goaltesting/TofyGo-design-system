@@ -58,7 +58,6 @@ export function StartPage() {
     <Page
       hero={
         <Hero
-          cover
           tone="calm"
           title="TofyGo Design System"
           aside={

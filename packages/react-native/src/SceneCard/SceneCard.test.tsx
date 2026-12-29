@@ -46,6 +46,21 @@ beforeEach(() => {
 afterEach(() => phone.mockRestore());
 
 describe('SceneCard', () => {
+  drawn('kalan yeri dolduran kart en çok sahnenin tamamı, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
+    const screen = await render(<SceneCard city="cairo" size="fill" onListen={noop} testID="card" />);
+    await resize(screen, 342);
+    const place = () => screen.getByRole('img', { name: 'Cairo' });
+    expect(screen.getByTestId('card')).toHaveStyle({ flexGrow: 1 });
+    expect(place()).toHaveStyle({ flexGrow: 1, minHeight: button, maxHeight: 342 / sceneAspectRatio });
+    const tall = (height: number) => fireEvent(place(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 342, height } } });
+    await tall(150);
+    expect(notchIn(screen)).toBeDefined();
+    expect(place()).not.toHaveStyle({ marginStart: button + tokens.audioButton.halo.lg });
+    await tall(button);
+    expect(notchIn(screen)).toBeUndefined();
+    expect(place()).toHaveStyle({ marginStart: button + tokens.audioButton.halo.lg });
+  });
+
   drawn('okuyucu yeri tek cümlede söyler, dinle butonunun adı konuşmadır', async () => {
     const { getByRole } = await render(<SceneCard city="cairo" onListen={noop} />);
     expect(getByRole('img', { name: 'Cairo' })).toBeOnTheScreen();

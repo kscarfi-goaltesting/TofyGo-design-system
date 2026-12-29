@@ -30,9 +30,9 @@ export default {
     { topic: 'Okurken', text: '`paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.' },
     { topic: 'Hata hâli', text: 'Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir.' },
     { topic: 'Poz', text: '`pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.' },
-    { topic: 'Boylar', text: '`sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür.' },
-    { topic: 'Kalan yer', text: '`fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Kabı esnek bir dikey dizidir.' },
-    { topic: 'Kenara basınca', text: '`grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir.' },
+    { topic: 'Boylar', text: '`sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez.' },
+    { topic: 'Kalan yer', text: '`fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Verilen poz da kabın enine kadar büyür. Kabı esnek bir dikey dizidir.' },
+    { topic: 'Kenara basınca', text: '`grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. `interactive` de verildiyse dokunma alanı ayaklarından 8 px yukarıda biter: alttaki karta basan parmak ona değmez.' },
     { topic: 'Dar kap', text: 'Kabını aşmaz, oranını koruyarak küçülür.' },
     { topic: 'Uzun metin', text: 'Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir.' },
     { topic: 'Boş hâl', text: '`motion` verilmezse Tofy durduğu yerde nefes alır.' },
@@ -56,7 +56,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Enter, Boşluk', does: '`interactive` ise Tofy’ye selam verdirir.' }],
     says: ['Tofy smiles and waves, image', 'Tofy holds out a purple passport, image', 'Say hi to Tofy, button'],
-    notes: ['Süs olan yerde `alt=""` ver, okuyucu atlasın.', 'Kendiliğinden başlayan hareket beş saniyeyi geçmez.', 'Saniyede üçten fazla parlama yoktur.'],
+    notes: ['Süs olan yerde `alt=""` verin, okuyucu atlasın.', 'Kendiliğinden başlayan hareket beş saniyeyi geçmez.', 'Saniyede üçten fazla parlama yoktur.'],
   },
   related: ['SpeechBubble', 'FeedbackBar', 'SpeakButton', 'Celebration', 'HintButton'],
 } satisfies ComponentDoc;

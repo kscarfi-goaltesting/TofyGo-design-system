@@ -219,14 +219,14 @@ const t = useTokens(); // bileşenin içinde
 >
 > This week, list, 7 items
 >
-> Monday, paw print
+> Monday, visited
 >
 > Tuesday
 >
-> Thursday, today, paw print
+> Thursday, today, visited
 
 - Gelinmeyen günde yalnızca günün adı okunur.
-- İz renkle birlikte koyulukla da ayrılır, gri tonda okunur.
+- Gelinen günün damgası tiklidir: gri tonda da ayrılır.
 
 ## Kod
 

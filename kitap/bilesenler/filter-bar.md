@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Kap 600 pikselden darsa süzgeçler tek butona iner: "Filters: 2". Hepsi aynı panelde, başlıklarının altında durur. |
 | **Uzun metin** | Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez. |
 | **Çok süzgeç** | Geniş kapta da iki satırı aşacaksa tek butona iner. |
-| **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır. |
+| **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koyun. Süzgeçler yerinde kalır. |
 | **Hata hâli** | Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez. |
 
 ## Hareket

@@ -18,6 +18,7 @@ import {
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
 import { CheckIcon } from '@ds/icons';
+import { characterMotions } from '@ds/motion';
 import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
@@ -43,6 +44,8 @@ export interface JourneyMapProps extends CoreJourneyMapProps, NativeProps {}
 /** Damganın boş yeri mor zeminde de okunsun diye yazının rengini alır. */
 const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeholder': t.text.default }));
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
+/** Karakterin boyu ve bastığı çizgi kendi çiziminden gelir. */
+const stands = hasCharacter ? characterMotions.breathe.trim : undefined;
 
 export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
   const place = useBasisItem(useTokens().size.content.narrow);
@@ -103,7 +106,7 @@ function Road({ label, stops, current, reached, onPressStop, scrollToCurrent = f
   }, [measured]);
 
   const count = stops.length;
-  const road = useMemo(() => journeyRoad(count, isWide ? 'wide' : 'tall'), [count, isWide]);
+  const road = useMemo(() => journeyRoad(count, isWide ? 'wide' : 'tall', stands), [count, isWide]);
   // Harita kabın genişliğine uyar: yol, damgalar ve izler birlikte küçülür.
   const widest = isWide ? (road.width / roadColumn) * token.column : token.maxWidth;
   const scale = Math.min(seen || widest, widest) / road.width;

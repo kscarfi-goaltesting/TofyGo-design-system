@@ -53,6 +53,19 @@ describe('FeedbackBar', () => {
     expect(minHeight + marginTop).toBe(empty);
   });
 
+  it('tuttuğu yer çubuğun kendi boyudur: dar telefonda butonun satırı da içindedir, yatay telefonda çubuk incedir', async () => {
+    const { feedbackBar: bar, size, space, lineWidth } = getTokens();
+    const window = jest.spyOn(Dimensions, 'get');
+    const row = bar.character.room + space.md + lineWidth.divider;
+    for (const [width, height, tall] of [[390, 844, row + 2 * bar.padding + bar.gap + size.control.lg], [844, 390, row + 2 * bar.paddingShort]] as const) {
+      window.mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+      const { container, unmount } = await render(<FeedbackBar kind={null} onAction={noop} keepSpace />);
+      expect(StyleSheet.flatten(container.queryAll((node) => typeof node.type === 'string').at(-1)!.props.style)).toMatchObject({ minHeight: tall });
+      await unmount();
+    }
+    window.mockRestore();
+  });
+
   it('karakterin başına yer bırakır: son şık arkasında kalmaz; ekranın altında bu yeri ekran bırakır', async () => {
     const { rise } = getTokens().feedbackBar.character;
     type Box = { marginTop?: number; paddingTop?: number };

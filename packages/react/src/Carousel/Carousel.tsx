@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
+import { carouselFit, carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Announce } from '../internal/announce.tsx';
@@ -15,6 +15,15 @@ const STILL = 120;
 const START = 1000;
 /** Bundan çok durak varsa nokta sayılamaz, yerine "3 / 12" yazar. */
 const MOST_DOTS = 8;
+
+/** Ekranı boydan boya dolduran sıranın iki yanında kalan pay: kart içeriğin payında değil ekranın kenarında kesilir. Ortada duran ya da yanında başka parça olan sıra taşmaz. */
+function edgeOf(carousel: HTMLElement) {
+  const content = carousel.closest('.ds-safe-area-screen__content');
+  if (!content) return 0;
+  const { paddingLeft, paddingRight } = getComputedStyle(content);
+  const [left, right] = [parseFloat(paddingLeft), parseFloat(paddingRight)];
+  return Math.abs(carousel.clientWidth + left + right - content.parentElement!.clientWidth) <= 1 ? Math.min(left, right) : 0;
+}
 
 export function Carousel({ label, items, value, defaultValue, onChange, testID, className, id, ref }: CarouselProps) {
   const messages = useMessages(CarouselTexts);
@@ -68,15 +77,19 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
 
   useLayoutEffect(() => {
     const box = scroller.current;
-    if (!box) return;
+    const root = box?.parentElement;
+    if (!root) return;
     let width = 0;
     const measure = () => {
-      if (box.clientWidth === width) return;
-      width = box.clientWidth;
-      const step = stepOf(box);
-      const card = (box.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
-      if (card === 0) return;
-      setPerView(Math.max(1, Math.floor((width + step - card) / step)));
+      if (root.clientWidth === width) return;
+      width = root.clientWidth;
+      const style = getComputedStyle(box);
+      const [item, least, peek, gap] = ['--ds-carousel-item', '--ds-carousel-least', '--ds-carousel-peek', 'column-gap'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number, number, number];
+      const fit = carouselFit({ count: items.length, room: width, item, least, gap, peek });
+      if (fit.card <= 0) return;
+      box.style.setProperty('--_card', `${fit.card}px`);
+      box.style.setProperty('--_edge', `${edgeOf(root)}px`);
+      setPerView(fit.perView);
       // Telefon dönünce ya da gizliyken açılınca kart yerinde kalır.
       place('instant');
     };
@@ -84,7 +97,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     const restore = () => place('instant');
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(box);
+    observer.observe(root);
     window.addEventListener('resize', restore);
     return () => {
       observer.disconnect();

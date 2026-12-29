@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.
 - İşler sık kullanılıyor ve ikonları tanınıyorsa.
-- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsan.
+- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsanız.
 
 ## Canlı örnek
 
@@ -156,7 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Sığmayan işler sondan başlayarak “More” menüsüne geçer. Kap genişleyince geri gelir. |
-| **Sıra** | En çok kullanılanı başa koy: dar ekranda yalnızca baştakiler görünür kalır. |
+| **Sıra** | En çok kullanılanı başa koyun: dar ekranda yalnızca baştakiler görünür kalır. |
 | **Aradaki boşluk** | Her boyda dokunma alanları arasında 8 piksel kalır. Küçük butonların görünen arası bu yüzden daha açıktır. |
 | **Ayraç** | Sıranın ucuna denk gelen ayraç çizilmez. |
 | **Genişlik** | Bulunduğu kabın bütün genişliğini alır. Yanındaki başlıkla aynı satırda kalan yeri kullanır. |

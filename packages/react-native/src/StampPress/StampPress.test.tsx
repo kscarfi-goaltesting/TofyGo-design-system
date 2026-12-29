@@ -5,6 +5,7 @@ import { getAnimatedStyle } from 'react-native-reanimated';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
 import { isCharacterPose, timing, type PassportStamp, type StampMark } from '@ds/core';
+import { characterMotions, trimIn } from '@ds/motion';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
@@ -30,7 +31,8 @@ const open = async (props: Partial<Parameters<typeof StampPress>[0]> = {}, provi
   const list = () => screen.container.queryAll((node) => node.props.role === 'list')[0]!;
   await fireEvent(list(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: page, height: 400 } } });
   await waitFor(() => expect(getByGestureTestId('stamp-tap')).toBeTruthy());
-  const cities = () => screen.container.queryAll((node) => node.props.role === 'listitem').map((item) => item.queryAll((node) => typeof node.props.accessibilityLabel === 'string' || typeof node.props['aria-label'] === 'string')[0]?.props['aria-label'] as string);
+  /** Basmadan önce silik duran yerler okunmaz. */
+  const cities = () => screen.container.queryAll((node) => node.props.role === 'listitem' && !node.props['aria-hidden']).map((item) => item.queryAll((node) => typeof node.props.accessibilityLabel === 'string' || typeof node.props['aria-label'] === 'string')[0]?.props['aria-label'] as string);
   return { ...screen, onStamp, cities };
 };
 const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
@@ -83,6 +85,17 @@ describe('StampPress', () => {
     expect(onStamp.mock.calls[0]![0].x).toBeGreaterThan(0.5);
     expect(onStamp.mock.calls[0]![0].y).toBeGreaterThanOrEqual(0.5);
     expect(height()).toBe(before);
+  });
+
+  it('basmadan önce öbür boş yerler silik bekler, basınca aynı yerde belirir', async () => {
+    const { container, getByRole, onStamp } = await open({ city: 'london', stamps: stamps.map(({ city }) => ({ city, stamped: false })) });
+    const spots = () => container.queryAll((node) => node.props.role === 'listitem').map((node) => ({ hidden: !!node.props['aria-hidden'], ...styleOf(node) }));
+    const before = spots();
+    expect(before.map(({ hidden }) => hidden)).toEqual([false, true, true, true]);
+    for (const { hidden, opacity } of before) expect(opacity).toBe(hidden ? 0.6 : undefined);
+    await fireEvent.press(getByRole('button', { name: 'Stamp it' }));
+    await waitFor(() => expect(onStamp).toHaveBeenCalledTimes(1));
+    expect(spots().map(({ hidden, left, top }) => [hidden, left, top])).toEqual(before.map(({ left, top }) => [false, left, top]));
   });
 
   it('basılı tuttukça mürekkep artar, bırakınca iz kalır', async () => {
@@ -160,5 +173,10 @@ describe('StampPress', () => {
     const { container } = await open();
     const hidden = container.queryAll((node) => styleOf(node).pointerEvents === 'none' && styleOf(node).flexShrink === 0);
     expect(hidden).toHaveLength(hasCharacter ? 1 : 0);
+    if (!hasCharacter) return;
+    // Yeri ayağından sıçrayışının tepesine kadardır: sevinirken üstündeki yazıya değmez.
+    const { height, marginTop, marginBottom } = styleOf(hidden[0]!) as Record<'height' | 'marginTop' | 'marginBottom', number>;
+    expect(-marginTop / height).toBeCloseTo(characterMotions.jump.trim.top);
+    expect(-marginBottom / height).toBeCloseTo(trimIn('jump', 'breathe').bottom);
   });
 });

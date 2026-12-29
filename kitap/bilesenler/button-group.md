@@ -185,7 +185,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Boy ve biçim** | Grubun boyu ve biçimi, butonun kendi `size` ve `shape` değerinin önüne geçer: bir grupta iki boy karışmaz. |
 | **Küçük boy** | `xs` ve `sm` bitişik grupta en az 48 px geniştir. Aralıklı grupta araları açılır: dokunma alanları arasında 8 px kalır. |
 | **Bütün genişlik** | `fullWidth` verilirse butonlar eşit olur. Yazısı paya sığmayan kendi yerini alır, yazılı butonun yanındaki ikon kare kalır. |
-| **Boş hâl** | Tek buton kalırsa düz bir buton gibi görünür. Hiç buton kalmayacaksa grubu çizme, okuyucu boş bir grubu okur. |
+| **Boş hâl** | Tek buton kalırsa düz bir buton gibi görünür. Hiç buton kalmayacaksa grubu çizmeyin, okuyucu boş bir grubu okur. |
 | **Hata hâli** | Yoktur. Sonucu, işi yapan butonun yanındaki `Alert` ya da `Toast` söyler. |
 
 ## Hareket

@@ -78,13 +78,20 @@ describe('useStampPress', () => {
     expect((onStamp.mock.calls[0]![0] as StampMark).ink).toBeGreaterThan(0.5);
   });
 
-  it('basmadan önce sayfada boş duran başka yer yoktur; basınca öbür boş yerler gelir', async () => {
+  it('sayfada baştan bütün yerler vardır, yalnızca bu şehrinki izle bekler; basınca hiçbiri yer değiştirmez', async () => {
     const { result, act, wait } = await start();
-    expect(result.current.sheet.map(({ city }) => city)).toEqual(['istanbul', 'london', 'new-york']);
+    const places = () => result.current.sheet.map(({ city, stamped, mark }) => `${city}${stamped ? ' basılı' : ''}${mark ? ' izli' : ''}`);
+    expect(places()).toEqual(['istanbul basılı', 'london basılı', 'new-york izli', 'tokyo']);
     await act(() => result.current.carry({ x: 225, y: 250 }, sheet));
+    expect(places()).toEqual(['istanbul basılı', 'london basılı', 'tokyo', 'new-york izli']);
     await act(() => result.current.tap());
     await wait(timing.place);
-    expect(result.current.sheet.map(({ city }) => city)).toEqual(['istanbul', 'london', 'tokyo', 'new-york']);
+    expect(places()).toEqual(['istanbul basılı', 'london basılı', 'tokyo', 'new-york basılı izli']);
+  });
+
+  it('damga ilk boş yerin ortasında ve altında bekler: üst sıranın yazısına yaklaşmaz', async () => {
+    const { result } = await start();
+    expect(result.current.place).toEqual({ seat: 2, shift: 0.5, drop: 1 });
   });
 
   it('basılan iz geri alınmaz: ikinci basış sayılmaz, damga artık taşınmaz', async () => {

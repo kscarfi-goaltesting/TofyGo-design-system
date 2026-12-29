@@ -2,7 +2,7 @@ import type { WordName } from '@ds/art';
 import type { AnswerFlowOptionStatus } from '../logic/answer-flow.ts';
 import type { CommonProps, ContentLanguage, ImageSource } from './shared.ts';
 
-export const answerOptionSizes = ['lg', 'xl'] as const;
+export const answerOptionSizes = ['lg', 'xl', 'fill'] as const;
 export type AnswerOptionSize = (typeof answerOptionSizes)[number];
 export const answerOptionStatuses = ['idle', 'selected', 'correct', 'not-yet', 'revealed', 'disabled'] as const satisfies readonly AnswerFlowOptionStatus[];
 
@@ -20,7 +20,7 @@ export interface AnswerOptionProps extends CommonProps {
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` boyunu kabından alır: çizim karta kalan yer kadardır, en az 48 px. */
   size?: AnswerOptionSize | undefined;
   /** `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. */
   layout?: 'list' | 'grid' | undefined;

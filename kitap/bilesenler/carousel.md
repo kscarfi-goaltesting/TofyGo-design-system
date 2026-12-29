@@ -148,8 +148,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **İlerleme** | Kendiliğinden ilerlemez. Son kartta durur, başa sarmaz. |
-| **Dar kap** | Bir kart ve sıradakinin 40 px’lik ucu görünür. |
-| **Geniş kap** | Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Hepsi sığarsa butonlar kalkar. |
+| **Dar kap** | Bir kart ve sıradakinin 40 px’lik ucu görünür. Ekranı boydan boya dolduran sıra kenar boşluğunda değil ekranın kenarında kesilir. |
+| **Geniş kap** | Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Kesilen kartın en az yarısı görünür. Hepsi 240 px’le sığıyorsa hepsi açılır, butonlar kalkar. |
 | **Çok kart** | Sekizden çok durakta noktalar yerine "3 / 12" yazar. |
 | **Değer** | `onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez. |
 | **Ses** | Butonlar dokunma sesi verir, kaydırma sessizdir. |

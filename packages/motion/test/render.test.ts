@@ -126,6 +126,34 @@ for (const { name: pack, dir, manifest } of packs)
     });
   }
 
+/** Her karede çizimin boyanan ilk satırı, karenin oranı olarak. */
+const tops = (shot: Buffer, count: number): Promise<number[]> =>
+  sheet.evaluate(
+    async ([data, count, size, columns]) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      return Array.from({ length: count }, (_, i) => {
+        const { data: own } = context.getImageData((i % columns) * size, Math.floor(i / columns) * size, size, size);
+        for (let at = 3; at < own.length; at += 4) if (own[at]! > 32) return Math.floor(at / 4 / size) / size;
+        return 1;
+      });
+    },
+    [shot.toString('base64'), count, SIZE, COLUMNS] as const,
+  );
+
+for (const { name: pack, dir, manifest } of packs) {
+  const jump = manifest.motions.find(({ name }) => name === 'jump');
+  test(`${pack}: sıçrayışın duran karesi en yüksek andır, karakterin yeri ona göre ayrılır`, { skip: !jump }, async () => {
+    const lottie = JSON.parse(readFileSync(join(dir, 'assets', jump!.files.lottie)).toString()) as object;
+    const count = COLUMNS * 3;
+    const cells = Array.from({ length: count }, (_, i): Cell => ({ lottie, frame: Math.round((i * (jump!.frames - 1)) / (count - 1)) }));
+    const highest = Math.min(...(await tops(await draw(sheet, cells), count)));
+    // Sallanan saçın ya da pervanenin payı: karenin yüzde biri.
+    assert.ok(highest >= jump!.trim!.top - 0.01, `en yüksek kare ${highest}, duran kare ${jump!.trim!.top}`);
+  });
+}
+
 for (const { name: pack, dir, manifest } of packs) {
   const lottieOf = (path: string) => JSON.parse(readFileSync(join(dir, 'assets', path)).toString()) as object;
   const breathe = manifest.motions.find(({ name }) => name === 'breathe');

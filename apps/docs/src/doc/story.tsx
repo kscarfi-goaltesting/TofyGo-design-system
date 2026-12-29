@@ -14,8 +14,11 @@ export interface LiveStory {
   /** Dışa aktarım adı: `Overview`. */
   key: string;
   args: Args;
-  /** Kendi çizimi varsa prop değiştirmek onu değiştirmez. */
+  /** Kendi çizimi varsa prop değiştirmek onu değiştirmez. `reads`: çizimin yine de okuduğu prop'lar (`parameters.controls.include`). */
   fixed: boolean;
+  reads: readonly string[];
+  /** Örneğin açıldığı en, px: `parameters.width`. Verilmezse sahneninki. */
+  width: number | undefined;
   bleed: boolean;
   /** Küçük bileşen: sahnenin ortasında durur. Kabını dolduran bileşende verilmez. */
   center: boolean;
@@ -31,6 +34,8 @@ export const phoneStory = (component: string, key: string): LiveStory => ({
   key,
   args: {},
   fixed: true,
+  reads: [],
+  width: undefined,
   bleed: true,
   center: false,
   small: false,
@@ -58,6 +63,8 @@ export function readStories(csf: unknown, order: string[]): LiveStory[] {
       key: Object.keys(moduleExports).find((name) => moduleExports[name] === story) ?? id,
       args: { ...meta.args, ...story.args },
       fixed: Boolean(story.render),
+      reads: (parameters.controls as { include?: string[] } | undefined)?.include ?? [],
+      width: parameters.width as number | undefined,
       bleed: Boolean(parameters.bleed),
       // Kendi çizimi olan hikâye yerleşimini kendi kurar.
       center: Boolean(parameters.center) && !story.render,
@@ -86,9 +93,10 @@ export interface LiveProps {
 export function Live({ theme, audience, bleed, center, bare, children }: LiveProps) {
   const globals = useDocGlobals();
   const box = useRef<HTMLDivElement>(null);
-  // Eni kabından gelen bileşenin kendi genişliği yoktur. Ortalanan bir dizinin içindeyse sıfıra büzülür.
+  // Eni kabından gelen bileşenin kendi genişliği yoktur: ortalanan bir satırın içinde sıfıra büzülür. O satır sahnenin enini alır.
   useLayoutEffect(() => {
-    if (center) box.current!.toggleAttribute('data-fluid', isFluid(box.current!));
+    const row = center && box.current!.querySelector<HTMLElement>(':scope > .ds-stack[data-direction="horizontal"]');
+    if (row) box.current!.toggleAttribute('data-fluid', isFluid(row));
   }, [center]);
   return (
     <AppProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>

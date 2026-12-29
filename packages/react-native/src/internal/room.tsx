@@ -1,5 +1,5 @@
-import { use, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { use, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { RowContext } from './container.tsx';
 
 /** Görünmeyen ölçü kutusu: içinde durduğu kutuyu kaplar, dokunuşu almaz. */
@@ -52,6 +52,20 @@ export function useTight(least: number): { tight: boolean; probe: ReactNode } {
   const tight = held === key;
   const measure = ({ nativeEvent: { layout } }: LayoutChangeEvent) => layout.width > 0 && layout.width < Math.floor(least) && setHeld(key);
   return { tight, probe: !tight && <View key={key} onLayout={measure} style={PROBE} /> };
+}
+
+/** Kalan yeri dolduran çizim kendi kutusunu ölçer. İlk kare de ölçülü çizilir; ölçü bilmeyen ortamda boş döner. */
+export function useFilled(fills: boolean) {
+  const ref = useRef<HostInstance>(null);
+  const [room, setRoom] = useState<{ width?: number; height?: number }>({});
+  const take = (width: number, height: number) => setRoom((last) => (last.width === width && last.height === height ? last : { width, height }));
+  useLayoutEffect(() => {
+    const target = ref.current;
+    if (!fills || !target || !('getBoundingClientRect' in target)) return;
+    const { width, height } = target.getBoundingClientRect();
+    if (width > 0) take(width, height);
+  }, [fills]);
+  return { ...room, ref, onLayout: fills ? ({ nativeEvent: { layout } }: LayoutChangeEvent) => take(layout.width, layout.height) : undefined };
 }
 
 interface RulerText {

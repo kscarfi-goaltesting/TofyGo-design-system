@@ -110,7 +110,7 @@ pnpm icons:add bell-bing Reminder \
 ```
 {% endcode %}
 
-{% code title="Yoksa: çiz, denetle, ekle" %}
+{% code title="Yoksa: çizin, denetleyin, ekleyin" %}
 ```bash
 pnpm icons:new paw-trail \
   --kategori travel --tr "pati izi" --en "paw trail"

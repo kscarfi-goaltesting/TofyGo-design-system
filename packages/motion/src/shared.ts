@@ -28,6 +28,15 @@ export function trimIn(scene: CharacterMotion, drawn: CharacterMotion): Characte
 }
 /** Bütün hareketlerin ortak saydam payı: karakter tam ekranda bu payı kırpılmış kutuyu doldurur. */
 export const characterFrame: Readonly<{ top: number; inline: number; bottom: number }> = own.characterFrame;
+/**
+ * Sahnenin penceresi, karenin oranı olarak. `peak` pencerenin tepesidir: zıplayan harekette o hareketin en yüksek noktasına çıkar,
+ * kafa ekranın kenarında kesilmez. `top` ayakta duran karakterin payıdır, poz oraya oturur.
+ * `pose`: karakterin sonunda kalacağı pozun oranı. Dar pozda yanlar ona iner, açılan kollara ayrılan yer boş kalmaz.
+ */
+export function sceneFrame(scene: CharacterMotion, pose = Infinity): Readonly<{ peak: number; top: number; inline: number; bottom: number }> {
+  const { top, inline, bottom } = characterFrame;
+  return { peak: Math.min(top, characterMotions[scene].trim.top), top, inline: Math.max(inline, (1 - pose * (1 - top - bottom)) / 2), bottom };
+}
 /** Figürün penceresinden geniş çizilen pozlar: tam ekranda karenin bütün enini kullanırlar. */
 export const widePoses: readonly string[] = own.widePoses;
 export const emblemMotions = own.emblemMotions as Readonly<Record<EmblemMotion, EmblemMotionInfo>>;

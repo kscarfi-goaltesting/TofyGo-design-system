@@ -26,6 +26,12 @@ export interface ScreenRoom {
 
 export const ScreenContext = createContext<ScreenRoom | null>(null);
 
+/** Çubuktan taşan karakter: çubuğun üst kenarını ne kadar aştığı ve sağ kenarının pencerede durduğu yer. */
+export interface Head {
+  over: number;
+  right: number;
+}
+
 /** Ekranın altındaki çubuğun yeri. Çubuğun içi ekranın içeriğiyle aynı iki kenarda başlar ve biter. */
 export interface BarPlace {
   /** İçeriğin eni. Yoksa okunan genişlik geçerlidir. */
@@ -34,6 +40,10 @@ export interface BarPlace {
   side: number;
   /** Karakterin başı çubuktan taşar: ekran içeriğin sonunda ona da yer bırakır. Öteki çubuklar bunu istemez. */
   leaveHeadroom?: (on: boolean) => void;
+  /** Yerini tutan kapalı çubuğun boyu. Ekran bu yeri içeriğin sonunda bırakır: sığmayan içerik boş bir bandın üstünde kesilmez. */
+  leaveRoom?: (height: number) => void;
+  /** Çubuk açıldı ya da kapandı. Basılan şıkkın örtüldüğü buradan anlaşılır. */
+  onOpen?: (head: Head | null) => void;
 }
 
 export const BarContext = createContext<BarPlace | null>(null);

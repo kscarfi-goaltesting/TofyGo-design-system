@@ -40,6 +40,7 @@ export default {
     { topic: 'Geniş kap', text: '480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar.' },
     { topic: 'Hata hâli', text: 'Yoktur. Sayılar gelemezse çubukların yerine `Alert` konur.' },
   ],
+  retired: { marks: { emblem: 'count' } },
   motion: {
     story: 'Default',
     moments: [

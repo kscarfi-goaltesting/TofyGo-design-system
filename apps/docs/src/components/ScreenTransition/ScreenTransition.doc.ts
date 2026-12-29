@@ -38,10 +38,10 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Ekran değişince', what: 'İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir.', tokens: ['motion.screen', 'motion.fade'] },
-      { when: 'Yeni şehre geçince', what: 'Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır.', tokens: ['motion.fade'] },
-      { when: 'Uygulamanın kapağı açılınca', what: 'Pasaport Tofy\'nin elinden kalkar, büyüyüp ekranı kaplar ve sol kenarından açılır.', tokens: ['motion.cover-lift', 'motion.cover-grow', 'motion.cover-open'] },
-      { when: 'Gün bitince', what: 'Günün izi gecenin rengine döner ve büyüyüp ekranı kaplar. Veda onun üstünde belirir.', tokens: ['motion.night-grow', 'motion.night-reveal'] },
+      { when: 'Ekran değişince', what: 'İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir.', tokens: ['motion.screen', 'motion.fade'], story: 'Default' },
+      { when: 'Yeni şehre geçince', what: 'Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır.', tokens: ['motion.fade'], story: 'City' },
+      { when: 'Uygulamanın kapağı açılınca', what: 'Pasaport Tofy\'nin elinden kalkar, büyüyüp ekranı kaplar ve sol kenarından açılır.', tokens: ['motion.cover-lift', 'motion.cover-grow', 'motion.cover-open'], story: 'Cover' },
+      { when: 'Gün bitince', what: 'Günün izi gecenin rengine döner ve büyüyüp ekranı kaplar. Veda onun üstünde belirir.', tokens: ['motion.night-grow', 'motion.night-reveal'], story: 'Night' },
     ],
   },
   writing: {

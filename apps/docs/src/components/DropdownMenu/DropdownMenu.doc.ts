@@ -7,7 +7,7 @@ export default {
     { text: 'Yalnızca bir ya da iki iş varsa', use: 'Button' },
     { text: 'Formda bir değer seçilecekse', use: 'Select' },
     { text: 'Kullanıcı sayfadan sayfaya geçecekse', use: 'SideNavigation' },
-    { text: 'Çocuk ekranındaysa işi kendi butonuyla göster', use: 'Button' },
+    { text: 'Çocuk ekranındaysa işi kendi butonuyla gösterin', use: 'Button' },
   ],
   anatomy: {
     story: 'Overview',
@@ -20,7 +20,7 @@ export default {
   rules: [
     { id: 'danger-last', do: 'Silme en sonda, ayrı bölümde ve ikonuyla duruyor.', dont: 'Silme, öbür satırların arasında.', why: 'Hızlı basan biri komşu satıra kayabilir. Geri alınamayan iş uzakta durursa kaza azalır.' },
     { id: 'verbs', do: 'Satırlar işi söylüyor: "Rename", "Print".', dont: 'Satırlar adla başlıyor: "Name", "Printer".', why: 'Menüyü açan kişi bir iş arıyor. Fiille başlayan satır basınca ne olacağını baştan söyler.' },
-    { id: 'few', do: 'Menüde yedi ya da daha az satır var.', dont: 'Menü uzun, aynı işin üç hâli ayrı satırda.', why: 'Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda topla, seçimi sonra sor.' },
+    { id: 'few', do: 'Menüde yedi ya da daha az satır var.', dont: 'Menü uzun, aynı işin üç hâli ayrı satırda.', why: 'Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda toplayın, seçimi sonra sorun.' },
   ],
   behavior: [
     { topic: 'Dar pencere', text: '600 px altında alttan açılan panel olur, adı başlıkta görünür.' },

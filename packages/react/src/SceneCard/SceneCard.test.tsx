@@ -68,6 +68,23 @@ describe('SceneCard', () => {
     expect(picture.top - top).toBeCloseTo(bottom - picture.bottom, 0);
   });
 
+  it('kalan yeri dolduran kart en çok sahnenin tamamı, en az buton kadardır; oyuğa yer kalmayınca resim butonun yanına geçer', async () => {
+    const halo = tokens.audioButton.halo.lg;
+    for (const [room, tall, beside] of [[600, 342 / sceneAspectRatio, false], [150, 150, false], [40, button, true]] as const) {
+      const { container, getByRole, unmount } = await render(
+        <div style={{ display: 'flex', flexDirection: 'column', inlineSize: 342, blockSize: room }}>
+          <SceneCard city="cairo" size="fill" onListen={noop} />
+        </div>,
+      );
+      const [picture, place, listen] = [box(container, 'picture'), box(container, 'place'), getByRole('button').element().getBoundingClientRect()];
+      expect(picture.height, String(room)).toBeCloseTo(tall, 0);
+      expect(listen.bottom).toBeCloseTo(picture.bottom, 0);
+      expect(place.left - picture.left).toBeCloseTo(beside ? button + halo : 0, 0);
+      expect(getComputedStyle(container.querySelector('.ds-scene-card__notch')!).display === 'none').toBe(beside);
+      await unmount();
+    }
+  });
+
   it.skipIf(!speaker)('konuşan sağda durur, sesi hemen solundadır', async () => {
     const { container } = await render(<SceneCard city="cairo" speaker={speaker} />);
     const [picture, person, voice] = [box(container, 'picture'), box(container, 'person'), box(container, 'voice')];

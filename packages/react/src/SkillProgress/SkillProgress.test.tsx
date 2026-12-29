@@ -1,4 +1,4 @@
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { emblemShape } from '@ds/brand';
 import { skillProgressSizes, resetWarnings, timing, type SkillSet } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
@@ -52,9 +52,14 @@ describe('SkillProgress', () => {
     warn.mockRestore();
   });
 
-  it('boyları ölçekle aynıdır', async () => {
+  it('boyları ölçekle aynıdır; en büyüğü ekran boyunun üçte biridir, 160 ile 400 px arasında kalır', async () => {
     const { container } = await render(skillProgressSizes.map((size) => <SkillProgress key={size} skills={{}} size={size} />));
-    expect([...container.querySelectorAll('.ds-skill-progress__emblem')].map((emblem) => emblem.getBoundingClientRect().width)).toEqual([48, 96, 160, 280]);
+    const sizes: Record<number, number[]> = {};
+    for (const height of [390, 844, 1180, 1400]) {
+      await page.viewport(820, height);
+      sizes[height] = [...container.querySelectorAll('.ds-skill-progress__emblem')].map((emblem) => Math.round(emblem.getBoundingClientRect().width));
+    }
+    expect(sizes).toEqual({ 390: [48, 96, 160, 160], 844: [48, 96, 160, 279], 1180: [48, 96, 160, 389], 1400: [48, 96, 160, 400] });
   });
 
   it.each(curveSets)('dört parça ve gövde sırayla, %s kalkar, basar ve oturur; üç hareketi tek hareket gibi görünür', async (_, style) => {

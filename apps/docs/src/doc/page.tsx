@@ -40,7 +40,7 @@ export const groupTones: Record<string, SurfaceTone> = {
   Durum: 'record',
   Rapor: 'notice',
 };
-/** Grubun kitaptaki kapağında duran ikon. Pati yalnızca ilk sayfada büyük durur, Tofy'nin grubu gülen yüzü taşır. */
+/** Grubun kitaptaki kapağında duran ikon. Tofy'nin grubu gülen yüzü taşır. */
 const groupIcons: Record<string, IconData> = {
   'Yazı ve düzen': TextIcon,
   Eylem: HandIcon,
@@ -101,7 +101,8 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const asked = useDocGlobals().audience;
   const audience = row.audience.includes(asked) ? asked : (row.audience[0] as 'child' | 'adult');
   const find = (key: string | undefined) => stories.find((story) => story.key === key) ?? stories[0]!;
-  const primary = stories[0]!;
+  // Canlı örnek ilk hikâyedir. Kendi çizimi olan hikâyelerden biri denetim okuyorsa odur.
+  const primary = stories.find(({ reads }) => reads.length > 0) ?? stories[0]!;
   const part = api.parts.find((entry) => entry.name === name) ?? api.parts[0]!;
   const id = kebab(name);
   const own = tokens.filter((token) => token.file === `component/${id}.json`);
@@ -121,7 +122,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       }
     >
       <Section id="ornek" title="Canlı örnek" short="Örnek" lead={web ? undefined : 'Yalnızca iOS ve Android’de vardır. Burada telefon genişliğinde deneyin.'}>
-        <Playground {...platforms} story={primary} part={part} anatomy={{ ...doc.anatomy, live: pictured }} audience={audience} resizable label={`${name} canlı örneği`} />
+        <Playground {...platforms} story={primary} part={part} anatomy={{ ...doc.anatomy, live: pictured }} retired={doc.retired} audience={audience} resizable label={`${name} canlı örneği`} />
       </Section>
 
       <Section id="parcalar" title="Parçaları" short="Parçalar">
@@ -161,7 +162,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="hareket" title="Hareket ve ses" short="Hareket" lead={doc.motion.moments.length ? undefined : 'Bu bileşen kıpırdamaz.'}>
-        {doc.motion.moments.length > 0 && <MotionLab component={id} native={native} doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
+        {doc.motion.moments.length > 0 && <MotionLab component={id} native={native} doc={doc.motion} find={find} audience={audience} tokens={tokens} phone={!web} />}
         <Moments id={name} />
       </Section>
 
@@ -197,7 +198,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="proplar" title="Prop ve token tablosu" short="Prop’lar">
-        <PropTables api={api} common={common} />
+        <PropTables api={api} common={common} retired={doc.retired} />
         {own.length > 0 && <TokenList title={`${name} token’ları`} tokens={own} />}
         {shared.length > 0 && <TokenList title="Kullandığı ortak token’lar" tokens={shared} />}
       </Section>

@@ -45,9 +45,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Başkasını seçin
 
-- Bilgi olmadan iş yapılamıyorsa, onu ekrana yaz: [Text](text.md)
+- Bilgi olmadan iş yapılamıyorsa, onu ekrana yazın: [Text](text.md)
 - İçinde buton, bağlantı ya da resim olacaksa: [Popover](popover.md)
-- Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullan: [TextField](text-field.md)
+- Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullanın: [TextField](text-field.md)
 
 ## Doğru ve yanlış
 

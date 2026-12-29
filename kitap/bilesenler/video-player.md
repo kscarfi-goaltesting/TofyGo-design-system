@@ -151,7 +151,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Altyazı** | En az bir dil zorunludur ve açık gelir. Buton sırayla dilleri, en sonda kapalıyı seçer. |
 | **Altyazı dosyası** | WebVTT biçimindedir ve sayfayla aynı adresten gelir. Yer ve renk bilgisi kullanılmaz. |
 | **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
-| **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
+| **`full`** | Kabını doldurur. Kabın yüksekliğini siz verirsiniz. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
 | **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require('./film.mp4')` ile, sunucudaki adresiyle yazılır. |
 | **Tam ekran, native** | Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür. |
@@ -250,7 +250,7 @@ const t = useTokens(); // bileşenin içinde
 - Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.
 - Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.
 - Native'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.
-- Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.
+- Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlatın.
 
 ## Kod
 

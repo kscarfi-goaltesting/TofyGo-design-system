@@ -183,16 +183,16 @@ export function IconsPage() {
           ))}
         </ul>
         <div className="doc-pair">
-          <Snippet title="Bir kez oynat" text={`<Icon icon={BookmarkIcon} playKey={saveCount} />`} />
-          <Snippet title="Sürerken oynat" text={`<Icon icon={ListenIcon} playing={isPlaying} />`} />
+          <Snippet title="Bir kez oynar" text={`<Icon icon={BookmarkIcon} playKey={saveCount} />`} />
+          <Snippet title="Sürerken oynar" text={`<Icon icon={ListenIcon} playing={isPlaying} />`} />
         </div>
         <p>{plainCode('Kendi kendine oynayan SVG dosyaları `packages/icons/generated/svg/live` klasöründedir. İçlerinde betik yoktur, en çok 5 saniyede durur.')}</p>
       </Section>
 
-      <Section id="uret" title="Solar'da yoksa üret" lead="Komut bir tarif açar. Tarif, Solar'ın köşesini ve markanın pati biçimini hazır parça olarak verir.">
+      <Section id="uret" title="Solar'da yoksa üretin" lead="Komut bir tarif açar. Tarif, Solar'ın köşesini ve markanın pati biçimini hazır parça olarak verir.">
         <div className="doc-pair">
           <Snippet title="Solar'da varsa" text={`pnpm icons:add bell-bing Reminder \\\n  --kategori device --tr "hatırlatma" --en "reminder"`} />
-          <Snippet title="Yoksa çiz ve denetle" text={`pnpm icons:new emblem-trail \\\n  --kategori travel --tr "pati izi" --en "paw trail"\npnpm icons:check emblem-trail\npnpm icons:build`} />
+          <Snippet title="Yoksa çizin ve denetleyin" text={`pnpm icons:new emblem-trail \\\n  --kategori travel --tr "pati izi" --en "paw trail"\npnpm icons:check emblem-trail\npnpm icons:build`} />
         </div>
         <Table
           title="Çizim kuralları, 24 birimlik ızgarada"

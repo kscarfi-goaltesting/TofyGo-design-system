@@ -10,6 +10,69 @@ import { stateRows, stateStories } from '../../apps/docs/src/doc/states.ts';
 import { readApi } from './api.ts';
 import { components, root, type Component } from './components.ts';
 
+/** Tek başına "sen" diyenler: adıl, koşul ("istiyorsan"), kip ("verirsin") ve ortaç ("kurduğun"). "Gelsin", "göstersin" üçüncü kişidir, "yastığın" bir addır. */
+const informal = new RegExp(
+  `(?<!\\p{L})(?:${[
+    'sen(?:i|de|den|in|inle|ce)?|sana|kendin',
+    '\\p{L}+(?:yor|[aeıiuü]r|m[ae]z|[ae]c[ae]k|m[ıiuü]ş|m[ae]l[ıi]y|[dt][ıiuü]y)s[ae]n',
+    '\\p{L}+(?:yor|m[ae]z|[ae]c[ae]k|m[ıiuü]ş|m[ae]l[ıi]|(?<!be)l[ıiuü]r|[oöıiuü]r[ıiuü]r)s[ıiuü]n',
+    '\\p{L}*[aeıioöuü]\\p{L}+(?<!göst|çık|akt|uy|on|kop|baş)[ae]rs[ıi]n',
+    '(?!yastı)\\p{L}+(?:[aeıioöuüylmnrgğbvzj]d|[çfhkpsşt]t)[ıiuü]ğ[ıiuü]n',
+    '\\p{L}+[ae]c[ae]ğ[ıi]n',
+  ].join('|')})(?!\\p{L})`,
+  'iu',
+);
+const verbs = 'aç|al|anlat|ayır|bağla|bak|bas|başla|bekle|bırak|bul|çağır|çevir|çiz|değiştir|dene|denetle|dokun|doldur|dön|ekle|geç|gel|gez|git|göster|ilerle|indir|işaretle|kaldır|kapat|kaydet|kaydır|kes|koy|kullan|kur|sakla|seç|sil|sor|söyle|süz|topla|tut|uygula|üret|ver|yap|yükle';
+/** Cümlenin sonunda çıplak kalınca "sen" diyen fiil: "ekrana yaz", "soru sorma". "Uygulama", "silme" ve beceri adları (okuma, yazma) addır. */
+const order = new RegExp(`(?<!\\p{L})(?!(?:uygulama|silme)$)(?:(?:${verbs})(?:ma|me)?|oku|yaz|dinle|konuş)$`, 'iu');
+/**
+ * Yetişkine "sen" diyen söz; belge okura "siz" der. Tırnak ve kod içindeki örnek metindir, iki noktadan sonraki dizi ("kapat, geri, dinle") kumanda adıdır.
+ * `label`: kısa ve noktasızsa düğmenin adı sayılır ("Parçaları göster").
+ */
+export function informalWord(text: string, label = false): string | undefined {
+  const plain = text.replace(/`[^`]*`|"[^"]*"|“[^”]*”/g, '0').replace(/\s+/g, ' ');
+  const [found] = informal.exec(plain) ?? [];
+  if (found) return found;
+  for (const [, sentence = '', end = ''] of plain.matchAll(/([^.;!?]+)([.;!?]|$)/g)) {
+    const [said = '', list] = sentence.split(':');
+    if (label && !end && list === undefined && said.trim().split(' ').length < 5) continue;
+    const parts = said.split(',').map((part) => part.trim());
+    for (const [index, part] of parts.entries()) {
+      const [verb] = order.exec(part) ?? [];
+      // "Yalnızca kapat, geri ve dinle durur": virgülle süren ad dizisi emir değildir.
+      if (verb && (index === parts.length - 1 ? parts.length > 1 || verb !== part : part.includes(' ') && !/yalnızca \p{L}+$/iu.test(part))) return verb;
+    }
+  }
+}
+
+const address = (prose: string[], label = false): string[] =>
+  prose.flatMap((text) => {
+    const word = informalWord(text, label);
+    return word ? [`okura "siz" denir, "${word}" sen diyor: "${text.trim().slice(0, 80)}"`] : [];
+  });
+
+/** Belgenin kendi sayfaları ve kitabın elle yazılan sayfaları okura "siz" der. Üretilen sayfanın metni kaynağında, `checkDocs` içinde denetlenir. */
+export function checkAddress(): string[] {
+  const read = (file: string, line: number, text: string) => address(text.trim().includes(' ') ? [text] : [], true).map((problem) => `${file}:${line}: ${problem}`);
+  const pages = globSync('apps/docs/src/{pages,doc}/**/*.{ts,tsx}', { cwd: root }).flatMap((file) => {
+    const source = ts.createSourceFile(file, readFileSync(root + file, 'utf8'), ts.ScriptTarget.Latest, true);
+    const found: string[] = [];
+    const visit = (node: ts.Node): void => {
+      if (ts.isStringLiteralLike(node) || ts.isJsxText(node) || ts.isTemplateHead(node) || ts.isTemplateMiddleOrTemplateTail(node)) found.push(...read(file, source.getLineAndCharacterOfPosition(node.getStart()).line + 1, node.text));
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return found;
+  });
+  const book = globSync('kitap/**/*.md', { cwd: root }).flatMap((file) => {
+    const text = readFileSync(root + file, 'utf8');
+    if (/^uretildi:/m.test(text)) return [];
+    const prose = text.replace(/^```[\s\S]*?^```/gm, (code) => code.replace(/.+/g, ''));
+    return prose.split('\n').flatMap((line, index) => line.replace(/<[^>]*>/g, '|').replace(/\]\([^)]*\)|[*_[]/g, ' ').split('|').flatMap((cell) => read(file, index + 1, cell)));
+  });
+  return [...pages, ...book];
+}
+
 /** Yetişkinin okuduğu metin: cümle boyu, uzun çizgi, marka adı. */
 function language(prose: string[]): string[] {
   return prose.flatMap((text) => [
@@ -161,6 +224,8 @@ export async function checkScreens(): Promise<string[]> {
       const stories = readFileSync(`${folder}/${name}/${name}.stories.tsx`, 'utf8');
       return [
         ...language([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
+        // Özet çocuğun yaptığını onun diliyle sayar ("Kelimeyi dinle, sonra söyle"); okura seslenen kalanıdır.
+        ...address([...doc.tryIt, ...doc.why.map(({ text }) => text)]),
         ...unknownNames([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
         ...(doc.tryIt.length < 3 ? ['tryIt en az üç adım ister'] : []),
         ...(doc.why.length < 3 ? ['why en az üç gerekçe ister'] : []),
@@ -294,6 +359,8 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
 
     const prose = [doc.summary, ...doc.when, ...doc.whenNot.map((x) => x.text), ...doc.anatomy.parts.map((x) => x.text), ...doc.rules.flatMap((x) => [x.do, x.dont, x.why]), ...doc.behavior.map((x) => x.text), ...doc.motion.moments.flatMap((x) => [x.when, x.what]), ...doc.writing.rules, ...doc.accessibility.keyboard.map((x) => x.does), ...(doc.accessibility.notes ?? [])];
     language(prose).forEach(say);
+    address(prose).forEach(say);
+    address(doc.behavior.map(({ topic }) => topic), true).forEach(say);
     unknownNames(prose).forEach(say);
     const example = `${base}${suffix}.example.tsx`;
     if (existsSync(example)) portable(readFileSync(example, 'utf8')).forEach((problem) => say(`örnekte ${problem}`));
@@ -304,6 +371,10 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
     for (const name of [...doc.related, ...doc.whenNot.flatMap((x) => (x.use ? [x.use] : []))]) if (!names.has(name)) say(`"${name}" diye bir bileşen yok`);
     if (doc.related.includes(c.name)) say('related kendisini göstermez');
     for (const token of doc.motion.moments.flatMap((x) => x.tokens)) if (!tokens.has(token)) say(`"${token}" diye bir token yok`);
+    for (const [prop, options] of Object.entries(doc.retired ?? {})) {
+      const known = readApi([c.name])[c.name]!.parts.flatMap(({ props }) => props).find(({ name }) => name === prop)?.values;
+      for (const option of Object.entries(options).flat()) if (!known?.includes(`'${option}'`)) say(`\`${prop}\` prop'unun "${option}" diye bir seçeneği yok`);
+    }
 
     const rulesFile = `${base}${suffix}.rules.tsx`;
     if (existsSync(rulesFile)) {
@@ -319,7 +390,7 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
       if (!exported.includes('Overview')) say('Overview hikâyesi yok');
       if (!text.includes(`id: '${c.id}'`)) say(`hikâyenin kimliği id: '${c.id}' olmalı`);
       if (!text.includes(`title: 'Bileşenler/${c.group}/${c.name}'`)) say(`hikâyenin yeri title: 'Bileşenler/${c.group}/${c.name}' olmalı`);
-      for (const story of [doc.anatomy.story, doc.motion.story]) if (story && !exported.includes(story)) say(`"${story}" diye bir hikâye yok`);
+      for (const story of [doc.anatomy.story, doc.motion.story, ...doc.motion.moments.map((moment) => moment.story)]) if (story && !exported.includes(story)) say(`"${story}" diye bir hikâye yok`);
       if (!doc.anatomy.story && exported[0] === 'Overview') say('anatomy.story ver: ilk hikâye Overview olamaz');
     }
     if (c.motion !== 'Yok' && !c.motion.startsWith('Yok') && doc.motion.moments.length === 0) say(`matriste hareketi var ama belgede boş: ${c.motion}`);

@@ -113,7 +113,7 @@ Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Exp
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 144 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.227 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.238 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast ölçümü** | 1.430 | 371 renk çifti, dört renk modunda. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |

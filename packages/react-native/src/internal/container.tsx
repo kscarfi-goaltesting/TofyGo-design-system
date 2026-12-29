@@ -13,6 +13,9 @@ const ContainerContext = createContext<Reached | null>(null);
  */
 export const RowContext = createContext<boolean | 'cell' | 'fill' | 'aligned'>(false);
 
+/** Ekranı boydan boya dolduran içeriğin iki yanındaki pay. Yana kayan sıra oraya uzanır, kart ekranın kenarında kesilir. Yeni bir kabın içinde yoktur. */
+export const SideContext = createContext(0);
+
 /**
  * Dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. Parçanın kendi genişlik sınırı
  * varsa bundan sonra yazılır. `last`: butondur, yan yana yer dar gelince en son o daralır ve yazısı tek satırda kalır.
@@ -155,7 +158,9 @@ export function ContainerProvider({ children, style, sides, ref }: ContainerProv
 export function ContainerScope({ reached, children }: { reached: Reached; children: ReactNode }) {
   return (
     <ContainerContext value={reached}>
-      <RowContext value={false}>{children}</RowContext>
+      <SideContext value={0}>
+        <RowContext value={false}>{children}</RowContext>
+      </SideContext>
     </ContainerContext>
   );
 }

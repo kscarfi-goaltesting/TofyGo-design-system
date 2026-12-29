@@ -26,7 +26,7 @@
 }
 
 .ds-skill-progress:where([data-size='xl']) {
-  --_size: var(--ds-skill-progress-size-xl);
+  --_size: clamp(var(--ds-skill-progress-size-lg), var(--ds-skill-progress-tallest) * 100dvh, var(--ds-skill-progress-size-xl)); /* token-dışı: ekranın kendi boyu */
   --_line: var(--ds-skill-progress-line-xl);
   --_dash: var(--ds-skill-progress-dash-xl);
 }

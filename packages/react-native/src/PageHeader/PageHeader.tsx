@@ -19,7 +19,7 @@ export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
 export function PageHeader({ title, description, onBack, backLabel, action, character, sticky: asked = false, note, size = 'md', testID, style, ref }: PageHeaderProps) {
   const t = useTokens();
   const messages = useMessages(commonTexts);
-  const noted = useAtLeast('md');
+  const roomy = useAtLeast('md');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
   // Basamağı içindeki `Heading` ile aynıdır.
@@ -73,7 +73,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, char
             <>
               <View onLayout={({ nativeEvent }) => setLine(nativeEvent.layout.height)} style={[styles.line, { gap: token.actionGap }]}>
                 <View style={styles.title}>{heading}</View>
-                {note !== undefined && noted && (
+                {note !== undefined && roomy && (
                   <Animated.View aria-hidden style={[styles.note, noteShown]}>
                     <Text style={[token.description, { color: token.text }]}>{note}</Text>
                   </Animated.View>
@@ -101,8 +101,8 @@ export function PageHeader({ title, description, onBack, backLabel, action, char
           </View>
         </View>
       )}
-      {/* Ekranın iki bölümü arasındaki boşluğu aşar, alttaki parçanın kenarına basar. */}
-      {accompanied && <View style={[styles.character, { marginBottom: -(token.ground + around) }]}>{character}</View>}
+      {/* Alttaki parçanın kenarına basar. Satırı uzatmaz: başı ekranın üst payına, ayağı bölümlerin arasındaki boşluğa uzanır. */}
+      {accompanied && <View style={[styles.character, { maxWidth: token.character[roomy ? 'wide' : 'narrow'], marginTop: -token.headroom, marginBottom: -(token.ground + around) }]}>{character}</View>}
     </Animated.View>
   );
 }

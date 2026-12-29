@@ -241,7 +241,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Ekran belirince cümle kendiliğinden söylenir.
 - Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.
-- Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsan uygulama taşır.
+- Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsanız uygulama taşır.
 
 ## Kod
 

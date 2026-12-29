@@ -980,10 +980,11 @@
   border-radius: var(--ds-radius-card);
 }
 
+/* Tofy sahnenin kenarına basar ve boyunu doldurur. Telefonda sahne ilk ekrana sığar. */
 .doc-gallery__bear {
-  display: grid;
-  place-items: center;
-  min-block-size: var(--doc-w-xl);
+  display: flex;
+  block-size: min(var(--doc-w-2xl), 88cqi); /* token-dışı: belge ızgarası */
+  padding-block-start: var(--ds-space-lg);
 }
 
 .doc-gallery__info {
@@ -1658,10 +1659,12 @@
   }
 }
 
-/* Geniş sayfada kâğıt kapağın üstüne biner, kenarı daha yukarıdadır. */
+/* Geniş sayfada kâğıt kapağın üstüne biner, kenarı daha yukarıdadır. Tofy büyür; çizimin saydam payı kapağı uzatmaz, başlığın yerinden yemez. */
 @container doc (min-width: token(breakpoint.xl)) {
   .doc-hero__bear {
-    margin-block-end: calc(var(--ds-space-md) - 2 * var(--ds-space-xl));
+    margin-block: calc(var(--ds-space-xl) * -1) calc(var(--ds-space-md) - 2 * var(--ds-space-xl));
+    margin-inline-start: calc(var(--ds-space-xl) * -2);
+    --ds-character-stage-size-lg: 30rem; /* token-dışı: belge ızgarası */
   }
 }
 

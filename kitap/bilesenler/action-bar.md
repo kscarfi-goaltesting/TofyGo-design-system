@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ## Ne zaman kullanılır
 
 - Ekranda bir ana iş varsa: "Check", "Continue", "Save".
-- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
+- İçerik uzunsa ve buton hep elin altında kalsın istiyorsanız.
 - Bir soru ya da form ekranında.
 
 ## Canlı örnek
@@ -152,7 +152,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Ortalanmış içerik de oynamasın diye iki çubuğa da `keepSpace` verilir. |
 | **Web’de altta kalma** | Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar. |
 | **Büyük yazı** | Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur. |
-| **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
+| **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koyun. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
 | **Uzun metin** | Butonun yazısı alt satıra iner ve çubuk uzar. İkincil buton üst satıra geçer. |
 | **Boş hâl** | Yoktur: ana iş yoksa çubuk da konmaz. |
 | **Hata hâli** | Çubuk hatayı göstermez. Eksik alan kendi mesajını taşır, buton yeniden basılır kalır. |

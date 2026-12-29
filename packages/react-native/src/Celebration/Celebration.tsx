@@ -65,6 +65,8 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   // Sırası gelene ve damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
   const waits = held || (isCity && !past('first'));
   const souvenir = isCity && city && isCharacterPose(city) ? city : undefined;
+  // Şehirde karakterin boyunu damga verir: kutusunu doldurur, sahnenin kendi `lg` boyunda kalmaz.
+  const sized = isCity ? ({ size: 'lg', style: styles.fitted } as const) : ({ size: 'xl' } as const);
 
   // Azaltılmış harekette sahne baştan tamamdır, ezgi hemen başlar. Atlanan ya da ekrandan kalkan kutlamanın ezgisi de susar.
   const begin = useEffectEvent(() => {
@@ -97,7 +99,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
                 <View style={isCity ? { position: 'absolute', width: percent(figure / pair), right: percent((-characterFrame.inline * figure) / pair), bottom: percent((-characterFrame.bottom * figure) / (1 + token.below)) } : undefined}>
                   {/* Nefes de sonda kalan kare de damgadaki ya da zıplamadaki karakterin boyundadır. */}
                   <SceneContext value={motion}>
-                    {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={isCity ? 'lg' : 'xl'} /> : <CharacterStage motion={last} pose={souvenir} size={isCity ? 'lg' : 'xl'} paused />}
+                    {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} {...sized} /> : <CharacterStage motion={last} pose={souvenir} {...sized} paused />}
                   </SceneContext>
                 </View>
               )}
@@ -147,6 +149,7 @@ const styles = StyleSheet.create({
   screen: { flexGrow: 1, width: '100%', overflow: 'hidden' },
   clear: { backgroundColor: 'transparent' },
   scene: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  fitted: { width: '100%' },
   part: { maxWidth: '100%', alignItems: 'center' },
   text: { alignItems: 'center' },
   ink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },

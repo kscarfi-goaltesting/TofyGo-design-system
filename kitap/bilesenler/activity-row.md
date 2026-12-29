@@ -237,7 +237,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Bağlantı olan satırda yalnızca Enter. |
 
 - İkon süstür, okunmaz. Beceri başlıkta da yazmalı.
-- Satırları `List` içine koy ve listeye `label` ver.
+- Satırları `List` içine koyun ve listeye `label` verin.
 
 ## Kod
 

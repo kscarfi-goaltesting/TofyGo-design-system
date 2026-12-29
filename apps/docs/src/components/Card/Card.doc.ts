@@ -54,7 +54,7 @@ export default {
       { keys: 'Enter, Boşluk', does: 'Karta basar.' },
     ],
     says: ['Flashcards, button', 'Flashcards, button, selected'],
-    notes: ['Adı içindeki yazılardan gelir. Yetmiyorsa `accessibilityLabel` ver.', 'Seçilen kartın durumu kenar ve işaretle görünür, yalnızca renkle değil.'],
+    notes: ['Adı içindeki yazılardan gelir. Yetmiyorsa `accessibilityLabel` verin.', 'Seçilen kartın durumu kenar ve işaretle görünür, yalnızca renkle değil.'],
   },
   related: ['Surface', 'ListItem', 'Grid', 'GameCard'],
 } satisfies ComponentDoc;

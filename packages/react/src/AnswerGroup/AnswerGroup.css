@@ -11,6 +11,11 @@
   animation: ds-fade var(--ds-motion-fade);
 }
 
+/* Kalan yeri şıklar paylaşır. */
+.ds-answer-group:where([data-size='fill']) {
+  flex-grow: 1;
+}
+
 .ds-answer-group:where([data-layout='grid']) {
   /* Sütun yazıyla birlikte genişler; büyük yazıda kelime bölünmez, kartlar tek sütuna iner */
   grid-template-columns: repeat(auto-fit, minmax(var(--_tile), 1fr));

@@ -26,7 +26,7 @@ export default {
   behavior: [
     { topic: 'Geri gitmez', text: 'Dolan parmak boşalmaz. Yeni şehirde `cityId` değişir ve pati baştan başlar.' },
     { topic: 'Sıradaki', text: '`current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır.' },
-    { topic: 'Boylar', text: '48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur.' },
+    { topic: 'Boylar', text: '48 px satırın içinde, 96 px kartta, 160 px ve üstü ekranın ortasında durur. En büyüğü ekran boyunun üçte biridir, en çok 400 px.' },
     { topic: 'İlk açılış', text: 'Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar.' },
     { topic: 'Dar kap', text: 'Pati kabın genişliğine küçülür. Adlar tek sıraya sığmazsa ikişer iner, hiçbiri tek kalmaz.' },
     { topic: 'Uzun metin', text: 'Becerinin adı alt satıra iner. Patinin boyu değişmez.' },

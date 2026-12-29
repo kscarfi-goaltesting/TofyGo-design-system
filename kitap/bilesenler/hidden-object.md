@@ -151,7 +151,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dokunma alanı** | Küçük nesne 48 px’e tamamlanır. Üst üste binenlerden küçüğü öndedir. |
 | **Kendi görselin** | `source` ile verilir. Oranı 16:9 olmalıdır, yoksa nesnelerin yeri kayar. |
 | **Yer ölçüsü** | `x`, `y`, `width` ve `height` sahnenin sol üstünden 0 ile 1 arası verilir. |
-| **Dar kap** | Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Liste sahnenin altındadır. |
+| **Dar kap** | Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Cümle ve liste sahnenin altındadır, yatay telefonda yanına geçer. |
 | **Uzun metin** | Nesnenin adı listede alt satıra iner. Sahnenin üstüne yazı konmaz. |
 | **Boş hâl** | Hepsi bulununca liste kalkmaz, “You found them all.” yazar. |
 
@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Bulununca** | Halka nesnenin üstüne basar, işaret köşesine oturur. Sahnenin dışında Tofy şaşırır ve gider. | `motion.place` `motion.check` `delay.answer` |
+| **Bulununca** | Halka nesnenin üstüne basar, işaret köşesine oturur. Tofy resmin alt kenarında şaşırır ve gider. Aranan nesnenin önünde durmaz: iki köşe de doluysa gelmez. | `motion.place` `motion.check` `delay.answer` |
 | **Boş yere dokununca** | Pati izi basılır ve silinir. Titreme ve ses yoktur. | `motion.icon` |
 | **İpucunda** | Halka nesnenin çevresinde bir kez basar ve orada kalır. | `motion.place` |
 
@@ -370,8 +370,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `hidden-object.character.narrow` | 128 px | `character-stage.size.sm` |
-| `hidden-object.character.wide` | 200 px | `character-stage.size.md` |
+| `hidden-object.aside` | 240 px | `ref.size.240` |
 | `hidden-object.gap` | 16 px | `space.sm` |
 | `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
@@ -402,6 +401,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.ring.line` | 4 px | `ref.size.4` |
 | `hidden-object.ring.outline` | `#241640` | `surface.media` |
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
+| `hidden-object.tallest` | 0.6 |  |
 | `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `hidden-object.trace.emblem` | 24 px | `ref.size.24` |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |

@@ -24,10 +24,10 @@ export default {
   behavior: [
     { topic: 'Ne zaman görünür', text: 'İkinci denemeden sonra. `flow.isHintReady` bunu söyler, bileşen deneme saymaz.' },
     { topic: 'Çubukla birlikte', text: 'Çubuktaki "Show a hint" çubuğu kapatır, ipucu `defaultOpen` ile açık gelir. Çocuk denerken ekranda durur.' },
-    { topic: 'Alçak ekran', text: 'İpucu ekranın altında kalırsa ekran ona iner.' },
+    { topic: 'Alçak ekran', text: 'İpucu ekranın altında kalırsa ekran ona iner. Yatay telefonda Tofy en küçük boyuna iner, ipucu sorunun altına sığar.' },
     { topic: 'Kapatma', text: 'Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.' },
     { topic: 'Boylar', text: '`md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.' },
-    { topic: 'Dar kap', text: 'Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.' },
+    { topic: 'Dar kap', text: 'Dar kapta Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.' },
     { topic: 'Uzun metin', text: 'İpucu alt satıra iner ve kutu uzar. Çocuğa en fazla iki kısa cümle verin.' },
     { topic: 'Boş hâl', text: 'Yoktur: ipucu olmayan soruda buton konmaz.' },
     { topic: 'Hata hâli', text: 'Yoktur: ipucu yazıyla birlikte gelir, sonradan inmez.' },

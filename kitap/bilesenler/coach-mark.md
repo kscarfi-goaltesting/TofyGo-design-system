@@ -47,7 +47,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 - Soru cevaplanmadan önce sorunun ya da şıkların yanında: cevabı gösterdiği sanılır: [HintButton](hint-button.md)
 - Açıklama her gelişte gerekliyse: [Tooltip](tooltip.md)
-- Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz: [Text](text.md)
+- Bilgi okunmadan devam edilemiyorsa, onu ekrana yazın: [Text](text.md)
 - Karar ya da form gerekiyorsa: [Dialog](dialog.md)
 
 ## Doğru ve yanlış
@@ -146,7 +146,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Üçüncüden sonra okunmaz. Kalan adımı, kişi o ekrana ilk geldiğinde göster.
+**Neden?** Üçüncüden sonra okunmaz. Kalan adımı, kişi o ekrana ilk geldiğinde gösterin.
 
 ## Parçaları
 

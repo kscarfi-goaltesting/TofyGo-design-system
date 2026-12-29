@@ -26,6 +26,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Alçak kart: dört şıklı soruda ve kısa telefonda. */
 export const Low: Story = { args: { size: 'md' } };
+
+/** Kalan yeri dolduran boy, yer buton kadarken: resim butonun yanındadır. */
+export const Strip: Story = { args: { size: 'fill' } };
 export const Playing: Story = { args: { audio: undefined, onListen: listen, playing: true } };
 /** Konuşan verilmezse ya da marka komşusunu çizmemişse kart yalnızca yeri ve sesi gösterir. */
 export const PlaceOnly: Story = { args: { speaker: undefined, audio: undefined, onListen: listen, playing: true } };
@@ -54,7 +57,7 @@ export const NextQuestion: Story = {
   },
 };
 
-/** Kartın yeri: soru ve şıkların üstünde. Altında iki boyu ve konuşan komşular. */
+/** Kartın yeri: soru ve şıkların üstünde. Altında boyları ve konuşan komşular. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="xl" align="stretch">
@@ -70,6 +73,7 @@ export const Overview: Story = {
             ['lg, sessiz', 'tokyo', 'child-on-bicycle', 'lg', false],
             ['md, çalarken', 'london', 'teen-with-ball', 'md', true],
             ['md, konuşan yok', 'rio', undefined, 'md', true],
+            ['fill, yer azken', 'cairo', 'woman-at-market', 'fill', false],
           ] as const
         ).map(([name, city, speaker, size, playing]) => (
           <Stack key={name} gap="xs" align="stretch">

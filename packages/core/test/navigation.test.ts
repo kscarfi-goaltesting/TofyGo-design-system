@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  carouselFit,
   carouselIndexAt,
   carouselLast,
   carouselRelease,
@@ -82,6 +83,25 @@ describe('kaydırmalı dizi', () => {
   it('sonda boşluk bırakmaz', () => {
     expect(carouselLast(5, 3)).toBe(2);
     expect(carouselLast(2, 3)).toBe(0);
+  });
+
+  it('kesilen kartın geniş kapta en az yarısı görünür; biraz daralınca hepsi sığıyorsa hepsi açık durur', () => {
+    const fit = (room: number, count = 9) => carouselFit({ room, count, item: 320, least: 240, gap: 16, peek: 40 });
+    // Telefon: tek kart ve sıradakinin ucu.
+    expect(fit(342)).toEqual({ card: 302, perView: 1 });
+    expect(fit(600)).toEqual({ card: 320, perView: 1 });
+    // İki tam kartın yanında 8 piksel kalırdı: kartlar daralır, üçüncünün yarısı görünür.
+    expect(fit(680)).toEqual({ card: 259, perView: 2 });
+    for (let room = 656; room <= 2000; room += 8) {
+      const { card, perView } = fit(room);
+      expect(room - perView * (card + 16), `${room} px`).toBeGreaterThanOrEqual(card / 2);
+      expect(card).toBeLessThanOrEqual(320);
+    }
+    expect(fit(1216, 4)).toEqual({ card: 292, perView: 4 });
+    expect(fit(1216, 5)).toEqual({ card: 320, perView: 3 });
+    expect(fit(500, 2)).toEqual({ card: 242, perView: 2 });
+    expect(fit(342, 1)).toEqual({ card: 320, perView: 1 });
+    expect(fit(200, 1)).toEqual({ card: 200, perView: 1 });
   });
 
   it('en yakın öğede durur', () => {

@@ -60,7 +60,7 @@ function Sheet({ city, stamps, value, onStamp, children, className, ref, ...page
       size="lg"
       stamps={press.sheet}
       paired
-      places={stamps.length}
+      waiting={!mark}
       newStamp={fresh ? city : undefined}
       settled
       labelledBy={heading}

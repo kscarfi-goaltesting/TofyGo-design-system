@@ -38,8 +38,8 @@
     },
     "tallest-short": {
       "$type": "number",
-      "$value": 0.72,
-      "$description": "Yatay telefonda karakterin boyu, ekran boyunun en çok bu kadarı"
+      "$value": 0.576,
+      "$description": "Yatay telefonda karakterin penceresi, ekran boyunun en çok bu kadarı"
     }
   }
 }

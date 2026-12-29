@@ -1,9 +1,14 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { sceneAspectRatio } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import type { HiddenObjectTarget } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { StyleSheet } from 'react-native';
+import { createRef } from 'react';
+import { Dimensions } from 'react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { PressedPartContext, type PressedPart } from '../internal/screen.ts';
 import { HiddenObject } from './HiddenObject.tsx';
 
 const user = userEvent.setup();
@@ -40,12 +45,53 @@ describe('HiddenObject', () => {
     expect(getByText('Look here for the cup.')).toBeTruthy();
   });
 
-  it('karakterin yalnızca görünen boyu ayrılır; maskotu olmayan markada yer ayrılmaz', async () => {
-    const { getByText } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
-    const { minHeight } = StyleSheet.flatten(getByText('Find the cup.').parent!.parent!.props.style) as { minHeight?: number };
-    if (!hasCharacter) return expect(minHeight).toBeUndefined();
-    expect(minHeight).toBeGreaterThan(0);
-    expect(minHeight).toBeLessThan(getTokens().hiddenObject.character.wide);
+  it('karaktere boş satır ayrılmaz; gelince resmin alt kenarına basar, iki köşede de aranan nesne varsa gelmez', async () => {
+    const corner = (id: string, x: number): HiddenObjectTarget => ({ id, text: id, x, y: 0.7, width: 0.1, height: 0.2 });
+    const play = async (targets: HiddenObjectTarget[], locationX: number) => {
+      const { getByTestId, getByText, unmount } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={targets} />);
+      const scene = getByTestId('scene', { includeHiddenElements: true });
+      expect(styleOf(getByText(/^Find the/).parent!)).not.toHaveProperty('minHeight');
+      await fireEvent(scene, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 225 } } });
+      expect(scene.parent!.children).toHaveLength(1);
+      await touch(scene, { nativeEvent: { locationX, locationY: 170 } });
+      const guest = scene.parent!.children[1] as TestInstance | undefined;
+      const style = guest && styleOf(guest);
+      await unmount();
+      return style;
+    };
+    const style = await play([...objects], 180);
+    if (!hasCharacter) return expect(style).toBeUndefined();
+    expect(style).toMatchObject({ position: 'absolute', bottom: 0, pointerEvents: 'none' });
+    expect(style!.right).toBeLessThan(0);
+    expect(await play([corner('hat', 0.02), corner('key', 0.45), corner('map', 0.88)], 200)).toBeUndefined();
+  });
+
+  it('yatay telefonda cümle ve kelimeler resmin yanındadır', async () => {
+    const [window, screen] = [Dimensions.get('window'), Dimensions.get('screen')];
+    try {
+      Dimensions.set({ window: { ...window, width: 844, height: 390 }, screen });
+      const { getByTestId } = await render(<HiddenObject testID="game" label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
+      expect(getByTestId('game')).toHaveStyle({ flexDirection: 'row' });
+      const [picture, aside] = getByTestId('game').children as [TestInstance, TestInstance];
+      const { tallest, aside: least } = getTokens().hiddenObject;
+      expect(Number(styleOf(picture).width) / sceneAspectRatio).toBeCloseTo(390 * tallest);
+      expect(styleOf(aside)).toMatchObject({ width: least, flexGrow: 1, justifyContent: 'space-between' });
+    } finally {
+      Dimensions.set({ window, screen });
+    }
+  });
+
+  it('oyun bitince gelen çubuk resmi örtmez: ekrana parmağın yeri değil resmin bütünü bildirilir', async () => {
+    const pressed = createRef<PressedPart>();
+    const { getByTestId } = await render(
+      <PressedPartContext value={pressed}>
+        <HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />
+      </PressedPartContext>,
+    );
+    const scene = getByTestId('scene', { includeHiddenElements: true });
+    await fireEvent(scene, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 225 } } });
+    await touch(scene, { nativeEvent: { locationX: 180, locationY: 135 } });
+    expect(pressed.current?.box).toBeTruthy();
   });
 
   it('uzun ad listedeki kutusundan taşmaz, alt satıra iner', async () => {

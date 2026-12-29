@@ -181,8 +181,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Tek satırla başlama** | `minRows` 1 ise kutu aynı boydaki TextField ile eşit yüksekliktedir. |
 | **Sınır dolunca** | Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler. |
 | **Enter** | Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir. |
-| **Kapalıyken** | Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver. |
-| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+| **Kapalıyken** | Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` verin. |
+| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada gösterin; yazarken çıkan uyarı kişiyi böler. |
 | **Dar kap** | Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar. |
 | **Boş hâl** | `minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur. |
 | **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
@@ -293,7 +293,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Enter</kbd> | Yeni satır açar. |
 
 - Kalan harf her tuşta söylenmez: yalnızca alana gelince ve sınır dolunca.
-- Yazının dili ekranın dilinden farklıysa `lang` ver. Ekran okuyucu doğru sesle okur.
+- Yazının dili ekranın dilinden farklıysa `lang` verin. Ekran okuyucu doğru sesle okur.
 
 ## Kod
 

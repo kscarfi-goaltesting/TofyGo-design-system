@@ -31,7 +31,7 @@ export default {
     { topic: 'Dar kap', text: 'Kap 600 pikselden darsa süzgeçler tek butona iner: "Filters: 2". Hepsi aynı panelde, başlıklarının altında durur.' },
     { topic: 'Uzun metin', text: 'Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez.' },
     { topic: 'Çok süzgeç', text: 'Geniş kapta da iki satırı aşacaksa tek butona iner.' },
-    { topic: 'Boş hâl', text: 'Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır.' },
+    { topic: 'Boş hâl', text: 'Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koyun. Süzgeçler yerinde kalır.' },
     { topic: 'Hata hâli', text: 'Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez.' },
   ],
   motion: {

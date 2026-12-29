@@ -16,6 +16,7 @@ import {
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
 import { CheckIcon } from '@ds/icons';
+import { characterMotions } from '@ds/motion';
 import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -33,6 +34,9 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface JourneyMapProps extends CoreJourneyMapProps, WebProps<HTMLDivElement> {}
 
 type Place = { x: number; y: number; turn?: number };
+
+/** Karakterin boyu ve bastığı çizgi kendi çiziminden gelir. */
+const stands = hasCharacter ? characterMotions.breathe.trim : undefined;
 
 /** Ölçüler yolun genişliğinin yüzdesidir, dikeyde de: harita daralınca yol bozulmadan küçülür. */
 const part = (road: Road, value: number) => Math.round((value / road.width) * 10000) / 100;
@@ -69,8 +73,7 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, scroll
   });
   useEffect(() => open(), []);
 
-  const tall = journeyRoad(stops.length, 'tall');
-  const wide = journeyRoad(stops.length, 'wide');
+  const [tall, wide] = [journeyRoad(stops.length, 'tall', stands), journeyRoad(stops.length, 'wide', stands)];
   const [characterTall, characterWide] = [characterSpot(tall, trip, steps), characterSpot(wide, trip, steps)];
   // Telefonda ve geniş kapta yolun biçimi başkadır. İkisi de yazılır, hangisinin geçerli olduğunu kabın genişliği seçer.
   const spot = (inTall: Place | undefined, inWide: Place) => ({ ...(inTall && spotIn('tall', tall, inTall)), ...spotIn('wide', wide, inWide) }) as CSSProperties;

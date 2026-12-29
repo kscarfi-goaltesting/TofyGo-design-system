@@ -10,6 +10,14 @@
         "ds.platform": "native"
       }
     },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{ref.size.96}",
+      "$description": "Kalan yeri dolduran resim bundan alçaksa oyuğa yer kalmaz, resim butonun yanına geçer. Web bu boyu kap koşulunda yazar",
+      "$extensions": {
+        "ds.platform": "native"
+      }
+    },
     "ratio": {
       "$type": "number",
       "md": {

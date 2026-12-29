@@ -41,7 +41,7 @@
         "$type": "number",
         "$description": "Damga ekran boyunun en çok bu kadarıdır: iki sıra, adları, başlık ve iş ilk ekrana sığar. Yatay telefonda ve geniş ekranda iş yana geçtiği için pay büyür",
         "narrow": {
-          "$value": 0.16
+          "$value": 0.14
         },
         "short": {
           "$value": 0.2
@@ -74,15 +74,15 @@
     "character": {
       "tallest": {
         "$type": "number",
-        "$description": "İşin yanındaki karakterin karesi ekran boyunun en çok bu kadarıdır, işi ekranın dışına itmez. Sevinirken zıplar: karesinde yukarıda yer kalır. Tablette ve iş yana geçince büyür",
+        "$description": "İşin yanındaki karaktere ayrılan yer, ekran boyunun en çok bu kadarı: ayağından sıçrayışının tepesine kadar. Sevinirken yazıya değmez, işi ekranın dışına itmez. Tablette ve iş yana geçince büyür",
         "narrow": {
-          "$value": 0.22
+          "$value": 0.18
         },
         "medium": {
-          "$value": 0.3
+          "$value": 0.225
         },
         "wide": {
-          "$value": 0.45
+          "$value": 0.367
         }
       }
     },

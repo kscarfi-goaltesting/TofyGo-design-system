@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   dealLetters,
   dealMemoryCards,
+  guestSpot,
   hiddenObjects,
   inHalves,
   matchItemStatus,
@@ -220,6 +221,24 @@ describe('gizli nesne', () => {
     const state = runMachine(game, [{ type: 'tap', id: 'map' }, { type: 'tap', id: 'key' }, { type: 'tap', id: 'hat' }]);
     expect(state).toMatchObject({ done: true, target: null, found: ['map', 'key', 'hat'] });
     expect(game.reduce(state, { type: 'tap' })).toBe(state);
+  });
+
+  it('sevinen karakter aranan nesnenin önünde durmaz: önce sağ köşeye bakar, iki köşe de doluysa gelmez', () => {
+    const at = (x: number, y: number, width = 0.1, height = 0.2) => ({ id: String(x), text: 'cup', x, y, width, height });
+    const figure = { narrow: 128, wide: 200, frame: { inline: 0.16, bottom: 0.08 }, trim: { top: 0.06, start: 0.26, end: 0.3 } };
+    const spot = (objects: Parameters<typeof guestSpot>[0], width = 340) => guestSpot(objects, { width, height: (width * 9) / 16, touch: 48, edge: 8 }, figure);
+    const [left, middle, right] = [at(0.05, 0.7), at(0.45, 0.7), at(0.85, 0.7)];
+    expect(spot([left, middle])).toHaveProperty('right');
+    expect(spot([middle, right])).toHaveProperty('left');
+    expect(spot([left, right])).toBeUndefined();
+    // Başının üstünde kalan nesneyi örtmez.
+    expect(spot([left, at(0.85, 0.02)])).toHaveProperty('right');
+    // Son nesne bulununca aranan kalmaz: karakter hep gelir.
+    expect(spot([at(0, 0.5, 1, 0.5)])).toHaveProperty('right');
+    // Çizimin kendisi resmin kenarındadır, saydam payı taşar. Resim büyüdükçe karakter de büyür, iki boyun arasında kalır.
+    expect(spot([left])!.right).toBeCloseTo(-0.14 * 128);
+    expect(spot([right])!.left).toBeCloseTo(-0.1 * 128);
+    expect([240, 340, 600, 680, 1200].map((width) => Math.round(spot([left], width)!.width / 0.68))).toEqual([128, 128, 180, 200, 200]);
   });
 });
 

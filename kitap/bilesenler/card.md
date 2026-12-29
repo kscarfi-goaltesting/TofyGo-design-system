@@ -289,7 +289,7 @@ const press: Keyframes = {
 | <kbd>Tab</kbd> | Dokunulan karta gelir. Dokunulmayan kart odak almaz. |
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Karta basar. |
 
-- Adı içindeki yazılardan gelir. Yetmiyorsa `accessibilityLabel` ver.
+- Adı içindeki yazılardan gelir. Yetmiyorsa `accessibilityLabel` verin.
 - Seçilen kartın durumu kenar ve işaretle görünür, yalnızca renkle değil.
 
 ## Kod

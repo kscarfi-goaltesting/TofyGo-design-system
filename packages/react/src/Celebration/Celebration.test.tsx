@@ -1,6 +1,7 @@
 import { cityNames, type CityName } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { enMessages, isCharacterPose } from '@ds/core';
+import { celebrationMotion, enMessages, isCharacterPose } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -83,6 +84,22 @@ describe('Celebration', () => {
     expect(stop).not.toHaveBeenCalled();
     await update(<p>Next</p>);
     expect(stop).toHaveBeenCalledOnce();
+  });
+
+  it('karakter ekranın üstünde kesilmez, buton ilk ekranda kalır', async () => {
+    const { width, height } = { width: innerWidth, height: innerHeight };
+    for (const [wide, high] of [[390, 740], [820, 1180], [1280, 800], [1280, 720]] as const) {
+      await page.viewport(wide, high);
+      const { container, unmount } = await render(<Celebration {...base} />, { motion: 'reduce' });
+      const box = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+      expect(box('.ds-button').bottom, `${wide}×${high}`).toBeLessThanOrEqual(high);
+      if (hasCharacter) {
+        const frame = box('.ds-character-stage__still');
+        expect(frame.top + characterMotions[celebrationMotion('task', base.taskNumber)].trim.top * frame.height, `${wide}×${high}`).toBeGreaterThanOrEqual(0);
+      }
+      await unmount();
+    }
+    await page.viewport(width, height);
   });
 
   it('yatay telefonda çizim cümlenin yanına geçer, buton ilk ekranda kalır', async () => {

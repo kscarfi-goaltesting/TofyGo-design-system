@@ -11,6 +11,7 @@ import { RowContext, useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useFilled } from '../internal/room.tsx';
 import { SurfaceContext } from '../internal/surface.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { useAudio } from '../internal/use-audio.ts';
@@ -38,15 +39,27 @@ export function SceneCard({ city, speaker, audio, onListen, playing, alt, size =
   const least = token.minWidth * useTextScale(t.type.body.fontSize);
   const drawn = card.scene !== undefined && width >= least;
   const { size: buttons, halo: halos, radius: radii } = t.audioButton;
+  // Sorudan ve şıklardan kalan yer resmindir. Oyuğa yer kalmayınca resim butonun yanına geçer.
+  const fills = drawn && size === 'fill';
+  const { height, ref: place, onLayout } = useFilled(fills);
+  const low = fills && listens && height !== undefined && height < token.minHeight;
   const mirrored = I18nManager.isRTL && { transform: [{ scaleX: -1 }] };
   return (
-    <View ref={ref} testID={testID} onLayout={({ nativeEvent: { layout } }) => setWidth((last) => Math.round(layout.width) || last)} style={[useUpTo(t.size.content.default), style]}>
+    <View ref={ref} testID={testID} onLayout={({ nativeEvent: { layout } }) => setWidth((last) => Math.round(layout.width) || last)} style={[useUpTo(t.size.content.default), fills && styles.rest, style]}>
       {drawn && (
         <View
+          ref={place}
+          onLayout={onLayout}
           role="img"
           accessible
           aria-label={card.label}
-          style={[styles.picture, { aspectRatio: size === 'md' ? token.ratio.md : sceneAspectRatio, borderRadius: t.image.radius.card, backgroundColor: t.image.fill }, listens && styles.notched]}
+          style={[
+            styles.picture,
+            { borderRadius: t.image.radius.card, backgroundColor: t.image.fill },
+            // En çok sahnenin tamamı, en az buton kadardır; artan yer kartın altında kalır.
+            fills ? [styles.grown, { minHeight: buttons.lg, maxHeight: width / sceneAspectRatio }] : [styles.wide, { aspectRatio: size === 'md' ? token.ratio.md : sceneAspectRatio }],
+            low ? { marginStart: buttons.lg + halos.lg } : listens && styles.notched,
+          ]}
         >
           <Image source={sceneSources[card.scene!] as never} resizeMode="cover" fadeDuration={0} accessible={false} style={styles.fill} />
           <View style={[styles.speaker, { height: percent(token.speaker.height), bottom: percent(token.speaker.inset), end: percent(token.speaker.inset), aspectRatio: card.shape }]}>
@@ -75,7 +88,7 @@ export function SceneCard({ city, speaker, audio, onListen, playing, alt, size =
       {card.scene && !drawn && <VisuallyHidden>{card.label}</VisuallyHidden>}
       {listens && (
         <View style={[styles.listen, drawn && { marginTop: -buttons.lg }]}>
-          {drawn && (
+          {drawn && !low && (
             // Oyuk butondan ve çalarken açılan izinden büyük değildir: iz karta tam yaslanır.
             <View style={[styles.notch, { top: -halos.lg, width: buttons.lg + halos.lg, borderTopEndRadius: radii.lg + halos.lg, backgroundColor: ground }]}>
               {[{ bottom: '100%' as const }, { bottom: 0, start: '100%' as const }].map((place) => (
@@ -98,7 +111,10 @@ export function SceneCard({ city, speaker, audio, onListen, playing, alt, size =
 const percent = (part: number) => `${part * 100}%` as const;
 
 const styles = StyleSheet.create({
-  picture: { width: '100%', overflow: 'hidden' },
+  rest: { flexGrow: 1, flexShrink: 1 },
+  picture: { overflow: 'hidden' },
+  grown: { flexGrow: 1 },
+  wide: { width: '100%' },
   notched: { borderBottomStartRadius: 0 },
   fill: { position: 'absolute', width: '100%', height: '100%' },
   speaker: { position: 'absolute' },

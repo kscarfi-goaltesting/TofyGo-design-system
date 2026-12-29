@@ -56,8 +56,8 @@
 }
 
 /*
- * Karakter başlığın sağında durur, ekranın iki bölümü arasındaki boşluğu aşıp alttaki parçanın kenarına basar.
- * Büyük yazıda başlık yerini korur, küçülen karakterdir.
+ * Karakter başlığın sağında durur, alttaki parçanın kenarına basar. Satırı uzatmaz: başı ekranın üst payına, ayağı bölümlerin
+ * arasındaki boşluğa uzanır. Büyük yazıda başlık yerini korur, küçülen karakterdir.
  */
 .ds-page-header:where(:has(> .ds-page-header__character)) {
   flex-wrap: nowrap;
@@ -67,7 +67,8 @@
   flex: 0 1 auto;
   align-self: flex-end;
   min-inline-size: 0;
-  margin-block-end: calc(-1 * (var(--ds-page-header-ground) + max(0px, var(--_overhang))));
+  max-inline-size: var(--ds-page-header-character-narrow);
+  margin-block: calc(-1 * var(--ds-page-header-headroom)) calc(-1 * (var(--ds-page-header-ground) + max(0px, var(--_overhang))));
 }
 
 /* Geri butonu yoksa yazı karakterin boyuna ortalanır. */
@@ -136,6 +137,10 @@
 @container (min-width: token(breakpoint.md)) {
   .ds-page-header__note {
     display: block;
+  }
+
+  .ds-page-header__character {
+    max-inline-size: var(--ds-page-header-character-wide);
   }
 }
 

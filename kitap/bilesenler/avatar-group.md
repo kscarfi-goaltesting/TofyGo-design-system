@@ -46,7 +46,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 - Her kişiye ayrı ayrı dokunulacaksa: [ChildRow](child-row.md)
 - Tek kişi varsa: [Avatar](avatar.md)
-- Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz: [Text](text.md)
+- Yalnızca kaç kişi olduğu önemliyse: "24 children" yazın: [Text](text.md)
 
 ## Doğru ve yanlış
 

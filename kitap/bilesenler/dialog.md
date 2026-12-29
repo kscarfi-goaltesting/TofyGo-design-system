@@ -46,9 +46,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ## Başkasını seçin
 
 - Geri alınamayan bir iş onaylanacaksa: [AlertDialog](alert-dialog.md)
-- Yalnızca bir şeyin olduğunu söylüyorsan: [Toast](toast.md)
+- Yalnızca bir şeyin olduğunu söylüyorsanız: [Toast](toast.md)
 - Uzun bir liste ya da seçim gösterilecekse: [Sheet](sheet.md)
-- Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın: [IconButton](icon-button.md)
+- Çocuk bir ekrandan çıkıyorsa pencere açmayın, doğrudan çıksın: [IconButton](icon-button.md)
 - Ayarlar ya da mağaza çocuk ekranından açılacaksa: [ParentGate](parent-gate.md)
 
 ## Doğru ve yanlış
@@ -99,7 +99,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullan.
+**Neden?** Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullanın.
 
 {% columns %}
 {% column width="50%" %}
@@ -157,7 +157,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar pencere** | 600 px altında alta yaslanır ve ekranın genişliğini alır. |
-| **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver. |
+| **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` verin. |
 | **Uzun içerik** | İçerik kayar, başlık ve butonlar yerinde kalır. |
 | **Kapanırken** | Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez. |
 | **Ekran klavyesi** | Pencere klavyenin üstüne çıkar, yazılan alan görünür. |

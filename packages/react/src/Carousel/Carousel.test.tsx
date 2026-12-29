@@ -5,6 +5,8 @@ import { pixelOf } from '../../test/pixel.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
+import { Stack } from '../Stack/Stack.tsx';
 import { Carousel } from './Carousel.tsx';
 
 const cities = ['Istanbul', 'London', 'Tokyo', 'Cairo', 'New York'];
@@ -151,6 +153,46 @@ describe('Carousel', () => {
     // Durduktan sonra yerinde kaldığını görecek kadar beklenir.
     await new Promise((done) => setTimeout(done, 400));
     expect(Math.abs(track.scrollLeft - end)).toBeLessThanOrEqual(1);
+  });
+
+  it('kesilen kartın yarısı görünür, kenarda ince bir şerit kalmaz; hepsi sığıyorsa hepsi açıktır', async () => {
+    await page.viewport(1300, 800);
+    const shelf = (width: number) => (
+      <div style={{ width }}>
+        <Carousel label="Cities" items={items.slice(0, 4)} />
+      </div>
+    );
+    const { container, update } = await render(shelf(680));
+    const cards = () => [...container.querySelectorAll('.ds-carousel__slide')].map((card) => card.getBoundingClientRect());
+    const { right } = container.querySelector('.ds-carousel')!.getBoundingClientRect();
+    await expect.poll(() => (right - cards()[2]!.left) / cards()[2]!.width).toBeGreaterThanOrEqual(0.5);
+    await update(shelf(1216));
+    await expect.poll(() => container.querySelectorAll('[inert]').length).toBe(0);
+    expect(container.querySelector('.ds-carousel__controls')).toBeNull();
+  });
+
+  it('ekranı boydan boya dolduran sırada kart ekranın kenarında kesilir; yanında başka parça varsa sıra onun üstüne taşmaz', async () => {
+    const { container, update } = await render(
+      <SafeAreaScreen>
+        <Carousel label="Cities" items={items} />
+      </SafeAreaScreen>,
+    );
+    const track = () => trackOf(container).getBoundingClientRect();
+    await expect.poll(() => [track().left, track().right]).toEqual([0, 390]);
+    // İlk kart yine içeriğin kenarında başlar, sayfa yana kaymaz.
+    expect(container.querySelector('.ds-carousel__slide')!.getBoundingClientRect().left).toBe(24);
+    expect(document.documentElement.scrollWidth).toBe(390);
+    await update(
+      <SafeAreaScreen>
+        <Stack direction="horizontal" align="stretch" gap="md">
+          <p style={{ width: 80 }}>Cities</p>
+          <Stack grow>
+            <Carousel label="Cities" items={items} />
+          </Stack>
+        </Stack>
+      </SafeAreaScreen>,
+    );
+    await expect.poll(() => container.querySelector('.ds-carousel')!.getBoundingClientRect().left - track().left).toBe(8);
   });
 
   it('çok kartta noktalar yerine sayı yazar', async () => {

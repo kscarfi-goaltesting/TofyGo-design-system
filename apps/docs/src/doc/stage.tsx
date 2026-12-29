@@ -91,7 +91,7 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
   const [platform, setPlatform] = usePlatform({ web, native });
   const other = useOtherBrand();
   const [theme, setTheme] = useState<string>('');
-  const [width, setWidth] = useState<number | null>(null);
+  const [width, setWidth] = useState<number | null>(story.width ?? null);
   const shown = theme || globals.theme;
   const themes = shown === 'both' ? (['light', 'dark'] as const) : ([shown as DocGlobals['theme']] as const);
   const views = useRef<HTMLDivElement>(null);
@@ -214,7 +214,8 @@ function Resizable({ width, onWidth, children }: { width: number | null; onWidth
           start.current = { x: event.clientX, width: now };
         }}
         onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) set(start.current.width + event.clientX - start.current.x);
+          // Kap ortada durur ve iki yandan birden daralır: tutamak imlecin altında kalır.
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) set(start.current.width + 2 * (event.clientX - start.current.x));
         }}
       >
         <span className="doc-resize__size">{now} px</span>

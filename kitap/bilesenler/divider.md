@@ -169,7 +169,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dar kap** | Yatay çizgi kabın genişliği kadardır, taşmaz. Dikey çizginin iki yanına kısa değer konur: dizi alt satıra inmez. |
 | **Uzun metin** | Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar. |
-| **Yönü değişen dizi** | `Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan. |
+| **Yönü değişen dizi** | `Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullanın. |
 | **Koyu yüzey** | Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez. |
 | **Boş hâl** | Yoktur: çizginin bir yanında içerik yoksa çizgi de konmaz. |
 | **Hata hâli** | Yoktur: yalnızca ayırır, bir durum anlatmaz. |

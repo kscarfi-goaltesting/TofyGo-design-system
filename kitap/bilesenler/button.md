@@ -319,7 +319,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Dokunuşla aynı hareket ve aynı ses. |
 
 - Sadece `icon` ile çizilen buton yoktur, onun için IconButton kullanılır.
-- Görünen yazı yetmiyorsa `accessibilityLabel` ver. Görünen yazı bu adın içinde geçmeli.
+- Görünen yazı yetmiyorsa `accessibilityLabel` verin. Görünen yazı bu adın içinde geçmeli.
 
 ## Kod
 

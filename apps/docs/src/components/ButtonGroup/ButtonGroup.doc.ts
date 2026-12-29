@@ -27,7 +27,7 @@ export default {
     { topic: 'Boy ve biçim', text: 'Grubun boyu ve biçimi, butonun kendi `size` ve `shape` değerinin önüne geçer: bir grupta iki boy karışmaz.' },
     { topic: 'Küçük boy', text: '`xs` ve `sm` bitişik grupta en az 48 px geniştir. Aralıklı grupta araları açılır: dokunma alanları arasında 8 px kalır.' },
     { topic: 'Bütün genişlik', text: '`fullWidth` verilirse butonlar eşit olur. Yazısı paya sığmayan kendi yerini alır, yazılı butonun yanındaki ikon kare kalır.' },
-    { topic: 'Boş hâl', text: 'Tek buton kalırsa düz bir buton gibi görünür. Hiç buton kalmayacaksa grubu çizme, okuyucu boş bir grubu okur.' },
+    { topic: 'Boş hâl', text: 'Tek buton kalırsa düz bir buton gibi görünür. Hiç buton kalmayacaksa grubu çizmeyin, okuyucu boş bir grubu okur.' },
     { topic: 'Hata hâli', text: 'Yoktur. Sonucu, işi yapan butonun yanındaki `Alert` ya da `Toast` söyler.' },
   ],
   motion: { moments: [] },

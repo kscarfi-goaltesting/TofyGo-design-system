@@ -1,9 +1,9 @@
 import { use, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
-import { loadPose } from '@ds/art';
+import { loadPose, poses } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { loadCharacterMotion, loadCharacterStill, characterMotions, widePoses } from '@ds/motion';
 import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
-import { frame } from '../internal/character-trim.ts';
+import { frameOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
 import { playLottie } from '../internal/lottie-player.ts';
@@ -75,7 +75,8 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const motion = wanted ?? 'breathe';
   // Marka bu pozu çizmemişse karakter hareketiyle kalır, ekrandan kaybolmaz.
   const pose = wantedPose && isCharacterPose(wantedPose) ? wantedPose : undefined;
-  const cropped = size === 'xl' || (grounded && size !== 'fill');
+  const fills = size === 'fill';
+  const cropped = size === 'xl' || (grounded && !fills);
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
   const asked = `${motion}|${playKey ?? ''}`;
@@ -108,7 +109,8 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const plays = stage.phase !== 'still';
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
   // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
-  const scene = use(SceneContext) ?? played;
+  const outer = use(SceneContext);
+  const scene = outer ?? played;
   const { loop, moment: own, cues } = characterMotions[now];
   /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: karakter iki hareket arasında kaybolmaz. */
   const shown = useRef<AbortController | null>(null);
@@ -203,7 +205,8 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
       ref={useMergedRef(holder, ref)}
       id={id}
       className={cx('ds-character-stage', className)}
-      style={cropped || size === 'fill' || pose ? frame : undefined}
+      // Dokununca gelen selam pencereyi değiştirmez: ölçü, uygulamanın istediği harekettendir.
+      style={cropped || fills || pose ? frameOf(outer ?? motion, fills && pose ? poses[pose].aspectRatio : undefined) : undefined}
       data-size={size}
       data-cropped={cropped || undefined}
       data-motion-name={now}

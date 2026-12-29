@@ -182,7 +182,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Boş hâl** | `resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz. |
 | **Ararken** | İlk bir saniye büyüteç kalır. Daha uzun sürerse yerine pati gelir ve "Searching…" söylenir. |
-| **Türkçe harfler** | Süzmek için `searchItems` kullan. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur. |
+| **Türkçe harfler** | Süzmek için `searchItems` kullanın. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur. |
 | **Uzun yazı** | Tek satırda kalır, yazdıkça kayar. Silme butonu hep görünür. |
 | **Klavyedeki Ara tuşu** | `onSubmit` ile gelen iş yapılır. Yazdıkça sonuç geliyorsa vermek gerekmez. |
 | **Dar kap** | Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır. |
@@ -313,7 +313,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Esc</kbd> | Yazıyı siler. Alan bir pencerenin içindeyse pencere ancak ikinci Esc ile kapanır. |
 | <kbd>Enter</kbd> | `onSubmit` verildiyse aratır. |
 
-- `resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde ver.
+- `resultCount` verilmezse ekran okuyucu listenin değiştiğini bilmez. Liste her değiştiğinde verin.
 - Tarayıcı ve klavye aranan adı düzeltmez.
 
 ## Kod

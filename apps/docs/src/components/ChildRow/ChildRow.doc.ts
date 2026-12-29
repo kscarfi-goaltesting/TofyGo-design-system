@@ -49,7 +49,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'Sıradaki satıra gelir. Yalnızca okunan satırı atlar.' }, { keys: 'Enter, Boşluk', does: 'Basar. Bağlantı olan satırda yalnızca Enter.' }],
     says: ['Class 4B, list, 3 items', 'Deniz Finished London, yesterday, button'],
-    notes: ['İşaret süstür: adı satırda yazdığı için ikinci kez okunmaz.', 'Satırları `List` içine koy ve listeye `label` ver.'],
+    notes: ['İşaret süstür: adı satırda yazdığı için ikinci kez okunmaz.', 'Satırları `List` içine koyun ve listeye `label` verin.'],
   },
   related: ['ListItem', 'ActivityRow', 'Avatar', 'ReportCard'],
 } satisfies ComponentDoc;

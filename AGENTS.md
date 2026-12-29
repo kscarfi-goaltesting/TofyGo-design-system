@@ -342,7 +342,7 @@ The system has 144 components.
 - `LetterTile`: A tile with one letter; pressed, it goes to its place in the word.
 - `SpellRow`: A spelling game: the child hears a word and builds it from letters.
 - `HiddenObject`: A game where the child finds the named object in a city scene.
-- `GameCard`: A card for choosing a game: one-color surface, paw print and the name of the game.
+- `GameCard`: A card for choosing a game: one-color surface, the icon of the game and its name.
 
 ### Journey
 

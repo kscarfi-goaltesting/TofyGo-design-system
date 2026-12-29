@@ -336,7 +336,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Açar ya da kapatır. |
 
 - Okuyucu adı ve durumu ayrı söyler. İkisi birlikte değişirse anlam ters döner; bu yüzden ad yerinde kalır.
-- Görünen yazı yetmiyorsa `accessibilityLabel` ver: "Captions for the film". Görünen yazı bu adın içinde geçmeli.
+- Görünen yazı yetmiyorsa `accessibilityLabel` verin: "Captions for the film". Görünen yazı bu adın içinde geçmeli.
 
 ## Kod
 

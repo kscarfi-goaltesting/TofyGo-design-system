@@ -4,9 +4,9 @@ export default {
   summary: 'Bir butona bağlı, bir cümlelik açıklama.',
   when: ['Yazısız bir ikon butonunun işi daha açık anlatılacaksa.', 'Bir terim ya da sayı için kısa bir not gerekiyorsa.'],
   whenNot: [
-    { text: 'Bilgi olmadan iş yapılamıyorsa, onu ekrana yaz', use: 'Text' },
+    { text: 'Bilgi olmadan iş yapılamıyorsa, onu ekrana yazın', use: 'Text' },
     { text: 'İçinde buton, bağlantı ya da resim olacaksa', use: 'Popover' },
-    { text: 'Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullan', use: 'TextField' },
+    { text: 'Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullanın', use: 'TextField' },
   ],
   anatomy: {
     story: 'Overview',

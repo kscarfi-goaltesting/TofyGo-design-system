@@ -186,7 +186,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 > Listen and pick the picture.
 
 - En küçük yazı 15 px, metin 18 px’tir.
-- Türkçe ekrandaki İngilizce kelimeye `lang="en"` ver. Yoksa okuyucu onu Türkçe gibi söyler.
+- Türkçe ekrandaki İngilizce kelimeye `lang="en"` verin. Yoksa okuyucu onu Türkçe gibi söyler.
 
 ## Kod
 

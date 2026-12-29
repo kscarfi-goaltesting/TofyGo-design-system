@@ -13,8 +13,14 @@
         "$value": "{ref.size.160}"
       },
       "xl": {
-        "$value": "{ref.size.280}"
+        "$value": "{ref.size.400}",
+        "$description": "En büyük hâli. Ekran kısaldıkça `tallest` kadar küçülür"
       }
+    },
+    "tallest": {
+      "$type": "number",
+      "$value": 0.33,
+      "$description": "`xl` ekran boyunun bu kadarıdır: tablette ekranın konusu küçük kalmaz, kısa ekranda butonu itmez"
     },
     "line": {
       "$type": "dimension",

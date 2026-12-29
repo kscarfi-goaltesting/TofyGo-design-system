@@ -58,7 +58,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [EmptyState](empty-state.md) | Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran. | Çocuk ve Yetişkin |
 | [ErrorSummary](error-summary.md) | Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür. | Yetişkin |
 | [FeedbackBar](feedback-bar.md) | Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir. | Çocuk |
-| [FieldMessage](field-message.md) | Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler. | Çocuk ve Yetişkin |
+| [FieldMessage](field-message.md) | Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler. | Çocuk ve Yetişkin |
 | [Fieldset](fieldset.md) | İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir. | Çocuk ve Yetişkin |
 | [FileUpload](file-upload.md) | Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur. | Yetişkin |
 | [FilterBar](filter-bar.md) | Uzun listenin üstünde durur, seçileni hemen uygular ve kalan sayıyı yazar. | Yetişkin |
@@ -71,7 +71,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [Heading](heading.md) | Ekranın, bölümün ya da kartın adı. | Çocuk ve Yetişkin |
 | [HiddenObject](hidden-object.md) | Gizli nesne oyunu: çocuk adını okuduğu nesneyi şehrin sahnesinde bulur. | Çocuk |
 | [HintButton](hint-button.md) | İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu. | Çocuk |
-| [HintText](hint-text.md) | Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler. | Çocuk ve Yetişkin |
+| [HintText](hint-text.md) | Kendi kurduğunuz alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler. | Çocuk ve Yetişkin |
 | [Icon](icon.md) | Bir işi, bir nesneyi ya da bir durumu tek bakışta anlatan küçük çizim. | Çocuk ve Yetişkin |
 | [IconButton](icon-button.md) | Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir. | Çocuk ve Yetişkin |
 | [Image](image.md) | Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel. | Çocuk ve Yetişkin |
@@ -79,7 +79,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [InkCounter](ink-counter.md) | Çocuğun görevlerden topladığı mürekkep damlalarını sayar. | Çocuk ve Yetişkin |
 | [JourneyMap](journey-map.md) | Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak. | Çocuk |
 | [KeyboardAwareForm](keyboard-aware-form.md) | iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı. | Çocuk ve Yetişkin |
-| [Label](label.md) | Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür. | Çocuk ve Yetişkin |
+| [Label](label.md) | Kendi kurduğunuz alanın adını yazar ve hazır alanların etiketiyle aynı görünür. | Çocuk ve Yetişkin |
 | [LanguageSwitch](language-switch.md) | Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir. | Yetişkin |
 | [LearningImage](learning-image.md) | Sorunun ya da metnin büyük görseli ve altındaki tek cümle. | Çocuk |
 | [LessonProgress](lesson-progress.md) | Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir. | Çocuk |

@@ -1,5 +1,6 @@
 import { hasCharacter } from '@ds/brand';
 import { timing, type PassportStamp, type StampMark } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -32,10 +33,15 @@ const open = async (props: Partial<Parameters<typeof StampPress>[0]> = {}, provi
     on.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, pointerType, button: type === 'pointermove' ? -1 : 0, clientX: left + x * width, clientY: top + y * height }));
   };
   const phase = () => container.querySelector<HTMLElement>('.ds-stamp-press__paper')?.dataset.phase ?? 'done';
-  const cities = () => [...container.querySelectorAll('.ds-passport-page__name')].map((name) => name.textContent.trim());
+  const cities = () => [...container.querySelectorAll('.ds-passport-page__spot:not([aria-hidden]) .ds-passport-page__name')].map((name) => name.textContent.trim());
   return { ...screen, onStamp, paper, block, send, phase, cities };
 };
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+const boxOf = (node: Element) => node.getBoundingClientRect();
+/** Sayfada görünen yazılar ve yerleri. */
+const texts = (container: Element) => [...container.querySelectorAll('.ds-passport-page__name, .ds-passport-page__note, .ds-passport-page__head :is(h2, p)')].filter((node) => node.checkVisibility({ visibilityProperty: true })).map((node) => [node.textContent, boxOf(node)] as const);
+/** Telefon, tablet, bilgisayar ve yatay telefon. */
+const screens = [[320, 700], [390, 844], [820, 1180], [1280, 800], [844, 390]] as const;
 
 describe('StampPress', () => {
   beforeEach(async () => {
@@ -223,8 +229,50 @@ describe('StampPress', () => {
     expect(Math.round(container.querySelector('.ds-passport-page__stamps')!.getBoundingClientRect().height)).toBe(Math.round(sheet.height));
   });
 
+  it('basmadan önce öbür boş yerler silik bekler: adı yazılmaz, okunmaz; basınca aynı yerde belirir', async () => {
+    const { container, getByRole, onStamp } = await open({ city: 'london', stamps: stamps.map(({ city }) => ({ city, stamped: false })) }, { motion: 'reduce' });
+    const later = () => [...container.querySelectorAll<HTMLElement>('.ds-passport-page__spot[aria-hidden]')];
+    const places = () => [...container.querySelectorAll('.ds-passport-page__spot')].filter((spot) => !spot.textContent.includes('London')).map((spot) => [spot.textContent, ...Object.values(boxOf(spot.querySelector('.ds-stamp')!).toJSON() as Record<string, number>).map(Math.round)]);
+    const before = places();
+    expect(later()).toHaveLength(3);
+    for (const spot of later()) {
+      expect(Number(getComputedStyle(spot).opacity)).toBeLessThan(1);
+      expect(spot.innerText.trim()).toBe('');
+    }
+    await userEvent.click(getByRole('button', { name: 'Stamp it' }));
+    await expect.poll(later).toHaveLength(0);
+    expect(onStamp).toHaveBeenCalledOnce();
+    expect(places()).toEqual(before);
+  });
+
+  it('bekleyen damga üst sıranın yazısına değmez', async () => {
+    for (const [width, height] of screens) {
+      await page.viewport(width, height);
+      const { container, unmount } = await open({}, { motion: 'reduce' });
+      const body = boxOf(container.querySelector('.ds-stamp-press__body')!);
+      const note = [...container.querySelectorAll('.ds-passport-page__note')].find((node) => node.textContent === '24 May')!;
+      expect(body.top - boxOf(note).bottom, `${width}×${height}`).toBeGreaterThanOrEqual(8);
+      await unmount();
+    }
+  });
+
+  it.runIf(hasCharacter)('sevinen karakter sıçrayışının tepesinde de hiçbir yazıya değmez', async () => {
+    const { trim } = characterMotions.jump;
+    for (const [width, height] of screens) {
+      await page.viewport(width, height);
+      const { container, getByRole, unmount } = await open({}, { motion: 'reduce' });
+      await userEvent.click(getByRole('button', { name: 'Stamp it' }));
+      await expect.element(getByRole('button', { name: 'Go to Tokyo' })).toBeVisible();
+      const stage = boxOf(container.querySelector('.ds-character-stage')!);
+      const [left, right, top] = [stage.left + trim.start * stage.width, stage.right - trim.end * stage.width, stage.top + trim.top * stage.height];
+      const covered = texts(container).filter(([, box]) => box.left < right && box.right > left && box.bottom > top + 1);
+      expect(covered.map(([text]) => text), `${width}×${height}`).toEqual([]);
+      await unmount();
+    }
+  });
+
   it('bütün iş ilk ekrana sığar ve sayfadan taşmaz', async () => {
-    for (const [width, height] of [[320, 700], [390, 800], [820, 1180], [1280, 800], [844, 390]] as const) {
+    for (const [width, height] of screens) {
       await page.viewport(width, height);
       const { getByRole, container, unmount } = await open();
       const button = getByRole('button', { name: 'Stamp it' }).element().getBoundingClientRect();

@@ -134,7 +134,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Gezilen şehir.** Damgası basılı. Damga silinmez.
-2. **Bulunulan şehir.** Tofy burada durur. Ekranda tek Tofy vardır.
+2. **Bulunulan şehir.** Tofy durağın alt kenarına basar, adını örtmez. Ekranda tek Tofy vardır.
 3. **Sıradaki şehir.** Kesik çizgiyle bekler. Adı yazar.
 4. **Yol.** Yürünen izler beyaz, sıradakiler soluktur.
 

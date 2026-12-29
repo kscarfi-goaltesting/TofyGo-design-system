@@ -35,12 +35,12 @@
     },
     "tallest": {
       "$type": "number",
-      "$description": "Tam ekran karesi ekran boyunun en çok bu kadarı",
+      "$description": "Tam ekranda figürün penceresi ekran boyunun en çok bu kadarı. Pencere sahnenin tepesinden ayağa kadardır: zıplayan karakter de başlığı ve butonu itmez",
       "narrow": {
-        "$value": 0.6
+        "$value": 0.48
       },
       "wide": {
-        "$value": 0.62,
+        "$value": 0.496,
         "$description": "Geniş kapta başlık büyüktür ve ekran yatıktır: buton da görünsün diye daha kısadır"
       }
     }

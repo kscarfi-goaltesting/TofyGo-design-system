@@ -1,8 +1,8 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür.',
-  when: ['Sistemde hazırı olmayan bir kontrol kurduysan: rozet seçici, imza kutusu.', 'Kontrolün adı ekranda görünecekse ve hazır alanlarla aynı hizada duracaksa.'],
+  summary: 'Kendi kurduğunuz alanın adını yazar ve hazır alanların etiketiyle aynı görünür.',
+  when: ['Sistemde hazırı olmayan bir kontrol kurduysanız: rozet seçici, imza kutusu.', 'Kontrolün adı ekranda görünecekse ve hazır alanlarla aynı hizada duracaksa.'],
   whenNot: [
     { text: 'Alan hazırsa: etiketi zaten içindedir', use: 'TextField' },
     { text: 'Birkaç alanın ortak adı yazılacaksa', use: 'Fieldset' },
@@ -41,7 +41,7 @@ export default {
     says: ['Class badge, group. Leaf, toggle button, pressed'],
     notes: [
       'Web’de `htmlFor` verilirse gerçek bir `label`, verilmezse yalnızca adı taşıyan yazıdır. Bir şeye bağlı olmayan `label` çizilmez.',
-      'Android `aria-labelledby` ile gösterilen adı okur. iOS bu bağı bilmez: kontrolün köküne aynı adı `aria-label` ile de ver.',
+      'Android `aria-labelledby` ile gösterilen adı okur. iOS bu bağı bilmez: kontrolün köküne aynı adı `aria-label` ile de verin.',
     ],
   },
   related: ['HintText', 'FieldMessage', 'Fieldset', 'TextField'],

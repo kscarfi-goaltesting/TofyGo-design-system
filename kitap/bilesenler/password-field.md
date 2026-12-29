@@ -155,7 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Yapıştırma** | Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir. |
 | **Göster** | Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler. |
 | **Kurallar** | Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez. |
-| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada gösterin; yazarken çıkan uyarı kişiyi böler. |
 | **Dar kap** | Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner. |
 | **Uzun metin** | Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür. |
 | **Boş hâl** | Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir. |

@@ -63,6 +63,14 @@
         "ds.with-text": true
       }
     },
+    "text-room": {
+      "$type": "dimension",
+      "$value": "{ref.size.280}",
+      "$description": "Dar telefonda cümlenin iki satırda kalması için çubuğun eninden ayrılan yer, paylar içinde. Karakter kalanına sığacak kadar küçülür",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
     "$type": "color",
     "fill": {
       "$value": "{surface.raised}",

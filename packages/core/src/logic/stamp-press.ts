@@ -22,12 +22,12 @@ const pixelsPerDegree = 4;
 export function useStampPress({ city, stamps, value, onStamp, reduced }: Pick<StampPressProps, 'city' | 'stamps' | 'value' | 'onStamp'> & { reduced: boolean }) {
   const moment = useMoment();
   const rows = stampRows(stamps.length);
-  // Basmadan önce sayfada yalnızca basılmış damgalar durur: boş kalan her yer çocuğundur.
-  const pressed = stamps.filter((stamp) => stamp.stamped && stamp.city !== city);
-  const taken = arrangeStamps(pressed, rows);
+  // Basılmış damgaların dışında kalan her yer çocuğundur.
+  const taken = arrangeStamps(stamps.filter((stamp) => stamp.stamped && stamp.city !== city), rows);
 
   const [phase, setPhase] = useState<StampPressPhase>('ready');
-  const [place, setPlace] = useState(() => nearestStampPlace({ seat: 0, shift: 0.5, drop: 0.5 }, rows, taken));
+  // Damga ilk boş yerin ortasında ve altında bekler: elde kalkık durduğu için üst sıranın yazısına yaklaşır.
+  const [place, setPlace] = useState(() => ({ ...nearestStampPlace({ seat: 0, shift: 0.5, drop: 0.5 }, rows, taken), shift: 0.5, drop: 1 }));
   const own = stampTurn(city) * stampMaxTilt;
   const [turn, setTurn] = useState(own);
   /** Parmak kalktığında kâğıda geçmiş mürekkep. */
@@ -82,8 +82,8 @@ export function useStampPress({ city, stamps, value, onStamp, reduced }: Pick<St
     /** Damganın durduğu ya da ineceği yer ve açısı. */
     place,
     turn,
-    /** Sayfada çizilecek damgalar: basmadan önce bu şehrin yeri kesik çizgiyle bekler, sonra izi kalır ve öbür boş yerler görünür. */
-    sheet: arrangeStamps(mark ? stamps.map((stamp) => (stamp.city === city ? { ...stamp, stamped: true, mark } : stamp)) : [...pressed, { city, stamped: false, mark: stampMark(place, rows, turn, 0) }], rows),
+    /** Sayfada çizilecek yerler. Basmadan önce bu şehrin yeri damganın ineceği yerdir, sonra orada izi kalır. */
+    sheet: arrangeStamps(stamps.map((stamp) => (stamp.city === city ? { ...stamp, stamped: !!mark, mark: mark ?? stampMark(place, rows, turn, 0) } : stamp)), rows),
     /** Damga taşınıyor, köşesi kâğıdın bu noktasında: ineceği yer oraya en yakın boş yerdir. */
     carry: (corner: { x: number; y: number }, sheet: StampSheet) => move(stampPlaceAt(corner, sheet, rows)),
     /** Ok tuşu. */

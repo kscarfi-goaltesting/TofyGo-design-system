@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scene-card--belge) |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scene-card--belge) |
 
 ## Ne zaman kullanılır
 
@@ -174,7 +174,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Ses** | `audio` dosyanın yeridir, kart kendisi çalar. Telefonda `require` de olur. |
 | **Çubukla aynı ses** | Çubuktaki “Listen” aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. Hangi butona basılırsa basılsın komşu konuşur. |
 | **Kendi çalıcınız** | Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir. |
-| **İki boy** | `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. Dört şıkta ve kısa telefonda `md` kullanın. |
+| **Üç boy** | `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Yer iyice azalınca resim dinle butonunun yanına geçer. |
 | **Yeni soru** | Kartı ScreenTransition’ın dışına koyun. Soru değişirken sahne ve konuşan yerinde kalır. |
 | **Dar kap** | Kart 240 px’ten darsa resim çekilir, dinle butonu kalır. Sınır yazıyla büyür: %200 yazıda telefonda yer şıklara kalır. |
 | **Uzun metin** | Kartta yazı durmaz. Tek cümlesi ses hatasıdır, o da kartın altında alt satıra iner. |
@@ -366,7 +366,7 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `onListen` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
 | `alt` | `string` |  | Kim, nerede: ekran okuyucunun cümlesi. Verilmezse çizimin kendi anlatımı okunur. O cümle cevabı söylüyorsa sizinki verilir. |
-| `size` | `'md' \| 'lg'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2): dört şıklı soruda ve kısa telefonda. |
+| `size` | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: en çok `lg` kadar, en az buton kadar. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
 
 ### SharedAudio
 

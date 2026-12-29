@@ -29,7 +29,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. `lg` kutusu dar yerde `md` kadar küçülür.' },
     { topic: 'Daha dar kap', text: 'Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir.' },
-    { topic: 'Telefonda', text: 'Takvimi karta koyma, doğrudan ekrana koy. Kartın içine yedi gün sığmaz.' },
+    { topic: 'Telefonda', text: 'Takvimi karta koymayın, doğrudan ekrana koyun. Kartın içine yedi gün sığmaz.' },
     { topic: 'Alttaki cümle', text: 'Gün seçilemiyorsa nedeni yazar. Dar kapta seçilen günün tam adı da burada durur.' },
     { topic: 'Değer ne zaman değişir', text: 'Yalnızca bir güne basınca. Ay ya da yıl değiştirmek takvimi çevirir, seçimi bozmaz.' },
     { topic: 'Kapalı günler', text: '`min` ve `max` dışındaki gün basılmaz. `isUnavailable` olan günün üstüne gelinir ve nedeni altta yazar.' },

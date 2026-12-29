@@ -8,13 +8,25 @@
   min-inline-size: 0;
 }
 
-/* Kapalıyken de yerini tutar. Boş duran yer altındaki içeriğe dokunmayı engellemez. */
+/* Kapalıyken de yerini tutar: boşu da dolusu da aynı gözdedir. Boş duran yer altındaki içeriğe dokunmayı engellemez. */
 .ds-feedback-bar:where([data-space]) {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-block-size: calc(var(--ds-feedback-bar-padding) + var(--ds-feedback-bar-character-room) + max(var(--ds-feedback-bar-padding), env(safe-area-inset-bottom)) + var(--ds-space-md) + var(--ds-line-width-divider));
+  display: grid;
+  grid-template: 'bar' / 100%;
+  align-items: end;
   pointer-events: none;
+}
+
+.ds-feedback-bar:where([data-space])::before,
+.ds-feedback-bar:where([data-space]) > .ds-feedback-bar__clip {
+  grid-area: bar;
+}
+
+/* Dar kapta buton alt satırdadır, yeri onunla birlikte ayrılır. */
+.ds-feedback-bar:where([data-space])::before {
+  block-size: calc(var(--ds-space-md) + var(--ds-line-width-divider) + var(--_padding) + var(--ds-feedback-bar-character-room) + var(--_action) + max(var(--_padding), env(safe-area-inset-bottom)));
+  content: '';
+  --_padding: var(--ds-feedback-bar-padding);
+  --_action: calc(var(--ds-feedback-bar-gap) + var(--ds-size-control-lg));
 }
 
 /* Duyurunun gizli kutusu çubuğun başında durur. Sonunda dursa sayfayı 1 px uzatır, sığan ekranda kaydırma çubuğu çıkardı. */
@@ -75,15 +87,18 @@
   margin-inline: auto;
 }
 
-/* Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar. */
+/* Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar. Dar kapta alttaki butonun kenarına basar. */
 .ds-feedback-bar__character {
   flex: none;
   align-self: flex-end;
-  margin-block: calc(var(--ds-feedback-bar-character-room) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1);
+  margin-block: calc(var(--ds-feedback-bar-character-room) + var(--_drop) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1 - var(--_drop));
   margin-inline: calc(var(--_side) * var(--_start) * -1) calc(var(--_side) * var(--_end) * -1);
   pointer-events: none;
-  /* token-dışı: ekranın kendi boyu. En küçük boyun altına inmez, orada yüzü okunmaz */
-  --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-in-row) * 100dvh, var(--ds-feedback-bar-character-size-narrow));
+  --_drop: var(--ds-feedback-bar-gap);
+  /* token-dışı: ekranın ve çubuğun kendi boyu. En küçük boyun altına inmez, orada yüzü okunmaz */
+  --_side: clamp(var(--ds-character-stage-size-sm), min(var(--_share) * 100dvh, (100cqi - var(--ds-feedback-bar-text-room)) / (1 - var(--_start) - var(--_end))), var(--_most));
+  --_share: var(--ds-feedback-bar-character-share-in-row);
+  --_most: var(--ds-feedback-bar-character-size-narrow);
 }
 
 .ds-feedback-bar__character > .ds-character-stage {
@@ -129,6 +144,10 @@
 }
 
 @container (min-width: token(breakpoint.md)) {
+  .ds-feedback-bar:where([data-space])::before {
+    --_action: 0px;
+  }
+
   .ds-feedback-bar__row {
     flex-wrap: nowrap;
   }
@@ -140,21 +159,32 @@
   /* Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar. */
   .ds-feedback-bar__character {
     margin-inline-start: calc(min(var(--_side) * (1 - var(--_start) - var(--_end)) + var(--ds-feedback-bar-gap), max(0px, (100cqi - 100%) / 2 - var(--ds-space-md))) * -1 - var(--_side) * var(--_start));
-    --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-in-row) * 100dvh, var(--ds-feedback-bar-character-size-wide)); /* token-dışı: ekranın boyu */
+    --_drop: 0px;
+    --_most: var(--ds-feedback-bar-character-size-wide);
   }
 }
 
 @container (min-width: token(breakpoint.xl)) {
   .ds-feedback-bar__character {
-    --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-beside) * 100dvh, var(--ds-feedback-bar-character-size-beside)); /* token-dışı: ekranın boyu */
+    --_share: var(--ds-feedback-bar-character-share-beside);
+    --_most: var(--ds-feedback-bar-character-size-beside);
   }
 }
 
 /* Yatay telefon: çubuk tek satıra iner ve incelir, basılan şık üstünde görünür kalır. */
 /* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
 @media (min-width: token(breakpoint.sm)) and (max-height: token(breakpoint.sm)) {
+  .ds-feedback-bar:where([data-space])::before {
+    --_padding: var(--ds-feedback-bar-padding-short);
+    --_action: 0px;
+  }
+
   .ds-feedback-bar__panel {
     --_padding: var(--ds-feedback-bar-padding-short);
+  }
+
+  .ds-feedback-bar__character {
+    --_drop: 0px;
   }
 
   .ds-feedback-bar__row {

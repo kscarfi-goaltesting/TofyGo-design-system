@@ -46,7 +46,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'Basılan satıra gelir, yalnızca okunanı atlar.' }, { keys: 'Enter, Boşluk', does: 'Basar. Bağlantı olan satırda yalnızca Enter.' }],
     says: ['Deniz today, list, 3 items', 'Listening in London 12 minutes ago 8 of 10 words, button'],
-    notes: ['İkon süstür, okunmaz. Beceri başlıkta da yazmalı.', 'Satırları `List` içine koy ve listeye `label` ver.'],
+    notes: ['İkon süstür, okunmaz. Beceri başlıkta da yazmalı.', 'Satırları `List` içine koyun ve listeye `label` verin.'],
   },
   related: ['ListItem', 'Timestamp', 'ChildRow', 'ReportCard', 'ReportBars'],
 } satisfies ComponentDoc;

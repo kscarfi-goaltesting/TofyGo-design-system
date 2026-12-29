@@ -155,7 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Boylar** | 24, 32 ve 48 px. Daha küçüğü yoktur, ayrıntısı kaybolur. |
 | **Renk** | Rengi `tone` verir. `inherit` yanındaki yazının rengini alır. |
-| **İndirme** | Yalnızca içe aktardığın ikon pakete girer. Bir ikon en çok 1 KB tutar. |
+| **İndirme** | Yalnızca içe aktardığınız ikon pakete girer. Bir ikon en çok 1 KB tutar. |
 | **Yüksek karşıtlık** | Sistem kendi renklerini kullanıyorsa ikon yanındaki yazının rengini alır. |
 | **Koyu mod** | Aynı adlı ton kendi koyu karşılığını alır, ikonda bir şey değişmez. |
 | **Dar kap** | Boyu değişmez, kap daralsa da ezilmez. Yer kalmazsa yanındaki yazı alt satıra iner. |

@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Genişlik** | İki sözün uzun olanına göre baştan ayrılır. Söz değişince buton da komşuları da kaymaz. |
 | **Dar kap** | Genişliği yazısı kadardır ve kabını aşmaz. Yazısız butonda cümle ikonun yanına sığmazsa altına iner, yandaki kod bölünmez. |
 | **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Kopyalanamayan uzun bağlantı kutusunda satırlara bölünür. |
-| **Boş hâl** | Yoktur. Kod daha gelmediyse butonu `disabled` yap. |
+| **Boş hâl** | Yoktur. Kod daha gelmediyse butonu `disabled` yapın. |
 | **Hata hâli** | Pano kapalıysa cümle ve metin altta durur, yeniden basılana kadar kalkmaz. Metin web'de seçili gelir, telefonda uzun basınca seçilir. `iconOnly` verilmişse metin zaten yanındadır: yalnızca cümle, ikonun yanına gelir. |
 | **Pano** | Web'de tarayıcının panosu kullanılır. Telefonda `expo-clipboard` kurulur ve `AppProvider clipboard={Clipboard.setStringAsync}` ile verilir. |
 | **Kitle** | Yalnızca yetişkin ekranında durur. Çocuk ekranında geliştiriciyi uyarır. |

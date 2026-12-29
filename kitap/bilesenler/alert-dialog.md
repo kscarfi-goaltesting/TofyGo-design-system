@@ -44,9 +44,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Başkasını seçin
 
-- İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster: [Toast](toast.md)
+- İş geri alınabiliyorsa sormayın: hemen yapın, "Bring it back" butonunu gösterin: [Toast](toast.md)
 - Form doldurulacaksa ya da ikiden çok seçenek varsa: [Dialog](dialog.md)
-- Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın: [IconButton](icon-button.md)
+- Çocuk bir ekrandan çıkıyorsa soru sormayın, doğrudan çıksın: [IconButton](icon-button.md)
 - Çocuk ayarlara ya da mağazaya gidiyorsa: [ParentGate](parent-gate.md)
 
 ## Doğru ve yanlış
@@ -145,7 +145,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe sakla.
+**Neden?** Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe saklayın.
 
 ## Parçaları
 

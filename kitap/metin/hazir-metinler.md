@@ -660,9 +660,9 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | --- | --- | --- |
 | `total` | 3 days on the road | Yolda 3 gün |
 | `week` | This week | Bu hafta |
-| `visited` | 3, paw print | 3, pati izi |
+| `visited` | 3, visited | 3, geldin |
 | `today` | 3, today | 3, bugün |
-| `todayVisited` | 3, today, paw print | 3, bugün, pati izi |
+| `todayVisited` | 3, today, visited | 3, bugün, geldin |
 
 ## InkCounter
 

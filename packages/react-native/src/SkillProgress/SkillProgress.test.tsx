@@ -1,11 +1,12 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { resetWarnings } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { SkillProgress } from './SkillProgress.tsx';
 
 const all = { reading: true, listening: true, speaking: true, writing: true };
+const flat = (node: { props: { style?: unknown } }) => (StyleSheet.flatten(node.props.style as never) ?? {}) as { width?: unknown };
 
 describe('SkillProgress', () => {
   afterEach(() => jest.useRealTimers());
@@ -54,6 +55,19 @@ describe('SkillProgress', () => {
       // Görünen ad ayrılan yerin üstünde durur, eni o belirlemez.
       expect(word!.position).toBe('absolute');
     }
+  });
+
+  it('en büyüğü ekran boyunun üçte biridir, 160 ile 400 px arasında kalır', async () => {
+    const window = jest.spyOn(Dimensions, 'get');
+    const widths: unknown[] = [];
+    for (const height of [390, 1000, 1400]) {
+      window.mockReturnValue({ width: 820, height, scale: 2, fontScale: 1 });
+      const { container, unmount } = await render(<SkillProgress skills={{}} size="xl" />);
+      widths.push(container.queryAll((node) => typeof flat(node).width === 'number').map((node) => flat(node).width)[0]);
+      await unmount();
+    }
+    window.mockRestore();
+    expect(widths).toEqual([160, 330, 400]);
   });
 
   it('sıradaki becerinin adı kalın ve tam renktir, dolan beceri sıradaki değildir', async () => {

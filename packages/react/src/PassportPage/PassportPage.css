@@ -17,7 +17,7 @@
   --_apart: var(--ds-passport-page-row-gap);
 }
 
-.ds-passport-page:where([data-size='lg']) .ds-passport-page__frame {
+:where(.ds-passport-page[data-size='lg']) .ds-passport-page__frame {
   --_stamp: var(--ds-stamp-size-lg);
   --_stroke: var(--ds-stamp-line-lg);
   --_column: var(--ds-passport-page-column-lg);
@@ -39,7 +39,7 @@
 .ds-passport-page__sheet {
   position: relative;
   container: ds-passport-sheet / inline-size;
-  margin-block-start: var(--ds-passport-page-row-gap);
+  margin-block-start: var(--_apart);
 }
 
 .ds-passport-page__stamps {
@@ -59,6 +59,15 @@
   margin-inline-start: calc((100% - var(--_side)) * var(--_shift));
   /* Kendi yerini tam doldurmaz: kayacak pay kalır. */
   --_side: min(var(--_stamp), var(--_fill) * 100%);
+}
+
+/* Çocuk basmadan önce öbür boş yerler geride durur. Yerleri aynıdır, basınca belirirler. */
+.ds-passport-page__spot:where([data-later]) {
+  opacity: var(--ds-opacity-waiting);
+}
+
+.ds-passport-page__spot:where([data-later]) .ds-passport-page__label {
+  visibility: hidden;
 }
 
 .ds-passport-page__print {
@@ -134,7 +143,6 @@
   align-items: end;
   justify-content: center;
   --_high: var(--ds-passport-page-character-tallest-narrow);
-  --_character: min(var(--ds-passport-page-work-width), var(--_high) * 100dvh); /* token-dışı: ekranın kendi boyu */
 }
 
 /* İlk sıradaki ana iştir. Karakterle yan yanayken en altta, onu üstünde taşırken en üstte durur. */
@@ -151,10 +159,12 @@
 }
 
 /*
- * Karakterin saydam payı yer tutmaz: ayakları tam satıra basar. Kutusunda yalnızca sevinirken açılan kollara yer kalır; gerisi
- * kırpılır, sayfayı yana genişletmez.
+ * Karakterin yeri ayağından sıçrayışının tepesine kadardır (`--_top`): sevinirken üstündeki yazıya değmez. Boyu da o yere göredir,
+ * iş her markada aynı satırda kalır. Yanda yalnızca açılan kollara yer vardır; gerisi kırpılır, sayfayı yana genişletmez.
  */
 .ds-passport-page__character {
+  --_character: min(var(--ds-passport-page-work-width), var(--_high) * 100dvh / (1 - var(--_top) - var(--_bottom))); /* token-dışı: ekranın kendi boyu */
+
   flex: none;
   overflow-x: clip;
   block-size: var(--_character);
@@ -189,7 +199,7 @@
     --_note: var(--ds-passport-page-note-lg);
   }
 
-  .ds-passport-page:where([data-size='lg']) .ds-passport-page__frame:where([data-few]) {
+  :where(.ds-passport-page[data-size='lg']) .ds-passport-page__frame:where([data-few]) {
     --_fall: var(--ds-passport-page-drop-narrow);
     --_stamp: var(--ds-stamp-size-xl);
     --_stroke: var(--ds-stamp-line-xl);
@@ -203,9 +213,7 @@
 
 /* Eşik `passport-page.wide` ile aynıdır: çizimi seçen kod onu okur. */
 @container ds-box (min-width: token(breakpoint.lg)) {
-  .ds-passport-page__frame,
-  .ds-passport-page:where([data-size='lg']) .ds-passport-page__frame,
-  .ds-passport-page:where([data-size='lg']) .ds-passport-page__frame:where([data-few]) {
+  .ds-passport-page__frame {
     --_fall: var(--ds-passport-page-drop-wide);
     --_stamp: var(--ds-stamp-size-xl);
     --_stroke: var(--ds-stamp-line-xl);
@@ -221,15 +229,11 @@
  * Çocuğun bastığı sayfa: her ekranda iki sütun ve eşit sıralar. Yer oranla saklandığı için iz her boyda aynı yere düşer.
  * Damga yerinden küçüktür, kalan payda çocuk onu istediği yere koyar. Kısa ekranda iki sıra da sığsın diye küçülür.
  */
-.ds-passport-page .ds-passport-page__frame:where([data-paired]) {
+.ds-passport-page__frame:where([data-paired]) {
   --_fill: var(--ds-passport-page-paired-fill);
   --_tallest: var(--ds-passport-page-paired-tallest-narrow);
   --_stamp: min(var(--ds-stamp-size-xl), var(--_tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
   --_apart: var(--ds-space-xs);
-}
-
-.ds-passport-page__frame:where([data-paired]) .ds-passport-page__sheet {
-  margin-block-start: var(--ds-space-sm);
 }
 
 .ds-passport-page__frame:where([data-paired]) .ds-passport-page__stamps {
@@ -250,7 +254,7 @@
 /* Yatay ekran: iş damgaların yanına geçer, karakter butonun üstüne basar. İkisi sayfanın iki kenarına yaslanır: artan yer aralarında kalır, sağ yan boş durmaz. */
 @media (orientation: landscape) {
   @container ds-box (min-width: token(breakpoint.sm)) {
-    .ds-passport-page .ds-passport-page__frame:where([data-work]) {
+    .ds-passport-page__frame:where([data-work]) {
       display: grid;
       grid-template: auto 1fr / min(var(--ds-passport-page-work-beside) * 100%, 2 * var(--_stamp) / var(--_fill) + var(--_between)) minmax(0, var(--ds-passport-page-work-width));
       gap: var(--ds-space-sm) var(--ds-space-lg);
@@ -283,7 +287,7 @@
 /* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
 @media (max-height: token(breakpoint.sm)) {
   @container ds-box (min-width: token(breakpoint.sm)) {
-    .ds-passport-page .ds-passport-page__frame:where([data-work]) {
+    .ds-passport-page__frame:where([data-work]) {
       gap: 0 var(--ds-space-md);
       --_tallest: var(--ds-passport-page-paired-tallest-short);
       --_gap: var(--ds-passport-page-text-gap-md);

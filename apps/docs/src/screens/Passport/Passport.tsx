@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@ds/ui';
+import { HomeIcon, ListeningIcon, MyJourneyIcon, PassportIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
+import { Button, CityWindow, Heading, Icon, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@ds/ui';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
   { id: 'passport', label: 'Passport', icon: PassportIcon },
   { id: 'journey', label: 'Journey', icon: MyJourneyIcon },
 ];
+
+const skillIcons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export interface PassportProps {
   /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
@@ -83,7 +85,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, onStamp
               {missing ? (
                 <OfflineState reason="not-loaded" size="full" {...missing} />
               ) : (
-                <Stack gap="md">
+                <Stack gap={roomy ? 'md' : 'sm'}>
                   <PageHeader size="lg" title="My passport" />
                   {newStamp && (isFresh || !mark) ? (
                     <StampPress
@@ -164,26 +166,13 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
           title={`You are in ${city.name}.`}
           art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
           note={
-            layout.beside || layout.roomy ? (
-              <Stack direction="horizontal" align="center" gap="sm">
-                <SkillProgress skills={skills} current={next.skill} />
-                <Text size="question">{next.title}</Text>
-              </Stack>
-            ) : (
-              <Card size="md">
-                <Stack gap="xs">
-                  <Text size="question">{next.title}</Text>
-                  <Stack direction="horizontal" align="center" gap="xs">
-                    <SkillProgress skills={skills} current={next.skill} />
-                    {/* Tofy kalan yeri doldurur: dar telefonda küçülür, karttan taşmaz. */}
-                    <Stack grow align="end">
-                      <CharacterStage motion="breathe" size="md" alt="" />
-                    </Stack>
-                  </Stack>
-                </Stack>
-              </Card>
-            )
+            <Stack direction="horizontal" align="center" gap="sm">
+              {/* Pencerenin kendisi patidir: yanında ikinci pati değil, becerinin ikonu durur. */}
+              {layout.roomy ? <Icon icon={skillIcons[next.skill]} size="lg" tone="primary" /> : <SkillProgress skills={skills} current={next.skill} />}
+              <Text size="question">{next.title}</Text>
+            </Stack>
           }
+          character={!layout.beside && !layout.roomy && <CharacterStage motion="breathe" size="fill" alt="" />}
           action={{ children: `Open ${city.name}`, onPress: onEnter }}
         />
       )}
@@ -195,11 +184,13 @@ interface MomentProps extends TodayLayout {
   title: string;
   art: ReactNode;
   note?: ReactNode;
+  /** Telefonda kalan yeri doldurur, butonun kenarına basar. */
+  character?: ReactNode;
   action: { children: string; onPress: () => void };
 }
 
 /** Başlık boş köşede, şehir altında, tek ana buton en altta. Yan yana dururken söz solda, şehir sağdadır. */
-function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
+function Moment({ beside, roomy, title, art, note, character, action }: MomentProps) {
   const heading = (
     <Heading level={1} size="display">
       {title}
@@ -217,13 +208,17 @@ function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
       </Stack>
     );
   return (
-    <Stack grow justify="between" gap="md">
-      <Stack grow gap="md">
+    <Stack grow gap="md">
+      <Stack grow={!character} gap="md">
         {heading}
         {art}
         {note}
       </Stack>
-      <Button fullWidth {...action} />
+      {/* Markanın karakteri yoksa yeri boş kalır, buton yine en alttadır. */}
+      <Stack grow={!!character} justify="end" gap="none">
+        {character}
+        <Button fullWidth {...action} />
+      </Stack>
     </Stack>
   );
 }

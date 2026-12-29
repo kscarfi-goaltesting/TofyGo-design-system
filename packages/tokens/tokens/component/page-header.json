@@ -30,10 +30,25 @@
       "$value": "{ref.size.160}",
       "$description": "Başlığın istediği en dar yer. Sığmazsa sağdaki iş alt satıra iner"
     },
+    "character": {
+      "$type": "dimension",
+      "$description": "Karakterin en çok eni. Boyu bundan gelir ve başlığın satırını uzatmaz",
+      "narrow": {
+        "$value": "{ref.size.96}"
+      },
+      "wide": {
+        "$value": "{ref.size.120}"
+      }
+    },
     "ground": {
       "$type": "dimension",
       "$value": "{safe-area-screen.gap}",
       "$description": "Karakterin aştığı boşluk: ayakları alttaki parçanın kenarına basar"
+    },
+    "headroom": {
+      "$type": "dimension",
+      "$value": "{safe-area-screen.padding.narrow}",
+      "$description": "Karakterin başının uzandığı boşluk: ekranın üst payı"
     },
     "description": {
       "$type": "typography",

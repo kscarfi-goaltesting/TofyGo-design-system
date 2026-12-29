@@ -163,7 +163,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Hata hâli** | `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez. |
 | **Kapalı ve salt okunur** | Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez. |
 | **Form sıfırlanınca** | Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister. |
-| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada gösterin; yazarken çıkan uyarı kişiyi böler. |
 | **Boş hâl** | `placeholder` yalnızca örnek gösterir, etiketin yerini tutmaz. Yazınca kaybolur. |
 
 ## Hareket

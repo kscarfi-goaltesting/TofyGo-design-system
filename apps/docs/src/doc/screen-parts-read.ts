@@ -1,5 +1,6 @@
 import { kebab } from '../kebab.ts';
 import { rows } from './data.ts';
+import type { Links } from './links-types.ts';
 import type { Box } from './place.ts';
 import { ways } from './screen-ways.ts';
 
@@ -35,6 +36,22 @@ const layers = ['product', 'composite', 'base'];
 const kinds = rows
   .filter(({ name }) => !unseen.has(name))
   .map(({ name, group, layer }) => ({ name, plain: group === 'Yazı ve düzen', layer: layers.indexOf(layer), at: ways[name]?.at ?? `.ds-${kebab(name)}` }));
+
+/** İçini ekranın doldurduğu kaplar: içlerindeki yazı ekranındır. */
+const holders = new Set(['Accordion', 'Collapsible', 'Tabs']);
+
+/** Parçaların birbirinden nasıl kurulduğu. */
+export interface Built {
+  /** Bileşen → doğrudan kurulduğu bileşenler. */
+  from: ReadonlyMap<string, readonly string[]>;
+  /** Yazısını kendi çizen bileşenlerin yeri. İçlerindeki başlık, yazı ve resim onların parçasıdır, ayrı numara almaz. */
+  writers: string;
+}
+export function builtOf({ pieces }: Links): Built {
+  const from = new Map(pieces.map(({ id, uses }) => [id, uses]));
+  const writes = ({ name }: { name: string }) => !holders.has(name) && from.get(name)?.some((part) => part === 'Heading' || part === 'Text');
+  return { from, writers: kinds.filter(writes).map(({ at }) => at).join() };
+}
 
 type View = Window & typeof globalThis;
 interface Candidate { name: string; plain: boolean; layer: number; direct: boolean; area: number; top: number; found: { element: Element; box: Box }[] }
@@ -72,11 +89,23 @@ function seen(element: Element, { x, y, width, height }: Box, view: View): boole
 const same = (a: Box, b: Box) => Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2 && Math.abs(a.width - b.width) < 2 && Math.abs(a.height - b.height) < 2;
 
 /**
+ * Aynı kutuda duran iki addan sırada geride kalan `one`, ekrana adını veren mi? Öbüründen kurulan özeldir: çocuk satırı bir liste satırıdır.
+ * Aralarında bağ yoksa içteki seçilir, ikisi aynı öğeyse sınıfını sonradan ekleyen: damga basma bir pasaport sayfasıdır.
+ */
+function nearer(one: Candidate, other: Candidate, from: Built['from']): boolean {
+  if (one.direct !== other.direct || one.plain !== other.plain || from.get(other.name)?.includes(one.name)) return false;
+  if (from.get(one.name)?.includes(other.name)) return true;
+  const [inner, outer] = [one.found[0]!.element, other.found[0]!.element];
+  const place = ({ name }: Candidate) => [...inner.classList].indexOf(`ds-${kebab(name)}`);
+  return inner === outer ? place(one) > place(other) : outer.contains(inner);
+}
+
+/**
  * Canlı ekranda o an görünen parçalar. Yer ekrandan ölçülür, elle yazılmaz.
  * Önce ekranın kendi kodunda geçenler gelir, en çok yer kaplayandan başlayarak. Kalan yer onların içindekilere yukarıdan aşağı verilir:
  * cevap gelince çubuk sona eklenir, öbür numaralar değişmez.
  */
-function readParts(frame: HTMLIFrameElement, uses: readonly string[]): Pick<SeenScreen, 'parts' | 'rest'> {
+function readParts(frame: HTMLIFrameElement, uses: readonly string[], { from, writers }: Built): Pick<SeenScreen, 'parts' | 'rest'> {
   const page = frame.contentDocument?.body;
   const view = frame.contentWindow as View | null;
   if (!page || !view) return { parts: [], rest: [] };
@@ -84,6 +113,7 @@ function readParts(frame: HTMLIFrameElement, uses: readonly string[]): Pick<Seen
     const direct = uses.includes(name);
     if (plain && !direct) return [];
     const found = [...page.querySelectorAll(at)].flatMap((element) => {
+      if (plain && element.parentElement!.closest(writers)) return [];
       const box = shown(element, view);
       return box ? [{ element, box }] : [];
     });
@@ -93,11 +123,12 @@ function readParts(frame: HTMLIFrameElement, uses: readonly string[]): Pick<Seen
 
   const chosen: Candidate[] = [];
   for (const candidate of candidates) {
-    if (chosen.length === most) break;
     const found = candidate.found.filter(({ element, box }) => seen(element, box, view));
-    // Aynı öğe iki ad taşıyorsa (çocuk satırı bir liste satırıdır) özel olanı kalır.
-    if (!found[0] || chosen.some((other) => same(other.found[0]!.box, found[0]!.box))) continue;
-    chosen.push({ ...candidate, found });
+    if (!found[0]) continue;
+    const next = { ...candidate, found };
+    const twin = chosen.findIndex((other) => same(other.found[0]!.box, found[0]!.box));
+    if (twin < 0 && chosen.length < most) chosen.push(next);
+    else if (twin >= 0 && nearer(next, chosen[twin]!, from)) chosen[twin] = next;
   }
   // Yapışkan çubuğun altına giren parça çubuğun üst kenarında biter.
   for (const bar of chosen) {
@@ -136,7 +167,7 @@ const trace = (parts: readonly ScreenPart[]) => parts.map(({ name, boxes, group,
  * ve o an süren hareketler bitince. Çizimlerin kareleri öznitelik değiştirir; onlar dinlenmez, yoksa her karede ölçülürdü.
  * `point`: farenin üstünde durduğu öğe.
  */
-export function watchParts(frame: HTMLIFrameElement, uses: readonly string[], tell: (seen: SeenScreen) => void, point: (element: Element | null) => void): () => void {
+export function watchParts(frame: HTMLIFrameElement, uses: readonly string[], built: Built, tell: (seen: SeenScreen) => void, point: (element: Element | null) => void): () => void {
   const end = new AbortController();
   let last = '';
   let turn = 0;
@@ -146,7 +177,7 @@ export function watchParts(frame: HTMLIFrameElement, uses: readonly string[], te
   const look = () => {
     turn = 0;
     if (end.signal.aborted || !page) return;
-    const { parts, rest } = readParts(frame, uses);
+    const { parts, rest } = readParts(frame, uses, built);
     const now = trace(parts);
     if (now !== last) tell({ parts, rest, lines: readLines(page) });
     last = now;

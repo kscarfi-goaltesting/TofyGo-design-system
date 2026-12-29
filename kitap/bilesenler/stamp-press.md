@@ -127,7 +127,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/parcalar.png" alt="StampPress bileşeninin numaralı parçaları: 1 Söz, 2 Eldeki damga, 3 İneceği yer, 4 Basılmış damgalar, 5 Buton, 6 Tofy"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp-press/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp-press/parcalar.png" alt="StampPress bileşeninin numaralı parçaları: 1 Söz, 2 Eldeki damga, 3 İneceği yer, 4 Öbür yerler, 5 Basılmış damgalar, 6 Buton, 7 Tofy"></picture></figure>
 
 {% endcolumn %}
 
@@ -136,9 +136,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Söz.** Üç kısa adım: dokun, tut, bırak. Damga basılınca yerini şehrin adı alır.
 2. **Eldeki damga.** Çocuğun tuttuğu damga. Üstünde markanın amblemi vardır.
 3. **İneceği yer.** Damga bırakılınca buraya basar. Altında şehrin adı yazar.
-4. **Basılmış damgalar.** Önceki izler yerlerinde durur, üstlerine basılamaz.
-5. **Buton.** Yeri ve süreyi kendisi seçer. Damga basılınca yerine sıradaki iş gelir.
-6. **Tofy.** Butonun yanında bekler. Damga basılınca bir kez sevinir, sonra o şehrin eşyasıyla durur.
+4. **Öbür yerler.** Damga basılana kadar silik durur, adları yazılmaz.
+5. **Basılmış damgalar.** Önceki izler yerlerinde durur, üstlerine basılamaz.
+6. **Buton.** Yeri ve süreyi kendisi seçer. Damga basılınca yerine sıradaki iş gelir.
+7. **Tofy.** Butonun yanında bekler. Damga basılınca bir kez sevinir, sonra o şehrin eşyasıyla durur.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -159,7 +160,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | İki damga her ende yan yana durur ve birlikte küçülür. İz aynı yerde kalır. |
 | **Yatay ekran** | Buton ve Tofy damgaların yanına geçer, sayfanın öbür kenarına yaslanır. Yatay telefonda iki sıra damga ilk ekrana sığar. |
 | **Uzun metin** | Sözler alt satıra iner. Kâğıt yerini uzun olana göre ayırır, damga basılınca kıpırdamaz. Büyük yazıda Tofy butonun üstüne çıkar. |
-| **Boş hâl** | İlk şehirde sayfa boştur, damga ilk yerde bekler. Kâğıt bütün yerleri baştan tutar: öbür boş yerler basınca görünür, sayfa kıpırdamaz. |
+| **Sevinç** | Tofy sıçrayınca hiçbir yazıya değmez. Yeri baştan, sıçrayışının tepesine göre ayrılır. |
+| **Boş hâl** | İlk şehirde damga ilk yerde bekler. Öbür boş yerler silik durur, adları yazılmaz: çocuğun işi tektir. Basınca belirirler, sayfa kıpırdamaz. |
 | **Hata hâli** | Yoktur: her basış bir iz verir ve süre dolmaz. Damgalar gelmediyse sayfanın yerine `OfflineState` konur, `reason="not-loaded"` ile. |
 
 ## Hareket

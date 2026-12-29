@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { hasCharacter } from '@ds/brand';
@@ -58,6 +59,26 @@ describe('PageHeader', () => {
     expect(box('h1')!.right).toBeLessThanOrEqual(box('.ds-character-stage')!.left);
     expect(Math.abs(box('.ds-character-stage')!.bottom - box('.ds-card')!.top)).toBeLessThan(1);
     expect(document.documentElement.scrollWidth).toBe(320);
+  });
+
+  it('karakter satırı uzatmaz: ilk kart en çok bir tutam iner, karakterin başı ekranda kalır', async () => {
+    const screen = (character?: ReactNode) => (
+      <SafeAreaScreen width="wide">
+        <PageHeader title="Games" description="Play with today’s words." character={character} />
+        <Card>Flashcards</Card>
+      </SafeAreaScreen>
+    );
+    // Telefonda kart hiç inmez. Geniş ekranda karakter büyüktür, kart birkaç piksel iner.
+    for (const [width, height, most] of [[390, 844, 0], [820, 1180, 20], [1280, 800, 12], [844, 390, 12]] as const) {
+      await page.viewport(width, height);
+      const { container, update, unmount } = await render(screen());
+      const top = (part: string) => container.querySelector(part)!.getBoundingClientRect().top;
+      const alone = top('.ds-card');
+      await update(screen(<CharacterStage motion="hello" grounded paused />));
+      expect(top('.ds-card') - alone).toBeLessThanOrEqual(most);
+      if (hasCharacter) expect(top('.ds-character-stage')).toBeGreaterThanOrEqual(0);
+      await unmount();
+    }
   });
 
   it('uzun başlık iki satıra iner; geri butonu ve sağdaki iş ilk satırın ortasında kalır', async () => {

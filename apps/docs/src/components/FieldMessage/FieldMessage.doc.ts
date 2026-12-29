@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler.',
+  summary: 'Kendi kurduğunuz alanın altında sonucu ikon ve tek cümleyle söyler.',
   when: ['Sistemde hazırı olmayan bir kontrolün cevabı denetleniyorsa.', 'Sonucun yanında ne yapılacağı da yazılacaksa.'],
   whenNot: [
     { text: 'Alan hazırsa: `status` ve `message` aynı işi yapar', use: 'TextField' },
@@ -24,11 +24,11 @@ export default {
   behavior: [
     { topic: 'Bağ', text: 'Kontrol onu `aria-describedby` ile gösterir: odak kontrole dönünce cümle yeniden okunur.' },
     { topic: 'Sonuç', text: '`danger` yetişkinin, `not-yet` çocuğun alanındadır. `correct` ikisinde de aynıdır. `status` verilmezse cümle ikonsuz durur.' },
-    { topic: 'Ne zaman kalkar', text: 'Alan düzelince cümleyi hemen kaldır. Yazarken yeni hata gösterme: kişi daha bitirmemiştir.' },
+    { topic: 'Ne zaman kalkar', text: 'Alan düzelince cümleyi hemen kaldırın. Yazarken yeni hata göstermeyin: kişi daha bitirmemiştir.' },
     { topic: 'Aralık', text: 'Dizinin son parçasıdır, kontrolle arasını dizi verir. Hazır alandaki aralık `Stack gap="xs"` ile gelir. Boşken yer açmaz.' },
     { topic: 'Dar kap', text: 'Kabıyla birlikte daralır, ikon cümlenin önünde kalır.' },
     { topic: 'Uzun metin', text: 'Cümle alt satıra iner, ikon ilk satırda durur. Bir cümleyi geçmez.' },
-    { topic: 'Boş hâl', text: 'Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çiz.' },
+    { topic: 'Boş hâl', text: 'Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çizin.' },
     { topic: 'Hata hâli', text: 'Kendisi hata cümlesidir. Yazılan değer silinmez, seçim geri alınmaz.' },
   ],
   motion: {
@@ -52,7 +52,7 @@ export default {
     notes: [
       'Web’de sürekli duran bir `status` bölgesidir: cümle gelince okunur, odak yerinden kalkmaz.',
       'Native’de cümle gelince ekran okuyucuya söylenir. Ekranla birlikte gelen cümle ayrıca söylenmez, sırası gelince okunur.',
-      'Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile ver.',
+      'Native’de `aria-describedby` yoktur. Aynı cümleyi kontrolün köküne `accessibilityHint` ile verin.',
     ],
   },
   related: ['Label', 'HintText', 'ErrorSummary', 'TextField', 'Alert'],

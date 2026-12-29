@@ -161,7 +161,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Şeritteki bilgi** | Yapışınca açıklama gider, `note` başlığın yanında belirir: “3 children picked”. Yer kalmazsa yazılmaz, aynısı sayfada da durur. |
 | **Kısa ekran** | 600 px’ten kısa ekranda başlık yapışmaz. Telefonda ana iş zaten ekranın dibindeki `ActionBar` içindedir. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
-| **Tofy** | `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez. |
+| **Tofy** | `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar, başı ekranın üst boşluğuna uzanır: başlığın boyu değişmez. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
 | **Boş hâl** | Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır. |
 | **Hata hâli** | Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır. |
@@ -306,7 +306,7 @@ export default function Example() {
 | `onBack` | `() => void` |  | Verilirse geri butonu çıkar. |
 | `backLabel` | `string` |  | Geri butonunun adı. Verilmezse "Back". |
 | `action` | `ReactNode` |  | Sağdaki tek iş. |
-| `character` | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. |
+| `character` | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar, başı ekranın üst payına uzanır: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. Eni sınırlıdır, satırı uzatmaz. |
 | `sticky` | `boolean` | `false` | Sayfa kayarken başlık ve sağdaki iş ekranın üstünde kalır, açıklama gider. 600 pikselden kısa ekranda, iş başlığın altına inince ve `character` varken yapışmaz. |
 | `note` | `string` |  | Başlık yapışınca yanında yazan kısa bilgi: "3 children picked". Aynısı sayfada da yazar, ekran okuyucu ikinci kez okumaz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -332,17 +332,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PageHeader okur: 11 bileşen token'ı</summary>
+<summary>PageHeader okur: 14 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `page-header.action-gap` | 16 px | `space.sm` |
+| `page-header.character.narrow` | 96 px | `ref.size.96` |
+| `page-header.character.wide` | 120 px | `ref.size.120` |
 | `page-header.control` | 48 px | `size.control.md` |
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
 | `page-header.fill` | açık `#f7f5ff`, koyu `#241640` | `surface.canvas` |
 | `page-header.gap` | 4 px | `inner.xs` |
 | `page-header.ground` | 24 px | `safe-area-screen.gap` |
+| `page-header.headroom` | 24 px | `safe-area-screen.padding.narrow` |
 | `page-header.pull` | 12 px | `ref.size.12` |
 | `page-header.strip` | 8 px | `ref.size.8` |
 | `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |

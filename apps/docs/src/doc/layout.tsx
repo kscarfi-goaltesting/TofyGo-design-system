@@ -26,12 +26,10 @@ export interface HeroProps {
   aside?: ReactNode;
   /** Alçak baş: altındaki canlı örnek de ilk ekrana sığar, yanında kısa bir kart durur. */
   compact?: boolean;
-  /** İlk sayfa. Dev iz yalnız kapakta durur, öbür sayfaların kendi damgası vardır. */
-  cover?: boolean;
 }
 
 /** Sayfanın büyük renkli başı: tek ton, kalın başlık ve sayfanın kendi damgası. */
-export function Hero({ tone, group, title, icon, children, aside, compact, cover }: HeroProps) {
+export function Hero({ tone, group, title, icon, children, aside, compact }: HeroProps) {
   const book = bookUrl();
   const stamp = icon && (
     <div className="doc-hero__stamp" style={{ '--doc-stamp': `var(--ds-tone-${tone}-emblem)` } as CSSProperties} aria-hidden="true">
@@ -42,7 +40,7 @@ export function Hero({ tone, group, title, icon, children, aside, compact, cover
     </div>
   );
   return (
-    <Surface tone={tone} emblem={cover ? 'bottom-right' : 'none'} padding="none" className="doc-hero">
+    <Surface tone={tone} padding="none" className="doc-hero">
       <header className="doc-hero__in" data-compact={compact || undefined}>
         <div className="doc-hero__text">
           {compact && stamp}

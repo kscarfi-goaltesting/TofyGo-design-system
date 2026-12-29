@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
+import { use, useEffect, useRef, useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View, type GestureResponderEvent, type HostInstance, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { sceneAspectRatio } from '@ds/art';
 import { sceneSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { HiddenObjectTexts, PlayerContext, sceneBox, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps } from '@ds/core';
+import { guestSpot, HiddenObjectTexts, PlayerContext, sceneBox, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps } from '@ds/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterFrame as frame, characterMotions } from '@ds/motion';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
-import { useAtLeast, useUpTo } from '../internal/container.tsx';
+import { useShort, useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useLitTokens } from '../internal/lit.tsx';
@@ -20,6 +20,7 @@ import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
+import { PressedPartContext } from '../internal/screen.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { stampIn } from '../internal/word-face.tsx';
@@ -77,26 +78,34 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const token = t.hiddenObject;
   const upTo = useUpTo(token.maxWidth);
   const { ring, mark } = token;
-  const side = token.character[useAtLeast('md') ? 'wide' : 'narrow'];
-  const trim = hasCharacter && characterMotions.found.trim;
+  const beside = useShort();
+  const window = useWindowDimensions();
   const moment = useMoment();
+  const pressedPart = use(PressedPartContext);
+  const stage = useRef<HostInstance>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
-  const [playing, setPlaying] = useState(false);
+  /** Sevinen karakterin yeri. Cümle değişse de o hareketini bitirir. */
+  const [guest, setGuest] = useState<{ spot: ViewStyle; playing: boolean } | null>(null);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
   const game = useHiddenObjects({
     ids: objects.map((object) => object.id),
     onFound: (object) => {
       moment('object-found');
-      setPlaying(true);
+      if (hasCharacter) welcome();
       onFound?.(object);
     },
     onDone,
   });
   const { target, hinted, done, cheer } = game;
+  const here = guest && (guest.playing || cheer !== null || done) ? guest : null;
 
   const sizes = { ...size, touch: t.size.touch, edge: mark.offset };
+  /** Ekrandaki karakter yerini değiştirmez: orası aranan nesnelerin hepsine açıktır. */
+  const welcome = () => {
+    const spot = here?.spot ?? guestSpot(objects.filter(({ id }) => !game.found.includes(id)), sizes, { ...token.character, frame, trim: characterMotions.found.trim });
+    setGuest(spot ? { spot, playing: true } : null);
+  };
   // Yer parmağın değdiği andan alınır: `onPress` olayı onu her platformda taşımaz.
   const point = useRef({ x: 0, y: 0 });
   const down = ({ nativeEvent: { locationX: x, locationY: y } }: GestureResponderEvent) => {
@@ -104,6 +113,8 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   };
   const touch = () => {
     const { x, y } = point.current;
+    // Oyun bitince gelen çubuk için ekran parmağın yerini değil resmin bütününü görünür tutar.
+    if (pressedPart) pressedPart.current = { box: stage.current };
     const hit = sceneHit(objects, { x, y }, sizes);
     if (hit === undefined) setTrace((held) => ({ key: (held?.key ?? 0) + 1, x, y }));
     game.tap(hit);
@@ -118,93 +129,99 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
 
   const picture = source !== undefined ? imageSource(source) : scene && sceneSources[scene];
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.gap }, style]}>
-      {/* Sahneye parmakla dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
-      <Pressable android_disableSound accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
-        {/* Çocukları dokunuş almaz: yer hep sahneye göre ölçülür. */}
-        <View style={styles.layer}>
-          {picture && <Image source={picture} accessible role="img" aria-label={alt} style={styles.picture} resizeMode="cover" fadeDuration={0} />}
-          {size.width > 0 &&
-            objects.map((object) => {
-              const status = game.status(object.id);
-              if (status === 'hidden') return null;
-              const box = sceneBox(object, sizes);
-              return (
-                <View key={object.id + status} aria-hidden style={[styles.spot, { left: box.x - box.width / 2, top: box.y - box.height / 2, width: box.width, height: box.height }]}>
-                  <Animated.View
-                    style={[
-                      StyleSheet.absoluteFill,
-                      { borderWidth: ring.line, borderColor: ring.outline, borderRadius: ring.radius + ring.gap },
-                      animate([settleFrom(t.scale.lifted), t.motion.place], [fade, t.motion.fade]),
-                    ]}
-                  >
-                    <View style={[StyleSheet.absoluteFill, { borderWidth: ring.line, borderColor: ring[status], borderRadius: ring.radius }]} />
-                  </Animated.View>
-                  {status === 'found' && (
+    <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.gap }, beside && styles.beside, style]}>
+      {/* Yatay telefon: cümle ve kelimeler resmin yanına geçer, oyun ilk ekranda kalır. */}
+      <View style={[styles.stage, beside && [styles.start, { width: token.tallest * window.height * sceneAspectRatio }]]}>
+        {/* Sahneye parmakla dokunulur. Klavye ve ekran okuyucu aynı işi listeden yapar. */}
+        <Pressable ref={stage} android_disableSound accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
+          {/* Çocukları dokunuş almaz: yer hep sahneye göre ölçülür. */}
+          <View style={styles.layer}>
+            {picture && <Image source={picture} accessible role="img" aria-label={alt} style={styles.picture} resizeMode="cover" fadeDuration={0} />}
+            {size.width > 0 &&
+              objects.map((object) => {
+                const status = game.status(object.id);
+                if (status === 'hidden') return null;
+                const box = sceneBox(object, sizes);
+                return (
+                  <View key={object.id + status} aria-hidden style={[styles.spot, { left: box.x - box.width / 2, top: box.y - box.height / 2, width: box.width, height: box.height }]}>
                     <Animated.View
                       style={[
-                        styles.mark,
-                        styles.free,
-                        { bottom: -mark.offset, end: -mark.offset, width: mark.size, height: mark.size, borderRadius: t.radius.full, backgroundColor: mark.fill },
-                        animate([stampIn(t), t.motion.check, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }]),
+                        StyleSheet.absoluteFill,
+                        { borderWidth: ring.line, borderColor: ring.outline, borderRadius: ring.radius + ring.gap },
+                        animate([settleFrom(t.scale.lifted), t.motion.place], [fade, t.motion.fade]),
                       ]}
                     >
-                      <InkContext value={mark.icon}>
-                        <Icon icon={CheckIcon} size="sm" tone="inherit" />
-                      </InkContext>
+                      <View style={[StyleSheet.absoluteFill, { borderWidth: ring.line, borderColor: ring[status], borderRadius: ring.radius }]} />
                     </Animated.View>
-                  )}
-                </View>
-              );
-            })}
-          {/* Boş yere dokunan parmak bir iz bırakır, iz silinir. */}
-          {trace && (
-            <Animated.View
-              key={trace.key}
-              aria-hidden
-              style={[
-                styles.mark,
-                styles.free,
-                { left: trace.x - token.trace.size / 2, top: trace.y - token.trace.size / 2, width: token.trace.size, height: token.trace.size, borderRadius: t.radius.full, backgroundColor: token.trace.fill, opacity: t.opacity.hidden },
-                animate([footprint(t), t.motion.icon]),
-              ]}
-            >
-              <EmblemPrint size={token.trace.emblem} color={token.trace.ink} />
-            </Animated.View>
-          )}
-        </View>
-      </Pressable>
-      {/* Karakterin görünen boyu baştan ayrılmıştır: gelince ekran kaymaz. */}
-      <View style={[styles.stage, { gap: token.gap }, trim && { minHeight: side * (1 - trim.top - trim.bottom) }]}>
-        <View style={styles.shrink}>
-          <Animated.Text key={line} style={[token.prompt, { color: token.text }, animate([fade, t.motion.fade])]}>
-            {line}
-          </Animated.Text>
-          {!done && <Text style={[token.remaining, { color: token.text }]}>{messages.remaining(game.remaining)}</Text>}
-        </View>
-        {trim && (playing || cheer !== null || done) && (
+                    {status === 'found' && (
+                      <Animated.View
+                        style={[
+                          styles.mark,
+                          styles.free,
+                          { bottom: -mark.offset, end: -mark.offset, width: mark.size, height: mark.size, borderRadius: t.radius.full, backgroundColor: mark.fill },
+                          animate([stampIn(t), t.motion.check, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }]),
+                        ]}
+                      >
+                        <InkContext value={mark.icon}>
+                          <Icon icon={CheckIcon} size="sm" tone="inherit" />
+                        </InkContext>
+                      </Animated.View>
+                    )}
+                  </View>
+                );
+              })}
+            {/* Boş yere dokunan parmak bir iz bırakır, iz silinir. */}
+            {trace && (
+              <Animated.View
+                key={trace.key}
+                aria-hidden
+                style={[
+                  styles.mark,
+                  styles.free,
+                  { left: trace.x - token.trace.size / 2, top: trace.y - token.trace.size / 2, width: token.trace.size, height: token.trace.size, borderRadius: t.radius.full, backgroundColor: token.trace.fill, opacity: t.opacity.hidden },
+                  animate([footprint(t), t.motion.icon]),
+                ]}
+              >
+                <EmblemPrint size={token.trace.emblem} color={token.trace.ink} />
+              </Animated.View>
+            )}
+          </View>
+        </Pressable>
+        {here && (
           // Bulunan nesnenin sesi çalar, karakter susar.
           <PlayerContext value={null}>
-            {/* Karenin saydam payı kırpılır. */}
-            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} style={{ width: side, marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start }} />
+            {/* Resmin alt kenarına basar, yer istemez. Dokunuş altındaki sahneye geçer. */}
+            <CharacterStage size="sm" motion="found" grounded playKey={game.found.length} alt="" onEnd={() => setGuest((held) => held && { ...held, playing: false })} style={[styles.guest, here.spot]} />
           </PlayerContext>
         )}
       </View>
-      <View role="list" aria-label={messages.list} style={[styles.list, { gap: token.item.gap }]}>
-        {objects.map((object) => {
-          const held = game.status(object.id);
-          const status = held === 'hidden' && object.id === target ? 'target' : held;
-          return (
-            <View key={object.id} role="listitem" style={styles.entry}>
-              <Item
-                text={object.text}
-                name={status === 'found' ? messages.found(object.text) : status === 'hint' ? messages.hint(object.text) : object.text}
-                status={status}
-                onPress={() => (status === 'hint' ? game.tap(object.id) : status === 'target' ? game.hint() : game.aim(object.id))}
-              />
-            </View>
-          );
-        })}
+      {/* Kelimeler alta yaslanır, cümle uzayınca oynamaz. */}
+      <View style={[{ gap: token.gap }, beside && [styles.aside, { width: token.aside }]]}>
+        <View>
+          <Animated.Text key={line} style={[token.prompt, { color: token.text }, animate([fade, t.motion.fade])]}>
+            {line}
+          </Animated.Text>
+          {/* Oyun bitince yeri durur: kelimeler yukarı kaymaz. */}
+          <Text aria-hidden={done} style={[token.remaining, { color: token.text }, done && styles.over]}>
+            {messages.remaining(game.remaining)}
+          </Text>
+        </View>
+        <View role="list" aria-label={messages.list} style={[styles.list, { gap: token.item.gap }]}>
+          {objects.map((object) => {
+            const held = game.status(object.id);
+            const status = held === 'hidden' && object.id === target ? 'target' : held;
+            return (
+              <View key={object.id} role="listitem" style={styles.entry}>
+                <Item
+                  text={object.text}
+                  name={status === 'found' ? messages.found(object.text) : status === 'hint' ? messages.hint(object.text) : object.text}
+                  status={status}
+                  onPress={() => (status === 'hint' ? game.tap(object.id) : status === 'target' ? game.hint() : game.aim(object.id))}
+                />
+              </View>
+            );
+          })}
+        </View>
       </View>
     </View>
   );
@@ -217,7 +234,13 @@ const styles = StyleSheet.create({
   spot: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   mark: { alignItems: 'center', justifyContent: 'center' },
   free: { position: 'absolute' },
-  stage: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  beside: { flexDirection: 'row' },
+  /** Karakterin saydam payı resmin dışına taşar, burada kesilir. */
+  stage: { overflow: 'hidden' },
+  start: { flexShrink: 1, alignSelf: 'flex-start' },
+  aside: { flexGrow: 1, justifyContent: 'space-between' },
+  guest: { position: 'absolute', bottom: 0, pointerEvents: 'none' },
+  over: { opacity: 0 },
   shrink: { flexShrink: 1 },
   list: { flexDirection: 'row', flexWrap: 'wrap' },
   entry: { maxWidth: '100%' },

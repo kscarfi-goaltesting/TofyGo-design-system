@@ -3,6 +3,7 @@ import { AppProvider, type CreateAudio } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { demoCaptions } from '../../media/demo-video.tsx';
 import { film } from '../../media/film.ts';
+import { drawnHere, hunt } from '../../media/hunt.ts';
 import { lakeVan, pictures, scenes } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { FirstOpening, Games, type Opened } from './Games.tsx';
@@ -24,17 +25,7 @@ const meta = {
       { text: 'map', meaning: 'It shows you the way.', audio: 'map.mp3' },
       { text: 'hat', meaning: 'You wear it on your head.', audio: 'hat.mp3' },
     ],
-    hunt: {
-      label: 'Find the objects',
-      source: scenes.istanbul,
-      alt: 'A ferry by the sea. A tea stand.',
-      objects: [
-        { id: 'teapot', text: 'teapot', x: 0.045, y: 0.68, width: 0.065, height: 0.14 },
-        { id: 'sun', text: 'sun', x: 0.585, y: 0.075, width: 0.112, height: 0.185 },
-        { id: 'chair', text: 'chair', x: 0.22, y: 0.85, width: 0.075, height: 0.12 },
-        { id: 'boat', text: 'boat', x: 0.31, y: 0.32, width: 0.47, height: 0.38 },
-      ],
-    },
+    hunt: { label: 'Find the objects', ...hunt },
     steps: {
       label: 'Going by bus',
       frames: [
@@ -53,7 +44,7 @@ const meta = {
         cover: { source: pictures.museum, alt: 'Three people look at a big white statue' },
         transcript: 'Tomorrow our class goes to the museum.\nThe bus leaves at nine. It is a sunny day, so bring a hat.',
       },
-      { id: 'istanbul', title: 'A morning in Istanbul', question: 'What goes across the water?', source: film, cover: { source: scenes.istanbul, alt: 'A ferry by the sea' }, captions: demoCaptions },
+      ...(drawnHere ? [{ id: 'istanbul', title: 'A morning in Istanbul', question: 'What goes across the water?', source: film, cover: { source: scenes.istanbul, alt: 'A ferry by the sea' }, captions: demoCaptions }] : []),
       {
         id: 'seal',
         title: 'The little seal',

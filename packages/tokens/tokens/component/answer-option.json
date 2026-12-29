@@ -8,6 +8,13 @@
       },
       "xl": {
         "$value": "{size.control.xl}"
+      },
+      "fill": {
+        "$value": "{size.control.lg}",
+        "$description": "Kalan yeri dolduran şıkkın en alçak hâli. Web'de `lg` ile aynı yoldan gelir",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       }
     },
     "radius": {
@@ -36,6 +43,11 @@
       "$type": "dimension",
       "$value": "{ref.size.96}",
       "$description": "Yan yana duran şıkta yazının üstündeki çizimin en küçük hâli"
+    },
+    "picture-least": {
+      "$type": "dimension",
+      "$value": "{ref.size.48}",
+      "$description": "Yer dar gelince çizimin indiği boy: kalan yeri dolduran kartta ve yatay telefonda"
     },
     "picture-wide": {
       "$type": "dimension",

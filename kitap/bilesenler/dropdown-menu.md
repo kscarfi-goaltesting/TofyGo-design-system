@@ -48,7 +48,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 - Yalnızca bir ya da iki iş varsa: [Button](button.md)
 - Formda bir değer seçilecekse: [Select](select.md)
 - Kullanıcı sayfadan sayfaya geçecekse: [SideNavigation](side-navigation.md)
-- Çocuk ekranındaysa işi kendi butonuyla göster: [Button](button.md)
+- Çocuk ekranındaysa işi kendi butonuyla gösterin: [Button](button.md)
 
 ## Doğru ve yanlış
 
@@ -122,7 +122,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda topla, seçimi sonra sor.
+**Neden?** Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda toplayın, seçimi sonra sorun.
 
 ## Parçaları
 

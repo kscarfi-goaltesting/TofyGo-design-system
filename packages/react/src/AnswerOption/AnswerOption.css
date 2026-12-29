@@ -137,7 +137,36 @@
 
 .ds-answer-option:where([data-layout='grid']) .ds-answer-option__label {
   flex: 0 1 auto;
-  max-inline-size: 100%;
+}
+
+/* Boyu kabından gelen kart: kelimeden kalan yer çizimindir. */
+.ds-answer-option:where([data-size='fill'][data-layout='grid']) {
+  justify-content: center;
+  padding-block-end: calc(var(--ds-inner-md) - var(--_line));
+}
+
+.ds-answer-option:where([data-size='fill'][data-layout='grid']) .ds-answer-option__art {
+  flex: 1 0 var(--ds-answer-option-picture-least);
+  inline-size: auto;
+  min-block-size: 0;
+  max-block-size: min(100cqi, var(--ds-answer-option-picture-wide));
+  aspect-ratio: 1;
+}
+
+/* Yatay telefon: çizim kelimenin yanına geçer, iki sıra kart ilk ekrana sığar. Uzun kelime altına iner, bölünmez. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-width: token(breakpoint.sm)) and (max-height: token(breakpoint.sm)) {
+  .ds-answer-option:where([data-layout='grid']:has(.ds-answer-option__art)) {
+    flex-flow: row wrap;
+    justify-content: start;
+    padding-block: calc(var(--ds-answer-option-padding-block) - var(--_line));
+    text-align: start;
+  }
+
+  .ds-answer-option:where([data-layout='grid']) .ds-answer-option__art {
+    flex: none;
+    --_picture: var(--ds-answer-option-picture-least);
+  }
 }
 
 @media (forced-colors: active) {

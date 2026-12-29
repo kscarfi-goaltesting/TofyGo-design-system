@@ -17,13 +17,21 @@ export interface Road {
   print: number;
   /** Karakterin karesi: haritanın en büyük figürüdür, yola ve adlara değmeden durabildiği en büyük boydur. */
   character: number;
+  /** Durağın üstünde duran karakterin ortası, durağın ortasından bu kadar aşağıdadır. Ayağı durağın alt kenarına basar, adına değmez. */
+  above: number;
   /** Duraklardan birinin yanında duran karakterin ayağının indiği en alt çizgi. Harita bundan kısa olmaz. */
   floor: number;
   stops: Spot[];
   /** İki durak arasındaki izler: `prints[0]` ilk duraktan ikinciye gider. Alt sıraya dönen yolda iki katıdır. */
   prints: Spot[][];
-  /** Damgalı durakta karakterin durduğu yer: yolun boş bıraktığı yan. */
+  /** Damgalı durakta karakterin ortası: yolun boş bıraktığı yan. */
   beside: Pick<Spot, 'x' | 'y'>[];
+}
+
+/** Karakterin karesinde figürün üstünde ve altında kalan saydam pay, karenin oranı. Markanın çiziminden gelir. */
+export interface FigureTrim {
+  top: number;
+  bottom: number;
 }
 
 /** İki durak arasındaki iz sayısı. */
@@ -34,9 +42,18 @@ export const roadColumn = 280;
 
 type Point = readonly [number, number];
 
-/** Karakterin karesinde ayağın altı saydamdır: beden ortadan bu kadar aşağı iner. */
-const feet = 0.42;
-const floorOf = (beside: Road['beside'], character: number) => Math.max(0, ...beside.map(({ y }) => y + character * feet));
+/** Karakteri olmayan markada yeri amblem gösterir. O da aynı yerlere, durağın ise ortasına oturur. */
+const emblem: FigureTrim = { top: 0.152, bottom: 0.084 };
+/**
+ * Yol figürün boyunu ve ayağının bastığı çizgileri verir, kareyi markanın payı belirler: figür her markada aynı boydadır ve aynı yere basar.
+ * `lines`: durakların yanında ayağın bastığı yerler.
+ */
+function standing(figure: number, stop: number, lines: Road['beside'], trim: FigureTrim | undefined): Pick<Road, 'character' | 'above' | 'beside' | 'floor'> {
+  const { top, bottom } = trim ?? emblem;
+  const character = figure / (1 - top - bottom);
+  const foot = character * (0.5 - bottom);
+  return { character, above: trim ? stop / 2 - foot : 0, beside: lines.map(({ x, y }) => ({ x, y: y - foot })), floor: Math.max(0, ...lines.map(({ y }) => y)) };
+}
 
 /** Durağın adı durağının en çok bu katı kadar genişler; karakter bu payın dışında durur. */
 export const stopNameRoom = 1.75;
@@ -67,23 +84,21 @@ function printsAlong([from, first, second, to]: readonly [Point, Point, Point, P
  * Telefonda duraklar iki yana sırayla dizilir, yol dışarıdan dolanıp aşağı iner. Kıvrımın içinde karakterin yeri kalır:
  * adın en geniş hâlinin yanında, yolun iç tarafında. Yazı ne kadar büyürse büyüsün adla karakter yan yanadır.
  */
-function tallRoad(count: number): Road {
+function tallRoad(count: number, trim: FigureTrim | undefined): Road {
   const width = 320;
   const stop = 96;
   const step = 224;
-  const character = 144;
   // Yol damgaya bu uzaklıkta başlar ve biter.
   const reach = stop / 2 + 14;
   const stops = Array.from({ length: count }, (_, index): Spot => ({ x: index % 2 ? width - 84 : 84, y: stop / 2 + index * step, turn: 0 }));
   // Son duraktan yol çıkmaz: karakter yukarıda, damganın hizasında durur.
-  const beside = stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 44 : 80) }));
+  const beside = stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 104 : 140) }));
   return {
     width,
     height: Math.max(0, count - 1) * step + stop,
     stop,
     print: 24,
-    character,
-    floor: floorOf(beside, character),
+    ...standing(110, stop, beside, trim),
     stops,
     prints: stops.slice(1).map((next, index) => {
       const from = stops[index]!;
@@ -91,7 +106,6 @@ function tallRoad(count: number): Road {
       const corner: Point = [next.x + way * 44, from.y];
       return printsAlong([[from.x + way * reach, from.y], corner, corner, [next.x + way * 28, next.y - reach + 1]], 8 * way);
     }),
-    beside,
   };
 }
 
@@ -99,9 +113,8 @@ function tallRoad(count: number): Road {
 const columnsOf = (count: number) => (count <= 4 ? Math.max(2, count) : count <= 6 || count === 9 ? 3 : 4);
 
 /** Geniş kapta duraklar bir yukarı bir aşağı dizilir. Sıra bitince yol dışarıdan döner, alt sırada geri gelir. */
-function wideRoad(count: number): Road {
+function wideRoad(count: number, trim: FigureTrim | undefined): Road {
   const stop = 160;
-  const character = 192;
   const reach = stop / 2 + 22;
   // Üstteki duraktan yol omuz hizasının altından çıkar, alttakine üstünden varır: karakterin ayağı ve başı ize değmez.
   const shoulder = 18;
@@ -118,14 +131,13 @@ function wideRoad(count: number): Road {
     return { x: count === 1 ? width / 2 : side + (at + 0.5) * roadColumn, y: 76 + stop / 2 + line * 320 + (low ? 120 : 0), way, low, line };
   });
   // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta karakter uzun adın da dışında kalır.
-  const beside = places.map(({ x, y, way, low }) => (low ? { x: x - way * 130, y: y + 83 } : { x: x + way * 122, y: y - 93 }));
+  const beside = places.map(({ x, y, way, low }) => (low ? { x: x - way * 130, y: y + 163 } : { x: x + way * 122, y: y - 13 }));
   return {
     width,
     height: Math.max(...places.map(({ y }) => y), 0) + stop / 2,
     stop,
     print: 32,
-    character,
-    floor: floorOf(beside, character),
+    ...standing(147, stop, beside, trim),
     stops: places.map(({ x, y }) => ({ x, y, turn: 0 })),
     prints: places.slice(1).map((next, index) => {
       const from = places[index]!;
@@ -138,11 +150,11 @@ function wideRoad(count: number): Road {
       const end: Point = [next.x - from.way * reach, landing];
       return printsAlong([start, [end[0], start[1]], [start[0], end[1]], end], foot * from.way);
     }),
-    beside,
   };
 }
 
-export const journeyRoad = (count: number, shape: 'tall' | 'wide'): Road => (shape === 'tall' ? tallRoad(count) : wideRoad(count));
+/** `trim`: ayakta duran karakterin payı. Karakteri olmayan markada verilmez. */
+export const journeyRoad = (count: number, shape: 'tall' | 'wide', trim?: FigureTrim): Road => (shape === 'tall' ? tallRoad(count, trim) : wideRoad(count, trim));
 
 type Trip = Pick<JourneyState, 'at' | 'to' | 'step' | 'reached'> & { ratio: number };
 
@@ -156,12 +168,12 @@ export function isWalked({ at, to, ratio, reached }: Trip, road: number, print: 
 export const isStamped = ({ at, to, reached }: Trip, index: number): boolean => index < reached || (index === at && to !== null && to > at);
 
 /** Karakterin yeri: yürürken sıradaki izin üstünde, dururken durağın üstünde. Damgalı durakta damganın yanında durur. */
-export function characterSpot({ stops, prints, beside, print }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
+export function characterSpot({ stops, prints, beside, above, print }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
   const { at, to } = trip;
   const here = stops[at] ?? { x: 0, y: 0, turn: 0 };
   if (to === null) {
     const next = stops[at + 1] ?? stops[at - 1];
-    const { x, y } = (isStamped(trip, at) && beside[at]) || here;
+    const { x, y } = (isStamped(trip, at) && beside[at]) || { x: here.x, y: here.y + above };
     return { x, y, faces: next && next.x < here.x ? -1 : 1 };
   }
   const road = prints.slice(Math.min(at, to), Math.max(at, to)).flat();
