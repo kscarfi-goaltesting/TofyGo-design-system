@@ -18,5 +18,5 @@ export const bookPath = (page: string): string | null => {
   const [, kind = '', rest = name] = /^(temel|ekranlar)-(.+)$/.exec(name) ?? [];
   return `${kind === 'temel' ? 'temeller' : kind || 'bilesenler'}/${rest}/`;
 };
-/** Kitabın kökü, Storybook'un adresinden: `/site/storybook/` ve `/site/marka/<id>/storybook/` → `/site/`. */
-export const bookRoot = (pathname: string): string => pathname.replace(/(?:marka\/[\w-]+\/)?(?:storybook|native)\/[^/]*$/, '');
+/** Kitabın kökü, Storybook'un adresinden: `/site/storybook/` ve `/site/marka/<id>/storybook/` → `/site/`. Tek başına açılan Storybook'un yanında kitap yoktur, yayındaki (`site`) açılır. */
+export const bookRoot = (pathname: string, site: string): string => /^(.*?)(?:marka\/[\w-]+\/)?(?:storybook|native)\/[^/]*$/.exec(pathname)?.[1] ?? `${site}/`;

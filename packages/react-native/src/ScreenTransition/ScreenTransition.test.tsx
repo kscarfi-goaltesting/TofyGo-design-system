@@ -266,6 +266,13 @@ describe('ScreenTransition', () => {
       expect(onEnd).toHaveBeenCalledTimes(1);
     });
 
+    (hasCharacter ? it : it.skip)('yeni ekran belirirken giden ekranın karakteri altından görünmez', async () => {
+      const show = await render(at('one', 'night', <CharacterStage pose="welcome" alt="" testID="gone" />), { motion: 'reduce' });
+      expect(styleOf(show.getByTestId('gone', hidden)).opacity).not.toBe(0);
+      await show.update(at('two', 'night'));
+      expect(styleOf(show.getByTestId('gone', hidden)).opacity).toBe(0);
+    });
+
     it.each(kinds)('%s: dokunuş hareketi keser', async (kind) => {
       const onEnd = jest.fn();
       const show = await render(at('one', kind, source[kind], { onEnd }));

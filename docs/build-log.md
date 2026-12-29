@@ -4,6 +4,18 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kalan yeri dolduran Tofy sayfayı boşuna uzattı.** Çizimin altında saydam bir pay vardır ve kutunun dışına taşar. Tofy sayfanın en altındaysa tarayıcı bu payı içerik sayıyor, sayfa 32 piksel kayıyordu. Pay artık sayfanın boyuna katılmıyor; testi önce düştü, sonra geçti.
+
+**Ses sorusunda kelime ortasından bölündü.** Dar kartta karakter kendi enini koruyor, sütunu ve butonları karttan taşırıyordu. Karakter artık karta sığacak kadar küçülür. Belgenin parça çizimi de bölünen kelimeyi görür ve o ende durmaz.
+
+**Vedada iki yarı saydam Tofy vardı.** Hareket azaltılmışken ekranlar birbirinin üstünde belirir ve iki ekranda da Tofy durur. Giden ekranınki artık hemen çekiliyor.
+
+**Numara cevap gelince kayboldu.** "Parçaları göster" en çok yedi parça sayıyordu. Soru ekranına şehir kartı gelince yedi yer doldu, cevapla gelen çubuk şıkkın numarasını düşürdü. Sınır artık sekiz.
+
+**Denetim saydam payı parça sandı.** Belge denetimi, numaraların gün sonunun üstüne bindiğini yazıyordu. Fotoğrafta numaralar dışarıdaydı: ölçülen, Tofy'nin görünmeyen kenarıydı. Ölçü artık görünen çizimden alınıyor.
+
+**Ses erken sanıldı.** Harf artık uzağa kayıyor ve sesi yerine varınca geliyor. Stüdyo ise hareketin başını ölçüyor, 280 ms fark yazıyordu. Ölçtüğü an varış oldu: fark 22 ms.
+
 **Ölçüm "taşma yok" dedi, başlık kesikti.** Storybook'un sayfa başlıklarında %200 yazıda kelime bölünüyor, ikinci "Aa" yarım kalıyordu. Sayısal denetim bunu görmedi: renkli şerit taşanı kestiği için sayfa taşmış sayılmıyordu. Görüntüyü açınca bulundu. Belge denetimi artık başlıktaki her kelimeye tek tek bakar. Eski derlemede 9 sayfada kusur buldu, düzeltmeden sonra 0.
 
 **Kapalı klasör denetim dışında kalmıştı.** TypeScript nokta ile başlayan klasörü kendiliğinden atlıyor, `.storybook` hiç denetlenmemişti. Ayar dosyası açıkça yazılınca üç kusur çıktı. Biri, Storybook'un artık okumadığı bir ayardı.

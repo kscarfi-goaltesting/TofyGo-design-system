@@ -341,6 +341,8 @@ describe('ScreenTransition', () => {
       const { container, update } = await render(at('one', kind, source[kind], { onEnd }), { motion: 'reduce' });
       await update(at('two', kind, source[kind], { onEnd }));
       expect(look(container)).toBe('fade');
+      // Yeni ekran belirirken giden ekranın karakteri altından görünmez.
+      for (const gone of container.querySelectorAll('[data-leaving] .ds-character-stage')) expect(getComputedStyle(gone).visibility).toBe('hidden');
       expect(lasts(container)).toBe(150);
       motionsAt(container, 0).forEach((motion) => motion.play());
       await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();

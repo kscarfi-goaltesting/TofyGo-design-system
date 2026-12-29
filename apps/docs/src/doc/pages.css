@@ -1644,10 +1644,25 @@
   font: var(--ds-type-display-wide);
 }
 
-/* Başlangıç */
+/* Başlangıç: Tofy kapağın altındaki kâğıdın kenarına basar. Telefonda bastığı yer bölüm şerididir. */
 .doc-hero__bear {
   flex: 0 0 auto;
   align-self: end;
+  margin-block-end: calc(var(--ds-space-xl) * -1);
+  margin-inline-start: auto;
+}
+
+@container doc (min-width: token(breakpoint.lg)) {
+  .doc-hero__bear {
+    --ds-character-stage-size-lg: var(--doc-w-2xl);
+  }
+}
+
+/* Geniş sayfada kâğıt kapağın üstüne biner, kenarı daha yukarıdadır. */
+@container doc (min-width: token(breakpoint.xl)) {
+  .doc-hero__bear {
+    margin-block-end: calc(var(--ds-space-md) - 2 * var(--ds-space-xl));
+  }
 }
 
 .doc-paths {

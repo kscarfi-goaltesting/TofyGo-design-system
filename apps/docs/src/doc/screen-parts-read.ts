@@ -24,8 +24,8 @@ export interface SeenScreen {
   lines: Box[];
 }
 
-/** Bir ekranda bundan çok numara durmaz. */
-const most = 7;
+/** Bir ekranda bundan çok numara durmaz. Soru ekranının yedi parçasına cevapla gelen çubuk da sığar. */
+const most = 8;
 /** Bundan küçük kutu (px) numaranın altında kaybolur. */
 const least = 24;
 /** Ekranı dizen ama kendisi görünmeyen bileşenler, bir de ikon: numarası içinde durduğu parçanınkiyle aynı yere düşer. */

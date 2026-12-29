@@ -296,7 +296,8 @@ const drawings = (page: Page) =>
     const shownIn = (root: Element, el: Element, { left, right, top, bottom }: DOMRect) => {
       let [slides, hidden] = [false, false];
       for (let up: Element | null = el; up && up !== root.parentElement; up = up.parentElement) {
-        const { overflowX, overflowY } = getComputedStyle(up);
+        // Karakterin sahnesinden yalnızca çizimin saydam payı taşar.
+        const { overflowX, overflowY } = up.matches('.ds-character-stage') ? { overflowX: 'clip', overflowY: 'clip' } : getComputedStyle(up);
         if (overflowX === 'visible' && overflowY === 'visible') continue;
         const own = up.getBoundingClientRect();
         if (overflowX !== 'visible') [left, right] = [Math.max(left, own.left), Math.min(right, own.right)];

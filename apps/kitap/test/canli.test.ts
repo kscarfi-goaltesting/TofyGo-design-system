@@ -37,7 +37,9 @@ test('eşlik iki yönde de aynıdır: kitaptan atölyeye, oradan aynı sayfaya d
   assert.equal(twinPath('metin/'), undefined, 'eşi olmayan sayfa uydurma adres almaz');
 });
 test('Storybook kitabın kökünü kendi adresinden bulur, öbür markanın Storybook’unda da', () => {
-  for (const from of ['storybook/', 'storybook/index.html', 'native/', 'marka/kerte/storybook/', 'marka/kerte/native/']) assert.equal(bookRoot(`/site/${from}`), '/site/');
+  for (const from of ['storybook/', 'storybook/index.html', 'native/', 'marka/kerte/storybook/', 'marka/kerte/native/']) assert.equal(bookRoot(`/site/${from}`, 'https://yayin'), '/site/');
+  // Tek başına açılan Storybook: yanında kitap yoktur.
+  for (const from of ['/', '/index.html', '/iframe.html']) assert.equal(bookRoot(from, 'https://yayin'), 'https://yayin/');
 });
 
 // ─── Kendiniz deneyin ──────────────────────────────────────────────
