@@ -12,6 +12,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **Dikey adımların testi yanlış kutuyu ölçtü.** Satırlar `display: contents` olduğu için kutu çizmez, üçünün de yeri sıfır çıktı. Görünüş doğruydu. Test artık daireleri ölçüyor.
 
+**Kod yorumları kenar renginden besleniyordu.** Kitabın kod kutularında yorum satırı yazı rengini `border.control`den alıyordu. Kenarlar yumuşayınca yorum da soldu, koyu temada 3,5:1'e indi. Kitabın erişilebilirlik denetimi buldu. Yorum artık yazı token'ını kullanıyor. Kural: yazı rengi yalnızca yazı token'ından gelir.
+
+**Yeni parçaların üç kaydı eksikti.** Hap biçimi matriste, iki parça adı belgede yoktu, Avatar testi de her markada köşeli avatar bekliyordu. Yerelde yalnız değişen paketin testini koşmuştum; GitHub'daki tam denetim üçünü de buldu.
+
 **Takvimin iki yeni butonu birbirine bitişikti.** Ay ile yıl butonunun dokunma alanları arasında 0 px vardı. `AnswerOption` örneklerinde de şıkların alanı büyüyünce aralık 1 px'e indi. Birim testi iki butonun çalıştığına baktı, aralarındaki boşluğa bakmadı. Bunu `audit.ts` hikâyeleri gezince buldu. Butonların arasına 8 px kondu, iç payları daraldı. Yalnız boşluk eklemek yılı alt satıra indiriyordu. `Calendar.test.tsx` en dar geniş biçimde iki dilde üç ayın adını ölçer: aynı satır ve en az 8 px.
 
 ## Seçilen öneriler (28-29 Aralık)
