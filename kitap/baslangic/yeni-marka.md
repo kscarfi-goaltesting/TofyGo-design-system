@@ -249,6 +249,7 @@ Fark 25 ms’yi geçerse derleme durur ve hangi milisaniyede nota beklediğini s
 3. `BRAND=acme pnpm test` geçiyor.
 4. 390 px’te, %200 yazıyla ve klavyeyle bir ekranı baştan sona kullandınız.
 5. Fontların ve çizimlerin lisansı `LICENSE-THIRD-PARTY.md` içinde yazıyor.
+6. Markanın kendi lisansı varsa `brands/acme/LICENSE` dosyasında. Paketlere o girer, TofyGo’nun metni girmez.
 
 {% content-ref url="../temeller/tokenlar.md" %}
 [tokenlar.md](../temeller/tokenlar.md)

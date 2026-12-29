@@ -1,5 +1,6 @@
 import { fireEvent } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { Stack } from '../Stack/Stack.tsx';
@@ -70,5 +71,13 @@ describe('Stepper', () => {
     const { getByText, getByLabelText } = await render(<Stepper label="Set up" steps={steps} current="children" orientation="vertical" />);
     await fireEvent(getByLabelText('Set up'), 'layout', layout(280));
     for (const text of ['Name your class', 'Add the children', 'Two letters are enough', 'Print the letter']) expect(getByText(text, { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('dikeyde çizginin dolgusu adımın boyunu büyütmez: yüzdeyle değil kenarlarıyla yerleşir', async () => {
+    const { getAllByRole } = await render(<Stepper label="Set up" steps={steps} current="children" orientation="vertical" />);
+    const inner = (node: TestInstance): TestInstance[] => [node, ...node.children.flatMap((child) => (typeof child === 'string' ? [] : inner(child)))];
+    const styles = getAllByRole('listitem').flatMap(inner).map((node) => styleOf(node));
+    expect(styles.filter(({ height }) => typeof height === 'string')).toEqual([]);
+    expect(styles.filter(({ position, top, bottom, transform }) => transform && position === 'absolute' && top === 0 && bottom === 0)).not.toHaveLength(0);
   });
 });

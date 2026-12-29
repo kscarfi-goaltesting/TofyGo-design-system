@@ -189,7 +189,7 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 
 ## Sizin kararınızı bekleyenler
 
-- **Lisans:** Depo herkese açık, ama kod için kullanım izni yazmadım (`UNLICENSED`). Başkaları kullansın isterseniz lisansı siz seçersiniz.
+- **Hak sahibinin adı:** Seçtiğiniz gibi tüm haklar saklı, metin [LICENSE](../LICENSE) dosyasında. Şirketin resmî unvanı kitte yazmadığı için "TofyGo" yazdım. Unvanı siz verirseniz değiştiririm.
 - **Müzik:** On müzik dosyasının kaynağı ve lisansı kitte yazmıyor. Marka ekibi yazmalı.
 - **Görsel referanslar:** Karşılaştırmanın referanslarını ben seçtim. Ekranlara bakıp onaylamanız gerekir.
 - **`yedek` dalı:** Kendi geçici yedeğim. Bu ortam dal silmeyi reddediyor, GitHub'da siz silebilirsiniz.
