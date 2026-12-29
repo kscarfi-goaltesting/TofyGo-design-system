@@ -8,7 +8,7 @@ import type { Reveal } from './reveal.ts';
 /** Saatin ve pilin rengi, altındaki zeminin temasına göre. */
 export const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
-/** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
+/** Payı veren kap (SafeAreaScreen, uygulamanın kendi kabı) onu içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
 export const WindowInsetsContext = createContext<EdgeInsets | null>(null);
 
 /** Kendi penceresinde açılan katmanın payı: hangi ekranın içinden açılırsa açılsın çentik ve alt çubuk aynı yerdedir. */

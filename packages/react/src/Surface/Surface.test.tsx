@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { emblemShape } from '@ds/brand';
 import { denseTones, isDrawnCity, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
@@ -8,6 +9,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Heading } from '../Heading/Heading.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
@@ -213,5 +215,28 @@ describe('Surface', () => {
       </Surface>,
     );
     expect(getComputedStyle(getByTestId('inside').element().querySelector('.ds-surface__content')!).display).toBe('block');
+  });
+
+  it('ekranı kaplayan yüzeyde içerik çentiğin ve alt çizginin altına girmez; payı veren ekranın içinde ikinci kez eklenmez', async () => {
+    const pad = `${light.surface.padding.lg}px`;
+    const { getByText } = await render(
+      <div style={{ '--ds-safe-top': '62px', '--ds-safe-bottom': '34px' } as CSSProperties}>
+        <Surface fill>
+          <Text>alone</Text>
+        </Surface>
+        <Surface>
+          <Text>card</Text>
+        </Surface>
+        <SafeAreaScreen>
+          <Surface tone="calm" fill>
+            <Text>inside</Text>
+          </Surface>
+        </SafeAreaScreen>
+      </div>,
+    );
+    const room = (name: string) => getComputedStyle(getByText(name).element().closest('.ds-surface__content')!).padding;
+    expect(room('alone')).toBe(`62px ${pad} 34px`);
+    expect(room('card')).toBe(pad);
+    expect(room('inside')).toBe(pad);
   });
 });

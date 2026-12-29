@@ -40,6 +40,12 @@
   --ds-inset: calc(2 * var(--_padding));
 }
 
+/* Ekranı kaplayan yüzeyde içerik çentiğin ve alt çizginin altına girmez. `SafeAreaScreen` içinde bu payı o verir, burada sıfırdır. */
+.ds-surface:where([data-fill]:not([data-padding='none'])) > .ds-surface__content {
+  padding-block: max(var(--_padding), var(--ds-safe-top, env(safe-area-inset-top, 0px))) max(var(--_padding), var(--ds-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  padding-inline: max(var(--_padding), var(--ds-safe-left, env(safe-area-inset-left, 0px))) max(var(--_padding), var(--ds-safe-right, env(safe-area-inset-right, 0px)));
+}
+
 /* Üste yapışan parçanın zemini üstünde durduğu yüzeyindir. */
 .ds-surface:where(:not([data-plain])) > .ds-surface__content {
   --ds-ground: var(--_surface);

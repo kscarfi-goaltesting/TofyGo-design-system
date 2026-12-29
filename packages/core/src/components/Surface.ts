@@ -31,6 +31,6 @@ export interface SurfaceProps extends CommonProps {
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
   rounded?: boolean | undefined;
-  /** Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. */
+  /** Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. */
   fill?: boolean | undefined;
 }

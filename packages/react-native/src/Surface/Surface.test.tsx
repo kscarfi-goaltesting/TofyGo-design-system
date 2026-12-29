@@ -3,9 +3,11 @@ import { emblemShape } from '@ds/brand';
 import { denseTones, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
@@ -183,5 +185,31 @@ describe('Surface', () => {
     );
     const lost = surfaceTones.filter((name) => [tone[name].surface, tone[name].emblem].includes(flat(getByTestId(`card on ${name}`)).backgroundColor));
     expect(lost).toEqual([]);
+  });
+
+  it('ekranı kaplayan yüzeyde içerik çentiğin ve alt çizginin altına girmez; payı veren ekranın içinde ikinci kez eklenmez', async () => {
+    const pad = getTokens().surface.padding.lg;
+    const { getByText } = await render(
+      <SafeAreaInsetsContext value={{ top: 62, right: 0, bottom: 34, left: 0 }}>
+        <Surface fill>
+          <Text>alone</Text>
+        </Surface>
+        <Surface>
+          <Text>card</Text>
+        </Surface>
+        <SafeAreaScreen>
+          <Surface tone="calm" fill>
+            <Text>inside</Text>
+          </Surface>
+        </SafeAreaScreen>
+      </SafeAreaInsetsContext>,
+    );
+    const room = (name: string) => {
+      const { padding, paddingTop = padding, paddingBottom = padding, paddingLeft = padding } = StyleSheet.flatten(getByText(name).parent!.props.style as never) as Record<string, number>;
+      return [paddingTop, paddingBottom, paddingLeft];
+    };
+    expect(room('alone')).toEqual([62, 34, pad]);
+    expect(room('card')).toEqual([pad, pad, pad]);
+    expect(room('inside')).toEqual([pad, pad, pad]);
   });
 });

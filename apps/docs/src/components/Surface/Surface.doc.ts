@@ -34,6 +34,7 @@ export default {
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
     { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },
     { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },
+    { topic: 'Çentik ve alt çizgi', text: 'Tam ekran yüzeyde içerik telefonun güvenli alanında kalır, zemin kenara kadar uzanır. `SafeAreaScreen` içindeyse payı o verir, ikinci kez eklenmez.' },
     { topic: 'Uzun metin', text: 'Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.' },
     { topic: 'Hata hâli', text: 'Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler.' },

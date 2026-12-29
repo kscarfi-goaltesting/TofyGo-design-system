@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Tofy'nin saçı kamera adasına değdi.** Ses sorusu ekranı bir `SafeAreaScreen` içinde durmaz, zeminini kendisi kaplar. Tofy büyüyüp kalan yeri doldurunca iPhone'da başı saatin hizasına çıktı. Tarayıcıda çentik olmadığı için hiçbir denetim görmedi, iPhone simülatörünün görüntüsü gösterdi. Tam ekran yüzey artık içeriği güvenli alanda tutar, iki platformda denemesi var. Kural: ekranı dolduran parça gerçek telefon görüntüsünde de okunur.
+
 **Sıfır deneme "geçti" yazdı.** Bütün bileşenlere aynı soruları soran denetim, tanımadığı adı sessizce geçiyordu. Adı yanlış yazınca hiçbir şey denemedi ve yeşil yandı; sonundaki "0 deneme" okununca anlaşıldı. Artık tanımadığı adda durur, öbür iki denetim zaten böyleydi. Kural: denetimin yalnız sonucuna değil, kaç şeye baktığına da bakılır.
 
 **Örnek yeniden yazılınca bileşenin kimliği düştü.** ScreenTransition'ın ilk örneği dört geçişi oynatır oldu. Kendisine verilen `testID`, `id` ve `className` değerlerini geçişe iletmiyordu. Bileşen doğruydu, okur örnekte onları deneyemezdi. Ortak soruları soran denetim iki platformda da söyledi.

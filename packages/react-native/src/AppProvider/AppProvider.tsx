@@ -4,7 +4,7 @@ import { ClipboardContext, LocaleProvider, MessagesProvider, PlayerContext, Stil
 import { ContainerProvider } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { InterruptArea } from '../internal/interrupt.tsx';
-import { statusBar } from '../internal/screen.ts';
+import { statusBar, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
 import { fallback, ReducedMotionContext, resolveTokens, AppContext, TokensContext, type AppContextValue } from './context.ts';
 import { useDevice } from './device.ts';
 
@@ -38,11 +38,15 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
   const copied = clipboard ? <ClipboardContext value={clipboard}>{played}</ClipboardContext> : played;
   const inside = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;
+  // Kökün gördüğü pay pencerenindir: içeride biri onu sıfırlasa da açılan pencere çentiği bilir.
+  const windowInsets = useWindowInsets();
   const content = (
     <AppContext value={value}>
       <ReducedMotionContext value={still}>
         <StillContext value={isStill}>
-          <TokensContext value={tokens}>{locale ? <LocaleProvider locale={locale}>{inside}</LocaleProvider> : inside}</TokensContext>
+          <TokensContext value={tokens}>
+            <WindowInsetsContext value={windowInsets}>{locale ? <LocaleProvider locale={locale}>{inside}</LocaleProvider> : inside}</WindowInsetsContext>
+          </TokensContext>
         </StillContext>
       </ReducedMotionContext>
     </AppContext>
