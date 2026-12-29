@@ -101,7 +101,7 @@
 
 .ds-stamp-press__paper:where([data-phase='down']) .ds-stamp-press__body {
   transform: none;
-  transition-duration: var(--ds-motion-press-in);
+  transition: transform var(--ds-motion-press-in);
   animation: none;
 }
 
