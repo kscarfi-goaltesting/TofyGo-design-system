@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Banner } from './Banner.tsx';
@@ -65,5 +65,23 @@ describe('Banner', () => {
     expect(onClose).not.toHaveBeenCalled();
     await fireEvent(getByText('Choose a city'), 'startShouldSetResponderCapture');
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('süresi dolunca kapanır; ekran okuyucu açıkken bekler', async () => {
+    const onClose = jest.fn();
+    const { getByTestId } = await render(<Banner title="Saved" closeAfter={300} onClose={onClose} testID="banner" />, { audience: 'adult' });
+    expect(getByTestId('time-line', { includeHiddenElements: true })).toBeTruthy();
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1), { timeout: 3000 });
+    const reader = jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
+    const waiting = jest.fn();
+    await render(<Banner title="Saved" closeAfter={300} onClose={waiting} />, { audience: 'adult' });
+    await act(() => new Promise((done) => setTimeout(done, 900)));
+    expect(waiting).not.toHaveBeenCalled();
+    reader.mockResolvedValue(false);
+  });
+
+  it('çocuk ekranında süre çizgisi çizilmez', async () => {
+    const { queryByTestId } = await render(<Banner title="Saved" closeAfter={9000} />);
+    expect(queryByTestId('time-line', { includeHiddenElements: true })).toBeNull();
   });
 });

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MicrophoneOffIcon } from '@ds/icons';
+import { messageTones } from '@ds/core';
 import { Alert, Button, Card, Heading, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -19,6 +20,26 @@ export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go',
 /** Yalnızca yetişkin ekranında: geri alınamayan iş ya da başarısız olan kayıt. Kırmızının yanında ikon ve kelime vardır. */
 export const Danger: Story = {
   args: { tone: 'danger', title: 'Deleting is permanent', children: 'All stamps and reports are removed with the account.' },
+  parameters: { audience: 'adult' },
+};
+/** Zemin de tonun rengindedir. Ekranda öne çıkması gereken tek haber için. */
+export const Tinted: Story = {
+  render: () => (
+    <Stack>
+      <Alert variant="tinted" title="New words are ready">
+        Open your notebook to see them.
+      </Alert>
+      <Alert variant="tinted" tone="correct" title="Saved to your notebook">
+        Find it on the passport page.
+      </Alert>
+      <Alert variant="tinted" tone="not-yet" title="One word to go">
+        Pick one more word first.
+      </Alert>
+      <Alert variant="tinted" tone="danger" title="Deleting is permanent">
+        All stamps and reports are removed with the account.
+      </Alert>
+    </Stack>
+  ),
   parameters: { audience: 'adult' },
 };
 export const TitleOnly: Story = { args: { title: 'Lessons work without internet', children: undefined } };
@@ -67,7 +88,7 @@ export const Live: Story = {
   },
 };
 
-/** Bütün tonlar, eylem, tek satır, uzun metin ve kart içi. */
+/** Bütün tonlar, iki zemin, eylem, tek satır, uzun metin ve kart içi. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
@@ -96,6 +117,24 @@ export const Overview: Story = {
         </Stack>
       </Stack>
       <Alert title="Lessons work without internet" />
+      <Stack horizontalFrom="lg">
+        {messageTones
+          .filter((tone) => tone !== 'danger')
+          .map((tone) => (
+            <Stack key={tone} grow>
+              <Alert
+                variant="tinted"
+                tone={tone}
+                title={{ info: 'New words are ready', correct: 'Saved to your notebook', 'not-yet': 'One word to go' }[tone as 'info']}
+                action={
+                  <Button variant="quiet" size="sm">
+                    Open
+                  </Button>
+                }
+              />
+            </Stack>
+          ))}
+      </Stack>
       <AdultOnly>
         <Alert
           tone="danger"

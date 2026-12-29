@@ -109,6 +109,14 @@ describe('Timeline', () => {
     }
   });
 
+  it('her tonun noktası kendi rengindedir', async () => {
+    const tones = [undefined, 'info', 'correct', 'not-yet', 'danger'] as const;
+    const { container } = await render(wide(tones.map((tone, index) => ({ id: String(index), title: `Olay ${index}`, at: at(24, 9 + index), icon: InfoIcon, tone }))), { audience: 'adult' });
+    const color = (tone: string) => getComputedStyle(container.querySelector(`.ds-notice__icon[data-tone='${tone}']`)!).backgroundColor;
+    const none = getComputedStyle(container.querySelector('.ds-notice__icon:not([data-tone])')!).backgroundColor;
+    expect(new Set([none, color('correct'), color('not-yet'), color('danger')]).size).toBe(4);
+  });
+
   it('dar kapta saat başlığın altına iner, küçük boyda yanında kalır; geniş kapta ikisinde de yanındadır', async () => {
     const beside = async (size: 'sm' | 'md', width: number, title = 'Listening in London') => {
       const { container } = await render(wide([{ ...week[1]!, title }], size, width), { audience: 'adult' });

@@ -26,7 +26,7 @@
     },
     "cushion": {
       "$type": "color",
-      "$description": "Rengi bu küçük yastık taşır; kutunun zemini yalnızca `danger` tonunda değişir. Yastık, durduğu kutunun zemininden her modda ayrılır",
+      "$description": "Rengi bu küçük yastık taşır; kutunun zemini yalnızca renkli hâlde değişir. Yastık, durduğu kutunun zemininden her modda ayrılır",
       "neutral": {
         "$value": "{fill.secondary.default}"
       },
@@ -41,7 +41,7 @@
       },
       "danger": {
         "$value": "{fill.danger.default}",
-        "$description": "Dolu kırmızı. Yanında hep uyarı ikonu ve başlık durur"
+        "$description": "Timeline'ın noktası. Alert, Banner ve Toast'ta danger kutusu zaten renklidir"
       }
     },
     "icon": {
@@ -61,6 +61,76 @@
       "danger": {
         "$value": "{text.on-danger}"
       }
+    },
+    "tint": {
+      "$type": "color",
+      "$description": "Renkli kutu: zemini, kenarı ve ikon yastığı haberin renginde. `danger` her zaman böyledir. Kenar, süre çizgisinin de rengidir",
+      "info": {
+        "fill": {
+          "$value": "{fill.info.subtle}"
+        },
+        "edge": {
+          "$value": "{border.info}"
+        },
+        "cushion": {
+          "$value": "{fill.info.default}"
+        },
+        "icon": {
+          "$value": "{text.on-info}"
+        }
+      },
+      "correct": {
+        "fill": {
+          "$value": "{fill.correct.subtle}"
+        },
+        "edge": {
+          "$value": "{border.correct}"
+        },
+        "cushion": {
+          "$value": "{border.correct}"
+        },
+        "icon": {
+          "$value": "{fill.correct.subtle}"
+        }
+      },
+      "not-yet": {
+        "fill": {
+          "$value": "{fill.not-yet.subtle}"
+        },
+        "edge": {
+          "$value": "{border.not-yet}"
+        },
+        "cushion": {
+          "$value": "{fill.not-yet.default}"
+        },
+        "icon": {
+          "$value": "{text.on-not-yet}"
+        }
+      },
+      "danger": {
+        "fill": {
+          "$value": "{fill.danger.subtle}"
+        },
+        "edge": {
+          "$value": "{border.danger}"
+        },
+        "cushion": {
+          "$value": "{fill.danger.default}"
+        },
+        "icon": {
+          "$value": "{text.on-danger}"
+        }
+      }
+    },
+    "time-height": {
+      "$type": "dimension",
+      "$value": "{ref.size.4}",
+      "$description": "Kalan süreyi gösteren, kısalan çizgi"
+    },
+    "time-fill": {
+      "$type": "color",
+      "$value": "{icon.soft}",
+      "$description": "Tonu olmayan haberin süre çizgisi. Öbürlerinde çizgi, renkli kutunun kenarıyla aynıdır"
     }
   }
 }

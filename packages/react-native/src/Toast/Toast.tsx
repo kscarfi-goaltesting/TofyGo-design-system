@@ -16,9 +16,10 @@ import { Leaving } from '../internal/leaving.tsx';
 import type { Path } from '../internal/motion.ts';
 import { useWay } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
-import { Notice, noticeBox, useNoticeText } from '../internal/notice.tsx';
+import { Notice, useNoticeBox, useNoticeText } from '../internal/notice.tsx';
 import { useScreenReader } from '../internal/screen-reader.ts';
 import { useWindowInsets } from '../internal/screen.ts';
+import { TimeContext, TimeLine, type NoticeTime } from '../internal/time-line.tsx';
 import { pickStage, putLayer, ToastStageContext, type StageLayer, type ToastStage } from '../internal/toast-stage.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
@@ -26,15 +27,18 @@ export type { ToastActions, ToastContent, ToastProviderProps } from '@ds/core';
 export interface ToastProps extends CoreToastProps, NativeProps {}
 
 /** Haberin kutusu. Uygulamada `useToast` çizer; belgede ve görsel testte tek başına durur. */
-export function Toast({ title, description, tone = 'neutral', icon, action, onClose, testID, style, ref }: ToastProps) {
+export function Toast({ title, description, tone = 'neutral', variant, showTime, icon, action, onClose, testID, style, ref }: ToastProps) {
   const t = useTokens();
   const token = t.toast;
   const fitItem = useFitItem(false);
+  const { tint, time: line } = useNoticeBox(tone, variant);
+  const time = use(TimeContext);
   return (
-    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, noticeBox(t, tone, token), style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, tint && { borderColor: tint.edge, backgroundColor: tint.fill }, style]}>
       <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>
         <Notice
           tone={tone}
+          variant={variant}
           icon={icon}
           title={title}
           onClose={onClose}
@@ -50,6 +54,7 @@ export function Toast({ title, description, tone = 'neutral', icon, action, onCl
           {description}
         </Notice>
       </View>
+      {showTime && time !== null && <TimeLine {...line} radius={token.radius - t.lineWidth.control} time={time ?? null} />}
     </View>
   );
 }
@@ -98,7 +103,7 @@ export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   const stage = useMemo<ToastStage>(() => {
     const region = held && (
       <OwnScope app={scope} tokens={tokens}>
-        <ToastSpot key={held.id} content={held.content} arrives={!isSeen} closing={closing} queue={queue} />
+        <ToastSpot key={held.id} content={held.content} duration={held.duration} isTimed={held.isTimed} arrives={!isSeen} closing={closing} queue={queue} />
       </OwnScope>
     );
     return { place, region, setLayer, dropLayer };
@@ -155,9 +160,7 @@ function ToastVoice({ content, isTimed, queue, onDrawn }: { content: ToastConten
   useEffect(() => announce(said), [said]);
 
   // Ekran okuyucuyla butona ulaşmak zaman alır: içinde iş olan haber kendiliğinden kapanmaz.
-  const reader = useScreenReader();
-  // Hata da okunup kapatılmadan gitmez; uygulama kendi süresini verdiyse o geçerlidir.
-  const waits = (reader && Boolean(content.action)) || (content.tone === 'danger' && !isTimed);
+  const waits = useWaits(content, isTimed);
   useEffect(() => {
     if (!waits) return;
     queue.pause('focus');
@@ -166,13 +169,19 @@ function ToastVoice({ content, isTimed, queue, onDrawn }: { content: ToastConten
   return null;
 }
 
+/** Haber kapatılana kadar durur mu? Hata okunup kapatılmadan gitmez; uygulama kendi süresini verdiyse o geçerlidir. */
+function useWaits({ action, tone }: ToastContent, isTimed: boolean): boolean {
+  const reader = useScreenReader();
+  return (reader && Boolean(action)) || (tone === 'danger' && !isTimed);
+}
+
 /** Haber üstten iner, oraya döner. */
 const drop: Path = { away: [{ translateY: '-100%' }], home: [{ translateY: '0%' }] };
 /** Bu hızdan (px/sn) çabuk itilen haber, yol kısa da olsa gider. */
 const FLICK = 500;
 
 /** Haberin ekrandaki yeri. Üstten gelir: ana buton her zaman alttadır, haber onu örtmez. */
-function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent; arrives: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
+function ToastSpot({ content, duration: whole, isTimed, arrives, closing, queue }: { content: ToastContent; duration: number | null; isTimed: boolean; arrives: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
   const t = useTokens();
   const insets = useWindowInsets();
   const { action } = content;
@@ -180,6 +189,13 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
   const way = useWay(t.motion.open, drop, { closing, here: !arrives });
   // Parmak üstündeyken pencere değişirse bırakıldığı haberi buraya gelmez.
   useEffect(() => () => queue.resume('touch'), [queue]);
+
+  // Giderken çizgi olduğu yerde kalır: sıradaki haberin süresi buraya yazılmaz.
+  const { left, paused } = useToastQueue(queue);
+  const waits = useWaits(content, isTimed);
+  const running = !closing && !waits && whole !== null && left !== null ? { left, total: whole, paused } : null;
+  const [time, setTime] = useState<NoticeTime | null>(running);
+  if (running && (running.left !== time?.left || running.paused !== time.paused || running.total !== time.total)) setTime(running);
 
   const close = () => queue.dismiss();
   const offset = useSharedValue(0);
@@ -215,19 +231,21 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
           >
             <Animated.View style={[styles.hold, way]}>
               <Leaving when={closing}>
-                <Toast
-                  {...content}
-                  onClose={close}
-                  action={
-                    action && {
-                      label: action.label,
-                      onPress: () => {
-                        action.onPress();
-                        close();
-                      },
+                <TimeContext value={time}>
+                  <Toast
+                    {...content}
+                    onClose={close}
+                    action={
+                      action && {
+                        label: action.label,
+                        onPress: () => {
+                          action.onPress();
+                          close();
+                        },
+                      }
                     }
-                  }
-                />
+                  />
+                </TimeContext>
               </Leaving>
             </Animated.View>
           </Animated.View>

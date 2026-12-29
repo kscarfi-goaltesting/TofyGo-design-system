@@ -1,4 +1,4 @@
-import { createToastQueue, resetWarnings, type ToastContent } from '@ds/core';
+import { createToastQueue, messageTones, resetWarnings, type ToastContent } from '@ds/core';
 import { act } from 'react';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -159,5 +159,29 @@ describe('Toast', () => {
     const { getByText, container } = await render(<Toast title="Report saved" tone="correct" description="It is in Class 4B." onClose={() => {}} />);
     await expect.element(getByText('It is in Class 4B.')).toBeVisible();
     await expectNoAxeProblems(container);
+  });
+
+  it('renkli biçimde zemin tonu söyler; önemli haber her biçimde renklidir', async () => {
+    const { getByTestId, container } = await render(
+      messageTones.flatMap((tone) => [<Toast key={tone} tone={tone} testID={tone} title="Report saved" />, <Toast key={`${tone}-tinted`} tone={tone} variant="tinted" testID={`${tone}-tinted`} title="Report saved" />]),
+      { audience: 'adult' },
+    );
+    const fill = (id: string) => getComputedStyle(getByTestId(id).element()).backgroundColor;
+    expect(new Set(messageTones.map((tone) => fill(`${tone}-tinted`))).size).toBe(messageTones.length);
+    for (const tone of messageTones) expect(fill(tone) === fill(`${tone}-tinted`), tone).toBe(tone === 'danger');
+    await expectNoAxeProblems(container);
+  });
+
+  it('istenirse kalan süreyi çizgiyle gösterir, süre durunca çizgi de durur', async () => {
+    const { getByRole, getByText } = await render(<ToastProvider><Save content={{ title: 'Report saved', tone: 'correct', showTime: true }} duration={6000} /></ToastProvider>, { audience: 'adult' });
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    const text = getByText('Report saved', { exact: true });
+    await expect.element(text).toBeVisible();
+    const line = () => document.querySelector('.ds-time-line__fill');
+    await expect.poll(line).not.toBeNull();
+    await userEvent.hover(text);
+    await expect.poll(() => line()?.hasAttribute('data-paused')).toBe(true);
+    await userEvent.unhover(text);
+    await expect.poll(() => line()?.hasAttribute('data-paused')).toBe(false);
   });
 });

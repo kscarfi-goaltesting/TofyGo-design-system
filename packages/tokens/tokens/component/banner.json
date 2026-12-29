@@ -28,17 +28,7 @@
     "fill": {
       "$type": "color",
       "$value": "{fill.neutral.default}",
-      "$description": "`danger` dışında her tonda aynı sakin zemin"
-    },
-    "danger-fill": {
-      "$type": "color",
-      "$value": "{fill.danger.subtle}",
-      "$description": "Tehlikeli ya da başarısız olanı anlatan şerit"
-    },
-    "danger-border": {
-      "$type": "color",
-      "$value": "{border.danger}",
-      "$description": "Açık kırmızı zemin yüzeyden zor ayrılır; kenar ayırır"
+      "$description": "Renkli olmayan kutuda her tonda aynı sakin zemin"
     }
   }
 }

@@ -58,8 +58,8 @@
     },
     "fill": {
       "$type": "color",
-      "$value": "{surface.record}",
-      "$description": "Karakterin sözüyle aynı kâğıt"
+      "$value": "{surface.overlay}",
+      "$description": "Beyaz: açılan öbür katmanlarla aynı kâğıt. Koyu temada da ışıklıdır"
     },
     "text": {
       "$type": "color",

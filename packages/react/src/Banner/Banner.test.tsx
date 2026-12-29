@@ -127,4 +127,37 @@ describe('Banner', () => {
     );
     await expectNoAxeProblems(container);
   });
+
+  it('renkli biçimde zemin tonu söyler; önemli haber her biçimde renklidir', async () => {
+    const { getByTestId, container } = await render(
+      messageTones.flatMap((tone) => [<Banner key={tone} tone={tone} testID={tone} title={`Report ${tone}`} />, <Banner key={`${tone}-tinted`} tone={tone} variant="tinted" testID={`${tone}-tinted`} title={`Report ${tone}, tinted`} />]),
+      { audience: 'adult' },
+    );
+    const fill = (id: string) => getComputedStyle(getByTestId(id).element().querySelector('.ds-banner__panel')!).backgroundColor;
+    expect(new Set(messageTones.map((tone) => fill(`${tone}-tinted`))).size).toBe(messageTones.length);
+    for (const tone of messageTones) expect(fill(tone) === fill(`${tone}-tinted`), tone).toBe(tone === 'danger');
+    await expectNoAxeProblems(container);
+  });
+
+  it('süresi dolunca kapanır; fare üstündeyken bekler', async () => {
+    const onClose = vi.fn();
+    const { getByTestId } = await render(<Banner title="Saved" closeAfter={1200} onClose={onClose} testID="banner" />, { audience: 'adult' });
+    await userEvent.hover(getByTestId('banner'));
+    await expect.poll(() => getByTestId('banner').element().querySelector('.ds-time-line__fill')?.hasAttribute('data-paused')).toBe(true);
+    await new Promise((done) => setTimeout(done, 1500));
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.unhover(getByTestId('banner'));
+    await expect.poll(() => onClose.mock.calls.length, { timeout: 4000 }).toBe(1);
+  });
+
+  it('süre çizgisi yalnız yetişkin ekranında çizilir; çocukta haber yine kendiliğinden gider', async () => {
+    const onClose = vi.fn();
+    for (const audience of ['child', 'adult'] as const) {
+      const { container, unmount } = await render(<Banner title="Saved" closeAfter={9000} testID="banner" />, { audience });
+      expect(container.querySelector('.ds-time-line') !== null, audience).toBe(audience === 'adult');
+      await unmount();
+    }
+    await render(<Banner title="Saved" closeAfter={300} onClose={onClose} />);
+    await expect.poll(() => onClose.mock.calls.length, { timeout: 3000 }).toBe(1);
+  });
 });

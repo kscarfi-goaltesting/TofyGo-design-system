@@ -13,7 +13,7 @@ export default {
     story: 'WithAction',
     parts: [
       { name: 'Şerit', selector: '.ds-banner__panel', text: 'Kenardan kenara tek renk zemin. Köşesi yoktur, sayfadan renk farkıyla ayrılır.' },
-      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır.' },
+      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Sakin şeritte tonu bu küçük daire taşır. `variant="tinted"` verilince zemin de tonun rengini alır.' },
       { name: 'Başlık', selector: '.ds-notice__title', text: 'Ne olduğunu tek cümleyle söyler.' },
       { name: 'Açıklama', selector: '.ds-notice__description', text: 'Neyin hâlâ çalıştığını ya da ne yapılacağını söyler.' },
       { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş, sessiz ve küçük buton.' },
@@ -26,6 +26,9 @@ export default {
     { id: 'one-at-a-time', do: 'Üstte tek şerit, en önemli haber.', dont: 'Üst üste iki şerit.', why: 'Telefonda iki şerit ekranın üçte birini kaplar. Çocuğun yapacağı iş aşağıda kalır.' },
   ],
   behavior: [
+    { topic: 'Renkli zemin', text: '`variant="tinted"` şeridi tonun rengine boyar ve altına aynı renkte ince bir kenar çeker. `danger` her zaman renklidir.' },
+    { topic: 'Kendiliğinden kapanma', text: '`closeAfter={6000}` ile şerit altı saniye sonra kapanır. Alttaki çizgi kalan süreyle birlikte kısalır. Fare üstündeyken, odaktayken, dokunurken ve sekme gizliyken süre durur.' },
+    { topic: 'Çocuk ekranında süre', text: 'Şerit yine kendiliğinden kapanır ama çizgi çizilmez: çocuk ekranında geri sayım yoktur.' },
     { topic: 'Yeri', text: '`SafeAreaScreen` içinde `banner` alanına verilir. Saatin altından başlar, kaydırınca sayfayla birlikte gider.' },
     { topic: 'Kapanma', text: 'Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır.' },
     { topic: 'Yeniden gösterme', text: 'Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez.' },
@@ -39,6 +42,7 @@ export default {
     story: 'OnPage',
     moments: [
       { when: 'Geliş', what: 'Hareketsiz belirir. Sayfanın üstünde zıplayan bir şey okumayı böler.', tokens: [] },
+      { when: '`closeAfter` verilince', what: 'Alttaki çizgi süre boyunca aynı hızla kısalır. Süre durunca o da durur.', tokens: [] },
       { when: 'Kapanış', what: 'Şerit yukarı kayar ve üst kenarda kaybolur. Ekrana dokunulursa hareket orada biter.', tokens: ['motion.open'] },
       { when: 'Azaltılmış hareket', what: 'Kaymaz, olduğu yerde 150 ms içinde silinir.', tokens: ['motion.reduced'] },
     ],
@@ -58,7 +62,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner.' },
     ],
     says: ['Note: No internet right now. Lessons on this phone still work.', 'Close, button'],
-    notes: ['Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web\'de beklemeden, öbürleri sırası gelince okunur.', 'Web\'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.'],
+    notes: ['Okunması zaman alan ya da içinde iş olan haberde `closeAfter` kullanılmaz. Native’de ekran okuyucu açıkken süre hiç işlemez.', 'Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web\'de beklemeden, öbürleri sırası gelince okunur.', 'Web\'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.'],
   },
   related: ['Alert', 'Toast', 'PageHeader'],
 } satisfies ComponentDoc;

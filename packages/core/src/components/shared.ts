@@ -29,6 +29,10 @@ export type BreakpointName = (typeof breakpointNames)[number];
 export const messageTones = ['info', 'correct', 'not-yet', 'danger'] as const;
 export type MessageTone = (typeof messageTones)[number];
 
+/** Haberin zemini. `tinted` zemini ve kenarı da haberin rengine boyar. */
+export const messageVariants = ['neutral', 'tinted'] as const;
+export type MessageVariant = (typeof messageVariants)[number];
+
 /** İçeriğin dili. Ekran okuyucu doğru sesle okur. */
 export type ContentLanguage = 'en' | 'tr';
 

@@ -1,5 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
-import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@ds/core';
+import { AlertTexts, commonTexts, useMessages, type MessageTone, type MessageVariant } from '@ds/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -10,8 +10,18 @@ export type NoticeTone = MessageTone | 'neutral';
 
 const icons: Partial<Record<NoticeTone, IconData>> = { info: InfoIcon, correct: CheckCircleIcon, 'not-yet': NotYetIcon, danger: WarningIcon };
 
+/** Sonucun zemini her temada ışıklıdır: koyu temada da açık temanın renklerini taşır. */
+const isResult = (tone: NoticeTone) => tone === 'correct' || tone === 'not-yet';
+
+/** Kutunun rengi. `danger` her zaman renklidir, öbürleri istenince. Kutu bu özellikleri kendi köküne yayar. */
+export function tintOf(tone: NoticeTone, variant: MessageVariant = 'neutral') {
+  const tint = tone === 'danger' || (variant === 'tinted' && tone !== 'neutral') ? tone : undefined;
+  return { 'data-tint': tint, 'data-lit': (tint && isResult(tint)) || undefined };
+}
+
 export interface NoticeProps {
   tone: NoticeTone;
+  variant?: MessageVariant | undefined;
   icon?: IconData | undefined;
   title: string;
   /** Kutunun adı başlıktan geliyorsa. */
@@ -22,17 +32,18 @@ export interface NoticeProps {
 }
 
 /** Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir. */
-export function Notice({ tone, icon = icons[tone], title, titleId, children, action, onClose }: NoticeProps) {
+export function Notice({ tone, variant, icon = icons[tone], title, titleId, children, action, onClose }: NoticeProps) {
   const messages = useMessages(AlertTexts);
   const common = useMessages(commonTexts);
   const { theme } = useApp();
   useAdultOnly('danger', tone === 'danger');
+  const box = tintOf(tone, variant);
   return (
-    <div className="ds-notice" data-icon={icon && ''} data-tone={tone} data-theme={theme}>
+    <div className="ds-notice" data-icon={icon && ''} data-tone={tone} data-tint={box['data-tint']} data-theme={box['data-lit'] ? 'light' : theme}>
       <div className="ds-notice__main">
         <div className="ds-notice__body">
           {icon && (
-            <span className="ds-notice__icon" data-tone={tone} data-lit={tone === 'correct' || tone === 'not-yet' || undefined}>
+            <span className="ds-notice__icon" data-tone={tone} data-lit={isResult(tone) || undefined}>
               <Icon icon={icon} tone="inherit" />
             </span>
           )}

@@ -1,4 +1,5 @@
 .ds-toast {
+  position: relative;
   inline-size: fit-content;
   min-inline-size: 0;
   max-inline-size: min(100%, var(--ds-toast-width));
@@ -6,11 +7,13 @@
   border: var(--ds-line-width-control) solid var(--ds-toast-border);
   border-radius: var(--ds-toast-radius);
   background-color: var(--ds-toast-fill);
+  --_radius: var(--ds-toast-radius);
+  --_line: var(--ds-line-width-control);
 }
 
-.ds-toast:where([data-tone='danger']) {
-  border-color: var(--ds-toast-danger-border);
-  background-color: var(--ds-toast-danger-fill);
+.ds-toast:where([data-tint]) {
+  border-color: var(--_edge);
+  background-color: var(--_box);
 }
 
 /* Haberin yeri: ekranın üstü, ortası. Altındaki sayfa basılmayı sürdürür. */

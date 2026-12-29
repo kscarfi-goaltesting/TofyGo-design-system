@@ -13,8 +13,8 @@ export default {
   anatomy: {
     story: 'WithAction',
     parts: [
-      { name: 'Zemin', selector: '.ds-alert', text: 'Her tonda aynı sakin lila. Hem sayfanın hem kartın üstünde görünür.' },
-      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.' },
+      { name: 'Zemin', selector: '.ds-alert', text: 'Kendiliğinden her tonda aynı sakin liladır. `variant="tinted"` zemini ve kenarı tonun rengine boyar.' },
+      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Sakin kutuda tonu bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.' },
       { name: 'Başlık', selector: '.ds-notice__title', text: 'Ne olduğunu söyler. Tek başına okununca da anlaşılır.' },
       { name: 'Açıklama', selector: '.ds-notice__description', text: 'Ne yapılacağını söyler. En fazla iki cümle.' },
       { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş. Sessiz ve küçük butondur.' },
@@ -25,8 +25,10 @@ export default {
     { id: 'quiet-action', do: 'İçindeki eylem sessiz buton.', dont: 'İçindeki eylem dolu mor buton.', why: 'Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.' },
     { id: 'one-box', do: 'Aynı konudaki bilgiler tek kutuda.', dont: 'Her cümle kendi kutusunda.', why: 'Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.' },
     { id: 'danger-rare', audience: 'adult', do: 'Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.', dont: 'Sıradan bir not da kırmızı.', why: 'Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
+    { id: 'one-tint', do: 'Yalnızca en önemli kutu renkli.', dont: 'Sayfadaki her kutu renkli.', why: 'Her şey renkliyken hiçbiri öne çıkmaz. Rengi, kişinin ilk görmesi gereken habere verin.' },
   ],
   behavior: [
+    { topic: 'Renkli zemin', text: '`variant="tinted"` ile zemin, kenar ve ikon yastığı tonun rengini alır. `danger` her zaman renklidir. Yeşil ve sarı kutu koyu temada da ışıklı kalır, yazısı koyudur.' },
     { topic: 'Dar kap', text: 'Eylem yazının altına iner ve yazıyla aynı hizada başlar.' },
     { topic: 'Geniş kap', text: 'Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer.' },
     { topic: 'Uzun metin', text: 'Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar.' },

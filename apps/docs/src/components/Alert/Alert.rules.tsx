@@ -51,4 +51,19 @@ export default {
       </Alert>
     ),
   },
+  'one-tint': {
+    do: (
+      <Stack gap="xs">
+        <Alert tone="correct" variant="tinted" title="Saved to your notebook" />
+        <Alert title="New words are ready" />
+      </Stack>
+    ),
+    dont: (
+      <Stack gap="xs">
+        <Alert tone="correct" variant="tinted" title="Saved to your notebook" />
+        <Alert tone="info" variant="tinted" title="New words are ready" />
+        <Alert tone="not-yet" variant="tinted" title="One word to go" />
+      </Stack>
+    ),
+  },
 } satisfies RuleExamples;
