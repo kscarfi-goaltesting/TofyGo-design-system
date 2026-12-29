@@ -1,11 +1,12 @@
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { SpeechBubbleTexts, useMessages, type SpeechBubbleProps as CoreSpeechBubbleProps } from '@ds/core';
+import { letterWidth, SpeechBubbleTexts, useMessages, type SpeechBubbleProps as CoreSpeechBubbleProps } from '@ds/core';
 import { useFitItem } from '../internal/container.tsx';
 import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface SpeechBubbleProps extends CoreSpeechBubbleProps, NativeProps {}
 
@@ -18,6 +19,8 @@ export function SpeechBubble({ children, side = 'start', lang, size = 'md', test
   const t = useLitTokens(true);
   const fitItem = useFitItem(false);
   const token = t.speechBubble;
+  // Büyük yazıda karakterin yanında kalan yer dardır: kelime bölünmez, yazı küçülür.
+  const { type, lines } = useWholeWords(children, token.type[size], letterWidth);
   return (
     <Animated.View
       ref={ref as never}
@@ -33,7 +36,7 @@ export function SpeechBubble({ children, side = 'start', lang, size = 'md', test
         animate([enter(t)[side], t.motion.appear], [fade, t.motion.fade]),
       ]}
     >
-      <Text style={[token.type[size], { color: token.text }]}>{children}</Text>
+      <Text {...lines} style={[type, { color: token.text }]}>{children}</Text>
     </Animated.View>
   );
 }
