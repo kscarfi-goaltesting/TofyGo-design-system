@@ -13,9 +13,42 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `2.1.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.1.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `3.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
 
 Bileşen token’ı bu kuralın dışındadır: boyadığı parça kalkınca küçük sürümde de kalkabilir. Kalkanların adını bu sayfa yazar.
+
+## 3.0.0
+
+Kenarlar yumuşadı, haber bileşenleri renk ve süre aldı, iki bileşen kalktı. Ekranda dört şey kendiliğinden değişir:
+
+- **Kenarlar yumuşak.** Kart, şık ve sessiz buton açık lila bir çizgi alır. Giriş alanının kenarı da açıldı ama 3:1 oranını korur.
+- **Şıklar büyüdü.** `lg` 64, `xl` 72 piksel. Kısa ekranda eski boyuna iner.
+- **Tofy çubuğun arkasından çıkar.** [FeedbackBar](bilesenler/feedback-bar.md) içinde daha büyüktür, sözden yer almaz.
+- **Beyaz zemin.** [AudioPlayer](bilesenler/audio-player.md) ve [CoachMark](bilesenler/coach-mark.md) beyazdır.
+
+Var olanlara eklenenler:
+
+| Bileşen | Yeni |
+| --- | --- |
+| [AspectRatio](bilesenler/aspect-ratio.md), [Image](bilesenler/image.md) | On iki oran: kareden `21:9` ve `9:16` arasına |
+| [Avatar](bilesenler/avatar.md), [AvatarGroup](bilesenler/avatar-group.md) | `shape="circle"` |
+| [Indicator](bilesenler/indicator.md) | `tone` ile dokuz renk |
+| [Calendar](bilesenler/calendar.md), [DatePicker](bilesenler/date-picker.md) | Ay ve yıl butonu |
+| [ThemeSwitch](bilesenler/theme-switch.md), [LanguageSwitch](bilesenler/language-switch.md) | `shape="pill"` |
+| [Stepper](bilesenler/stepper.md) | `orientation="vertical"` |
+| [Alert](bilesenler/alert.md), [Toast](bilesenler/toast.md), [Banner](bilesenler/banner.md) | `variant="tinted"` ile renkli zemin |
+| [Banner](bilesenler/banner.md), [Toast](bilesenler/toast.md) | `closeAfter` ve `showTime`: süreyle kapanır. Kısalan çizgi yalnızca yetişkin ekranındadır |
+| [AudioPlayer](bilesenler/audio-player.md) | `tone="record"` eski krem kâğıdı verir |
+
+### 2.1.0’dan geçiş
+
+| 2.1.0 | 3.0.0 |
+| --- | --- |
+| `Footer` | Yok. [Stack](bilesenler/stack.md) ve [Link](bilesenler/link.md) ile kendi alt bilginizi kurun |
+| `CityWindow` | Yok. Şehri [LearningImage](bilesenler/learning-image.md) ya da [SceneCard](bilesenler/scene-card.md) gösterir |
+| `SafeAreaScreen` ve `Surface` içinde `city` | Yok. Prop’u silin, zemin sade kalır |
+| Krem `AudioPlayer` | `AudioPlayer tone="record"` |
+| `footer.*`, `city-window.*`, `day.*` token’ları | Yok |
 
 ## 2.1.0
 

@@ -395,8 +395,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `chip.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `chip.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `chip.border.default` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
+| `chip.border.hover` | `#9c86cc` | `border.soft-hover` |
 | `chip.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `chip.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |

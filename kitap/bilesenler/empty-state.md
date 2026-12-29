@@ -313,7 +313,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `empty-state.border` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
 | `empty-state.gap` | 24 px | `space.md` |
 | `empty-state.padding.md` | 24 px | `space.md` |
 | `empty-state.padding.lg` | 48 px | `space.xl` |

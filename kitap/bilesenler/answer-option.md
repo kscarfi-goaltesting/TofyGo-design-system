@@ -145,20 +145,21 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
-| **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
-| **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+| **lg** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
+| **xl** | 72 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 | **fill** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
+| **Dokunma alanı** | Kutunun dört yanından 4 px taşar: kenara basan parmak da şıkkı seçer. İki şıkkın alanı arasında 8 px kalır, komşusu seçilmez. |
 | **Dokununca** | Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz. |
 | **Sonucun yeri** | Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır. |
 | **Uzun yazı** | İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez. |
 | **Koyu tema** | Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur. |
 | **Denenmiş şık** | Bir daha seçilmez ama okunur. Öbür şıklar açık kalır. |
-| **Boylar** | `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir. |
+| **Boylar** | `lg` 64 px, `xl` 72 px. Kısa ekranda 56 ve 64 px’e iner, böylece bütün şıklar görünür. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir. |
 | **Dar kap** | Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır. |
 | **Boş hâl** | Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz. |
 | **Hata hâli** | Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur. |
@@ -271,7 +272,7 @@ export default function Example() {
   const [answer, setAnswer] = useState<string | null>(null);
   const status = (value: string) => (answer !== value ? 'idle' : value === 'key' ? 'correct' : 'not-yet');
   return (
-    <Stack gap="xs">
+    <Stack gap="md">
       <AnswerOption value="hat" label="a hat" word="hat" status={status('hat')} onChoose={setAnswer} />
       <AnswerOption value="key" label="a key" word="key" status={status('key')} onChoose={setAnswer} />
       <Button variant="quiet" onPress={() => setAnswer(null)}>
@@ -296,7 +297,7 @@ export default function Example() {
   const [answer, setAnswer] = useState<string | null>(null);
   const status = (value: string) => (answer !== value ? 'idle' : value === 'key' ? 'correct' : 'not-yet');
   return (
-    <Stack gap="xs">
+    <Stack gap="md">
       <AnswerOption value="hat" label="a hat" word="hat" status={status('hat')} onChoose={setAnswer} />
       <AnswerOption value="key" label="a key" word="key" status={status('key')} onChoose={setAnswer} />
       <Button variant="quiet" onPress={() => setAnswer(null)}>
@@ -349,15 +350,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerOption okur: 25 bileşen token'ı</summary>
+<summary>AnswerOption okur: 30 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `answer-option.art-size` | 48 px | `size.icon.lg` |
 | `answer-option.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `answer-option.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `answer-option.border.default` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `answer-option.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `answer-option.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `answer-option.border.hover` | `#9c86cc` | `border.soft-hover` |
 | `answer-option.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `answer-option.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
@@ -367,8 +368,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `answer-option.gap` | 8 px | `space.xs` |
-| `answer-option.height.lg` | 56 px | `size.control.lg` |
-| `answer-option.height.xl` | 64 px | `size.control.xl` |
+| `answer-option.height.lg` | 64 px | `ref.size.64` |
+| `answer-option.height.short-lg` | 56 px | `size.control.lg` |
+| `answer-option.height.short-xl` | 64 px | `size.control.xl` |
+| `answer-option.height.xl` | 72 px | `ref.size.72` |
+| `answer-option.height-share.lg` | 0.0875 |  |
+| `answer-option.height-share.xl` | 0.1 |  |
 | `answer-option.padding` | 16 px | `space.sm` |
 | `answer-option.padding-block` | 8 px | `inner.sm` |
 | `answer-option.picture-least` | 48 px | `ref.size.48` |
@@ -377,6 +382,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.picture-size` | 96 px | `ref.size.96` |
 | `answer-option.picture-wide` | 160 px | `ref.size.160` |
 | `answer-option.radius` | 16 px | `radius.field.lg` |
+| `answer-option.reach` | 4 px | `ref.size.4` |
 | `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 
 </details>

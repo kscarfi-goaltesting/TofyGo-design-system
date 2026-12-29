@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge) |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge) |
 
 ## Ne zaman kullanılır
 
@@ -148,7 +148,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Güvenli alan** | Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir. |
 | **Saat ve pil** | Telefonda rengi altındaki zemine uyar: açık zeminde koyu, koyu ve mor zeminde beyaz. Ayrıca bir ayar gerekmez. |
 | **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
-| **Şehir penceresi** | `emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
 | **Tepedeki haber** | `banner` alanına bir `Banner` verilir. Saatin altından başlar, iki kenara kadar uzanır ve sayfayla birlikte kayar. |
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
 | **İki alt çubuk** | Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar. |
@@ -246,7 +245,6 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | Ekranın içeriği. |
 | `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın işi: `page` okunan ekran, `welcome` karşılama, `finale` kapanış. Bütün adları Surface sayfasında. |
 | `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev amblem. Ekranda bir tane bulunur. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. |
 | `scroll` | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | `banner` | `ReactNode` |  | Ekranın tepesinde kenardan kenara duran haber: Banner. Güvenli payın altından başlar, sayfayla birlikte kayar. |
 | `footer` | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |

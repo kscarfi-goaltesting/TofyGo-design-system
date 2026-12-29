@@ -339,7 +339,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default` `space.md`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default`
 
 ## Yakın bileşenler
 

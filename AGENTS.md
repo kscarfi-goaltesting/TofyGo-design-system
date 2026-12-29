@@ -18,8 +18,8 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-react-2.1.0.tgz $R/tofygo-icons-2.1.0.tgz $R/tofygo-art-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-react-3.0.0.tgz $R/tofygo-icons-3.0.0.tgz $R/tofygo-art-3.0.0.tgz
 ```
 
 ```tsx
@@ -40,8 +40,8 @@ export default function Root() {
 React Native, with Expo:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-react-native-2.1.0.tgz $R/tofygo-icons-2.1.0.tgz $R/tofygo-art-2.1.0.tgz $R/tofygo-motion-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-react-native-3.0.0.tgz $R/tofygo-icons-3.0.0.tgz $R/tofygo-art-3.0.0.tgz $R/tofygo-motion-3.0.0.tgz
 npx expo install expo-font lottie-react-native react-native-gesture-handler react-native-keyboard-controller react-native-reanimated react-native-safe-area-context react-native-svg react-native-worklets
 ```
 
@@ -80,8 +80,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-player-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-player-3.0.0.tgz
 ```
 
 ```tsx
@@ -194,7 +194,7 @@ const next = () => {
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
 <!-- ds:begin components -->
-The system has 144 components.
+The system has 142 components.
 
 ### Text and layout
 
@@ -279,7 +279,6 @@ The system has 144 components.
 - `SkipLink`: Takes a keyboard user past the menu to the content. React only.
 - `SideNavigation`: The menu on the left side of tablet and desktop, between main pages.
 - `ActionBar`: The one main action at the bottom of the screen; stays in place while content scrolls.
-- `Footer`: The end of a page for adults: links in groups, the language and the rights line. Adult screens only.
 
 ### Overlays and messages
 
@@ -351,7 +350,6 @@ The system has 144 components.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
 - `StampPress`: The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
-- `CityWindow`: A window where four cities show through the fingers of a giant paw.
 - `VisitedDays`: Shows the seven days of this week with prints, and the total days in words.
 - `InkCounter`: Counts the ink drops collected from tasks.
 - `TaskStars`: Shows how many of four stars a finished task got.

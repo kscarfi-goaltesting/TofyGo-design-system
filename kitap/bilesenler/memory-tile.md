@@ -463,7 +463,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
 | `memory-tile.radius.lg` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.default` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 

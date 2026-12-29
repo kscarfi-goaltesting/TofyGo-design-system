@@ -172,7 +172,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dev iz nerede** | Uygulamada yalnızca karşılamanın ilk ekranında durur. Kartta, listede, kutlamada ve yetişkin ekranında verilmez. |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
-| **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez. |
 | **Koyu ve açık yüzey** | `brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer. |
 | **Koyu temada kart** | `record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner. |
 | **Koyu temada tam ekran** | Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar. |
@@ -277,7 +276,6 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | Zeminin üstünde duran her şey. Yazı ve ikon rengi zemine göre kendiliğinden değişir. |
 | `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` | `'page'` | Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. |
 | `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. |
@@ -303,11 +301,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Surface okur: 5 bileşen token'ı</summary>
+<summary>Surface okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `city-window.width.lg` | 480 px | `ref.size.480` |
 | `image.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `surface.padding.md` | 24 px | `space.md` |
 | `surface.padding.lg` | 32 px | `space.lg` |
@@ -315,7 +312,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `border.correct` `border.danger` `border.info` `border.not-yet` `border.placeholder` `border.selected` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `fill.secondary.default` `fill.secondary.on-calm` `icon.correct` `icon.danger` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `line-width.control` `logo.first` `logo.second` `size.content.narrow` `surface.default` `surface.raised` `text.danger` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `border.correct` `border.danger` `border.info` `border.not-yet` `border.placeholder` `border.selected` `border.soft` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `fill.secondary.default` `fill.secondary.on-calm` `icon.correct` `icon.danger` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `line-width.control` `logo.first` `logo.second` `size.content.narrow` `surface.default` `surface.raised` `text.danger` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
 
 ## Yakın bileşenler
 

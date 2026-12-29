@@ -341,7 +341,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `field.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `field.border` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `field.border-hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `field.correct-border` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `field.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |

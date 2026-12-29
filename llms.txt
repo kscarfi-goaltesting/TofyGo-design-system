@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 144 components with the same names and props for React and React Native, 331 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 142 components with the same names and props for React and React Native, 329 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -102,7 +102,6 @@ Rules to know before writing anything:
 - [SkipLink](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/skip-link.md): Takes a keyboard user past the menu to the content. React only.
 - [SideNavigation](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/side-navigation.md): The menu on the left side of tablet and desktop, between main pages.
 - [ActionBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/action-bar.md): The one main action at the bottom of the screen; stays in place while content scrolls.
-- [Footer](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/footer.md): The end of a page for adults: links in groups, the language and the rights line. Adult screens only.
 
 ## Components: Overlays and messages
 
@@ -174,7 +173,6 @@ Rules to know before writing anything:
 - [PassportPage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/passport-page.md): A page of the passport: pressed stamps and the places of the next cities.
 - [StampPress](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/stamp-press.md): The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
 - [JourneyMap](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/journey-map.md): The road between cities: visited cities, where the child is, and the next stop.
-- [CityWindow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/city-window.md): A window where four cities show through the fingers of a giant paw.
 - [VisitedDays](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/visited-days.md): Shows the seven days of this week with prints, and the total days in words.
 - [InkCounter](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/ink-counter.md): Counts the ink drops collected from tasks.
 - [TaskStars](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/task-stars.md): Shows how many of four stars a finished task got.
@@ -233,7 +231,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 331 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 329 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 
@@ -251,7 +249,7 @@ Rules to know before writing anything:
 
 ## Bileşenler
 
-- [Bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 144 bileşen.
+- [Bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 142 bileşen.
 
 ## Örnek ekranlar
 

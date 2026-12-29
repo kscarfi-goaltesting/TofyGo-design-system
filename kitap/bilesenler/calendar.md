@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/calendar--belge) |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/calendar--belge) |
 
 ## Ne zaman kullanılır
 
@@ -130,13 +130,13 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.png" alt="Calendar bileşeninin numaralı parçaları: 1 Ay adı, 2 Oklar, 3 Hafta günü, 4 Seçili gün, 5 Bugün"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.png" alt="Calendar bileşeninin numaralı parçaları: 1 Ay ve yıl, 2 Oklar, 3 Hafta günü, 4 Seçili gün, 5 Bugün"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-1. **Ay adı.** Gösterilen ay ve yıl.
+1. **Ay ve yıl.** Gösterilen ay ve yıl, iki ayrı buton. Basınca seçenekleri günlerin yerinde açılır.
 2. **Oklar.** Önceki ve sonraki ay. Sınıra gelince kapanır.
 3. **Hafta günü.** Her sütunun başında durur. Hafta pazartesi başlar.
 4. **Seçili gün.** Dolu Passport yastık.
@@ -156,6 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Ay ve yıl seçmek** | Ay adına basınca on iki ay, yıla basınca yıllar günlerin yerinde açılır. Seçince günlere dönülür. Takvimin boyu değişmez, sınırın dışındaki ay basılmaz. |
 | **Dar kap** | Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. `lg` kutusu dar yerde `md` kadar küçülür. |
 | **Daha dar kap** | Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir. |
 | **Telefonda** | Takvimi karta koymayın, doğrudan ekrana koyun. Kartın içine yedi gün sığmaz. |
@@ -174,6 +175,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Ay değişince** | Yeni ay gidilen yandan kayarak gelir. | `motion.open` `motion.fade` |
+| **Ay ya da yıl listesi açılınca** | Günlerin yerinde belirir, butonun oku döner. | `motion.fade` `motion.toggle` |
 | **Gün seçilince** | Passport zemin hemen dolar. | `motion.state` `motion.press-in` |
 | **Azaltılmış harekette** | Ay kaymaz, yerinde belirir. | `motion.reduced` |
 
@@ -193,6 +195,16 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
     opacity: 0;
     transform: translateX(var(--tg-offset-enter));
   }
+}
+
+/* Ay ya da yıl listesi açılınca */
+.calendar__knob {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-toggle);
+}
+
+.calendar__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Gün seçilince */
@@ -220,6 +232,16 @@ const t = useTokens(); // bileşenin içinde
 
 // Ay değişince
 <Animated.View style={animate([{ from: { transform: [{ translateX: t.offset.enter }] }, to: { transform: [{ translateX: 0 }] } }, t.motion.open], [fade, t.motion.fade])} />
+
+// Ay ya da yıl listesi açılınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.toggle, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Gün seçilince
 <Animated.View
@@ -250,13 +272,16 @@ const t = useTokens(); // bileşenin içinde
 
 > Report day, group
 >
-> December 2026, heading
+> Month: December, button, collapsed
+>
+> Year: 2026, button, collapsed
 >
 > Thursday, December 24, 2026, Today, button
 
 | Tuş | Ne yapar |
 | --- | --- |
-| <kbd>Tab</kbd> | Önce oklara, sonra ızgarada tek güne gelir. |
+| <kbd>Tab</kbd> | Önce oklara, aya ve yıla, sonra ızgarada tek güne gelir. |
+| <kbd>Enter ya da Boşluk</kbd> <kbd>ay ya da yılda</kbd> | Seçenekleri açar, yeniden basınca kapatır. |
 | <kbd>Ok tuşları</kbd> | Günden güne geçer. Geniş kapta ayın sonundan sonraki aya devam eder. |
 | <kbd>Page Up ve Page Down</kbd> | Geniş kapta ayı değiştirir. Shift ile yılı değiştirir. |
 | <kbd>Home ve End</kbd> | Geniş kapta ayın, dar kapta ızgaranın ilk ve son gününe gider. |
@@ -357,7 +382,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Calendar okur: 27 bileşen token'ı</summary>
+<summary>Calendar okur: 33 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -379,6 +404,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.slide` | 48 px | `ref.size.48` |
 | `calendar.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `calendar.switch.gap` | 4 px | `inner.xs` |
+| `calendar.switch.height` | 40 px | `size.control.sm` |
+| `calendar.switch.open` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `calendar.switch.padding` | 4 px | `inner.xs` |
+| `calendar.switch.radius` | 14 px | `radius.control.sm` |
+| `calendar.switch.type` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `calendar.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `calendar.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `calendar.text.selected` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
@@ -391,7 +422,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `offset.focus` `radius.full` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `motion.toggle` `offset.focus` `radius.full` `size.icon.sm` `type.helper`
 
 ## Yakın bileşenler
 

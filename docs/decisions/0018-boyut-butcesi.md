@@ -88,6 +88,19 @@ Bu yüzden pay 0,47 KB oldu, sınır 66,3 KB. Dosya bir kez iner ve önbellekte 
 
 **Kütüphanenin payı 1,63 KB'ta kaldı.** Orada küçültmeler yetti. React Aria'nın kullanılmayan dalları derlemede atıldı: 230,2 KB'tan 223,6 KB'a. Hatalar düzeldikçe 230,3 KB'a çıkınca bir tekrar bulundu: Tofy'nin cümleleri hem dil dosyalarında hem hareket listesinde iniyordu. Ayrılınca 229,4 KB oldu, sınır 229,8.
 
+## 3.0.0: iki bileşen kalktı, mutlak sınır yükselmedi
+
+Sınır bileşen sayısıyla çarpılır. `Footer` ve `CityWindow` kalkınca 141 bileşen 139'a indi, sınır da 229,8'den 226,6 KB'a düştü. Aynı sürümde kullanıcının istediği seçenekler var olan bileşenlere girdi; yeni bileşen sayılmadıkları için pay getirmezler.
+
+| Ölçü | 2.1.0 | 3.0.0 | Eski payla sınır | Yeni pay ve sınır |
+|---|---|---|---|---|
+| Kütüphanenin tamamı | 229,4 KB | 228,4 KB | 226,6 KB | 1,65 KB, 229,4 KB |
+| Bütün stiller | 65,5 KB | 66,2 KB | 65,3 KB | 0,477 KB, 66,3 KB |
+
+Dosya dosya farkı yayımlanan 2.1.0 paketiyle ölçüldü (gzip 9). Kalkanlar 4,3 KB geri verdi. Süreyle kapanan haber 2,1 KB, takvimin ay ve yıl seçicisi 0,35 KB, renkli kutu 0,25 KB getirdi. Haber sırasının eski zamanlayıcısı ortak sayaca taşındı ve 0,3 KB kazandırdı.
+
+Yeni sınırlar 2.1.0'ınkini aşmaz: kütüphane 229,8 yerine 229,4, stiller aynı 66,3 KB. Büyüyen yalnızca bileşen başına düşen paydır, çünkü kalanlar kalkanlardan daha çok iş yapar.
+
 ## Telefonda ve kitapta
 
 **Telefonda hesap başkadır (29 Aralık 2026).** Metro kullanılmayan bileşeni atmaz, tek buton alan uygulamaya da kütüphanenin tamamı girer. Boş Expo projesinde ölçüldü, sıkıştırılmamış Android dosyaları:

@@ -525,7 +525,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `process-frames.picture.md` | 96 px | `ref.size.96` |
 | `process-frames.picture.lg` | 120 px | `ref.size.120` |
 | `process-frames.radius` | 24 px | `radius.card` |
-| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `process-frames.slot` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
 | `process-frames.width.md` | 680 px | `size.content.default` |
 | `process-frames.width.lg` | 960 px | `ref.size.960` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |

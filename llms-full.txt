@@ -19,8 +19,8 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-react-2.1.0.tgz $R/tofygo-icons-2.1.0.tgz $R/tofygo-art-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-react-3.0.0.tgz $R/tofygo-icons-3.0.0.tgz $R/tofygo-art-3.0.0.tgz
 ```
 
 ```tsx
@@ -41,8 +41,8 @@ export default function Root() {
 React Native, with Expo:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-react-native-2.1.0.tgz $R/tofygo-icons-2.1.0.tgz $R/tofygo-art-2.1.0.tgz $R/tofygo-motion-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-react-native-3.0.0.tgz $R/tofygo-icons-3.0.0.tgz $R/tofygo-art-3.0.0.tgz $R/tofygo-motion-3.0.0.tgz
 npx expo install expo-font lottie-react-native react-native-gesture-handler react-native-keyboard-controller react-native-reanimated react-native-safe-area-context react-native-svg react-native-worklets
 ```
 
@@ -81,8 +81,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.1.0
-npm install $R/tofygo-player-2.1.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.0
+npm install $R/tofygo-player-3.0.0.tgz
 ```
 
 ```tsx
@@ -189,7 +189,7 @@ const next = () => {
 
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
-The system has 144 components.
+The system has 142 components.
 
 ### Text and layout
 
@@ -274,7 +274,6 @@ The system has 144 components.
 - `SkipLink`: Takes a keyboard user past the menu to the content. React only.
 - `SideNavigation`: The menu on the left side of tablet and desktop, between main pages.
 - `ActionBar`: The one main action at the bottom of the screen; stays in place while content scrolls.
-- `Footer`: The end of a page for adults: links in groups, the language and the rights line. Adult screens only.
 
 ### Overlays and messages
 
@@ -346,7 +345,6 @@ The system has 144 components.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
 - `StampPress`: The child presses the stamp of a finished city: picks a place, holds, lets go. Every press leaves a good print.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
-- `CityWindow`: A window where four cities show through the fingers of a giant paw.
 - `VisitedDays`: Shows the seven days of this week with prints, and the total days in words.
 - `InkCounter`: Counts the ink drops collected from tasks.
 - `TaskStars`: Shows how many of four stars a finished task got.
@@ -542,13 +540,13 @@ Borders and icons:
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `border.control` | `#8066b4` | `#9c86cc` | Answer option, input, quiet button |
+| `border.control` | `#9c86cc` | `#876eba` | Answer option, input, quiet button |
 | `border.selected` | `#8350da` | `#b596e9` | Selected control |
 | `border.focus` | `#3a2462` | `#ffd966` | Focus ring |
 | `border.correct` | `#2f6b3b` | `#57b269` | Correct result |
 | `border.not-yet` | `#765e04` | `#ffd966` | Not-yet result |
 | `border.divider` | `#d7cbf7` | `#5b4386` | Decorative line only |
-| `border.overlay` | `#8066b4` | `#9c86cc` | Edge of an overlay |
+| `border.overlay` | `#d7cbf7` | `#5b4386` | Edge of an overlay |
 | `icon.default` | `#3a2462` | `#f7f5ff` | Icons beside text |
 | `icon.soft` | `#5f5180` | `#d7cbf7` | Icons beside helper text |
 | `icon.primary` | `#8350da` | `#b596e9` | Brand purple icon |
@@ -1573,7 +1571,7 @@ Related: LearningImage, AspectRatio, Icon, Card
 | --- | --- | --- | --- |
 | source (required) | `ImageSource` |  | Görselin yeri: web’de adres, native’de adres ya da `require`. |
 | alt (required) | `string` |  | Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. |
-| ratio | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
+| ratio | `'1:1' \| '5:4' \| '4:3' \| '3:2' \| '16:10' \| '16:9' \| '2:1' \| '21:9' \| '4:5' \| '3:4' \| '2:3' \| '9:16'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
 | width | `'xs' \| 'sm' \| 'md' \| 'lg'` |  | Yazının yanında duran görselin eni: 128, 160, 240 ya da 320 px. Yer darsa küçülür. Verilmezse kabını doldurur. |
 | fit | `'cover' \| 'contain'` | `'cover'` | `cover` kırpar, `contain` tamamını gösterir. |
 | corner | `'none' \| 'inner' \| 'card'` | `'inner'` | Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. |
@@ -1662,7 +1660,7 @@ export default function Example() {
 
 A small stamp-shaped mark for a person: initial, city stamp or object.
 
-Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.
+Kişinin damga ya da daire biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.
 
 Group: Text and layout. Platforms: React, React Native. Audience: child, adult. Sizes: sm, md, lg.
 
@@ -1686,6 +1684,7 @@ Related: AvatarGroup, ChildRow, Stamp, ListItem
 | name (required) | `string` |  | Kişinin adı. Ekran okuyucu bunu söyler, `item` ve `city` yoksa baş harfi görünür. Çocuktan istenmez, ebeveyn yazar. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | color | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Markanın beş kişi renginden biri. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
+| shape | `'rounded' \| 'circle'` | `'rounded'` | Biçim. `circle` tam yuvarlaktır. Bir listede ve bir grupta tek biçim kullanılır. |
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Çerçevedeki şehir damgası. |
 | item | `IconData` |  | Damganın yerine duran nesne. |
 | decorative | `boolean` |  | Adı yanında yazıyorsa `true`: ekran okuyucu iki kez okumaz. |
@@ -1697,9 +1696,11 @@ Also takes: testID, className, id, ref, style.
 - Do: Kişiyi eşyası ve rengi anlatıyor. Don't: Çocuğun fotoğrafı isteniyor. Why: Çocuğun yüzü kişisel veridir ve öğrenmesine katkısı yoktur. Fotoğraf yükleme yeri bu yüzden hiç yoktur.
 - Do: Ad işaretin yanında yazıyor. Don't: İki kişi yalnızca renkle ayrılıyor. Why: Rengi ayırt edemeyen biri iki işareti aynı görür. Adı aynı harfle başlayan iki çocuk da karışır.
 - Do: Ad yazıyorsa işaret susuyor: `decorative`. Don't: Ad iki kez okunuyor. Why: Ekran okuyucu "Deniz, image, Deniz" derse listenin her satırı iki kat uzar.
+- Do: Listede herkes aynı biçimde. Don't: Biri daire, öbürü yumuşak köşeli. Why: Farklı biçim bir anlam taşır sanılır: yönetici, yeni gelen. Biçimi ekran için bir kez seçin.
 
 ### Behavior
 
+- Biçim: `rounded` pasaport damgası gibi yumuşak köşelidir ve varsayılandır. `circle` tam dairedir: şehir damgası daireyi dolduracak kadar büyür.
 - Öncelik: Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür.
 - Boş hâl: Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.
 - Damga gelirken: Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez.
@@ -1785,6 +1786,7 @@ Related: Avatar, ChildRow, Card
 | avatars (required) | `readonly (Pick<AvatarProps, 'name' \| 'color' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
 | max | `number` | `Infinity` | Bu sayıdan fazlası "+3" diye yazılır. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| shape | `'rounded' \| 'circle'` | `'rounded'` | Bütün işaretlerin biçimi. `circle` tam yuvarlaktır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -1796,6 +1798,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Biçim: `shape="circle"` herkesi ve kalan sayıyı daire yapar. Tek kişi başka biçim almaz.
 - Dar kap: Sığmayan işaretler alt satıra iner, hiçbiri kesilmez.
 - Kalan sayı: `max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır.
 - Uzun metin: Adlar görünmez, ekran okuyucu tek tek söyler. Adı okunması gereken yerde `ChildRow` kullanılır.
@@ -2033,6 +2036,7 @@ Related: Badge, IconButton, Avatar, NavigationBar
 | children | `ReactNode` |  | Noktanın köşesinde durduğu parça. |
 | count | `number` |  | Sayı. 9'dan fazlası "9+" yazılır. Çocuk ekranında sayı kullanılmaz. |
 | size | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| tone | `'primary' \| 'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral' \| 'secondary' \| 'accent' \| 'inverse'` | `'primary'` | Anlamı ve rengi. Renk tek başına anlatmaz: neyin yeni olduğunu `label` söyler. |
 | visible | `boolean` | `true` | Yeni bir şey yoksa `false`. Yer kaplamaya devam eder, sayfa kaymaz. |
 
 Also takes: testID, className, id, ref, style.
@@ -2046,6 +2050,8 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Renk: `tone` dokuz renkten birini seçer: `primary`, `secondary`, `neutral`, `inverse`, `info`, `correct`, `not-yet`, `accent` ve `danger`. `danger` yalnızca yetişkin ekranındadır.
+- Renk tek başına konuşmaz: Rengin anlamını `label` söyler. Rengi ayırt edemeyen biri noktayı yine görür, okuyucu sözü okur.
 - Boş hâl: Yeni bir şey yokken `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz.
 - Yer: Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz.
 - Tek başına: Parça verilmezse yazının başında bir satır işareti gibi durur.
@@ -2253,7 +2259,7 @@ Related: Image, VideoPlayer, Grid
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `ReactNode` |  | Kutuyu dolduran görsel ya da video. |
-| ratio | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Soru görselinde 4:3. |
+| ratio | `'1:1' \| '5:4' \| '4:3' \| '3:2' \| '16:10' \| '16:9' \| '2:1' \| '21:9' \| '4:5' \| '3:4' \| '2:3' \| '9:16'` | `'4:3'` | Soru görselinde 4:3. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -2265,7 +2271,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Oran: `1:1`, `4:3`, `3:2` ve `16:9`. Varsayılan 4:3, öğretim görsellerinin oranıdır.
+- Oran: On iki hazır oran. Yatay: `5:4`, `4:3`, `3:2`, `16:10`, `16:9`, `2:1`, `21:9`. Dikey: `4:5`, `3:4`, `2:3`, `9:16`. Kare: `1:1`. Varsayılan 4:3, öğretim görsellerinin oranıdır.
 - Uzun içerik: Oran en küçük boydur. İçerik sığmazsa kap uzar, hiçbir şey kesilmez.
 - Dar kap: Kabının genişliğini alır, yüksekliği orandan gelir. Daralınca birlikte küçülür.
 - Uzun komşu: Aynı satırda daha uzun bir kart olsa da uzamaz, oranı aynı kalır.
@@ -2726,7 +2732,6 @@ Related: Surface, PageHeader, NavigationBar, KeyboardAwareForm
 | children (required) | `ReactNode` |  | Ekranın içeriği. |
 | tone | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın işi: `page` okunan ekran, `welcome` karşılama, `finale` kapanış. Bütün adları Surface sayfasında. |
 | emblem | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev amblem. Ekranda bir tane bulunur. |
-| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. |
 | scroll | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | banner | `ReactNode` |  | Ekranın tepesinde kenardan kenara duran haber: Banner. Güvenli payın altından başlar, sayfayla birlikte kayar. |
 | footer | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
@@ -2746,7 +2751,6 @@ Also takes: testID, className, id, ref, style.
 - Güvenli alan: Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.
 - Saat ve pil: Telefonda rengi altındaki zemine uyar: açık zeminde koyu, koyu ve mor zeminde beyaz. Ayrıca bir ayar gerekmez.
 - Pay bir kez bırakılır: İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.
-- Şehir penceresi: `emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.
 - Tepedeki haber: `banner` alanına bir `Banner` verilir. Saatin altından başlar, iki kenara kadar uzanır ve sayfayla birlikte kayar.
 - Alt parça: `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.
 - İki alt çubuk: Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar.
@@ -2842,7 +2846,6 @@ Related: Card, Celebration, DayDone, EmptyState
 | children (required) | `ReactNode` |  | Zeminin üstünde duran her şey. Yazı ve ikon rengi zemine göre kendiliğinden değişir. |
 | tone | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` | `'page'` | Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. |
 | emblem | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. |
-| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. |
@@ -2860,7 +2863,6 @@ Also takes: testID, className, id, ref, style.
 
 - Dev iz nerede: Uygulamada yalnızca karşılamanın ilk ekranında durur. Kartta, listede, kutlamada ve yetişkin ekranında verilmez.
 - Dar kap: İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.
-- Şehir penceresi: `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez.
 - Koyu ve açık yüzey: `brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.
 - Koyu temada kart: `record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.
 - Koyu temada tam ekran: Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar.
@@ -6089,6 +6091,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Ay ve yıl seçmek: Ay adına basınca on iki ay, yıla basınca yıllar günlerin yerinde açılır. Seçince günlere dönülür. Takvimin boyu değişmez, sınırın dışındaki ay basılmaz.
 - Dar kap: Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. `lg` kutusu dar yerde `md` kadar küçülür.
 - Daha dar kap: Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir.
 - Telefonda: Takvimi karta koymayın, doğrudan ekrana koyun. Kartın içine yedi gün sığmaz.
@@ -6111,9 +6114,11 @@ Also takes: testID, className, id, ref, style.
 ### Accessibility
 
 - Screen reader says: "Report day, group"
-- Screen reader says: "December 2026, heading"
+- Screen reader says: "Month: December, button, collapsed"
+- Screen reader says: "Year: 2026, button, collapsed"
 - Screen reader says: "Thursday, December 24, 2026, Today, button"
-- Tab: Önce oklara, sonra ızgarada tek güne gelir.
+- Tab: Önce oklara, aya ve yıla, sonra ızgarada tek güne gelir.
+- Enter ya da Boşluk, ay ya da yılda: Seçenekleri açar, yeniden basınca kapatır.
 - Ok tuşları: Günden güne geçer. Geniş kapta ayın sonundan sonraki aya devam eder.
 - Page Up ve Page Down: Geniş kapta ayı değiştirir. Shift ile yılı değiştirir.
 - Home ve End: Geniş kapta ayın, dar kapta ızgaranın ilk ve son gününe gider.
@@ -7326,6 +7331,7 @@ Related: ThemeSwitch, SegmentedControl, Select, ParentGate
 | onChange (required) | `(code: string) => void` |  | Dil değişince koduyla çalışır. |
 | label | `string` |  | Verilmezse "Language" yazar. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
@@ -7341,6 +7347,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Biçim: `shape="pill"` tam yuvarlak uçludur, varsayılan `rounded` yumuşak köşelidir. Liste olarak açıldığında da aynıdır.
 - Kaç dil: İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.
 - Değer: Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak siz verirsiniz.
 - Çocuk ekranı: Çocuk ekranında ParentGate’in arkasında durur.
@@ -7432,6 +7439,7 @@ Related: LanguageSwitch, SegmentedControl, Switch, ParentGate
 | onChange (required) | `(value: ThemeChoice) => void` |  | Tema seçilince adıyla çalışır. |
 | label | `string` |  | Verilmezse "Theme" yazar. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
@@ -7446,6 +7454,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Biçim: `shape="pill"` tam yuvarlak uçludur, varsayılan `rounded` yumuşak köşelidir. Aynı ekrandaki seçiciler aynı biçimi alır.
 - Değer: Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak siz verirsiniz.
 - Başlangıç: İlk açılışta `auto` verin. Kişi seçene kadar cihazın ayarı geçerlidir.
 - Dar kap: Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner.
@@ -9794,6 +9803,7 @@ Related: LessonProgress, ProgressBar, SkillProgress, Tabs
 | steps (required) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | İlkinden sonuncuya. `label` adı, `description` altındaki tek cümle. |
 | current (required) | `string` |  | Bulunulan adımın kimliği. Öncekiler bitmiş sayılır. |
 | done | `boolean` |  | Hepsi bittiyse `true`. |
+| orientation | `'horizontal' \| 'vertical'` | `'horizontal'` | Yön. `vertical` adımları alt alta dizer: her adımın adı ve açıklaması dar ekranda da görünür. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -9806,6 +9816,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Dikey: `orientation="vertical"` adımları alt alta dizer. Her adımın adı ve açıklaması dar ekranda da görünür. Açıklaması olan ya da telefonda baştan okunacak kurulumda kullanılır.
 - Dar kap: Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar.
 - Geniş kap: 600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir.
 - Geri dönmek: Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez.
@@ -10217,168 +10228,6 @@ export default function Example() {
     >
       <Button size="lg">Check</Button>
     </ActionBar>
-  );
-}
-```
-
-## Footer
-
-The end of a page for adults: links in groups, the language and the rights line.
-
-Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı.
-
-Group: Navigation. Platforms: React, React Native. Audience: adult.
-
-### When to use
-
-- Web sayfasının en altında bir kez.
-- Uygulamada ayarların sonunda: hukuk metinleri ve sürüm.
-- Dil ve tema seçiminin sayfada başka yeri yoksa burada durur.
-
-### When not to use
-
-- Uygulamanın ana ekranları arasında geçmek için: use NavigationBar
-- Ekranın altındaki ana buton için: use ActionBar
-- Çocuğun ekranında. Çocuk dışarı çıkan bağlantı görmez: use ParentGate
-
-Related: NavigationBar, PageHeader, Link, LanguageSwitch, ThemeSwitch
-
-### Props
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| groups | `readonly FooterGroup[]` | `[]` | Bağlantı öbekleri. Dar kapta alt alta iner. |
-| legal | `TextContent` |  | Hak satırı ve sürüm: "© 2026, version 1.4". |
-| children | `ReactNode` |  | Hak satırının yanında duran parça: LanguageSwitch, ThemeSwitch. |
-| logo | `boolean` |  | Bağlantıların yanına logoyu koyar. Dar kapta logo üstte durur. |
-
-#### FooterGroup
-
-Başlığıyla bir bağlantı öbeği.
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| title (required) | `string` |  | Öbeğin başlığı: "For schools". |
-| links (required) | `readonly FooterLink[]` |  | Bağlantılar. |
-
-#### FooterLink
-
-Sayfanın altındaki bir bağlantı.
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| label (required) | `string` |  | Nereye gittiği: "Privacy notice". |
-| href | `string` |  | Web'de adres. |
-| onPress | `() => void` |  | Uygulama içi geçiş. |
-| external | `boolean` |  | Uygulamanın dışına çıkar. Çocuğun gördüğü sayfada ParentGate arkasında durur. |
-
-Also takes: testID, className, id, ref, style.
-
-### Rules
-
-- Do: Bağlantılar gittikleri yeri söylüyor. Don't: "Click here" ve "More" yazıyor. Why: Ekran okuyucu bağlantıları tek tek listeler. "More" orada hiçbir şey söylemez.
-- Do: İki başlık, altında ikişer bağlantı. Don't: Altı bağlantı tek başlığın altında. Why: Kişi önce kendine ait başlığı bulur, sonra bağlantıyı. Başlıksız listenin tamamını okur.
-- Do: Hak satırının yanında dil seçimi var. Don't: Hak satırının yanında ana buton var. Why: Ekranda tek ana buton olur ve o içeriğin yanındadır. Buraya inen kişi bilgi arar.
-
-### Behavior
-
-- Dar kap: Öbekler alt alta iner, hak satırı en altta durur.
-- Orta kap: Öbekler iki sütundur, geniş yazıda teke iner. Bir sütun en az 200 px kalır.
-- Geniş kap: 840 px ve üstünde logo yan sütuna geçer. İçerik 1280 px genişlikte durur, zemin kenara gider.
-- Uzun metin: Bağlantı, başlık ve hak satırı alt satıra iner.
-- Boş hâl: Verilmeyen parçanın yeri kalmaz. Yalnızca hak satırı verilirse tek başına durur.
-- Hata hâli: Yoktur: bu alan yalnızca bağlantı taşır. Açılmayan sayfayı gidilen ekran anlatır.
-- Logosuz marka: Logo çizilmez, ona ayrılan yer de kalmaz. Öbekler bütün eni alır.
-
-### Writing
-
-- Öbeğin başlığı kime ait olduğunu söyler: "For parents".
-- Bağlantı en çok üç kelime. Fiil gerekmez.
-- Hak satırında yıl ve sürüm durur, tanıtım cümlesi durmaz.
-- For the adult, write "Privacy notice" and not "Click here to read our privacy notice"
-- For the adult, write "© 2026. Version 1.4" and not "Made with love for curious minds"
-
-### Accessibility
-
-- Screen reader says: "For parents, navigation"
-- Screen reader says: "For parents, heading level 2"
-- Screen reader says: "Privacy notice, link"
-- Screen reader says: "Source code (opens in a new tab), link"
-- Tab: Bağlantıları öbek öbek gezer, sonra ek parçaya geçer.
-- Enter: Bağlantıyı açar.
-- Web'de `footer` öğesidir: ekran okuyucu "content information" der.
-- Bağlantının dokunma alanı 48 px, iki bağlantının arası 8 pikseldir.
-
-### Example
-
-React:
-
-```tsx
-import { useState } from 'react';
-import { Footer, Heading, LanguageSwitch, Stack, Text } from '@tofygo/react';
-
-const languages = [
-  { code: 'en', name: 'English' },
-  { code: 'tr', name: 'Türkçe' },
-];
-
-export default function Example() {
-  const [page, setPage] = useState('Settings');
-  const [language, setLanguage] = useState('en');
-  const link = (label: string) => ({ label, href: `#${label}`, onPress: () => setPage(label) });
-  return (
-    <Stack gap="xl" align="stretch">
-      <Stack gap="xs">
-        <Heading level={1}>{page}</Heading>
-        <Text>Pick a link below.</Text>
-      </Stack>
-      <Footer
-        logo
-        groups={[
-          { title: 'For parents', links: [link('Privacy notice'), link('Help')] },
-          { title: 'For schools', links: [link('Class reports'), link('Word lists')] },
-        ]}
-        legal="© 2026. Version 1.4"
-      >
-        <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />
-      </Footer>
-    </Stack>
-  );
-}
-```
-
-React Native:
-
-```tsx
-import { useState } from 'react';
-import { Footer, Heading, LanguageSwitch, Stack, Text } from '@tofygo/react-native';
-
-const languages = [
-  { code: 'en', name: 'English' },
-  { code: 'tr', name: 'Türkçe' },
-];
-
-export default function Example() {
-  const [page, setPage] = useState('Settings');
-  const [language, setLanguage] = useState('en');
-  const link = (label: string) => ({ label, href: `#${label}`, onPress: () => setPage(label) });
-  return (
-    <Stack gap="xl" align="stretch">
-      <Stack gap="xs">
-        <Heading level={1}>{page}</Heading>
-        <Text>Pick a link below.</Text>
-      </Stack>
-      <Footer
-        logo
-        groups={[
-          { title: 'For parents', links: [link('Privacy notice'), link('Help')] },
-          { title: 'For schools', links: [link('Class reports'), link('Word lists')] },
-        ]}
-        legal="© 2026. Version 1.4"
-      >
-        <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />
-      </Footer>
-    </Stack>
   );
 }
 ```
@@ -11090,6 +10939,8 @@ Related: Alert, Banner, Dialog, FeedbackBar
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
 | tone | `'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| variant | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
+| showTime | `boolean` |  | Kalan süreyi altta kısalan çizgi gösterir. Yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur. |
 | action | `{ label: string; onPress: () => void; }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 #### ToastProvider
@@ -11110,7 +10961,9 @@ Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir 
 | title (required) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
 | tone | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| variant | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
+| showTime | `boolean` |  | Kalan süreyi altta kısalan çizgi gösterir. Yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur. |
 | action | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 | audience | `'child' \| 'adult'` |  | Kime söyleniyor? `useToast`, onu çağıran ekranın kitlesini kendi yazar. React dışından gösterilen haberde uygulamanınki geçerlidir. |
 
@@ -11147,6 +11000,7 @@ Haberlerin durumu.
 | current (required) | `ToastEntry<T> \| null` |  | Ekrandaki tek haber. |
 | waiting (required) | `readonly ToastEntry<T>[]` |  |  |
 | paused (required) | `boolean` |  | Dokunuluyor ya da odakta; süre durdu. |
+| left (required) | `number \| null` |  | Son başladığı ya da durduğu anda kalan milisaniye. `null`: haber süresizdir. |
 
 #### ToastEntry
 
@@ -11177,6 +11031,8 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Renkli zemin: `variant: "tinted"` kutuyu tonun rengine boyar. Verilmezse kutu beyazdır, `danger` her zaman renklidir.
+- Kalan süreyi göstermek: `showTime: true` kutunun altına kısalan bir çizgi koyar; süre bitince haber gider. Çizgi süreyle birlikte durur ve yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur.
 - Kurulum: `ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir.
 - Yer: Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner.
 - Süre: Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir.
@@ -11292,6 +11148,7 @@ Related: Banner, Toast, FeedbackBar, Dialog
 | title (required) | `string` |  | Ne olduğu. İkonla birlikte anlamı taşır. |
 | children | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
 | tone | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| variant | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | action | `ReactNode` |  | Sorunu çözen tek buton ya da bağlantı. Kutunun içinde durur. |
 | live | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler, kutu yumuşak gelir ve gider. |
@@ -11304,9 +11161,11 @@ Also takes: testID, className, id, ref, style.
 - Do: İçindeki eylem sessiz buton. Don't: İçindeki eylem dolu mor buton. Why: Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.
 - Do: Aynı konudaki bilgiler tek kutuda. Don't: Her cümle kendi kutusunda. Why: Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.
 - Do: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor. Don't: Sıradan bir not da kırmızı. Why: Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
+- Do: Yalnızca en önemli kutu renkli. Don't: Sayfadaki her kutu renkli. Why: Her şey renkliyken hiçbiri öne çıkmaz. Rengi, kişinin ilk görmesi gereken habere verin.
 
 ### Behavior
 
+- Renkli zemin: `variant="tinted"` ile zemin, kenar ve ikon yastığı tonun rengini alır. `danger` her zaman renklidir. Yeşil ve sarı kutu koyu temada da ışıklı kalır, yazısı koyudur.
 - Dar kap: Eylem yazının altına iner ve yazıyla aynı hizada başlar.
 - Geniş kap: Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer.
 - Uzun metin: Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar.
@@ -11436,9 +11295,11 @@ Related: Alert, Toast, PageHeader
 | title (required) | `string` |  | Haber, tek cümle. |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
 | tone | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| variant | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | icon | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | action | `ReactNode` |  | Tek buton ya da bağlantı. |
-| onClose | `() => void` |  | Verilirse kapatma butonu çıkar. |
+| closeAfter | `number` |  | Bu kadar milisaniye sonra kendiliğinden kapanır: `closeAfter={8000}`. Yetişkin ekranında kalan süreyi altta kısalan çizgi gösterir. Üstünde durulunca, dokununca, odak içindeyken, sekme arkadayken ve telefonda ekran okuyucu açıkken süre durur. |
+| onClose | `() => void` |  | Verilirse kapatma butonu çıkar. Süre dolunca da çalışır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -11450,6 +11311,9 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Renkli zemin: `variant="tinted"` şeridi tonun rengine boyar ve altına aynı renkte ince bir kenar çeker. `danger` her zaman renklidir.
+- Kendiliğinden kapanma: `closeAfter={6000}` ile şerit altı saniye sonra kapanır. Alttaki çizgi kalan süreyle birlikte kısalır. Fare üstündeyken, odaktayken, dokunurken ve sekme gizliyken süre durur.
+- Çocuk ekranında süre: Şerit yine kendiliğinden kapanır ama çizgi çizilmez: çocuk ekranında geri sayım yoktur.
 - Yeri: `SafeAreaScreen` içinde `banner` alanına verilir. Saatin altından başlar, kaydırınca sayfayla birlikte gider.
 - Kapanma: Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır.
 - Yeniden gösterme: Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez.
@@ -11475,6 +11339,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Close, button"
 - Tab: Önce eyleme, sonra kapatma butonuna gelir.
 - Enter ya da Boşluk: Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner.
+- Okunması zaman alan ya da içinde iş olan haberde `closeAfter` kullanılmaz. Native’de ekran okuyucu açıkken süre hiç işlemez.
 - Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web'de beklemeden, öbürleri sırası gelince okunur.
 - Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
 
@@ -13299,6 +13164,7 @@ Related: AudioButton, VideoPlayer, ProgressBar, Waveform
 | level | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. |
 | speeds | `readonly number[]` | `audioRates` | Seçilebilen hızlar. |
 | onEnd | `() => void` |  | Sonuna gelince çalışır. |
+| tone | `'plain' \| 'record'` | `'plain'` | Zemin. `plain` beyaz karttır, `record` krem kâğıt: hikâye ve anı köşesi için. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -13308,9 +13174,11 @@ Also takes: testID, className, id, ref, style.
 - Do: Tek kelimede yalnızca dinle butonu. Don't: Tek kelime için koca bir çalıcı. Why: Bir saniyelik sesin geri alınacak yeri yoktur. Çocuk dört butonun arasında kelimeyi arar.
 - Do: Metin sesin tamamı. Don't: Metin yalnızca bir özet. Why: Duymayan çocuk hikâyeyi buradan okur. Özet ona hikâyenin yarısını verir.
 - Do: Başlık hikâyenin adı. Don't: Başlık dosyanın adı. Why: Çocuk dosya adından ne dinleyeceğini anlamaz.
+- Do: Krem kâğıt çocuğun kendi kaydında. Don't: Ekrandaki her çalıcı krem kâğıtta. Why: Krem kâğıt sistemde "bu sende kalır" der: pasaport, defter, kayıt. Her yerde görünürse bunu söyleyemez.
 
 ### Behavior
 
+- Zemin: `tone="plain"` varsayılandır: beyaz kart, koyu temada koyu kart. `tone="record"` krem kayıt kâğıdıdır ve koyu temada da aydınlık kalır.
 - Başlangıç: Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.
 - Boş hâl: Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır.
 - Başka bir ses başlayınca: Hikâye durur, yeri kaybolmaz.
@@ -14446,7 +14314,7 @@ Related: QuestionHeader, ProcessFrames, Image, WordCard
 | word | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Hazır şehir ya da yolculuk çizimi: `istanbul`, `night-train`. 16:9 yer ayrılır. |
 | caption | `string` |  | Görselin altındaki cümle. |
-| ratio | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
+| ratio | `'1:1' \| '5:4' \| '4:3' \| '3:2' \| '16:10' \| '16:9' \| '2:1' \| '21:9' \| '4:5' \| '3:4' \| '2:3' \| '9:16'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
 | size | `'md' \| 'lg'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -14713,12 +14581,13 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
+- Dokunma alanı: Kutunun dört yanından 4 px taşar: kenara basan parmak da şıkkı seçer. İki şıkkın alanı arasında 8 px kalır, komşusu seçilmez.
 - Dokununca: Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz.
 - Sonucun yeri: Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır.
 - Uzun yazı: İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez.
 - Koyu tema: Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur.
 - Denenmiş şık: Bir daha seçilmez ama okunur. Öbür şıklar açık kalır.
-- Boylar: `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir.
+- Boylar: `lg` 64 px, `xl` 72 px. Kısa ekranda 56 ve 64 px’e iner, böylece bütün şıklar görünür. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir.
 - Dar kap: Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır.
 - Boş hâl: Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz.
 - Hata hâli: Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur.
@@ -14754,7 +14623,7 @@ export default function Example() {
   const [answer, setAnswer] = useState<string | null>(null);
   const status = (value: string) => (answer !== value ? 'idle' : value === 'key' ? 'correct' : 'not-yet');
   return (
-    <Stack gap="xs">
+    <Stack gap="md">
       <AnswerOption value="hat" label="a hat" word="hat" status={status('hat')} onChoose={setAnswer} />
       <AnswerOption value="key" label="a key" word="key" status={status('key')} onChoose={setAnswer} />
       <Button variant="quiet" onPress={() => setAnswer(null)}>
@@ -14775,7 +14644,7 @@ export default function Example() {
   const [answer, setAnswer] = useState<string | null>(null);
   const status = (value: string) => (answer !== value ? 'idle' : value === 'key' ? 'correct' : 'not-yet');
   return (
-    <Stack gap="xs">
+    <Stack gap="md">
       <AnswerOption value="hat" label="a hat" word="hat" status={status('hat')} onChoose={setAnswer} />
       <AnswerOption value="key" label="a key" word="key" status={status('key')} onChoose={setAnswer} />
       <Button variant="quiet" onPress={() => setAnswer(null)}>
@@ -14987,11 +14856,11 @@ Also takes: testID, className, id, ref, style.
 
 - Sıra: Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.
 - Dokununca: Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.
-- Tofy’nin boyu: Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer.
-- Dar kap: Buton sözün altına iner ve satırı doldurur, Tofy onun kenarına basar. Söz iki satırda kalsın diye 390 px’ten dar telefonda Tofy biraz küçülür. Geniş kapta buton sağda durur.
+- Tofy’nin boyu: Gövdesi çubuğun arkasındadır, başı ve omuzları üstünde görünür. Ekran yükseldikçe büyür. 640 px’lik kısa telefonda yalnız gözleri görünür: üstündeki şıkkın kelimesini örtmez. 600 pikselden geniş kapta satırın yanındaki boş yere geçer.
+- Dar kap: Buton sözün altına iner ve satırı doldurur. Söz satırın tamamını alır. Geniş kapta buton sağda durur.
 - Yatay telefon: Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.
 - Örtmemek: Basılan şık görünüyorsa ekran kımıldamaz. Çubuğun ya da Tofy’nin arkasında kalıyorsa üstüne çıkar. Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.
-- Büyük yazı: Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.
+- Büyük yazı: Söz satırın tamamını kullanır, kelime kelime inmez. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.
 - İpucu: İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.
 - Sesi olmayan soru: `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.
 - Aynı sonuç: Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.
@@ -16849,7 +16718,7 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: s
 - Bekleme gösterilecekse: use LoadingState
 - Şehir bittiyse ve pasaportta duracaksa: use Stamp
 
-Related: Stamp, LessonProgress, LoadingState, CityWindow
+Related: Stamp, LessonProgress, LoadingState
 
 ### Props
 
@@ -16971,7 +16840,7 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: m
 - Damgaların tamamı gösterilecekse: use PassportPage
 - Kazanılan damgayı çocuk basacaksa: use StampPress
 - Şehir daha bitmediyse ve ilerleme gösterilecekse: use SkillProgress
-- Şehrin büyük resmi gerekiyorsa: use CityWindow
+- Şehrin büyük resmi gerekiyorsa: use LearningImage
 
 Related: PassportPage, StampPress, JourneyMap, SkillProgress, Celebration
 
@@ -17395,7 +17264,7 @@ Group: Journey. Platforms: React, React Native. Audience: child. Sizes: full.
 - Bir şehrin içindeki beceriler gösterilecekse: use SkillProgress
 - Dersin adımları gösterilecekse: use LessonProgress
 
-Related: PassportPage, Stamp, CityWindow, SkillProgress
+Related: PassportPage, Stamp, SkillProgress
 
 ### Props
 
@@ -17498,107 +17367,6 @@ export default function Example() {
       <Heading level={1}>My journey</Heading>
       <JourneyMap label="My journey" stops={stops} current={current} />
       <Button onPress={() => setCurrent('london')}>Go to London</Button>
-    </Stack>
-  );
-}
-```
-
-## CityWindow
-
-A window where four cities show through the fingers of a giant paw.
-
-Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.
-
-Group: Journey. Platforms: React, React Native. Audience: child. Sizes: lg, xl.
-
-### When to use
-
-- Tablette ve bilgisayarda yeni bir şehre girilirken.
-- Açılış ya da şehir ekranının tek büyük görseli olarak.
-
-### When not to use
-
-- Şehirler arasından seçim yapılacaksa: use JourneyMap
-- Biten şehir gösterilecekse: use Stamp
-- Becerilerin ilerlemesi gösterilecekse: use SkillProgress
-
-Related: JourneyMap, Stamp, SkillProgress, CharacterStage
-
-### Props
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| city (required) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Girilecek şehir. |
-| label (required) | `string` |  | Butonun adı: "Open London". |
-| onEnter (required) | `() => void` |  | Pencereden içeri girilince. Dokunuş hareketi beklemez. |
-| size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-
-Also takes: testID, className, id, ref, style.
-
-### Rules
-
-- Do: Ekranda tek pencere var. Don't: İki pencere üst üste duruyor. Why: Pencere ekranın tek büyük görselidir. İkincisi gelince hangisine dokunulacağı belirsizleşir.
-- Do: Zemin düz bir renk. Don't: Pencere bir kartın içinde. Why: Kart pencereyi bir resim kutusuna çevirir. Pati düz renkte kendi biçimiyle okunur.
-- Do: Butonun adı ne olacağını söyler: "Open London". Don't: Altında uzun bir açıklama var. Why: Çocuk patiyi zaten dokunulacak yer olarak görür. Uzun yazı onu durdurur.
-
-### Behavior
-
-- Dar kap: 480 px altında şehirler seçilmez. Parmaklar düz renktir ama yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. Dokununca Tofy geçer ve şehir açılır.
-- Büyük yazı: Ad yastığa sığmazsa patinin altına iner. Kelime ortasından bölünmez.
-- Şehrin yeri: Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür.
-- Aynı şehir: Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır.
-- Boş hâl: Çizim gelene kadar parmakların içi açık liladır, yeri baştan ayrılır.
-- Uzun metin: Pencerede yalnızca şehrin adı yazar; uzun ad da patinin altına iner. `label` ekranda görünmez, ekran okuyucu içindir.
-- Hata hâli: Çizim gelmezse parmaklar açık lila kalır. Dokununca şehir yine açılır.
-
-### Writing
-
-- Butonun adı "Open" ve şehrin adıdır.
-- Şehrin ülkesi yazılmaz.
-- For the child, write "Open London" and not "Tap here to begin your London adventure"
-
-### Accessibility
-
-- Screen reader says: "Open London, button"
-- Enter ya da Boşluk: Şehre girer. Hareket sürerken herhangi bir tuş onu bitirir.
-- Parmaklardaki şehirler süstür, okunmaz.
-- Hareketi azaltan çocukta şehir hemen açılır.
-
-### Example
-
-React:
-
-```tsx
-import { useState } from 'react';
-import { CityWindow, Heading, Stack } from '@tofygo/react';
-
-export default function Example() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Stack gap="lg" align="center">
-      <Heading level={1} align="center">
-        {open ? 'You are in London.' : 'Where next?'}
-      </Heading>
-      <CityWindow city="london" label="Open London" size="xl" onEnter={() => setOpen(true)} />
-    </Stack>
-  );
-}
-```
-
-React Native:
-
-```tsx
-import { useState } from 'react';
-import { CityWindow, Heading, Stack } from '@tofygo/react-native';
-
-export default function Example() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Stack gap="lg" align="center">
-      <Heading level={1} align="center">
-        {open ? 'You are in London.' : 'Where next?'}
-      </Heading>
-      <CityWindow city="london" label="Open London" size="xl" onEnter={() => setOpen(true)} />
     </Stack>
   );
 }
@@ -18279,7 +18047,7 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult.
 - Bir seçim ya da onay isteniyorsa: use Sheet
 - Bir parça açılıp kapanıyorsa: use Collapsible
 
-Related: QuestionHeader, CityWindow, Celebration, CharacterStage
+Related: QuestionHeader, Celebration, CharacterStage
 
 ### Props
 
@@ -18306,7 +18074,7 @@ Also takes: testID, className, id, ref, style.
 - Kaydırılmış sayfa: Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.
 - Alttaki menü: `NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider.
 - Yön: `back` geri dönüştür, sayfa öbür yana kayar.
-- Yeni şehir: `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.
+- Yeni şehir: `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar.
 - Kapak: `kind="cover"` Tofy'nin karşılama pozunda uzattığı pasaportu büyütür ve açar, 660 ms sürer. Yeni ekran pasaportun sayfasında durur. Yalnızca uygulamanın ilk ekranında kullanılır.
 - Gece: `kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır.
 - Büyüyen parça: Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar.
@@ -21394,7 +21162,7 @@ export function DayEnd({ city, summary, skills, stamped = false, ink, days, toda
 
 Ebeveyn kapıdan geçer, sonra üç kısa adımda aile hesabını kurar.
 
-Uses: Heading, Text, Stack, Card, Avatar, Grid, VisuallyHidden, SafeAreaScreen, Button, Link, TextField, NumberInput, CheckboxGroup, RadioGroup, Slider, Combobox, DatePicker, Fieldset, PasswordField, PinInput, RangeSlider, LanguageSwitch, ThemeSwitch, Form, Label, HintText, FieldMessage, PageHeader, Stepper, Footer, ListItem, Accordion, Collapsible, DescriptionList, ScreenTransition, ParentGate, ChildRow.
+Uses: Heading, Text, Stack, Card, Avatar, Grid, VisuallyHidden, SafeAreaScreen, Button, Link, TextField, NumberInput, CheckboxGroup, RadioGroup, Slider, Combobox, DatePicker, Fieldset, PasswordField, PinInput, RangeSlider, LanguageSwitch, ThemeSwitch, Form, Label, HintText, FieldMessage, PageHeader, Stepper, ListItem, Accordion, Collapsible, DescriptionList, ScreenTransition, ParentGate, ChildRow.
 
 - Önce kapı: Kurulum çarpma sorusunun arkasındadır. Çocuk e-posta ya da şifre alanı görmez.
 - İlk ekran tek bloktur: Başlık, üç adım ve “Start” ekranın ortasında bir arada durur. Ebeveyn ne sorulacağını ve nereden başlayacağını tek bakışta görür.
@@ -21408,7 +21176,7 @@ Uses: Heading, Text, Stack, Card, Avatar, Grid, VisuallyHidden, SafeAreaScreen, 
 ```tsx
 import { Fragment, createContext, use, useCallback, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { CalendarIcon, CatIcon, FishIcon, LeafIcon, MailIcon, PaletteIcon, RocketIcon } from '@tofygo/icons';
-import { Accordion, AppProvider, Avatar, Button, Card, CheckboxGroup, ChildRow, Collapsible, Combobox, DatePicker, DescriptionList, FieldMessage, Fieldset, Footer, Form, Grid, Heading, HintText, Label, LanguageSwitch, Link, List, ListItem, NumberInput, PageHeader, ParentGate, PasswordField, PinInput, RadioGroup, RangeSlider, SafeAreaScreen, ScreenTransition, Slider, Stack, Stepper, Text, TextField, ThemeSwitch, VisuallyHidden, enMessages, formatDay, trMessages, useAtLeast, useFormError, useStepper, type ButtonProps, type DayString, type Locale, type ThemeChoice } from '@tofygo/react';
+import { Accordion, AppProvider, Avatar, Button, Card, CheckboxGroup, ChildRow, Collapsible, Combobox, DatePicker, DescriptionList, FieldMessage, Fieldset, Form, Grid, Heading, HintText, Label, LanguageSwitch, Link, List, ListItem, NumberInput, PageHeader, ParentGate, PasswordField, PinInput, RadioGroup, RangeSlider, SafeAreaScreen, ScreenTransition, Slider, Stack, Stepper, Text, TextField, ThemeSwitch, VisuallyHidden, enMessages, formatDay, trMessages, useAtLeast, useFormError, useStepper, type ButtonProps, type DayString, type Locale, type ThemeChoice } from '@tofygo/react';
 
 export interface AccountDraft {
   email: string;
@@ -21501,21 +21269,12 @@ export function FamilyAccount({ device, timeZones, saved, onSendCode, onCheckCod
     <AppProvider locale={language} theme={draft.theme === 'auto' ? undefined : draft.theme}>
       <SetupContext value={{ ...page, language, wide, roomy: broad && tall, low: broad && !tall }}>
         {Site ? <Site language={language}>{scenes}</Site> : scenes}
-        {/* Kapıya ve sona çocuk da bakar: sitenin bağlantıları yalnızca adımların altında durur. */}
-        {Site && isSetup && <SiteFooter />}
         {/* Adım değişince odak başlığa gider, çizimle anlatılan sıra okunmaz. Bölge bu yüzden geçişin dışındadır. */}
         <VisuallyHidden live="polite">{isSetup ? (language === 'tr' ? trMessages : enMessages).Stepper.position(step, 3) : ''}</VisuallyHidden>
         <ParentGate open={asks} onOpenChange={setAsks} description={language === 'tr' ? 'Aile hesabını bir yetişkin kurar.' : 'The family account is for a grown-up.'} onPass={go('forward')} />
       </SetupContext>
     </AppProvider>
   );
-}
-
-function SiteFooter() {
-  const { onOpen } = use(SetupContext);
-  const say = useWords();
-  const link = (label: string, page: string) => ({ label, href: `#${page}`, onPress: () => onOpen(page) });
-  return <Footer logo groups={[{ title: say('For parents', 'Ebeveynler için'), links: [link(say('Help', 'Yardım'), 'help'), link(say('Privacy notice', 'Gizlilik yazısı'), 'privacy'), link(say('Terms of use', 'Kullanım koşulları'), 'terms')] }]} legal="© 2026" />;
 }
 
 interface SceneProps {
@@ -22494,7 +22253,7 @@ function Order({ steps, shell, onDone }: BoardProps) {
 
 Çocuğun üç sayfası: bugünkü şehir, pasaport ve yolculuk.
 
-Uses: Heading, Text, Icon, Stack, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, StampPress, JourneyMap, CityWindow, VisitedDays, CharacterStage, ScreenTransition, OfflineState.
+Uses: Heading, Text, Stack, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, StampPress, JourneyMap, VisitedDays, CharacterStage, ScreenTransition, OfflineState.
 
 - Damgayı çocuk basar: Yeri, açısı ve mürekkebi onundur. Her basış güzel bir iz verir, geri sayım yoktur. Basmadan çıkarsa damga onu bekler.
 - İz her ekranda aynı yerde: Sayfa telefonda da masaüstünde de iki sütundur. Telefonda basılan damga tablette aynı köşede durur.
@@ -22510,8 +22269,8 @@ Uses: Heading, Text, Icon, Stack, SafeAreaScreen, Logo, Button, NavigationBar, P
 
 ```tsx
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, ListeningIcon, MyJourneyIcon, PassportIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
-import { Button, CityWindow, Heading, Icon, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react';
+import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
+import { Button, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@tofygo/react';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -22519,7 +22278,6 @@ const pages = [
   { id: 'journey', label: 'Journey', icon: MyJourneyIcon },
 ];
 
-const skillIcons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export interface PassportProps {
   /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
@@ -22642,7 +22400,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, onStamp
 interface TodayLayout {
   /** Söz solda, şehir sağda. Değilse alt alta dururlar. */
   beside: boolean;
-  /** Şehrin penceresine yer var mı? 480 px altında pencere şehir göstermez, yerine şehrin sahnesi durur. */
+  /** Sahne geniş mi? Genişse yanında Tofy’ye yer kalmaz: ekranın konusu şehirdir. */
   roomy: boolean;
 }
 
@@ -22675,11 +22433,10 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
         <Moment
           {...layout}
           title={`You are in ${city.name}.`}
-          art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
+          art={<LearningImage scene={city.id} alt={view} />}
           note={
             <Stack direction="horizontal" align="center" gap="sm">
-              {/* Pencerenin kendisi patidir: yanında ikinci pati değil, becerinin ikonu durur. */}
-              {layout.roomy ? <Icon icon={skillIcons[next.skill]} size="lg" tone="primary" /> : <SkillProgress skills={skills} current={next.skill} />}
+              <SkillProgress skills={skills} current={next.skill} />
               <Text size="question">{next.title}</Text>
             </Stack>
           }
@@ -23732,8 +23489,8 @@ function Cover({ title, text, action, children }: CoverProps) {
     </Stack>
   );
   return (
-    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz. Maskotu olmayan markada izin içinden şehir görünür.
-    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
+    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz.
+    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>
@@ -23767,7 +23524,7 @@ function Cover({ title, text, action, children }: CoverProps) {
 - beat.launch-word: 400 ms. not in CSS, native t.beat.launchWord. İlk harfin yerine oturduğu an
 - beat.skill: 200 ms. not in CSS, native t.beat.skill. Parça yere değer, becerinin notası duyulur
 - beat.task: 320 ms. not in CSS, native t.beat.task. Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur
-- border.control: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-control), native t.border.control. Şık, giriş alanı, sessiz buton
+- border.control: light #9c86cc, dark #876eba, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-control), native t.border.control. Giriş alanı, onay kutusu, anahtar. Kendi dolgusundan en az 3:1 ayrılır
 - border.control-hover: light #7345c4, dark #b596e9, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-control-hover), native t.border.controlHover. Fare kontrolün üstündeyken
 - border.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-border-correct), native t.border.correct. Doğru şık ve onaylanan alan
 - border.danger: light #c62838, dark #ff8e93, light-high #7a1424, dark-high #ffcfd0. CSS var(--tg-border-danger), native t.border.danger. Hatalı alanın ve hata kutusunun kenarı
@@ -23776,9 +23533,11 @@ function Cover({ title, text, action, children }: CoverProps) {
 - border.focus: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-border-focus), native t.border.focus. Odak halkası, 4 px
 - border.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-info), native t.border.info. Bilgi kutusu. Uygulamanın kendi parçası için
 - border.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-border-not-yet), native t.border.notYet. Henüz doğru olmayan şık, düzeltilecek alan
-- border.overlay: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-overlay), native t.border.overlay. Açılır katmanın kenarı
-- border.placeholder: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-placeholder), native t.border.placeholder. Boş damga yerinin kesik çizgisi
+- border.overlay: light #d7cbf7, dark #5b4386, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-overlay), native t.border.overlay. Açılır katmanın kenarı
+- border.placeholder: light #876eba, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-placeholder), native t.border.placeholder. Boş damga yerinin kesik çizgisi
 - border.selected: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-selected), native t.border.selected. Seçili olan
+- border.soft: light #d7cbf7, dark #5b4386, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-soft), native t.border.soft. Yumuşak kenar: şık, kart, sessiz buton. Parçayı yazısı ve dolgusu tanıtır
+- border.soft-hover: light #9c86cc, dark #9c86cc, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-soft-hover), native t.border.softHover. Fare yumuşak kenarlı parçanın üstündeyken
 - breakpoint.lg: 840 px. CSS @container (min-width: token(breakpoint.lg)), native t.breakpoint.lg. Tablet ve pencere
 - breakpoint.md: 600 px. CSS @container (min-width: token(breakpoint.md)), native t.breakpoint.md. Küçük tablet
 - breakpoint.sm: 480 px. CSS @container (min-width: token(breakpoint.sm)), native t.breakpoint.sm. Büyük telefon, yatay telefon
@@ -23793,10 +23552,6 @@ function Cover({ title, text, action, children }: CoverProps) {
 - budget.task-done: 1900 ms. not in CSS, native t.budget.taskDone. Görev bitti kutlaması
 - chart.first: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-chart-first), native t.chart.first. Rapordaki en uzun çubuk
 - chart.rest: light #9c86cc, dark #876eba, light-high #8066b4, dark-high #a98ae0. CSS var(--tg-chart-rest), native t.chart.rest. Kalan çubuklar
-- day.afternoon: #ffc2b7. CSS var(--tg-day-afternoon), native t.day.afternoon. Günün dört saati: öğleden sonra
-- day.evening: light #4a3175, dark #8066b4, light-high #4a3175, dark-high #9c86cc. CSS var(--tg-day-evening), native t.day.evening. Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır
-- day.morning: #ffd966. CSS var(--tg-day-morning), native t.day.morning. Günün dört saati: sabah
-- day.noon: light #b596e9, dark #b596e9, light-high #8066b4, dark-high #e3ddfc. CSS var(--tg-day-noon), native t.day.noon. Günün dört saati: öğle
 - default-size.button: child lg, adult md. not in CSS, native t.defaultSize.button. `size` verilmeyen Button ve IconButton
 - default-size.navigation: child lg, adult md. not in CSS, native t.defaultSize.navigation. `size` verilmeyen NavigationBar ve SideNavigation
 - default-size.row: child lg, adult md. not in CSS, native t.defaultSize.row. `size` verilmeyen liste satırı

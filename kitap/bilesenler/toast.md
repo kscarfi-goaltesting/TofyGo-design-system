@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge) |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 13 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge) |
 
 ## Ne zaman kullanılır
 
@@ -147,6 +147,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Renkli zemin** | `variant: "tinted"` kutuyu tonun rengine boyar. Verilmezse kutu beyazdır, `danger` her zaman renklidir. |
+| **Kalan süreyi göstermek** | `showTime: true` kutunun altına kısalan bir çizgi koyar; süre bitince haber gider. Çizgi süreyle birlikte durur ve yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur. |
 | **Kurulum** | `ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir. |
 | **Yer** | Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner. |
 | **Süre** | Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir. |
@@ -166,6 +168,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Gelince** | Yukarıdan iner ve belirir. | `motion.open` `motion.fade` |
+| **`showTime` verilince** | Alttaki çizgi süre boyunca aynı hızla kısalır. Süre durunca o da durur. |  |
 | **Gidince** | Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 | **Sırada haber varsa** | Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz. | `motion.open` `motion.fade` |
 | **Parmakla itince** | Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner. | `motion.open` |
@@ -378,6 +381,8 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
 | `tone` | `'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `variant` | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
+| `showTime` | `boolean` |  | Kalan süreyi altta kısalan çizgi gösterir. Yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur. |
 | `action` | `{ label: string; onPress: () => void; }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 ### ToastProvider
@@ -398,7 +403,9 @@ Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir 
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
 | `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `variant` | `'neutral' \| 'tinted'` | `'neutral'` | Zemin. `neutral` her tonda aynı sakin zemindir, `tinted` zemini ve kenarı tonun rengine boyar. `danger` her zaman renklidir. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
+| `showTime` | `boolean` |  | Kalan süreyi altta kısalan çizgi gösterir. Yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur. |
 | `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 | `audience` | `'child' \| 'adult'` |  | Kime söyleniyor? `useToast`, onu çağıran ekranın kitlesini kendi yazar. React dışından gösterilen haberde uygulamanınki geçerlidir. |
 
@@ -435,6 +442,7 @@ Haberlerin durumu.
 | `current` (zorunlu) | `ToastEntry<T> \| null` |  | Ekrandaki tek haber. |
 | `waiting` (zorunlu) | `readonly ToastEntry<T>[]` |  |  |
 | `paused` (zorunlu) | `boolean` |  | Dokunuluyor ya da odakta; süre durdu. |
+| `left` (zorunlu) | `number \| null` |  | Son başladığı ya da durduğu anda kalan milisaniye. `null`: haber süresizdir. |
 
 ### ToastEntry
 
@@ -476,13 +484,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Toast okur: 8 bileşen token'ı</summary>
+<summary>Toast okur: 6 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `toast.border` | açık `#8066b4`, koyu `#9c86cc` | `border.overlay` |
-| `toast.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `toast.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `toast.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.overlay` |
 | `toast.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 | `toast.margin` | 16 px | `space.sm` |
 | `toast.padding` | 16 px | `space.sm` |

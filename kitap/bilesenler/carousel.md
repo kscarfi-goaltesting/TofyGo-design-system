@@ -398,7 +398,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `carousel.count-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `carousel.dot` | 8 px | `ref.size.8` |
 | `carousel.dot-current` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `carousel.dot-fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `carousel.dot-fill` | açık `#9c86cc`, koyu `#876eba` | `border.control` |
 | `carousel.dot-scale` | 0.333 |  |
 | `carousel.dot-wide` | 24 px | `ref.size.24` |
 | `carousel.gap` | 16 px | `space.sm` |

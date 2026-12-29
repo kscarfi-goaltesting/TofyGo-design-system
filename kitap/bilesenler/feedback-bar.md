@@ -133,7 +133,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% column width="50%" %}
 
-1. **Tofy.** Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.
+1. **Tofy.** Cevaptan önce görünmez. Çubuğun arkasından çıkar, böylece büyür ama çubuğu büyütmez ve sözden yer almaz.
 2. **Sonuç.** Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.
 3. **Açıklama.** İsteğe bağlı. Kısa ipucu burada yazar.
 4. **Ana buton.** İlk andan çalışır. Odak kendiliğinden buraya gelir.
@@ -147,11 +147,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Sıra** | Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez. |
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
-| **Tofy’nin boyu** | Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer. |
-| **Dar kap** | Buton sözün altına iner ve satırı doldurur, Tofy onun kenarına basar. Söz iki satırda kalsın diye 390 px’ten dar telefonda Tofy biraz küçülür. Geniş kapta buton sağda durur. |
+| **Tofy’nin boyu** | Gövdesi çubuğun arkasındadır, başı ve omuzları üstünde görünür. Ekran yükseldikçe büyür. 640 px’lik kısa telefonda yalnız gözleri görünür: üstündeki şıkkın kelimesini örtmez. 600 pikselden geniş kapta satırın yanındaki boş yere geçer. |
+| **Dar kap** | Buton sözün altına iner ve satırı doldurur. Söz satırın tamamını alır. Geniş kapta buton sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
 | **Örtmemek** | Basılan şık görünüyorsa ekran kımıldamaz. Çubuğun ya da Tofy’nin arkasında kalıyorsa üstüne çıkar. Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
-| **Büyük yazı** | Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
+| **Büyük yazı** | Söz satırın tamamını kullanır, kelime kelime inmez. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
 | **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
@@ -165,7 +165,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Gelirken** | Çubuk alttan kayar. | `delay.answer` `motion.slide` `motion.fade` |
-| **Çubuk durunca** | Tofy başını sallar ya da patisini uzatır. Bir kez. | `budget.correct` `budget.not-yet` |
+| **Çubuk durunca** | Tofy arkasından yükselir, başını sallar ya da patisini uzatır. Bir kez. | `motion.open` `budget.correct` `budget.not-yet` |
 | **Kapanırken** | Belirdiğinden hızlı çekilir. | `motion.close` |
 | **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. Ses onlarla birlikte başlar. | `motion.reduced` |
 
@@ -181,6 +181,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
     tg-slide-up var(--tg-motion-slide) backwards,
     tg-fade var(--tg-motion-fade) backwards;
   animation-delay: var(--tg-delay-answer);
+}
+
+/* Çubuk durunca */
+.feedback-bar__panel {
+  animation: tg-rise var(--tg-motion-open) backwards;
 }
 
 /* Kapanırken */
@@ -207,7 +212,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { CharacterStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
+import { CharacterStage, animate, fade, rise, slideUp, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -215,6 +220,8 @@ const t = useTokens(); // bileşenin içinde
 <Animated.View style={animate([slideUp, t.motion.slide, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
 
 // Çubuk durunca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open])} />
+
 <CharacterStage motion="correct" playKey={count} />
 
 // Kapanırken
@@ -353,30 +360,35 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 16 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 21 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.sm` | 128 px | `ref.size.128` |
 | `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `feedback-bar.character.free` | 360 px | `ref.size.360` |
+| `feedback-bar.character.free-share` | 0.5 |  |
+| `feedback-bar.character.peek.behind` | 0.6 |  |
+| `feedback-bar.character.peek.beside` | 0.75 |  |
+| `feedback-bar.character.peek-from` | 640 px | `ref.size.640` |
+| `feedback-bar.character.peek-least` | 48 px | `ref.size.48` |
+| `feedback-bar.character.peek-share` | 0.3 |  |
 | `feedback-bar.character.rise` | 192 px | `ref.size.192` |
 | `feedback-bar.character.room` | 56 px | `size.control.lg` |
 | `feedback-bar.character.share.beside` | 0.36 |  |
-| `feedback-bar.character.share.in-row` | 0.24 |  |
 | `feedback-bar.character.size.beside` | 320 px | `character-stage.size.lg` |
-| `feedback-bar.character.size.narrow` | 200 px | `character-stage.size.md` |
-| `feedback-bar.character.size.wide` | 240 px | `ref.size.240` |
+| `feedback-bar.character.size.narrow` | 240 px | `ref.size.240` |
+| `feedback-bar.character.size.wide` | 320 px | `character-stage.size.lg` |
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
-| `feedback-bar.text-room` | 280 px | `ref.size.280` |
 | `feedback-bar.text-width` | 160 px | `ref.size.160` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.control.lg` `size.icon.md` `space.xs` `space.sm` `space.md` `text.default` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.open` `motion.slide` `size.content.default` `size.content.narrow` `size.control.lg` `size.icon.md` `space.xs` `space.md` `text.default` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 

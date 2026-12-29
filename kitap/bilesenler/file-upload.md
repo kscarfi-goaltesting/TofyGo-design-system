@@ -499,7 +499,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `file-upload.border` | açık `#876eba`, koyu `#9c86cc` | `border.placeholder` |
 | `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
 | `file-upload.choose-height.lg` | 48 px | `size.control.md` |

@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge) |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge) |
 
 ## Ne zaman kullanılır
 
@@ -138,7 +138,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Biten adım.** Dolu daire ve tik.
 2. **Bulunulan adım.** Kalın kenar ve sayı.
 3. **Çizgi.** Adım bitince sonrakine doğru dolar.
-4. **Adımın adı.** Dar kapta yalnızca bulunulan adımın adı yazar.
+4. **Adımın adı.** Yatay sırada, dar kapta yalnızca bulunulan adımın adı yazar.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -154,6 +154,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Dikey** | `orientation="vertical"` adımları alt alta dizer. Her adımın adı ve açıklaması dar ekranda da görünür. Açıklaması olan ya da telefonda baştan okunacak kurulumda kullanılır. |
 | **Dar kap** | Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar. |
 | **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir. |
 | **Geri dönmek** | Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez. |
@@ -387,6 +388,7 @@ export default function Example() {
 | `steps` (zorunlu) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | İlkinden sonuncuya. `label` adı, `description` altındaki tek cümle. |
 | `current` (zorunlu) | `string` |  | Bulunulan adımın kimliği. Öncekiler bitmiş sayılır. |
 | `done` | `boolean` |  | Hepsi bittiyse `true`. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Yön. `vertical` adımları alt alta dizer: her adımın adı ve açıklaması dar ekranda da görünür. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 <details>
@@ -410,11 +412,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Stepper okur: 24 bileşen token'ı</summary>
+<summary>Stepper okur: 26 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `stepper.border.ahead` | açık `#d7cbf7`, koyu `#5b4386` | `border.soft` |
 | `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `stepper.circle.md` | 32 px | `size.control.xs` |
 | `stepper.circle.lg` | 40 px | `size.control.sm` |
@@ -434,6 +436,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stepper.number.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `stepper.number.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `stepper.position` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
+| `stepper.side-gap` | 16 px | `space.sm` |
+| `stepper.step-gap` | 24 px | `space.md` |
 | `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |

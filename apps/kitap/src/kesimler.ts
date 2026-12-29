@@ -90,7 +90,6 @@ const rows: Record<string, Row> = {
   'skip-link': [-29, -13, 300, { picture: 'bilesen/skip-link/first-yap' }],
   'side-navigation': [-11, 12, 350],
   'action-bar': [9, -30, 345, { picture: 'bilesen/action-bar/keep-in-place-yap' }],
-  footer: [-97, 28, 390, { ground: 'calm' }],
   // Açılır katman
   dialog: [-25, 12, 414, { picture: 'bilesen/dialog/say-what-yap' }],
   sheet: [-46, 13, 456, { picture: 'bilesen/sheet/title-says-yap' }],
