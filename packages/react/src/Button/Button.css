@@ -148,14 +148,20 @@
   inline-size: 100%;
 }
 
-/* Sürerken okunacak yazı aynı gözde bekler: buton ikisinin genişi kadardır. */
-.ds-button:where(:has(> .ds-button__loading)) {
+/* İki sözü olan buton ikisini aynı gözde tutar: genişi kadardır, söz değişince kıpırdamaz. Göz butondan geniş olmaz, dar yerde söz bölünür. */
+.ds-button:where(:has(> .ds-button__content + *)) {
   display: inline-grid;
+  grid-template-columns: 100%;
   justify-items: center;
 }
 
-.ds-button:where([data-full-width]:has(> .ds-button__loading)) {
+.ds-button:where([data-full-width]:has(> .ds-button__content + *)) {
   display: grid;
+}
+
+/* Kendi en küçük eni varken ızgara kelimenin enini saymaz: satırda daralan buton kelimeyi ortadan bölerdi. */
+.ds-button:where(:has(> .ds-button__content + *)) > * {
+  min-inline-size: auto;
 }
 
 /* Sürerken yazının yeri kalır, genişlik değişmez. Gelen söz belirir, giden beklemez: ikisi üst üste okunmaz. */

@@ -1,8 +1,10 @@
 /* Kuyruğu yoktur: karakterin hemen yanında durduğu için kimin konuştuğu bellidir. */
 .ds-speech-bubble {
   position: relative;
+  /* Yer darsa önce balon daralır. En uzun kelimesine inince karakter yer verir: kelime ortadan bölünmez. */
+  flex-shrink: 99999;
   inline-size: fit-content;
-  min-inline-size: 0;
+  min-inline-size: auto;
   max-inline-size: min(100%, var(--_width));
   margin: 0;
   padding: var(--_padding) var(--_padding-inline);
@@ -37,6 +39,10 @@
 .ds-speech-bubble:where([data-side='bottom']) {
   --_x: 0;
   --_y: var(--ds-offset-enter);
+}
+
+.ds-character-stage:where(:has(+ .ds-speech-bubble), .ds-speech-bubble + *) {
+  flex-shrink: 1;
 }
 
 /* Söz karakterin durduğu yandan çıkar. */

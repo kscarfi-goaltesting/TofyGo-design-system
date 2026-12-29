@@ -9,8 +9,11 @@
   max-inline-size: var(--ds-spell-row-max-width);
   min-inline-size: 0;
   color: var(--ds-spell-row-text);
-  /* Harfler yuvadan yuvaya gider: sonucun rengi son harfin inişini bekler (`letter.css`). */
-  --_way: var(--ds-delay-land);
+}
+
+/* Harfler yuvadan yuvaya gider: sonucun rengi son harfin inişini bekler (`letter.css`). */
+.ds-spell-row .ds-letter {
+  --_land: var(--ds-delay-land);
 }
 
 /* Süre köşede ve sakindir: ileri sayar, hiçbir şeyi kısıtlamaz. */

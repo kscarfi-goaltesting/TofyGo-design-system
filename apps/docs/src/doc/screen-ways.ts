@@ -92,7 +92,7 @@ export const ways: Readonly<Record<string, Way>> = {
   QRCode: { press: ['Invite'], when: '“Invite” penceresinde durur.' },
   RadioGroup: { at: '.ds-field:has(.ds-choice [type=radio])', screen: 'FamilyAccount', story: 'last-step', press: week, when: 'Hesap kurulurken, çocuğun düzeyini sorar.' },
   RangeSlider: { at: '.ds-slider:has([type=range] ~ [type=range])', screen: 'FamilyAccount', story: 'last-step', press: quiet, when: '“Show quiet hours” açılınca görünür.' },
-  ReportCard: { press: ['Report'], when: '“Report” sayfasında durur.' },
+  ReportCard: { press: ['Report'], wide: true, when: 'Geniş ekranda, “Report” sayfasında, seçilen soru türünün yanında durur.' },
   ScrollArea: { press: ['History'], when: '“History” sekmesinde, eski kayıtlarda durur.' },
   SearchField: { at: '.ds-field:has(.ds-search-field__control)' },
   Select: { at: '.ds-field:has(.ds-option-value:not([aria-hidden]))' },

@@ -20,7 +20,9 @@ import { fromTokens } from '../internal/styles.ts';
 export interface StampPressProps extends CoreStampPressProps, NativeProps {}
 
 /** Yeni şehir yeni damgadır: önceki basış ona taşınmaz. */
-export const StampPress = (props: StampPressProps) => <Sheet key={props.city} {...props} />;
+export function StampPress(props: StampPressProps) {
+  return <Sheet key={props.city} {...props} />;
+}
 
 function Sheet({ city, stamps, value, onStamp, children, ...page }: StampPressProps) {
   const messages = useMessages(StampPressTexts);

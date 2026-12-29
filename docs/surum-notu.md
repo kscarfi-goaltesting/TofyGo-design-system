@@ -1,6 +1,6 @@
 **2.1.0: Tofy büyüdü, pati izi zeminlerden kalktı, seçilen 23 öneri sisteme girdi.**
 
-Hiçbir ad kalkmadı, 2.0.1 ile yazdığınız kod çalışır. Ekranda üç şey kendiliğinden değişir:
+Hiçbir bileşen, prop ve işlev adı kalkmadı, 2.0.1 ile yazdığınız ekran çalışır. Ekranda üç şey kendiliğinden değişir:
 
 - **Tofy büyüdü.** Dört boyu da daha geniş yer tutar. Dar bir kutuya koyduysanız oraya bir bakın.
 - **Konuşurken Tofy gelir.** `SpeakButton` kayıttayken yanında dinler. İstemezseniz `character={false}` verin.
@@ -56,6 +56,24 @@ Hiçbir ad kalkmadı, 2.0.1 ile yazdığınız kod çalışır. Ekranda üç şe
 - Uyarı penceresindeki liste açıklamayla birlikte okunuyor: ekran okuyucu ne silineceğini tek tek söylüyor.
 - Kare kodun altındaki kısa kod 320 piksellik telefonda bölünmüyor.
 - `SpellRow` sonucu, son harf yerine değince söylüyor.
+
+## Kalkan token’lar
+
+Pati izi ve Tofy’nin eski boyları kalkınca onları boyayan bileşen token’ları da kalktı. Kodunuzda `--tg-stamp-emblem` gibi bir adı doğrudan okuyorsanız bu tabloya bakın. Marka, anlamsal ve ham token’ların hepsi duruyor.
+
+| Bileşen | Kalkan token | Bugün |
+| --- | --- | --- |
+| Celebration | `celebration` içinde `character`, `stamp`, `tallest`, `tallest-short`, `aside` | Dar ve geniş ekranın değeri ayrı: `stamp.narrow`, `stamp.wide`. `aside` yerine `beside`, `tallest-short` yerine `tallest.short` |
+| FlashCard | `flash-card` içinde `back.emblem`, `front.emblem` | Kartın zemininde pati yok |
+| MemoryTile | `memory-tile` içinde `back.emblem` | `back.place`: kapalı taştaki damganın rengi |
+| Footer | `footer` içinde `print.color`, `print.narrow`, `print.wide` | Alt bilgide dev iz yok |
+| JourneyMap | `journey-map` içinde `place` | Çizimi olmayan durak düz daire ve tiktir |
+| LessonProgress | `lesson-progress` içinde `print-share` | Çubuğun ucunda tek pati var |
+| ProgressBar | `progress` içinde `notch-color`, `notch.height`, `notch.width`, `print-color`, `print.size`, `print.sway` | Çubukta pati ve çentik yok |
+| SoundWelcome | `sound-welcome` içinde `tallest` | Tofy kalan yeri doldurur |
+| Stamp | `stamp` içinde `emblem` | Boş yer kesik çizgili bir daire, içinde pati yok |
+| VisitedDays | `visited-days` içinde `emblem.md`, `emblem.lg`, `sway.md`, `sway.lg` | Gün, tikli bir damgadır |
+| WordCard | `word-face` içinde `emblem.top`, `emblem.bottom` | Kelimenin arkasında pati yok |
 
 ## 1.0.0'dan geçiş
 

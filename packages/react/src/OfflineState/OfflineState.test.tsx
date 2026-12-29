@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { wordNames } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { offlineStateSizes } from '@ds/core';
 import { GamepadIcon, WifiOffIcon } from '@ds/icons';
@@ -24,6 +25,9 @@ vi.mock('@ds/art', async (original) => {
   const wordNames = new Proxy(art.wordNames, { get: (names, key) => (key === 'includes' ? (name: string) => (names as readonly string[]).includes(name) && (name !== 'bench' || network.hasBench) : Reflect.get(names, key)) });
   return { ...art, loadPose, wordNames };
 });
+
+/** Marka mola bankını çizmiş mi? */
+const drawsBench = (wordNames as readonly string[]).includes('bench');
 
 describe('OfflineState', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -110,7 +114,7 @@ describe('OfflineState', () => {
     expect(drawn(other.container)).toBe(net);
   });
 
-  it('internet varken açılmayan sayfada mola çizimi, kendi cümlesi ve pasaportun zemini vardır; karakter yoktur', async () => {
+  it.skipIf(!drawsBench)('internet varken açılmayan sayfada mola çizimi, kendi cümlesi ve pasaportun zemini vardır; karakter yoktur', async () => {
     const { container, getByRole, getByText } = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />);
     await expect.element(getByRole('region', { name: 'This page did not open.' })).toBeVisible();
     await expect.element(getByText('Your stamps are safe.')).toBeVisible();

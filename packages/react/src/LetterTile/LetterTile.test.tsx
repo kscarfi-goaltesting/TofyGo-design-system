@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { ScreenTransition } from '../ScreenTransition/ScreenTransition.tsx';
 import { LetterTile } from './LetterTile.tsx';
 
 describe('LetterTile', () => {
@@ -114,5 +115,17 @@ describe('LetterTile', () => {
     expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['b']);
     expect(name.textContent!.length).toBeGreaterThan(1);
     await expectNoAxeProblems(container);
+  });
+
+  it('ekran geçişinin içinde de sonucun rengi kendi anında gelir', async () => {
+    const show = (status: 'idle' | 'correct') => (
+      <ScreenTransition screenKey="spell">
+        <LetterTile letter="b" status={status} />
+      </ScreenTransition>
+    );
+    const { container, update } = await render(show('idle'));
+    await update(show('correct'));
+    const [arriving] = container.querySelector('.ds-letter .ds-state')!.getAnimations();
+    expect(arriving!.effect!.getTiming().delay).toBeGreaterThan(0);
   });
 });

@@ -203,12 +203,13 @@ export async function compare(browser: Browser, page: string, source: string, in
       await context.close();
     }
     // Örneğin ilk butonuna basılır: açılan pencere, liste ve ipucu da karşılaştırılır. Örneklerin kendi süreleri var, fark çıkarsa hepsi dolunca bir daha bakılır.
+    // Damganın mürekkebi parmağın kâğıtta kaldığı süredir ve iki basış aynı süre sürmez: ikinci bakışta parmak, mürekkep dolana kadar kalır.
     const context = await view(views[0]);
     const press = async (name: string) => {
       for (const wait of [500, 5000]) {
         const sides = await open(context, `only=${name}`);
         const [pressable] = await Promise.all(sides.map((side) => side.page.evaluate(markButton)));
-        if (pressable) await Promise.all(sides.map((side) => side.page.locator('[data-ikiz]').click({ timeout: 10_000 })));
+        if (pressable) await Promise.all(sides.map((side) => side.page.locator('[data-ikiz]').click({ timeout: 10_000, delay: wait < 5000 ? 0 : 1500 })));
         await Promise.all(sides.map((side) => side.page.waitForTimeout(wait)));
         const changed = await differences(`${name} butonuna basınca`, ...sides);
         const layers = await sides[0].page.locator('body > :not(section, script, style) *').count();

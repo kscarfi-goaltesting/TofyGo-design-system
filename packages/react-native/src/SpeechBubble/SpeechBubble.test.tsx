@@ -1,5 +1,8 @@
+import { fireEvent } from '@testing-library/react-native';
+import type { TextStyle } from 'react-native';
 import { enMessages } from '@ds/core';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { SpeechBubble } from './SpeechBubble.tsx';
 
 const { says } = enMessages.SpeechBubble;
@@ -19,5 +22,17 @@ describe('SpeechBubble', () => {
       </SpeechBubble>,
     );
     expect(getByTestId('says').props.accessibilityLanguage).toBe('tr');
+  });
+
+  it('kelimenin ortasında biten satırda yazı küçülür, kelime bölünmez', async () => {
+    const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });
+    const { getByText } = await render(<SpeechBubble size="lg">Ready for Istanbul?</SpeechBubble>);
+    const says = () => getByText('Ready for Istanbul?');
+    const size = () => (styleOf(says()) as TextStyle).fontSize!;
+    const whole = size();
+    await fireEvent(says(), 'textLayout', lines(['Ready for ', 90], ['Istanbul?', 90]));
+    expect(size()).toBe(whole);
+    await fireEvent(says(), 'textLayout', lines(['Ready for ', 80], ['Istanb', 80], ['ul?', 30]));
+    expect(size()).toBeLessThan(whole);
   });
 });

@@ -1,5 +1,5 @@
 import { neighbourNames, neighbours, sceneAspectRatio, type CityName, type NeighbourName } from '@ds/art';
-import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { hasScene, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
@@ -21,13 +21,15 @@ function fakeAudio(answer: AudioAdapterEvent = { type: 'playing' }) {
 }
 const tokens = getTokens();
 const button = tokens.audioButton.size.lg;
-const speaker: NeighbourName | undefined = neighbourNames[0];
+/** Sahnesi çizilmemiş markada kart yalnızca dinle butonudur: resmi ölçen denemeler orada koşmaz. */
+const drawn = hasScene('cairo');
+const speaker: NeighbourName | undefined = drawn ? neighbourNames[0] : undefined;
 const noop = () => {};
 const box = (container: Element, part: string) => container.querySelector(`.ds-scene-card__${part}`)!.getBoundingClientRect();
 const growth = (container: Element) => new DOMMatrix(getComputedStyle(container.querySelector('.ds-scene-card__person')!).transform).a;
 
 describe('SceneCard', () => {
-  it('okuyucu yeri tek cümlede söyler, sonra dinle butonu gelir', async () => {
+  it.skipIf(!drawn)('okuyucu yeri tek cümlede söyler, sonra dinle butonu gelir', async () => {
     const { container, getByRole } = await render(<SceneCard city="cairo" onListen={noop} />);
     const [place, listen] = [getByRole('img', { name: 'Cairo', exact: true }).element(), getByRole('button', { name: 'Listen to the talk' }).element()];
     expect(place.compareDocumentPosition(listen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -44,7 +46,7 @@ describe('SceneCard', () => {
     await expect.element(getByRole('img', { name: 'Cairo: Someone waits for a bus.' })).toBeVisible();
   });
 
-  it('çizim gelmeden yeri ayrılır: gelince kartın boyu değişmez', async () => {
+  it.skipIf(!drawn)('çizim gelmeden yeri ayrılır: gelince kartın boyu değişmez', async () => {
     const { container } = await render(<SceneCard city="cairo" speaker={speaker} onListen={noop} />);
     const before = container.querySelector('.ds-scene-card')!.getBoundingClientRect().height;
     await expect.poll(() => container.querySelectorAll('.ds-art[data-ready] svg').length).toBe(speaker ? 2 : 1);
@@ -53,7 +55,7 @@ describe('SceneCard', () => {
     expect(width / height).toBeCloseTo(sceneAspectRatio, 1);
   });
 
-  it('alçak kart daha kısadır, sahnenin üstü ve altı eşit kırpılır', async () => {
+  it.skipIf(!drawn)('alçak kart daha kısadır, sahnenin üstü ve altı eşit kırpılır', async () => {
     const { container } = await render(<SceneCard city="cairo" size="md" />);
     await expect.poll(() => container.querySelector('.ds-scene-card__place svg')).not.toBeNull();
     const picture = box(container, 'picture');
@@ -74,13 +76,13 @@ describe('SceneCard', () => {
     expect(person.left - voice.right).toBeCloseTo(tokens.space.sm, 0);
   });
 
-  it('konuşan yoksa ses onun yerindedir', async () => {
+  it.skipIf(!drawn)('konuşan yoksa ses onun yerindedir', async () => {
     const { container } = await render(<SceneCard city="cairo" />);
     const [picture, voice] = [box(container, 'picture'), box(container, 'voice')];
     expect(picture.right - voice.right).toBeCloseTo(picture.width * tokens.sceneCard.speaker.inset, 0);
   });
 
-  it('dinle butonu kartın alt köşesine oturur, oyuk zeminin rengindedir', async () => {
+  it.skipIf(!drawn)('dinle butonu kartın alt köşesine oturur, oyuk zeminin rengindedir', async () => {
     const { container, getByRole, update } = await render(<SceneCard city="cairo" onListen={noop} />);
     const [picture, listen] = [box(container, 'picture'), getByRole('button').element().getBoundingClientRect()];
     expect(listen.width).toBe(button);
@@ -98,7 +100,7 @@ describe('SceneCard', () => {
     expect(ground()).toBe(rgbOf(tokens.tone.notice.surface));
   });
 
-  it('sağdan sola yazıda buton, oyuk ve köşeleri aynalanır', async () => {
+  it.skipIf(!drawn)('sağdan sola yazıda buton, oyuk ve köşeleri aynalanır', async () => {
     const { container, getByRole } = await render(<div dir="rtl"><SceneCard city="cairo" onListen={noop} /></div>);
     const right = Math.round(box(container, 'picture').right);
     expect(Math.round(getByRole('button').element().getBoundingClientRect().right)).toBe(right);
@@ -106,7 +108,7 @@ describe('SceneCard', () => {
     expect(new DOMMatrix(getComputedStyle(container.querySelector('.ds-scene-card__corner')!).transform).a).toBe(-1);
   });
 
-  it('verilen dosyayı kendisi çalar: komşu büyür, sesi görünür, susunca ikisi de geri döner', async () => {
+  it.skipIf(!drawn)('verilen dosyayı kendisi çalar: komşu büyür, sesi görünür, susunca ikisi de geri döner', async () => {
     const { createAudio, play, say } = fakeAudio();
     const { container, getByRole } = await render(<SceneCard city="cairo" speaker={speaker} audio="talk.mp3" />, { createAudio });
     const voice = () => getComputedStyle(container.querySelector('.ds-scene-card__voice')!).opacity;
@@ -134,7 +136,7 @@ describe('SceneCard', () => {
     }
   });
 
-  it('ekranın sesini paylaşır: başka butondan çalan ses de kartta görünür', async () => {
+  it.skipIf(!drawn)('ekranın sesini paylaşır: başka butondan çalan ses de kartta görünür', async () => {
     const { createAudio } = fakeAudio();
     function Screen() {
       const talk = useAudio('talk.mp3');
@@ -157,7 +159,7 @@ describe('SceneCard', () => {
     await expect.poll(() => getComputedStyle(container.querySelector('.ds-scene-card__voice')!).opacity).toBe('1');
   });
 
-  it('ses verilmezse buton da oyuk da yoktur', async () => {
+  it.skipIf(!drawn)('ses verilmezse buton da oyuk da yoktur', async () => {
     const { container } = await render(<SceneCard city="cairo" />);
     expect(container.querySelector('button, .ds-scene-card__notch')).toBeNull();
     expect(getComputedStyle(container.querySelector('.ds-scene-card__picture')!).borderEndStartRadius).toBe(`${tokens.image.radius.card}px`);
@@ -170,7 +172,7 @@ describe('SceneCard', () => {
     expect(container.querySelector('.ds-scene-card')!.getBoundingClientRect().height).toBe(button);
   });
 
-  it('marka konuşanı çizmemişse yer ve sesi görünür', async () => {
+  it.skipIf(!drawn)('marka konuşanı çizmemişse yer ve sesi görünür', async () => {
     const { container, getByRole } = await render(<SceneCard city="cairo" speaker={'my-neighbour' as NeighbourName} onListen={noop} playing />);
     await expect.element(getByRole('img', { name: 'Cairo', exact: true })).toBeVisible();
     expect(container.querySelector('.ds-scene-card__person')).toBeNull();
@@ -179,7 +181,7 @@ describe('SceneCard', () => {
     expect(voice.left).toBeGreaterThan(picture.left + picture.width / 2);
   });
 
-  it('kart yazıya göre dar kalınca resim çekilir: buton ve okuyucunun cümlesi kalır', async () => {
+  it.skipIf(!drawn)('kart yazıya göre dar kalınca resim çekilir: buton ve okuyucunun cümlesi kalır', async () => {
     const card = (
       <div style={{ width: 342 }}>
         <SceneCard city="cairo" onListen={noop} />
@@ -197,7 +199,7 @@ describe('SceneCard', () => {
     }
   });
 
-  it('ses gelmezse nedeni butonun altında yazar, buton yerinden oynamaz', async () => {
+  it.skipIf(!drawn)('ses gelmezse nedeni butonun altında yazar, buton yerinden oynamaz', async () => {
     const { createAudio } = fakeAudio({ type: 'error' });
     const { container, getByRole, getByText } = await render(<SceneCard city="cairo" audio="talk.mp3" />, { createAudio });
     const listen = getByRole('button');

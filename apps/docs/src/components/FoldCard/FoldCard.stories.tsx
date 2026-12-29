@@ -38,7 +38,7 @@ const meta = {
   id: 'fold-card',
   title: 'Bileşenler/Veri ve içerik/FoldCard',
   component: FoldCard,
-  args: { label: 'Note for families', summary: ['The school trip', 'Friday'], open: false, onOpenChange: () => {}, children: null },
+  args: { label: 'Note for families', summary: ['The school trip', 'Friday'], open: false, onOpenChange: () => {}, children: <TextField label="Title" defaultValue="The school trip" /> },
   parameters: { audience: 'adult' },
   render: ({ children: _children, onOpenChange: _onOpenChange, below: _below, ...args }) => <Live {...args} />,
 } satisfies Meta<typeof FoldCard>;

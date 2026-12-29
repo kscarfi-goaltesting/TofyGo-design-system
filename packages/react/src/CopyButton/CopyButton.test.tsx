@@ -49,6 +49,11 @@ describe('CopyButton', () => {
     for (const name of ['Copy', 'Copy the class code']) {
       const button = getByRole('button', { name, exact: true });
       const before = button.element().getBoundingClientRect();
+      // İki söz üst üstedir: buton ikisinin toplamı kadar değil, uzunu kadar geniştir.
+      const { paddingInlineStart } = getComputedStyle(button.element());
+      const words = [...button.element().children].map((part) => part.getBoundingClientRect().width);
+      expect(words).toHaveLength(2);
+      expect(before.width).toBeLessThanOrEqual(Math.max(...words) + 2 * Number.parseFloat(paddingInlineStart) + 8);
       await userEvent.click(button);
       await expect.element(button).toHaveAttribute('data-copied');
       const after = button.element().getBoundingClientRect();

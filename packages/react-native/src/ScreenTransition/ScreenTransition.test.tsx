@@ -1,5 +1,5 @@
 import { character, emblemShape, hasCharacter } from '@ds/brand';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { AccessibilityInfo, Dimensions, Text, View } from 'react-native';
 import { act, fireEvent } from '@testing-library/react-native';
 import { HomeIcon } from '@ds/icons';
@@ -165,6 +165,25 @@ describe('ScreenTransition', () => {
     await update(at('two', true));
     expect(JSON.stringify(styleOf(getByText('Screen two').parent!.parent!).animationName)).toContain('translateX');
     expect(styleOf(getByTestId('menu')).animationName).toBeUndefined();
+  });
+
+  (hasCharacter ? it : it.skip)('sayfa kayarken tek karakter görünür: yeni ekranda da varsa gidendeki hemen çekilir, yoksa sayfasıyla gider', async () => {
+    const at = (key: string, inside?: ReactNode) => (
+      <ScreenTransition screenKey={key}>
+        <Text>Screen {key}</Text>
+        {inside}
+      </ScreenTransition>
+    );
+    const { getByTestId, update } = await render(at('one', <CharacterStage alt="" testID="first" />));
+    const seen = (id: string) => styleOf(getByTestId(id, hidden)).opacity ?? 1;
+    await update(at('two'));
+    expect(seen('first')).toBe(1);
+    // Sonradan gelen karakter de sayılır: bağlantı yoksa sahne ekrandan sonra çizilir.
+    await update(at('two', <CharacterStage alt="" testID="second" />));
+    expect([seen('first'), seen('second')]).toEqual([0, 1]);
+    await wait(400);
+    await update(at('three', <CharacterStage alt="" testID="third" />));
+    expect([seen('second'), seen('third')]).toEqual([0, 1]);
   });
 
   (hasCharacter ? it : it.skip)('yeni şehre yürürken giden sayfadaki karakter hemen çekilir, içteki bir geçişin içinde olsa da', async () => {
