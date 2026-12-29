@@ -85,6 +85,9 @@ export function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   return ink;
 }
 
+/** Parça ve içindeki görünen zeminler: halka ve işaret parçanın kutusundan taşabilir. */
+const paintedIn = (part: Element | null) => (part ? [part, ...[...part.querySelectorAll('*')].filter((inner) => inner.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && filled(inner))] : []);
+
 /** Yazısı okunur kalan en küçük oran. */
 const leastScale = (root: Element) => Math.max(0.5, ...inkOf(root).filter(({ element }) => !element.matches('svg, img')).map(({ element }) => readable / parseFloat(getComputedStyle(element).fontSize)));
 
@@ -391,8 +394,8 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const read = () => {
       const found = doc.parts.map(({ selector }) => find(selector));
       const corner = frameOf();
-      // Köşeden taşan işaret de bileşendendir: numara onun da dışında durur.
-      const outer = around([live, ...found].flatMap((part) => (part ? [live.contains(part) ? shownOf(part, live) : part.getBoundingClientRect()] : [])).filter(({ width }) => width > 1)) ?? live.getBoundingClientRect();
+      // Köşeden taşan işaret ve çalan sesin halkası da bileşendendir: numara onların da dışında durur.
+      const outer = around([live, ...found.flatMap(paintedIn)].flatMap((part) => (part ? [live.contains(part) ? shownOf(part, live) : part.getBoundingClientRect()] : [])).filter(({ width }) => width > 1)) ?? live.getBoundingClientRect();
       const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
       const parts = readParts(live, found, framed, { x: -corner.x, y: -corner.y }, body);
       // Numaralar kesik çerçevenin de dışında durur.
@@ -421,7 +424,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const look = () => {
       const [{ corner, whole }, own] = [read(), live.getBoundingClientRect()];
       return {
-        parts: doc.parts.filter(({ selector }) => find(selector)).length,
+        parts: doc.parts.filter(({ selector }) => { const part = find(selector); return part && !isSpoken(part, live.parentElement!); }).length,
         broken: brokenIn(live),
         /** Kutusundan yana taşan pay, kesik çerçeveler de içinde. */
         over: 2 * Math.max(0, own.x - corner.x - whole.x, whole.right - own.right + corner.x),
