@@ -80,6 +80,14 @@ TofyGo Design System tek kaynaktan iki kütüphane çıkarır. Bir renk değişi
 
 <figure><img src="../.gitbook/assets/sema/baslangic/paketler.svg" alt="Tokenlar çekirdeği, çekirdek React ve React Native kütüphanelerini besler"></figure>
 
+## Hangi site ne için
+
+| Site | Ne için |
+|---|---|
+| Bu kitap | Okumak: ne zaman kullanılır, doğrusu ne, neden böyle |
+| [Atölye (Storybook)](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) | Denemek: boyu, rengi ve yazıyı değiştirin, kodu kopyalayın |
+| [Telefon önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/) | React Native bileşenlerini tarayıcıda görmek |
+
 ## Kitabı nasıl okursunuz
 
 - Bileşen sayfasının ilk yarısı herkes içindir: ne zaman kullanılır, canlı örnek, doğru ve yanlış.

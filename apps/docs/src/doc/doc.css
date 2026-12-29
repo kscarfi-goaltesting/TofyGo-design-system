@@ -200,6 +200,10 @@
   font-weight: 400;
 }
 
+.doc-hero__lead > p + p {
+  margin-block-start: var(--ds-space-sm);
+}
+
 [data-compact] > .doc-hero__text > .doc-hero__group {
   margin-block-end: var(--ds-space-xs) !important;
   font: var(--ds-type-helper);

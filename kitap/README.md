@@ -49,6 +49,8 @@ Basılan her damga burada kalır.
 
 ## Kendiniz deneyin
 
+Kitap okumak içindir. Bileşeni canlı açıp değiştirmek için [atölyeye, yani Storybook’a](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) geçin.
+
 * [Ses](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge)\
   Oynata basın, damga basılsın.
 * [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)\
