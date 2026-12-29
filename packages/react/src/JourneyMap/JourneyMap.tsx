@@ -16,7 +16,7 @@ import {
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
 import { CheckIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -36,7 +36,7 @@ export interface JourneyMapProps extends CoreJourneyMapProps, WebProps<HTMLDivEl
 type Place = { x: number; y: number; turn?: number };
 
 /** Karakterin boyu ve bastığı çizgi kendi çiziminden gelir. */
-const stands = hasCharacter ? characterMotions.breathe.trim : undefined;
+const stands = hasCharacter ? characterClips.breathe.trim : undefined;
 
 /** Ölçüler yolun genişliğinin yüzdesidir, dikeyde de: harita daralınca yol bozulmadan küçülür. */
 const part = (road: Road, value: number) => Math.round((value / road.width) * 10000) / 100;

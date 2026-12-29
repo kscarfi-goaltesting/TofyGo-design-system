@@ -3,7 +3,7 @@ import { loadScene, sceneAspectRatio } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { guestSpot, HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
-import { characterFrame as frame, characterMotions } from '@ds/motion';
+import { characterFrame as frame, characterClips } from '@ds/motion';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { cx } from '../internal/cx.ts';
@@ -73,7 +73,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   /** Ekrandaki karakter yerini değiştirmez: orası aranan nesnelerin hepsine açıktır. */
   const welcome = () => {
     const [narrow, wide] = [read('--ds-hidden-object-character-narrow'), read('--ds-hidden-object-character-wide')];
-    const spot = here?.spot ?? guestSpot(objects.filter(({ id }) => !game.found.includes(id)), sizesOf(picture.current!.getBoundingClientRect()), { narrow, wide, frame, trim: characterMotions.found.trim });
+    const spot = here?.spot ?? guestSpot(objects.filter(({ id }) => !game.found.includes(id)), sizesOf(picture.current!.getBoundingClientRect()), { narrow, wide, frame, trim: characterClips.found.trim });
     setGuest(spot ? { spot, playing: true } : null);
   };
   const touch = (event: MouseEvent<HTMLElement>) => {

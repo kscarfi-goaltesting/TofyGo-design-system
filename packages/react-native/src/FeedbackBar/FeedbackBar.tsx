@@ -5,7 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { hasCharacter } from '@ds/brand';
 import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
@@ -130,7 +130,7 @@ const Panel = memo(
     const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { room } = token.character;
     const drop = wide ? 0 : token.gap;
-    const trim = motion && characterMotions[motion].trim;
+    const trim = motion && characterClips[motion].trim;
     const row = across ?? window.width;
     const words = token.textRoom * textScale(t.type.card.narrow.fontSize, window.fontScale);
     const body = trim ? 1 - trim.start - trim.end : 0;

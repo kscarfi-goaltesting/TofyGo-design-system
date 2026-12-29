@@ -27,6 +27,9 @@ export interface CharacterMotionInfo extends MotionInfo {
   stand?: Stand;
 }
 
+/** Hareketi oynatmak için gerekenler. Cümlesi yoktur, onu bileşen dil dosyasından okur. */
+export type CharacterClip = Omit<CharacterMotionInfo, 'alt'>;
+
 /** Karakterin karedeki boyu ve yeri: 1 ve 0, öbür hareketlerdeki gibidir. */
 export interface Stand {
   scale: number;

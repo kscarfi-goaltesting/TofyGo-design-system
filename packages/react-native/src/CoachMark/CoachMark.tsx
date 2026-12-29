@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { hasCharacter } from '@ds/brand';
 import { CoachMarkTexts, ControlGroupContext, createStore, timing, useLatest, useMessages, usePresence, useStore, warnOnce, type CoachMarkProps as CoreCoachMarkProps, type ControlShape, type Placement } from '@ds/core';
-import { characterMotions } from '@ds/motion';
+import { characterClips } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useApp, useReducedMotion, useTokens } from '../AppProvider/context.ts';
@@ -304,7 +304,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
   // Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez.
   const step = side === 'start' ? token.gap : 0;
   // Yazı karakterin yanına sığmazsa üstüne çıkar: karakter her zaman balonun alt kenarına basar.
-  const trim = hasCharacter && audience === 'child' && characterMotions.point.trim;
+  const trim = hasCharacter && audience === 'child' && characterClips.point.trim;
   const taken = trim ? figure * (1 - trim.start - trim.end) + token.gap : 0;
   const stacked = limit - 2 * (token.padding + line) - taken < token.wordsWidth * textScale(token.type.fontSize, window.fontScale);
   const balloon = (

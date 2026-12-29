@@ -3,10 +3,10 @@ import { AppState, Image, Platform, Pressable, StyleSheet, useWindowDimensions, 
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
 import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
-import { poses } from '@ds/art';
+import { poseRatios } from '@ds/art';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { characterMotions, sceneFrame, standIn, widePoses } from '@ds/motion';
+import { characterClips, sceneFrame, standIn, widePoses } from '@ds/motion';
 import { characterMotionSources } from '@ds/motion/native/motions';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
@@ -28,13 +28,13 @@ const calm: readonly CharacterMotion[] = ['breathe', 'think', 'rest'];
 const stays: readonly CharacterMotion[] = ['peek-in', 'stamp', 'jump', 'pass-by'];
 
 /** Çizimi karenin kenarına dayanan hareket: karakter kenardan gelir. */
-const fromEdge = (motion: CharacterMotion) => characterMotions[motion].trim.start === 0;
+const fromEdge = (motion: CharacterMotion) => characterClips[motion].trim.start === 0;
 
 /**
  * Hareketin başladığı duruş. Çizim açılana ve sırası gelene kadar bu kare durur, hareket onun üstünden başlar: karakter duruş atlamaz.
  * Bir kez oynayan hareket ayakta başlar, döngü kendi duruşunda. Kenardan gelen karakter baştan görünmez.
  */
-const startOf = (motion: CharacterMotion): CharacterMotion | undefined => (fromEdge(motion) ? undefined : characterMotions[motion].loop && motion !== 'speak' ? motion : 'breathe');
+const startOf = (motion: CharacterMotion): CharacterMotion | undefined => (fromEdge(motion) ? undefined : characterClips[motion].loop && motion !== 'speak' ? motion : 'breathe');
 
 /** Uygulama arka plandayken karakter durur. */
 function useForeground(): boolean {
@@ -88,7 +88,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   /** Kendi bitip son karesinde kalan tur. */
   const [rested, setRested] = useState<string | null>(null);
   const goes = shouldCharacterPlay({ isVisible: true, reducedMotion, paused }) && halted !== turn;
-  const moves = goes && (greets > 0 || (wanted !== undefined && !characterMotions[wanted].loop));
+  const moves = goes && (greets > 0 || (wanted !== undefined && !characterClips[wanted].loop));
   const posed = pose !== undefined && (!moves || ended === turn);
 
   const canPlay = goes && isVisible && !posed;
@@ -110,7 +110,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   /** Damga ve zıplama karakteri küçük çizer: sahne değişince karakter eski boyunda başlar, yenisine oturur. */
   const [stood, setStood] = useState({ scene, before: scene });
   if (stood.scene !== scene) setStood({ scene, before: stood.scene });
-  const { loop, moment: own, cues } = characterMotions[now];
+  const { loop, moment: own, cues } = characterClips[now];
   const run = `${now}|${turn}`;
   /** Çizimi açılıp ekrana gelen son hareket. Hareket değişince yenisi açılana kadar yerinde durur: karakter bir an bile kaybolmaz. */
   const [drawn, setDrawn] = useState<{ run: string; motion: CharacterMotion } | null>(null);
@@ -129,7 +129,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
 
   // Azaltılmış harekette hiçbir şey oynamaz, ama bekleyen uygulama takılmaz.
   const finish = useEffectEvent(() => onEnd?.(motion));
-  const skips = reducedMotion && !characterMotions[motion].loop;
+  const skips = reducedMotion && !characterClips[motion].loop;
   useEffect(() => {
     if (!skips) return;
     const timer = setTimeout(finish, delay + timing.reduced);
@@ -149,7 +149,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const fills = size === 'fill';
   const full = size === 'xl' || fills || grounded;
   // Dokununca gelen selam pencereyi değiştirmez: ölçü, uygulamanın istediği harekettendir.
-  const trim = sceneFrame(outer ?? motion, fills && pose ? poses[pose].aspectRatio : undefined);
+  const trim = sceneFrame(outer ?? motion, fills && pose ? poseRatios[pose] : undefined);
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
   // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
   const down = full ? 1 - trim.peak - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
@@ -189,7 +189,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
                 key={layer.run}
                 source={characterMotionSources[layer.motion] as never}
                 autoPlay
-                loop={characterMotions[layer.motion].loop && !calm.includes(layer.motion)}
+                loop={characterClips[layer.motion].loop && !calm.includes(layer.motion)}
                 resizeMode="contain"
                 onAnimationLoaded={() => setDrawn(layer)}
                 onAnimationFailure={() => {

@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { hasCharacter } from '@ds/brand';
 import { stampBox, stampColumn, stampOutline, stampRoom, stampRow, stampRows, stampSpot, StampTexts, stampTurn, useCityName, useMessages, type CharacterMotion, type CharacterPose, type PassportPageProps, type PassportStamp, type StampPlace, type StampSheet } from '@ds/core';
-import { characterMotions, trimIn } from '@ds/motion';
+import { characterClips, trimIn } from '@ds/motion';
 import type { TypeStyle } from '@ds/tokens/native';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
@@ -203,7 +203,7 @@ function Work({ beside, cheers, pose, tall, style, children }: Pick<FrameProps, 
   // Karakterin yeri ayağından sıçrayışının tepesine kadardır: sevinirken üstündeki yazıya değmez, iş her markada aynı satırda kalır.
   // Yanda yalnızca açılan kollara yer vardır, gerisi kırpılır.
   const trim = hasCharacter && trimIn('jump', 'breathe');
-  const leap = characterMotions.jump?.trim;
+  const leap = characterClips.jump?.trim;
   const box = trim ? Math.min(width, tall / (1 - leap.top - trim.bottom)) : 0;
   const arms = trim ? box * (trim.end - leap.end) : 0;
   const leaving = use(LeavingContext);

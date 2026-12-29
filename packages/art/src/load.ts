@@ -48,7 +48,7 @@ export const loadLockup = (name: LockupName): Promise<SvgText> => take(lockupFil
 /** Komşu: şehirde yaşayan bir insan. */
 export const loadNeighbour = (name: NeighbourName): Promise<SvgText> => take(neighbourFiles, name);
 
-/** Karakterin duran pozu. Kenarında saydam pay yoktur; oranı `poses[ad].aspectRatio`. */
+/** Karakterin duran pozu. Kenarında saydam pay yoktur; oranı `poseRatios[ad]`. */
 export const loadPose = (name: PoseName): Promise<SvgText> => take(poseFiles, name);
 
 /** Döşenen desen. Kenarları birleşir. */
