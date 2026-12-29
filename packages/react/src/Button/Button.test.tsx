@@ -167,6 +167,9 @@ describe('Button', () => {
         </div>
         <div style={{ inlineSize: 96 }}>
           <Button testID="dar">Extraordinarily</Button>
+          <Button testID="dar süren" loadingLabel="Saving">
+            Extraordinarily
+          </Button>
         </div>
       </>,
     );
@@ -176,12 +179,16 @@ describe('Button', () => {
       words.selectNodeContents(getByTestId(name).element().querySelector('.ds-button__label')!);
       return words.getClientRects().length;
     };
-    expect(lines('satır')).toBe(1);
-    expect(getByTestId('dar').element().getBoundingClientRect().width).toBeLessThanOrEqual(96);
-    expect(lines('dar')).toBeGreaterThan(1);
-    // Sürerken okunacak söz butonun içindedir: buton onun kadar geniştir, sözü taşmaz.
-    const busy = getByTestId('süren').element();
-    expect(busy.scrollWidth).toBeLessThanOrEqual(busy.clientWidth);
+    // Sürerken okunacak söz butonun içinde bekler: o da satırda kelimeyi bölmez, dar kutudan taşmaz.
+    for (const name of ['satır', 'süren']) expect(lines(name), name).toBe(1);
+    for (const name of ['dar', 'dar süren']) {
+      expect(getByTestId(name).element().getBoundingClientRect().width, name).toBeLessThanOrEqual(96);
+      expect(lines(name), name).toBeGreaterThan(1);
+    }
+    for (const name of ['süren', 'dar süren']) {
+      const busy = getByTestId(name).element();
+      expect(busy.scrollWidth, name).toBeLessThanOrEqual(busy.clientWidth);
+    }
   });
 
   it('erişilebilirlik sorunu yok', async () => {
