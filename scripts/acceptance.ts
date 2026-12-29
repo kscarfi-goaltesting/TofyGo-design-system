@@ -6,7 +6,7 @@
 // Öbür denetimlerden farkı: tek tek parçalara değil, sistemin verdiği söze bakar. Aynı boydaki kontroller gerçekten eşit mi,
 // tek bir ham renk her çıktıyı değiştiriyor mu, renk görmeyen biri durumları ayırıyor mu, ekranlar baştan sona oynanıyor mu?
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
@@ -1369,7 +1369,22 @@ async function opening(): Promise<Outcome> {
   }, { viewport: { width: 390, height: 844 } });
   return { summary: 'Pasaportun kapağı iki platformda canlı karelerde sol kenarından açılıyor', problems };
 }
-const tests: Record<string, () => Promise<Outcome>> = { kabuk: shells, kapak: opening, kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
+
+/** Telefon denemeleri bir hikâyeyi açar ve ilk sözünü bekler. Söz değişince deneme telefonda iki dakika bekleyip düşer; burada saniyede bulunur. */
+async function touchWords(): Promise<Outcome> {
+  const problems: string[] = [];
+  const folder = join(root, 'apps/mobile/touch');
+  const flows = readdirSync(folder).filter((file) => file.endsWith('.yaml')).flatMap((file) => [...readFileSync(join(folder, file), 'utf8').matchAll(/STORY: (\S+)\n\s+FIRST: (.+)/g)].map(([, id, first]) => ({ file, id: id!, first: first! })));
+  await each(flows, async ({ file, id, first }, page) => {
+    await open(page, story('native', id));
+    const words = new RegExp(`^${first}$`);
+    const seen = await page.getByText(words).or(page.getByLabel(words)).first().waitFor({ timeout: 15_000 }).then(() => true, () => false);
+    if (!seen) problems.push(`${file}: ${id} hikâyesinde "${first}" görünmüyor`);
+  }, { viewport: { width: 390, height: 844 } });
+  return { summary: `${flows.length} telefon denemesinin beklediği ilk söz ekranda`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kabuk: shells, kapak: opening, dokunma: touchWords, kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};
