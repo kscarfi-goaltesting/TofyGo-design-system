@@ -153,7 +153,8 @@ describe('PassportPage', () => {
     expect(container.querySelector('[data-playing="page"]')).not.toBeNull();
     expect(character!.checkVisibility()).toBe(false);
     const height = row!.offsetHeight;
-    await expect.poll(() => container.querySelector('[data-playing]'), { timeout: 5000 }).toBeNull();
+    // Kayma bitince sayfanın karakteri de oynamaya başlar: beklenen, geçişin kendisidir.
+    await expect.poll(() => container.querySelector('[data-playing="page"]'), { timeout: 5000 }).toBeNull();
     expect(character!.checkVisibility()).toBe(true);
     expect(row!.offsetHeight).toBe(height);
   });
