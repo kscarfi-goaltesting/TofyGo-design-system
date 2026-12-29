@@ -1301,7 +1301,30 @@ async function waves(): Promise<Outcome> {
   return { summary: `${sounds.length} sesin dalgası aynı çizgide; okunan süre, vuruş sayısı ve işaretlerin yeri sesle aynı. Çalarken imleç yürüyor, hareket azaltılınca yalnızca satır belli`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
+/** Öbür denetimler hikâyeyi çerçevesiz açar. Ziyaretçi ise kabuktan girer: menü, araç çubuğu ve ortada sayfa. */
+async function shells(): Promise<Outcome> {
+  const problems: string[] = [];
+  const doors = brandIds().flatMap((id) => (['storybook', 'native'] as const).map((platform) => `${id === defaultBrand ? '' : `marka/${id}/`}${platform}`));
+  const kinds = [{ width: 1280, height: 900 }, { width: 390, height: 844 }];
+  await each(doors.flatMap((door) => kinds.map((size) => ({ door, size }))), async ({ door, size }, page) => {
+    const say = (what: string) => problems.push(`${door}, ${size.width} px: ${what}`);
+    const heard = (error: Error) => say(error.message.split('\n')[0]!);
+    page.on('pageerror', heard);
+    await page.setViewportSize(size);
+    await page.goto(`${base}/${door}/?path=/story/button--primary`);
+    const inside = await page.frameLocator('#storybook-preview-iframe').locator('.ds-button, [role=button]').first().waitFor({ timeout: 30_000 }).then(() => true, () => false);
+    if (!inside) say('ortadaki sayfa açılmadı');
+    // Telefon eninde menü bir çekmecededir.
+    if (inside && size.width > 600 && !(await page.locator('#storybook-explorer-tree [data-item-id]').count())) say('menü boş');
+    if (inside && door === 'storybook' && size.width > 600) {
+      const href = await page.getByRole('link', { name: 'Kitap', exact: true }).first().getAttribute('href', { timeout: 5000 }).catch(() => null);
+      if (!href?.endsWith('bilesenler/button/')) say(`araç çubuğundaki "Kitap" bu bileşene gitmiyor: ${href}`);
+    }
+    page.off('pageerror', heard);
+  });
+  return { summary: `${doors.length} kabuk iki ende açılıyor: menü dolu, ortada sayfa var, hata yok. "Kitap" açık bileşenin sayfasına gidiyor`, problems };
+}
+const tests: Record<string, () => Promise<Outcome>> = { kabuk: shells, kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};
