@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
 import { chromiumOptions } from './lib/browser.ts';
-import { inspect, known, reds, settle, type Found } from './lib/inspect.ts';
+import { inspect, known, reds, settle, settled, type Found } from './lib/inspect.ts';
 import { joined } from './lib/joined.ts';
 import { showStory } from './lib/story.ts';
 import { previewOf } from './lib/preview.ts';
@@ -58,16 +58,6 @@ const runAxe = (page: Page): Promise<Found[]> =>
     });
     return violations.map((v) => ({ rule: `axe:${v.id}`, detail: `${v.help}: ${v.nodes.slice(0, 3).map((n) => `${n.html.slice(0, 140)}${n.any[0]?.message ? ` (${n.any[0].message.slice(0, 120)})` : ''}`).join(' | ')}` }));
   });
-
-/** Kutlama gibi sırayla beliren ekranda yazı ölçüm anında yarı saydam olabilir. Sorun görülürse hareket bitince yeniden bakılır; hâlâ duruyorsa gerçektir. */
-async function axeSettled(page: Page): Promise<Found[]> {
-  const found = await runAxe(page);
-  if (!found.length) return found;
-  // En uzun hareket şehir kutlamasıdır: 2800 ms.
-  await page.waitForTimeout(3000);
-  await settle(page);
-  return runAxe(page);
-}
 
 /**
  * Pencere daralınca native önizleme kırılımı ölçümden sonra uygular, düzen birkaç kare geç oturur.
@@ -134,7 +124,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
       else {
         const audit = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[]; previewOnly?: boolean } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit);
         if (audit && (options.native || !audit.previewOnly)) ignore = audit.ignore ?? [];
-        add('light', await axeSettled(page));
+        add('light', await settled(page, () => runAxe(page)));
         add('390', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'danger', 'lost']));
         for (const width of widths) {
           const rules = ['overflow', ...(width === 1280 ? ['gap'] : []), ...(width === 320 ? ['word'] : [])].filter(wants);
@@ -161,12 +151,12 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
         const modes: [string, Record<string, string>][] = [['dark', { theme: 'dark' }], ...(everyMode(story) ? ([['light, yüksek kontrast', { contrast: 'high' }], ['dark, yüksek kontrast', { theme: 'dark', contrast: 'high' }]] as [string, Record<string, string>][]) : [])];
         for (const [where, globals] of wants('axe') ? modes : wants('danger') ? modes.slice(0, 1) : []) {
           const broken = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'auto', ...globals });
-          add(where, broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await axeSettled(page));
+          add(where, broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await settled(page, () => runAxe(page)));
           if (!broken && where === 'dark') add(where, await inspectSettled(page, ['danger'], 'dark'));
         }
         if (everyMode(story) && audienceOf(story.id).length !== 1) {
           const broken = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'adult', motion: 'auto' });
-          add('yetişkin', broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await axeSettled(page));
+          add('yetişkin', broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await settled(page, () => runAxe(page)));
           if (!broken) add('yetişkin', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'overflow', 'danger']));
         }
         if (wants('motion') && !(await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'reduce' }))) add('azaltılmış hareket', await look(page, ['motion']));

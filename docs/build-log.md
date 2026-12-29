@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Belge denetimi yazıyı belirirken ölçtü.** Hareket sayfasının başlığındaki "hızlı basar," GitHub'da bir kez düşük kontrastla düştü, bir önceki koşuda aynı kodla geçmişti. Tema koyuya dönünce sayfa yeniden kurulur ve söz yeniden belirir. Denetim o sırada sabit 700 ms bekliyordu, yavaş makinede yazı daha yarı saydamdı. Ölçüm o ana denk getirilince on bakışın üçü yanlış uyardı. Bileşen denetiminde bunun kuralı vardı, belge denetiminde yoktu. Kural artık tek yerde (`settled`): sorun görülürse hareket bitince yeniden bakılır, orada da duran sorun gerçektir. Ders: denetim süreye değil, olayın bitmesine bağlanmalı.
+
 **Kitabın resimleri yalnızca çekildikleri makinede aynı çıkıyordu.** Yeni denetim burada 1.625 görselin hepsine "aynı" dedi, GitHub'da 36'sı düştü. Ayrılan yalnızca yazıların kenarıydı: GitHub'ın makinesi harfin kenarını renkli alt piksellerle çiziyor, buradaki gri çiziyor. Aynı yazı ayarı burada açılınca aynı görseller aynı oranla düştü. Alt piksel çizimi resim çekilirken kapatıldı; eşik değişmedi, resimler yenilenmedi. Ders: bir makinede geçen resim denetimi, öbür makinenin yazı ayarıyla da denenmeden bitmiş sayılmaz.
 
 **Kalite kapısı ikinci koşuda kendi çıktısına takıldı.** `pnpm verify` siteyi `dist-site` içine derler. Lint bu klasörü kaynak sanıp 19.901 hata saydı. İlk koşu geçer, aynı klasördeki ikincisi düşerdi. GitHub her koşuya boş klasörle başladığı için orada görünmedi. Lint artık `dist-*` klasörlerine bakmıyor. Ders: kapı, geliştiricinin bilgisayarında olduğu gibi iki kez üst üste de koşulmalı.
