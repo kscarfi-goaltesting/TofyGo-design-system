@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Ölçüm "taşma yok" dedi, başlık kesikti.** Storybook'un sayfa başlıklarında %200 yazıda kelime bölünüyor, ikinci "Aa" yarım kalıyordu. Sayısal denetim bunu görmedi: renkli şerit taşanı kestiği için sayfa taşmış sayılmıyordu. Görüntüyü açınca bulundu. Belge denetimi artık başlıktaki her kelimeye tek tek bakar. Eski derlemede 9 sayfada kusur buldu, düzeltmeden sonra 0.
+
+**Kapalı klasör denetim dışında kalmıştı.** TypeScript nokta ile başlayan klasörü kendiliğinden atlıyor, `.storybook` hiç denetlenmemişti. Ayar dosyası açıkça yazılınca üç kusur çıktı. Biri, Storybook'un artık okumadığı bir ayardı.
+
+**Bir kart bütün sesleri indiriyordu.** Kitabın ana sayfasındaki ses kartı tek damga sesi çalar. Oynatıcı ses açılınca uygulamanın bütün seslerini hazırlar, sayfa da hepsini alıyordu. Kart artık tek ses taşır ve onu basınca indirir: 14 KB. Üç sayfanın parçaları da tek pakette toplanmıştı, ana sayfa öbürlerini boşuna indiriyordu. Her sayfa kendi derlemesidir.
+
 **İlk damgada kâğıt yarım sayfaydı.** Kâğıdın boyu o an çizilen damgalardan hesaplanıyordu. Çocuk ilk damgasını basmadan önce ekranda tek damga vardır: kâğıt bir satırdı, dokunulan yer ise iki satıra göre okunuyordu. Damga başka yere inebiliyor, basınca bütün sayfa kayıyordu. Denemelerin hepsi üç damgalı pasaportla yazılmıştı. Kâğıt artık bütün yerleri baştan tutar. Kural: bir yer hesabı, ilk ve tek öğeyle de denenir.
 
 **Satırdaki buton kelimeyi böldü.** Yanındaki uzun yazıyla daralan buton "Con-tin-ue" yazıyordu. İçindeki kutunun kendi en küçük eni vardı; ızgara o sayıyı görünce kelimenin enini hesaba katmıyor. Buton artık ızgara değil, kendi satırında da en uzun kelimesinden dar olmaz.
