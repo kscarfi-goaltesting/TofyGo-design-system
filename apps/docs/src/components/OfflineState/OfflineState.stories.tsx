@@ -14,6 +14,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** İnternet var ama sayfa açılmadı: boş bir bank, pasaportun kâğıdı ve damgaların durduğu. */
+export const NotLoaded: Story = { args: { reason: 'not-loaded', description: undefined } };
 /** Butona bas: buton bekler, yazısı değişir, ekran yerinden oynamaz. */
 export const Trying: Story = {
   render: function Render(args) {
@@ -37,7 +39,7 @@ export const InCard: Story = {
   ),
 };
 
-/** Bağlantı var ama içerik gelmedi: başlık ne olduğunu söyler, ikon gelmeyen işi gösterir. */
+/** Gelmeyenin adı belli: başlık onu söyler, ikon o işi gösterir. */
 export const AnotherReason: Story = {
   args: { size: 'md', title: 'This game did not open.', description: 'Your words are still here.', icon: GamepadIcon },
   parameters: { bleed: false },

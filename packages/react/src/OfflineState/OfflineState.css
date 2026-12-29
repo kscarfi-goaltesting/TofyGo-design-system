@@ -5,3 +5,18 @@
     ds-fade var(--ds-motion-fade);
   --_from: translateY(var(--ds-offset-enter));
 }
+
+.ds-offline-state__drawing {
+  inline-size: var(--ds-offline-state-drawing-width-narrow);
+  max-inline-size: 100%;
+  aspect-ratio: var(--ds-offline-state-drawing-ratio);
+}
+
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-height: token(breakpoint.md)) {
+  @container (min-width: token(breakpoint.md)) {
+    .ds-offline-state__drawing {
+      inline-size: var(--ds-offline-state-drawing-width-wide);
+    }
+  }
+}
