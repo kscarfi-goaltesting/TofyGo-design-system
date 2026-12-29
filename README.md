@@ -337,7 +337,9 @@ Denenemeyenlerin tamamı [raporda](docs/rapor.md) yazar.
 
 ## Haklar
 
-Bu depoda lisans dosyası yoktur. TofyGo adının, logosunun, Tofy'nin ve çizimlerin bütün hakları saklıdır. Deponun herkese açık olması kullanım izni vermez.
+© 2026 TofyGo. Tüm hakları saklıdır. Kod, tokenlar, belgeler, çizimler, sesler, TofyGo adı, logosu ve Tofy açık kaynak değildir.
+
+Deponun herkese açık olması kullanım izni vermez. Yazılı izin olmadan kopyalanamaz ve başka bir üründe kullanılamaz. Metnin tamamı: [LICENSE](LICENSE).
 
 Başkalarına ait parçalar kendi lisanslarıyla durur:
 

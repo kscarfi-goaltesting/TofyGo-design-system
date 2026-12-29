@@ -44,6 +44,11 @@ export async function packAll(out: string, base: string, brandId?: string): Prom
         rmSync(join(inside, folder), { recursive: true });
         cpSync(generated(name), join(inside, folder), { recursive: true });
       }
+      // pnpm kökteki LICENSE dosyasını her pakete koyar. O metin varsayılan markanındır: başka marka kendininkini taşır, yoksa hiç taşımaz.
+      if (!own) {
+        rmSync(join(inside, 'LICENSE'), { force: true });
+        if (existsSync(join(folderOf, 'LICENSE'))) cpSync(join(folderOf, 'LICENSE'), join(inside, 'LICENSE'));
+      }
       // Ham değerler markanın klasöründedir. Kaynağı da isteyen onu ortak kaynağın yanında bulur.
       if (name === 'tokens') cpSync(join(folderOf, 'tokens'), join(inside, 'tokens/brand'), { recursive: true });
       if (!own && name === 'react') writeFileSync(join(inside, 'dist/styles.css'), await buildStyles(join(generated('tokens'), 'tokens.css')));
