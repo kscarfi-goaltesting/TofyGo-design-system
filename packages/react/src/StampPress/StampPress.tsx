@@ -15,7 +15,9 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface StampPressProps extends CoreStampPressProps, WebProps<HTMLElement> {}
 
 /** Yeni şehir yeni damgadır: önceki basış ona taşınmaz. */
-export const StampPress = (props: StampPressProps) => <Sheet key={props.city} {...props} />;
+export function StampPress(props: StampPressProps) {
+  return <Sheet key={props.city} {...props} />;
+}
 
 function Sheet({ city, stamps, value, onStamp, children, className, ref, ...page }: StampPressProps) {
   const messages = useMessages(StampPressTexts);
