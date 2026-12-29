@@ -331,7 +331,7 @@ export default function QuestionScreen() {
 
 - İlk yanlışta doğru şık açılmaz.
 - Yanlış cevap sarıdır, dönen ok ve cümleyle anlatılır. Kırmızı yoktur.
-- Tofy yalnızca cevaptan sonra, çubuğun içinde görünür.
+- Tofy yalnızca cevaptan sonra, çubuğun üstünde görünür.
 
 ## Sırada ne var
 

@@ -52,5 +52,6 @@ export function linesFor(index: Index, query: string, native: boolean, limit = 1
     if (first) first.others.push({ place: placeOf(index, hit), slug: hit.slug });
     else lines.set(key, next);
   }
-  return { lines: [...lines.values()].slice(0, limit), found: hits.length && lines.size, near: near.length > 0 };
+  // Kalanı söyleyen satır da bir satırdır: tek sonuç kaldıysa yerine o sonuç yazılır.
+  return { lines: [...lines.values()].slice(0, lines.size === limit + 1 ? limit + 1 : limit), found: hits.length && lines.size, near: near.length > 0 };
 }

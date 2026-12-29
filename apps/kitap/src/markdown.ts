@@ -34,6 +34,8 @@ export interface Page {
 export interface Heading {
   id: string;
   text: string;
+  /** Bölümden önce gelen adımın numarası. */
+  step?: number;
 }
 export interface Rendered {
   /** Bölüm bölüm: ilk parça başlıktan öncesidir. */
@@ -173,7 +175,7 @@ function drawing(path: string, alt: string): string {
 const isDrawing = (path: string) => path.startsWith('sema/') && !path.startsWith('sema/kapak/');
 
 /** Karakterin karesindeki saydam pay, o hareketin kendi kaydından. */
-const marginOf = (path: string): string => {
+export const marginOf = (path: string): string => {
   const { top = 0, bottom = 0, start = 0 } = manifest.motions.find(({ name }) => path === `tofy/${name}.svg`)?.trim ?? {};
   return ` style="--_pay-ust: ${top}; --_pay-alt: ${bottom}; --_pay-bas: ${start}"`;
 };
@@ -256,6 +258,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   const headings: Heading[] = [];
   const questions: Heading[] = [];
   const used = new Map<string, number>();
+  let below = '';
   const md = new MarkdownIt({ html: true, linkify: false });
   const idFor = (text: string) => {
     const base = slugOf(text) || 'bolum';
@@ -267,9 +270,11 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     const token = tokens[index]!;
     const text = (tokens[index + 1]!.children ?? []).filter(({ type }) => type === 'text' || type === 'code_inline').map(({ content }) => content).join('');
     const id = idFor(text);
+    below = token.tag === 'h3' ? text : '';
     if (token.tag === 'h2') headings.push({ id, text });
-    // Bölümden önce gelen adım başlığı sayfa başlığının hemen altındadır: düzeyi h2, görünüşü h3.
-    if (token.tag === 'h3' && !headings.length) {
+    // Bölümden önce gelen adım başlığı sayfa başlığının hemen altındadır: düzeyi h2, görünüşü h3. “Bu sayfada” listesine numarasıyla girer.
+    if (token.tag === 'h3' && headings.every(({ step }) => step)) {
+      headings.push({ id, text, step: headings.length + 1 });
       token.tag = tokens[index + 2]!.tag = 'h2';
       token.meta = tokens[index + 2]!.meta = { adim: true };
       return `<h2 class="adim" id="${id}"><span>`;
@@ -385,8 +390,12 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     const phone = native || searchParams.get('device') === 'phone';
     // Telefon kapağıyla aynı olan kapak saklanmaz, onun yerine telefon kapağı durur.
     const shot = (ending: string) => pair(up, `kapak/${story}${existsSync(`${assets}kapak/${story}${ending}.png`) ? ending : '-dar'}.png`, '');
+    // Çerçeve içindekinin adını taşır: ana sayfadaki soru ekranı “Soru”dur, sitenin adı değil. Kendi sayfasında birkaç hâli olan ekranı üstündeki alt başlık ayırır.
+    const [owner] = story.split('--') as [string];
+    const shows = pages.get(owner.startsWith('ekranlar-') ? `${owner.replace('-', '/')}.md` : `bilesenler/${owner}.md`) ?? page;
+    const name = [shows.title, shows === page ? below : '', platform].filter(Boolean).join(', ');
     const picture = native ? shot('-native') : phone ? shot('-dar') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
-    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${phone ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
+    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(name)}"${phone ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
   };
 
   // Süzülen sayfada her satırın kimliği adıdır: arama doğrudan o satıra götürür.

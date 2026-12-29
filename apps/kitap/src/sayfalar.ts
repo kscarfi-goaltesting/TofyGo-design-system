@@ -16,6 +16,7 @@ import { catalog, rootCode, turkishWords } from '../../../scripts/lib/ai-catalog
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
+import { pictureOf } from './kesimler.ts';
 import { drawings, kb, manifest, phoneWeights, sounds, tokens, weightNames, weights, type TokenRow } from './sema.ts';
 
 /** Sitenin yayınlandığı adres. GitBook içindeki canlı örnekler de buradan açılır. */
@@ -263,7 +264,7 @@ function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
   return page(
     front({ description: group.text, icon: group.icon, tone: group.tone }) + `\n# ${group.name}`,
     `Bu grupta ${members.length} bileşen var. Birini seçin, örneğini ve kurallarını görün.`,
-    cards(path, members.map(({ name, id, web }) => ({ title: name, text: docs.get(name)!.summary, to: `bilesenler/${id}.md`, cover: `kapak/${id}--${firstStory(name)}-${web ? 'dar' : 'native'}.png` }))),
+    cards(path, members.map((component) => ({ title: component.name, text: docs.get(component.name)!.summary, to: `bilesenler/${component.id}.md`, cover: `${pictureOf(component)}.png` }))),
     '## Hangisini seçmeli',
     ...folded.slice(0, 2),
     'Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.',
@@ -655,7 +656,8 @@ function summary(ready: Screen[]): string {
     '',
     '## Başlangıç',
     '',
-    at('Başlarken', 'baslangic/README.md'),
+    // Bölümün ilk sayfası bölümün adını taşır: menüde, yolda, başlıkta ve ana sayfadaki kartta aynı ad okunur.
+    at('Başlangıç', 'baslangic/README.md'),
     at('Kurulum', 'baslangic/kurulum.md'),
     at('30 dakikada soru ekranı', 'baslangic/ilk-ekran.md'),
     at('Kancalar', 'baslangic/kancalar.md'),
@@ -688,12 +690,12 @@ function summary(ready: Screen[]): string {
     '',
     '## Hareket tarifleri',
     '',
-    at('Tarifler', 'hareket/README.md'),
+    at('Hareket tarifleri', 'hareket/README.md'),
     ...recipes.map(({ id, title }) => at(title, `hareket/${id}.md`)),
     '',
     '## Bileşenler',
     '',
-    at('Bütün bileşenler', 'bilesenler/README.md'),
+    at('Bileşenler', 'bilesenler/README.md'),
     ...groups.flatMap(({ name }) => [at(name, groupPath(name)), ...components.filter(({ group }) => group === name).map((component) => at(component.name, `bilesenler/${component.id}.md`, 1))]),
     '',
     '## Örnek ekranlar',
@@ -703,7 +705,7 @@ function summary(ready: Screen[]): string {
     '',
     '## Metin',
     '',
-    at('Metin yazmak', 'metin/README.md'),
+    at('Metin', 'metin/README.md'),
     at('Çocuğa yazmak', 'metin/cocuk.md'),
     at('Ebeveyne yazmak', 'metin/ebeveyn.md'),
     at('Öğretmene yazmak', 'metin/ogretmen.md'),

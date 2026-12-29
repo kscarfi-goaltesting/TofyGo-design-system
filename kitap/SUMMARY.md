@@ -4,7 +4,7 @@
 
 ## Başlangıç
 
-* [Başlarken](baslangic/README.md)
+* [Başlangıç](baslangic/README.md)
 * [Kurulum](baslangic/kurulum.md)
 * [30 dakikada soru ekranı](baslangic/ilk-ekran.md)
 * [Kancalar](baslangic/kancalar.md)
@@ -37,7 +37,7 @@
 
 ## Hareket tarifleri
 
-* [Tarifler](hareket/README.md)
+* [Hareket tarifleri](hareket/README.md)
 * [Basış](hareket/basis.md)
 * [Yerine kayma](hareket/belirme.md)
 * [Sırayla gelme](hareket/sirayla.md)
@@ -51,7 +51,7 @@
 
 ## Bileşenler
 
-* [Bütün bileşenler](bilesenler/README.md)
+* [Bileşenler](bilesenler/README.md)
 * [Yazı ve düzen](bilesenler/grup-yazi-ve-duzen.md)
   * [Heading](bilesenler/heading.md)
   * [Text](bilesenler/text.md)
@@ -229,7 +229,7 @@
 
 ## Metin
 
-* [Metin yazmak](metin/README.md)
+* [Metin](metin/README.md)
 * [Çocuğa yazmak](metin/cocuk.md)
 * [Ebeveyne yazmak](metin/ebeveyn.md)
 * [Öğretmene yazmak](metin/ogretmen.md)

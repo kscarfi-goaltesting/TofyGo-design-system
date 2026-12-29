@@ -1557,7 +1557,6 @@ tr:target {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   overflow: clip;
   block-size: 100%;
   min-block-size: var(--ds-size-control-xl);
@@ -1587,11 +1586,6 @@ tr:target {
 .kart__yazi > span {
   font: var(--ds-type-field-sm);
   line-height: 1.4;
-}
-
-.kart[data-tur='yazi'],
-.kart:has(.kart__resim) {
-  justify-content: flex-start;
 }
 
 .kart[data-tur='yuzey'] {
@@ -1642,6 +1636,10 @@ tr:target {
   margin: var(--ds-space-xs) var(--ds-space-xs) 0;
   border-radius: var(--ds-radius-inner);
   background-color: var(--ds-surface-canvas);
+}
+
+.kart > .kesim {
+  margin: var(--ds-space-xs) var(--ds-space-xs) 0;
 }
 
 .kart__resim:has(> svg) {
@@ -1873,6 +1871,17 @@ tr:target {
   line-height: 1.3;
 }
 
+/* Adreste aranan söz varsa duvar süzülünce görünür. Liste inmezse bir saniye sonra bütün hâliyle gelir. */
+[data-bekliyor] .duvar__gruplar {
+  animation: bekle 1s step-end; /* token-dışı: en uzun bekleme */
+}
+
+@keyframes bekle {
+  from {
+    visibility: hidden;
+  }
+}
+
 /* Görselin içinden 3:2 bir yer. Paylar kutunun enine göredir: duvarda da aramada da aynı yer görünür. */
 .kesim {
   display: block;
@@ -2043,7 +2052,7 @@ tr:target {
   display: flex;
   align-items: center;
   min-block-size: var(--ds-size-control-md);
-  padding: 0 var(--ds-space-sm);
+  padding: calc(var(--ds-space-xs) / 2) var(--ds-space-sm); /* İki satıra inen başlık komşusuna yapışmaz. */
   border-radius: var(--ds-radius-inner);
   color: var(--ds-text-soft);
   font: var(--ds-type-field-sm);
@@ -2378,6 +2387,7 @@ tr:target {
 
 .govde--genis .kart__resim > img[src*='-dar'] {
   max-inline-size: 20rem; /* token-dışı: telefonun kendi genişliği */
+  border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0;
 }
 
 .govde--genis .kart__resim > img[src*='ekranlar-'] {
@@ -2385,26 +2395,24 @@ tr:target {
 }
 
 /*
- * Bileşen duvarı: her parça gerçek bir bileşenin kendi görüntüsüdür. Genişlikleri kendi oranlarıyla paylaşılır,
- * hepsi aynı yükseklikte ve tek hizada durur. Kapaktaki kenar payı kesilir: kutunun kenarı parçanın kendi kenarıdır.
+ * Bileşen duvarı: her parça gerçek bir bileşenin kendi görüntüsüdür. Kapaktaki kenar payı kesilir: kutunun kenarı
+ * parçanın kendi kenarıdır. Dar kartta tek parça durur, yazısı okunur boydadır ve altı kartın kenarından taşar.
  */
 .govde--genis .kart__resim:has(> span) {
   display: flex;
-  gap: var(--ds-space-sm);
-  align-items: flex-end;
-  padding: 0 var(--ds-space-md) var(--ds-space-md);
+  align-items: flex-start;
+  min-block-size: 0;
+  padding-inline: var(--ds-space-md);
 }
 
 .govde--genis .kart__resim > span {
-  flex: var(--oran) 1 0%;
+  flex: 1;
   overflow: clip;
-  min-block-size: 0;
   aspect-ratio: var(--oran);
   border-radius: var(--ds-radius-inner);
 }
 
-/* Dar kartta iki parça büyük durur. */
-.govde--genis .kart__resim > span:nth-child(n + 3) {
+.govde--genis .kart__resim > span:not(:last-child) {
   display: none;
 }
 
@@ -2434,9 +2442,10 @@ tr:target {
   object-position: bottom;
 }
 
-.govde--genis .kart__resim > img[src*='tofy/'] {
-  align-self: end;
-  inline-size: min(22rem, 100%); /* token-dışı: Tofy'nin karttaki boyu */
+/* Damga elle basılmış gibi eğik durur. */
+.govde--genis .kart__resim > img[src*='stamp/'] {
+  inline-size: 52%; /* token-dışı: damganın karttaki boyu, altındaki boşluk kartın payı kadardır */
+  rotate: calc(var(--ds-tilt-mark) * 1deg);
 }
 
 /* Vitrin: üç gerçek ekran. Dar ekranda yana kayar, üçü alt alta uzayıp gitmez. */
@@ -2595,13 +2604,16 @@ tr:target {
     padding-inline-end: 0;
   }
 
+  /* Geniş kartta üç parça yan yanadır. Genişlikleri kendi oranlarıyla paylaşılır: hepsi aynı yükseklikte ve tek hizada durur. */
   .govde--genis .kart__resim:has(> span) {
     gap: var(--ds-space-md);
+    align-items: flex-end;
     padding: 0 var(--ds-space-lg) var(--ds-space-lg);
   }
 
-  .govde--genis .kart__resim > span:nth-child(n + 3) {
+  .govde--genis .kart__resim > span:nth-child(n) {
     display: block;
+    flex: var(--oran) 1 0%;
   }
 
   .govde--genis .kart {
@@ -2619,17 +2631,23 @@ tr:target {
     align-content: start;
   }
 
+  /* Telefon ekranı bütün boyuyla sığar. */
+  .govde--genis .kart__resim:has(> img[src*='-dar']) {
+    min-block-size: 0;
+    padding-block-start: var(--ds-space-lg);
+  }
+
+  .govde--genis .kart__resim > img[src*='-dar'] {
+    inline-size: auto;
+    max-block-size: 100%;
+  }
+
   .govde--genis .kart strong {
     font: var(--ds-type-title-wide);
   }
 
   .govde--genis .kart__yazi {
     padding: var(--ds-space-lg);
-  }
-
-  .govde--genis .kart__isaret {
-    inset-block-start: var(--ds-space-lg);
-    inset-inline-start: var(--ds-space-lg);
   }
 }
 
@@ -2796,6 +2814,14 @@ tr:target {
   text-decoration: none;
 }
 
+button.ara__git {
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
 .ara__resim {
   display: grid;
   place-items: center;
@@ -2872,7 +2898,7 @@ tr:target {
   color: var(--ds-text-link);
 }
 
-.ara__satir > [role='gridcell']:has(> button) {
+.ara__satir > [role='gridcell']:has(> .ara__kopya) {
   grid-area: 1 / 2 / span 2;
   padding-inline-end: var(--ds-space-xs); /* Odak halkasının yeri: kayan kutu onu kenarından kesmez. */
 }
@@ -3003,7 +3029,7 @@ tr:target {
     inline-size: 4.5rem; /* token-dışı: önizlemenin eni */
   }
 
-  .ara__satir > [role='gridcell']:has(> button) {
+  .ara__satir > [role='gridcell']:has(> .ara__kopya) {
     position: absolute;
     inset-block-start: var(--ds-space-xs);
     inset-inline-end: 0;

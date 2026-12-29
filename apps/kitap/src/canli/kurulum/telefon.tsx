@@ -33,7 +33,8 @@ function Phone() {
       if (to.answered) answer(from.answered);
     };
     // Gelen parça yerine kayar, giden parça geldiği yoldan döner. Tarayıcı bilmiyorsa ekran doğrudan değişir.
-    if (document.startViewTransition) document.startViewTransition(change);
+    // Hızlı kaydıranda yeni geçiş öncekini keser: ekran yine değişir, yalnızca `ready` sözü düşer. Asıl hata öbür sözlerden duyulur.
+    if (document.startViewTransition) document.startViewTransition(change).ready.catch(() => undefined);
     else change();
   }, []);
   useAsked('durak', turn);

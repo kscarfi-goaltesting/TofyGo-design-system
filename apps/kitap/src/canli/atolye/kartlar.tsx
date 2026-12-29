@@ -17,7 +17,10 @@ const tools: Record<string, (props: ToolProps) => ReactNode> = { ses: Sound, mar
 export function mount(bench: HTMLElement): void {
   for (const stage of bench.querySelectorAll<HTMLElement>('[data-alet]')) {
     const Tool = tools[stage.dataset.alet!];
-    if (Tool) createRoot(stage).render(<Stage box={stage} tool={Tool} />);
+    if (!Tool) continue;
+    createRoot(stage).render(<Stage box={stage} tool={Tool} />);
+    // “Storybook’ta deneyin” sözü çekilir, parçanınki gelir.
+    for (const words of stage.parentElement!.querySelectorAll<HTMLElement>(':scope > p')) words.hidden = !words.hidden;
   }
 }
 
