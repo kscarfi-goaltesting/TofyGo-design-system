@@ -1,7 +1,7 @@
 // Okunan sayfayı Figma ağacına çevirir: flex → auto layout, token izi → değişken adı.
 import { readFileSync } from 'node:fs';
-import type { Raw, Tags } from '../../apps/docs/figma/oku.ts';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Raw, Tags } from '../../apps/docs/figma/tip.ts';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import { artNames } from './cizim-adlari.ts';
 import { lookOf, matchCopy } from './kopya.ts';
 import { layout, natural, type Off } from './yerlesim.ts';
@@ -68,6 +68,8 @@ export interface Node {
   arts?: Record<string, string>;
   /** Kopyanın yuvalarına konan içerik */
   slots?: Record<string, Node[]>;
+  /** En boy oranı kilitli */
+  ratio?: 1;
   /** Yazının kod olan aralıkları */
   codes?: [number, number][];
   /** Yazının her satırı bir maddedir */
@@ -117,6 +119,8 @@ const textTypes = new Map(figmaTokens.textStyles.map(({ name, bind }) => [name, 
 export function convert(capture: Capture, component: string, target: (name: string) => Capture | undefined = () => undefined, quick = false) {
   const misses: Miss[] = [];
   const problems: Problem[] = [];
+  /** Kümesinden farklı görünen örnekler: bakılacak liste. */
+  const looks: { of: string; variant: string; unlike: string[] }[] = [];
   const derived = new Map<string, Derived>();
   const { fine, other, coarse } = capture.tags;
   const idsOf = (key: 'size' | 'number' | 'font') => Object.keys(fine[key]).filter((id) => id in other[key]);
@@ -442,6 +446,11 @@ export function convert(capture: Capture, component: string, target: (name: stri
     parent.k = parent.k!.map((kid): Node => {
       const away = kid.b[i]! - (kid.dy && row ? kid.dy[0] : 0) - edge;
       if (kid.abs || away < 0.6) return kid;
+      // Kabın ortasında ya da sağında duran parça: kap daralınca da orada kalır.
+      const right = parent.pad?.[1]?.[0] ?? 0;
+      const rest = parent.b[2] - right - (kid.b[0] - parent.b[0]) - kid.b[2];
+      if (!row && parent.sh !== 'HUG' && kid.sh !== 'FILL' && (Math.abs(rest) < 1 || Math.abs(rest - away) < 1.2))
+        return { t: 'F', n: 'yer', b: [edge, kid.b[1], parent.b[2] - left![0] - right, kid.b[3]], lay: 'V', sh: 'FILL', sv: 'HUG', cross: Math.abs(rest) < 1 ? 'MAX' : 'CENTER', k: [kid] };
       const [mine, own] = [source.get(kid), source.get(parent)];
       const turns = (['p', 'f', 'o'] as const).map((x) => (mine && own ? mine[x].box[i]! - own[x].box[i]! - (away - (mine.p.box[i]! - own.p.box[i]!) < 0 ? edge - parent.b[i]! : 0) : away));
       const step = Math.abs(turns[0]! - away) < 0.6 ? size(away, turns[1]!, turns[2]!, 'içeri') : size(away, away, away, 'içeri');
@@ -549,7 +558,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
       return [[grown, (own[3] * grown) / own[2]], [(own[2] * now) / then, (own[3] * now) / then], [own[2], own[3]]].some(([w, h]) => Math.abs(art[2] - w!) < 3 && Math.abs(art[3] - h!) < 3);
     });
     if (!fits) {
-      misses.push({ of: p.of!, ...match });
+      misses.push({ of: p.of!, why: 'çizimi başka boyda' });
       return build(inside, parent);
     }
     const box = build(inside, parent);
@@ -558,9 +567,16 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const wide = known.wider[copy.index]!.box[2] - known.plain[copy.index]!.box[2] > 16;
     const node: Node = { t: 'C', n: p.name, b: box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
     if (Object.keys(copy.arts).length) node.arts = copy.arts;
+    // Katman sırası ve kenar boşluğu kopya olunca da okunduğu yerden gelir.
+    source.set(node, source.get(box) ?? four);
     // Zemininin rengini alan örnek (renkli düğmedeki ses dalgası): kümesinden ayrılan renk örneğin üstüne yazılır.
     const drawn = (at.mode === 'dark' ? known.dark : known.plain)[copy.index]!;
-    const apart = new Set(lookOf(p.kids[0]!, drawn).filter((x) => /^\S+ \S+ (bg|color|border-color-top|radius-\S+) /.test(x)).map((x) => x.split(' ')[1]!));
+    const unlike = lookOf(p.kids[0]!, drawn);
+    // Renk ve köşe örneğin üstüne yazılır, kalan fark bildirilir.
+    const rest = unlike.filter((x) => !/^\S+ \S+ (bg|color|border-color-top|radius-\S+|tek-satır-align) /.test(x));
+    if (rest.length) looks.push({ of: p.of!, variant: copy.variant, unlike: rest });
+    const bared = new Set(unlike.filter((x) => /^box \S+ bg (rgba\(\d+, \d+, \d+, 0\)|transparent|undefined) /.test(x)).map((x) => x.split(' ')[1]!));
+    const apart = new Set(unlike.filter((x) => /^\S+ \S+ (bg|color|border-color-top|radius-\S+) /.test(x)).map((x) => x.split(' ')[1]!));
     // Birleşik düğmelerin içteki köşeleri düzleşir.
     const tinted = new Set(lookOf(p.kids[0]!, drawn).filter((x) => /^\S+ \S+ (bg|color|border-color-top) /.test(x)).map((x) => x.split(' ')[1]!));
     const round = new Set(lookOf(p.kids[0]!, drawn).filter((x) => / radius-/.test(x)).map((x) => x.split(' ')[1]!));
@@ -573,7 +589,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         const type = each.t === 'T' || each.t === 'I' ? each.t : undefined;
         const turn = type && (count.get(`@${type}`) ?? 0);
         if (type) count.set(`@${type}`, turn! + 1);
-        if ((apart.has(each.n) || (each.n === 'surface' && apart.has(up))) && (each.fill || each.stroke || each.rad)) over.push({ n: each === box ? '' : each.n, i, ...(type ? { kind: [type, turn!] as ['T' | 'I', number] } : {}), ...(round.has(each.n) || (each.n === 'surface' && round.has(up)) ? { rad: each.rad ?? [[0], [0], [0], [0]] } : {}), ...(each.fill && (tinted.has(each.n) || tinted.has(up)) ? { fill: each.fill } : {}), ...(each.stroke && (tinted.has(each.n) || tinted.has(up)) ? { stroke: each.stroke } : {}) });
+        if ((apart.has(each.n) || (each.n === 'surface' && apart.has(up))) && (each.fill || each.stroke || each.rad || bared.has(each.n))) over.push({ n: each === box ? '' : each.n, i, ...(type ? { kind: [type, turn!] as ['T' | 'I', number] } : {}), ...(round.has(each.n) || (each.n === 'surface' && round.has(up)) ? { rad: each.rad ?? [[0], [0], [0], [0]] } : {}), ...(each.fill && (tinted.has(each.n) || tinted.has(up)) ? { fill: each.fill } : !each.fill && each.t === 'F' && bared.has(each.n) ? { fill: '' } : {}), ...(each.stroke && (tinted.has(each.n) || tinted.has(up)) ? { stroke: each.stroke } : {}) });
         each.k?.forEach((kid) => paint(kid, each.n));
       };
       paint(box, '');
@@ -957,6 +973,20 @@ export function convert(capture: Capture, component: string, target: (name: stri
         if (cross === 'center' || p.s['align-content'] === 'center') node.main = 'CENTER';
         if (p.s['justify-items'] === 'center' || main === 'center') node.cross = 'CENTER';
       } else if (String(p.s.display).includes('grid') && (cross === 'center' || p.s['align-content'] === 'center')) node.cross = 'CENTER';
+      // `margin: auto`: kalan yer parçanın soluna gider ya da iki yanına bölünür. Okunan ende yer kalmamış olabilir.
+      const roomy = (kid: Node) => ['left', 'right'].map((side) => source.get(kid)?.p.s[`margin-${side}`] === 'auto');
+      for (const kid of inFlow) {
+        const [before, after] = roomy(kid);
+        if (lay === 'V' && before && after && inFlow.every((k) => k === kid || (k.sh === 'FILL' && !k.maxW))) node.cross = 'CENTER';
+        if (lay === 'H' && before && !after && kid === inFlow.at(-1) && kid.t === 'F' && kid.lay === 'H' && kid.sh !== 'FILL') {
+          Object.assign(kid, { sh: 'FILL', main: 'MAX' });
+          // Beklenen kutu artık kalan yerin tamamıdır, içindeki sağa yaslı durur.
+          const prev = inFlow.at(-2);
+          const from = prev ? prev.b[0] + prev.b[2] + (node.gap?.[0] ?? 0) : kid.b[0];
+          kid.b = [+from.toFixed(3), kid.b[1], +(kid.b[0] + kid.b[2] - from).toFixed(3), kid.b[3]];
+          delete kid.w;
+        }
+      }
       // Kare kutu: boyu token'dan geliyorsa eni de ondandır (`min(100%, …)` kabı geçmez).
       const square = !width && grows && height?.[1] && Math.abs(p.box[2] - p.box[3]) < 0.6 ? height : undefined;
       // İçerik ölçüsü yazılmış kutu: iç pay ve kenar üstüne eklenir.
@@ -1208,8 +1238,32 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const lifted = position !== 'static' || (transform !== undefined && transform !== 'none') || Number(opacity) < 1;
     return [own < 0 ? own : own > 0 ? own + 1 : lifted ? 1 : 0, turnOf.get(raw) ?? 0];
   };
+  /** Boyu enine bağlı parça (çizim, resim kutusu): kap genişleyince oranı bozulmaz. */
+  const locked = (node: Node) => {
+    if (node.sh === 'FILL' && (node.t === 'A' || (source.get(node)?.p.s.ratio && node.sv === 'FIXED'))) node.ratio = 1;
+    [...(node.k ?? []), ...Object.values(node.slots ?? {}).flat()].forEach(locked);
+  };
+  trees.forEach(locked);
+  /** İçeriği kadar olan kutuda satıra kayan yazı Figma'da o ende donar: kutu kabını doldurur, uzun yazı geniş kapta açılır. */
+  const loose = (node: Node) => {
+    // Sağa yaslanan yuva içeriği kadardır.
+    if (node.lay === 'H' && node.main === 'MAX' && node.sh === 'FILL' && node.k?.length === 1 && node.k[0]!.t === 'S') {
+      node.k[0]!.sh = 'HUG';
+      delete node.k[0]!.w;
+    }
+    for (const kid of node.k ?? []) {
+      if (kid.t === 'F' && kid.sh === 'HUG' && !kid.abs && node.lay === 'V') {
+        const words = kid.k?.find((one) => one.n === 'text' && one.t === 'F' && one.sh === 'HUG');
+        if (kid.n === 'choice' && words) [kid, words].forEach((one) => (one.sh = 'FILL'));
+        else if (node.cross === 'CENTER' && node.sh === 'FILL' && kid.lay === 'V' && kid.cross === 'CENTER' && !kid.fill && !kid.stroke && !kid.w && kid.k?.some((one) => one.t === 'C' || one.t === 'T')) kid.sh = 'FILL';
+      }
+      loose(kid);
+    }
+  };
+  trees.forEach(loose);
   const painted = (node: Node) => {
     node.k?.forEach(painted);
+    Object.values(node.slots ?? {}).flat().forEach(painted);
     if (!node.k?.some((kid) => kid.abs)) return;
     const later = (a: Node, b: Node) => {
       const [x, y] = [level(a), level(b)];
@@ -1238,6 +1292,6 @@ export function convert(capture: Capture, component: string, target: (name: stri
       const outer: Node = { t: 'F', n: tree.n, b: [...tree.b], lay: 'V', ...(sh ? { sh } : {}), ...(sv ? { sv } : {}), ...(w ? { w } : {}), ...(h ? { h } : {}), k: [card, ...ring] };
       trees[i] = outer;
     });
-  return { trees, derived: [...derived.values()], problems, misses };
+  return { trees, derived: [...derived.values()], problems, misses, looks };
 }
 export type { Tags };

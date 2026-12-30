@@ -81,6 +81,13 @@ if (step === 0) {
       if (t.prop || t.only) for (let p = node.parent; p !== c; p = p.parent) if (!p.visible) p.visible = true;
     }
     await place(c, tree);
+    for (const [node, t] of all) if (t.ratio && node.layoutSizingHorizontal === 'FILL' && node.layoutSizingVertical === 'FIXED' && !node.targetAspectRatio) {
+      const [w, h] = [node.width, node.height];
+      node.layoutSizingHorizontal = 'FIXED';
+      node.resize(w, h);
+      node.lockAspectRatio();
+      node.layoutSizingHorizontal = 'FILL';
+    }
     // Görünmeyen parça küçülmüş ya da dönmüş bekler: ölçüsü karşılaştırılmaz.
     const unseen = new Set();
     const veil = (t, on) => {
@@ -99,14 +106,14 @@ if (step === 0) {
     // Önce ölçü karşılaştırıldı, şimdi seçmeli parça gizlenir.
     for (const [node, t] of all)
       if (t.t === 'S' && props[t.of]?.optional) {
-        keys[`${t.of}?`] ??= keyOf(`${t.of}?`) ?? set.addComponentProperty(`${t.of}?`, 'BOOLEAN', false);
+        keys[`${t.of}?`] ??= keyOf(`${t.of}?`) ?? set.addComponentProperty(`${t.of}?`, 'BOOLEAN', !!props[t.of].on);
         node.parent.componentPropertyReferences = { visible: keys[`${t.of}?`] };
       }
     // Seçmeli prop'la gelen parça bütünüyle ona bağlanır: ikonu, yazısı ve kutusu birlikte.
     const tied = new Set();
     for (const [node, t] of all) {
       if (!t.only || !props[t.only]?.optional || t.t === 'S' || node === c) continue;
-      const shown = (keys[`${t.only}?`] ??= keyOf(`${t.only}?`) ?? set.addComponentProperty(`${t.only}?`, 'BOOLEAN', false));
+      const shown = (keys[`${t.only}?`] ??= keyOf(`${t.only}?`) ?? set.addComponentProperty(`${t.only}?`, 'BOOLEAN', !!props[t.only].on));
       const box = node.parent !== c && node.parent.children.length === 1 ? node.parent : node;
       box.componentPropertyReferences = { ...box.componentPropertyReferences, visible: shown };
       tied.add(t.only);
@@ -126,7 +133,7 @@ if (step === 0) {
       }
       if (node.componentPropertyReferences?.visible) own.visible = node.componentPropertyReferences.visible;
       if (kind.optional && !tied.has(t.prop)) {
-        const shown = (keys[`${t.prop}?`] ??= keyOf(`${t.prop}?`) ?? set.addComponentProperty(`${t.prop}?`, 'BOOLEAN', false));
+        const shown = (keys[`${t.prop}?`] ??= keyOf(`${t.prop}?`) ?? set.addComponentProperty(`${t.prop}?`, 'BOOLEAN', !!kind.on));
         // Kutusunda tek başına duran parça kutusuyla birlikte gizlenir.
         let box = node;
         while (box.parent !== c && box.parent.children.length === 1) box = box.parent;

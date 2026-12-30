@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars -- Parçalar tek betikte birleşir: buradakileri öbür dosyalar kullanır. */
 // Figma'nın içinde çalışır. Her yükün başına eklenir.
 const started = Date.now();
 /** Çağrı süresi sınırlıdır: iş yarıda bırakılır, aynı çağrı kaldığı yerden sürer. */

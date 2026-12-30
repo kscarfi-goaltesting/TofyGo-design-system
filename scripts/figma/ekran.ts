@@ -2,7 +2,7 @@
 //   node scripts/figma/ekran.ts --storybook <klasör> Question Answer [--eski]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import type { ScreenDoc } from '../../apps/docs/src/doc.ts';
 import { serve } from '../lib/serve.ts';
 import { convert, type Derived, type Node } from './agac.ts';

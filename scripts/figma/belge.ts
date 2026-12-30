@@ -1,12 +1,12 @@
 // Bir bileşenin Figma'daki belge sayfası ve Dev Mode notları. Metin derlenmiş Storybook sayfasından, örnekler sahneden gelir.
 //   node scripts/figma/belge.ts --storybook <klasör> Button Text … [--eski]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import type { Combo } from '../../apps/docs/figma/spec.ts';
 import { serve } from '../lib/serve.ts';
 import { convert, keyOf, type Derived, type Node } from './agac.ts';
 import { readPage, type Block, type PageText, type Rich, type SectionText } from './belge-oku.ts';
-import { box, cover, drawText, hashOf, paper, round, text, tokenValues, v, width, wordsOf } from './belge-sablon.ts';
+import { box, cover, drawText, hashOf, nothing, paper, round, text, tokenValues, v, width, wordsOf } from './belge-sablon.ts';
 import { bookIdOf, idOf, idsOf, knownIn, state, usedIn } from './durum.ts';
 import { capture, openStage } from './sahne.ts';
 import { digest, outDir, root, writePayload } from './yuk.ts';
@@ -86,15 +86,67 @@ function draw(block: Block, doc: Doc): Node {
 }
 
 interface Doc { name: string; page: PageText; rules: string[]; nextRule: number; examples: Map<string, Node>; parts: Capture['parts']; component: Capture | undefined }
-/** Görünüş özelliklerinin her değeri: bileşenin kendi varyantları, adı ve değeriyle. */
-function gallery({ name, component }: Doc): Node[] {
-  if (!component) return [];
-  const { axes = {}, states = [] } = component.spec;
+/** Hâl tablosunun sütunu, bileşenin hangi varyantıdır? */
+const stateNames: Record<string, Combo> = { Duran: {}, Üzerinde: { state: 'hover' }, Basılı: { state: 'pressed' }, Odaklı: { state: 'focus' }, Kapalı: { disabled: true }, Bekleyen: { loading: true } };
+type Table = Extract<Block, { k: 'table' }>;
+const bare = (name: string) => name.replaceAll('`', '');
+/** Seçenek tablosunun sütunları: hâl adları ya da bir özelliğin değerleri. `varsayılan` bileşenin ilk hâlidir. */
+const columnsOf = (block: Block, { component }: Doc): { names: string[]; combos: Combo[]; key?: string } | undefined => {
+  const names = block.k === 'table' && block.rows[0]?.length === 1 ? block.rows[0][0]!.split(' · ') : [];
+  if (names.length < 2 || !component) return undefined;
+  if (names[0] === 'Duran') return { names, combos: names.map((name) => stateNames[name] ?? {}), key: 'state' };
+  const { axes = {} } = component.spec;
+  const values = names.map(bare);
+  const own = values.filter((value) => value !== 'varsayılan');
+  const key = Object.keys(axes).find((each) => own.every((value) => axes[each]!.some((x) => x === value)));
+  if (key) return { names, key, combos: values.map((value) => (value === 'varsayılan' ? {} : { [key]: value })) };
+  return own.every((value) => axes[value]?.includes(true)) ? { names, combos: values.map((value) => (value === 'varsayılan' ? {} : { [value]: true })), ...(own.length === 1 ? { key: own[0]! } : {}) } : undefined;
+};
+/** Sayfada canlı bileşenlerle duran hâl tablosu. Hücreler kümenin varyantlarıdır; küçük bileşen sütun sütun, büyüğü alt alta dizilir. */
+function matrix(block: Table, { names, combos }: { names: string[]; combos: Combo[] }, { name, component }: Doc): { tree: Node; words: string[] } | undefined {
+  if (!component) return undefined;
+  const { axes = {} } = component.spec;
   const base = component.combos[0]!;
-  const all = new Map(component.combos.map((combo, i) => [keyOf(combo), component.heights?.[i]]));
-  const lines = [...Object.entries(axes), ...(states.length ? [['state', ['default', ...states]] as const] : [])].filter(([key, values]) => values.length > 1 && key !== 'kap');
+  const known = new Set(component.combos.map(keyOf));
+  // Canlı örneğin kendi yazıları (takvimin günleri) tablonun satırı değildir.
+  const rows = block.rows.slice(1).filter((cells) => cells.length === 1 && /^`/.test(cells[0]!)).map(([cell]) => cell!);
+  const own = (cell: string): Combo => {
+    const value = /^`([^`]+)`/.exec(cell)?.[1] ?? '';
+    const key = Object.keys(axes).find((each) => axes[each]!.some((x) => x === value));
+    return key ? { [key]: value } : axes[value]?.includes(true) ? { [value]: true } : {};
+  };
+  const cellsOf = (cell: string) => combos.map((column) => {
+    const combo = { ...base, ...own(cell), ...column };
+    const variant = keyOf(combo);
+    return known.has(variant) ? [{ t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' } satisfies Node] : [];
+  });
+  const list = rows.length ? rows : [''];
+  const small = component.plain[0]!.box[2] <= 176;
+  const line = { stroke: 'border/divider', sw: [nothing, nothing, v('line-width.divider'), nothing] };
+  const label = (column: string): Node => ({ ...text(column, 'label', 'text/soft'), sh: 'HUG' });
+  const tree = small
+    ? box('haller', 'V', {}, [
+        box('satir', 'H', { gap: v('space.md'), pad: ['space.xs', 'space.none'], ...line }, [...(rows.length ? [box('ad', 'V', { wide: 112 }, [])] : []), ...names.map((state) => box('sutun', 'V', { cross: 'CENTER' }, [label(state)]))]),
+        ...list.map((cell) => box('satir', 'H', { gap: v('space.md'), cross: 'CENTER', pad: ['space.sm', 'space.none'], ...line }, [...(cell ? [box('ad', 'V', { wide: 112 }, [text(cell, 'helper')])] : []), ...cellsOf(cell).map((kids) => box('ornek-hal', 'V', { cross: 'CENTER' }, kids))])),
+      ])
+    : box('haller', 'V', { gap: v('space.md') }, list.map((cell, i) => box('satir', 'V', { gap: v('space.sm') }, [
+        ...(cell ? [text(cell, 'helper')] : []),
+        box(i ? 'ornek-satir' : 'satir', 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md') }, cellsOf(cell).map((kids, n) => box('hal', 'V', { gap: v('space.xs'), sh: 'HUG' }, [label(names[n]!), ...kids]))),
+      ])));
+  // Büyük bileşende sütun adları ilk satırın içindedir: okunuş sırası ad, sonra hâller.
+  return { tree, words: small ? [...names, ...rows] : [rows[0] ?? '', ...names, ...rows.slice(1)] };
+}
+/** Görünüş özelliklerinin her değeri: bileşenin kendi varyantları, adı ve değeriyle. */
+function gallery({ name, component }: Doc, tabled: Set<string>): Node[] {
+  if (!component) return [];
+  const { axes = {}, states: all = [] } = component.spec;
+  // Kendi tablosu olan özellik orada durur.
+  const states = tabled.has('state') ? [] : all;
+  const base = component.combos[0]!;
+  const heights = new Map(component.combos.map((combo, i) => [keyOf(combo), component.heights?.[i]]));
+  const lines = [...Object.entries(axes), ...(states.length ? [['state', ['default', ...states]] as const] : [])].filter(([key, values]) => values.length > 1 && key !== 'kap' && !tabled.has(key));
   return lines.flatMap(([key, values]) => {
-    const shown = values.map((value) => ({ value, variant: keyOf({ ...base, [key]: value }) })).filter(({ variant }) => all.has(variant));
+    const shown = values.map((value) => ({ value, variant: keyOf({ ...base, [key]: value }) })).filter(({ variant }) => heights.has(variant));
     if (shown.length < 2) return [];
     return [box(`ornek-${key}`, 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md'), fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md' }, shown.map(({ value, variant }): Node =>
       box('ornek-deger', 'V', { gap: v('space.xs'), sh: 'HUG' }, [{ t: 'T', n: 'ad', b: [0, 0, 100, 10], text: `${key}: ${String(value)}`, style: 'label', fill: 'text/soft', sh: 'HUG', sv: 'HUG' }, { t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' }])))];
@@ -105,9 +157,14 @@ function section({ id, title, blocks }: SectionText, doc: Doc) {
   if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 0, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG' }]));
   const anatomy = doc.examples.get('anatomi');
   if (id === 'parcalar' && anatomy) first.push(sample(numbers(anatomy, doc.parts), 'space.xl'));
-  if (id === 'cesitler') first.push(...gallery(doc));
-  const tree = paper(id, title, [...first, ...blocks.map((block) => draw(block, doc))]);
-  return { tree, hash: hashOf([title, ...blocks.flatMap(wordsOf)]) };
+  if (id !== 'cesitler') return { tree: paper(id, title, [...first, ...blocks.map((block) => draw(block, doc))]), hash: hashOf([title, ...blocks.flatMap(wordsOf)]) };
+  const drawn = blocks.map((block) => {
+    const columns = columnsOf(block, doc);
+    return (columns && matrix(block as Table, columns, doc)) || { tree: draw(block, doc), words: wordsOf(block) };
+  });
+  const whole = doc.examples.get('genel');
+  const tree = paper(id, title, [...gallery(doc, new Set(blocks.flatMap((block) => columnsOf(block, doc)?.key ?? []))), ...drawn.map((each) => each.tree), ...(whole ? [sample(whole, 'space.md')] : [])]);
+  return { tree, hash: hashOf([title, ...drawn.flatMap((each) => each.words)]) };
 }
 
 const { site } = JSON.parse(readFileSync(new URL('docs/yayin.json', root), 'utf8')) as { site: string };
@@ -211,7 +268,7 @@ for (const name of names) {
   const { trees, derived, problems } = convert(shot, idOf(name), known);
   const parts: Derived[] = derived;
   const examples = new Map(shot.combos.map((combo, i) => [String((combo as Combo).ornek), trees[i]!]));
-  const rules = [...new Set([...examples.keys()].filter((key) => key !== 'anatomi').map((key) => key.replace(/\.(do|dont)$/, '')))];
+  const rules = [...new Set([...examples.keys()].filter((key) => key !== 'anatomi' && key !== 'genel').map((key) => key.replace(/\.(do|dont)$/, '')))];
   const doc: Doc = { name, page, rules: shot.rules ?? rules, nextRule: 0, examples, parts: shot.parts, component };
   // Kod bloğunda ters tırnak kodun kendisidir: özete olduğu gibi girer.
   const sections = [cover(page), ...page.sections.map((each) => {

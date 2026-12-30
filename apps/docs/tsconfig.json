@@ -6,6 +6,6 @@
       "@ds/ui": ["../../packages/react/src/index.ts"]
     }
   },
-  "include": ["src", ".storybook/**/*"],
+  "include": ["src", "figma", ".storybook/**/*"],
   "exclude": ["src/**/*.native.*", "src/recipes/*/native.tsx", "src/doc/first-screen"]
 }

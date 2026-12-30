@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import { chromium, chromiumOptions } from '../lib/browser.ts';
 import { root } from './yuk.ts';
 
@@ -15,8 +15,8 @@ const states = { hover: ['hover'], pressed: ['hover', 'active'], focus: ['focus'
 /** Belge örnekleri mi (`true`), temel sayfanın verilen bölümleri mi, bir ekranın hikâyesi mi? */
 export type Doc = boolean | string[] | { ekran: string };
 export async function openStage() {
-  const { createServer } = (await import(require.resolve('vite'))) as typeof import('vite');
-  const react = ((await import(require.resolve('@vitejs/plugin-react'))) as { default: () => import('vite').PluginOption }).default;
+  const { createServer } = (await import(require.resolve('vite'))) as { createServer: (config: object) => Promise<{ listen: () => Promise<unknown>; close: () => Promise<void>; httpServer: { address: () => unknown } | null }> };
+  const react = ((await import(require.resolve('@vitejs/plugin-react'))) as { default: () => never }).default;
   const { default: storybook } = await import('../../apps/docs/.storybook/main.ts');
   const base = await storybook.viteFinal!({ plugins: [react()] }, {} as never);
   const server = await createServer({ ...base, configFile: false, root: fileURLToPath(docs), logLevel: 'error', optimizeDeps: { ...base.optimizeDeps, entries: ['figma/sahne.html', 'figma/*.tsx', 'src/components/*/*.tsx'] }, cacheDir: fileURLToPath(new URL('node_modules/.vite-figma', docs)), server: { port: 0, host: '127.0.0.1', hmr: false, watch: null } });
@@ -42,17 +42,23 @@ export async function openStage() {
     await page.waitForTimeout(300);
   };
   /** Fare ve klavye durumları tarayıcının kendi sınıflarıyla verilir. */
-  const force = async ({ target }: Capture['spec'], combos: Capture['combos']) => {
+  const force = async ({ target, focus }: Capture['spec'], combos: Capture['combos']) => {
     const client = await page.context().newCDPSession(page);
     await client.send('DOM.enable');
     await client.send('CSS.enable');
     const { root: top } = await client.send('DOM.getDocument', { depth: 0 });
     for (const [i, { state }] of combos.entries()) {
-      if (!state || !(state in states)) continue;
-      const { nodeId } = await client.send('DOM.querySelector', { nodeId: top.nodeId, selector: `[data-case="${i}"] [data-figma-root]${target && target !== ':scope' ? ` ${target}` : ''}` });
+      if (typeof state !== 'string' || !(state in states)) continue;
+      // Fare ve parmak, öğeyle birlikte onu saran kutuların da üstündedir. Odak yalnızca öğenindir.
+      await page.evaluate(({ i, part, alone }) => {
+        const root = document.querySelector(`[data-case="${i}"] [data-figma-root]`);
+        if (!root) return;
+        const found = !part || part === ':scope' || root.matches(part) ? root : root.querySelector(part);
+        for (let at: Element | null = found; at; at = alone || at === root ? null : at.parentElement) at.setAttribute('data-figma-hal', String(i));
+      }, { i, part: state === 'focus' ? (focus ?? target) : target, alone: state === 'focus' });
       // Bu hâlde basılan parça yok: durum varsayılanla aynı kalır ve elenir.
-      if (!nodeId) continue;
-      await client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [...states[state as keyof typeof states]] });
+      const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: top.nodeId, selector: `[data-figma-hal="${i}"]` });
+      for (const nodeId of nodeIds) await client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [...states[state as keyof typeof states]] });
     }
     // Zorlanan durum `:has()` kurallarını kendiliğinden uyandırmıyor: sayfa bir kez baştan hesaplanır.
     await page.evaluate(() => {
