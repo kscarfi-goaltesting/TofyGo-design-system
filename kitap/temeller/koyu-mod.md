@@ -10,7 +10,7 @@ keywords:
 
 # Koyu mod
 
-[İki temayı Storybook'ta yan yana görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-koyu-mod--belge#karsilastir)
+[İki temayı Storybook'ta yan yana görün](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-koyu-mod--belge#karsilastir)
 
 ## Aynı ekran, iki tema
 

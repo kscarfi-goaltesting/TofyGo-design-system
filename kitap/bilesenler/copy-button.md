@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/copy-button--belge) |
+| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin | [Storybook'ta 9 hâl](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/copy-button--belge) |
 
 ## Ne zaman kullanılır
 
@@ -28,13 +28,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=copy-button--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=copy-button--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=copy-button--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=copy-button--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

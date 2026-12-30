@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Alttan gelen panel
 
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+[Hareketi Storybook'ta deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
 
 <figure><img src="../.gitbook/assets/sema/hareket/panel.svg" alt="Panel alttan gelir."></figure>
 

@@ -9,7 +9,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # İkon listesi
 
-[İkonu Storybook'ta adıyla bulun](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#bul)
+[İkonu Storybook'ta adıyla bulun](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#bul)
 
 Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` ile biter: `listen` için `ListenIcon`.
 

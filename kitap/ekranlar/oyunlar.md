@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Oyunlar
 
-[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-oyunlar--belge) telefon, tablet ve masaüstü boyunda deneyin.
+[Bu ekranı Storybook'ta](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-oyunlar--belge) telefon, tablet ve masaüstü boyunda deneyin.
 
 ## Canlı ekran
 
@@ -20,13 +20,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--default&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -40,13 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--first-open&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--first-open&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--first-open&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--first-open&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -60,13 +60,13 @@ Yavaş bağlantı: oyun on iki saniyede gelir. Bu sırada geri dönülebilir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--loading&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--loading&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--loading&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--loading&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -80,13 +80,13 @@ Bağlantı yok. İlk deneme sonuç vermez, "Try again" oyunu açar.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--offline&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-oyunlar--offline&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--offline&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-oyunlar--offline&viewMode=story&example=1" %}
 
 {% endtab %}
 

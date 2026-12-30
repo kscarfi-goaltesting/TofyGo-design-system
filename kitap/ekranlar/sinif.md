@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Sınıf sayfası
 
-[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-sinif--belge) telefon, tablet ve masaüstü boyunda deneyin.
+[Bu ekranı Storybook'ta](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-sinif--belge) telefon, tablet ve masaüstü boyunda deneyin.
 
 ## Canlı ekran
 
@@ -20,13 +20,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -40,13 +40,13 @@ Sınıf yüklenirken: listenin ve kartın yeri baştan ayrılır, öbür sekmele
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--loading&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--loading&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--loading&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--loading&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -60,13 +60,13 @@ Sınıf yüklenirken: listenin ve kartın yeri baştan ayrılır, öbür sekmele
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--first-visit&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--first-visit&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--first-visit&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--first-visit&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -80,13 +80,13 @@ Yeni açılan sınıf: davet sayfanın kendisidir, görev butonu yoktur.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--new-class&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-sinif--new-class&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--new-class&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--new-class&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -100,7 +100,7 @@ Telefon uygulamasında satır sola da kaydırılır. Aynı işler üç noktanın
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--swipe&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-sinif--swipe&viewMode=story&example=1" %}
 
 {% endtab %}
 

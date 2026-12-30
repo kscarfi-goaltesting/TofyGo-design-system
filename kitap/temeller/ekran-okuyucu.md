@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ekran okuyucu denetimi
 
-[Listeyi Storybook'ta açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ekran-okuyucu--belge)
+[Listeyi Storybook'ta açın](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ekran-okuyucu--belge)
 
 Gerçek telefonda, gözünüz kapalı deneyin. Dili bir kez İngilizce, bir kez Türkçe yapın. Denenmeyen satır “Denenmedi” kalır.
 
@@ -41,7 +41,7 @@ Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki
 | Butona basın | Tofy says: Listen for the word “bus”. | Tofy diyor ki: Listen for the word “bus”. | Denenmedi | Denenmedi |
 | Doğru şıkta iki kez dokunun | Yes! That’s the one. Next, button | Evet! İşte bu. Sonraki, düğme | Denenmedi | Denenmedi |
 
-[Soru ekranını açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-soru--belge)
+[Soru ekranını açın](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-soru--belge)
 
 ## AlertDialog
 

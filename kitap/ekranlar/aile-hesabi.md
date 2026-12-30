@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Aile hesabı
 
-[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-aile-hesabi--belge) telefon, tablet ve masaüstü boyunda deneyin.
+[Bu ekranı Storybook'ta](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-aile-hesabi--belge) telefon, tablet ve masaüstü boyunda deneyin.
 
 ## Canlı ekran
 
@@ -20,13 +20,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--default&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -40,13 +40,13 @@ Gizlilik yazısından dönüş: son adım açılır, seçilenler yerindedir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--last-step&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--last-step&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--last-step&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--last-step&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -60,13 +60,13 @@ Bağlantı kopuk: ilk kod gitmez, neden gitmediği yerinde yazar. İkinci deneme
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--offline&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--offline&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--offline&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--offline&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -80,7 +80,7 @@ Web sitesinde: ilk Tab durağı menüyü atlatır.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--web-page&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-aile-hesabi--web-page&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -94,7 +94,7 @@ Klavye açılınca yazılan alan onun üstüne kayar, başlık yerinde durur.
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--with-keyboard&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-aile-hesabi--with-keyboard&viewMode=story&example=1" %}
 
 {% endtab %}
 

@@ -21,7 +21,7 @@
 | **Örnek ekran** | 13 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
 <!-- ds:end -->
 
-**[Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/)** · **[Web bileşenleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/)**
+**[Kurulum](https://kscarfi.github.io/TofyGo-design-system/baslangic/kurulum/)** · **[Web bileşenleri](https://kscarfi.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesi](https://kscarfi.github.io/TofyGo-design-system/native/)**
 
 ## Yeni ne var
 

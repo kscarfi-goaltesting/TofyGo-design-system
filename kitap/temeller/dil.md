@@ -10,7 +10,7 @@ keywords:
 
 # Dil
 
-[Örnek sözleri Storybook'ta canlı görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-dil--belge)
+[Örnek sözleri Storybook'ta canlı görün](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-dil--belge)
 
 ## Kime ne kadar
 

@@ -6,7 +6,7 @@
 
 ## Karar
 
-- Depo `kscarfi-goaltesting/tofygo-design-system`, herkese açık, ana dal `main`.
+- Depo `kscarfi/TofyGo-design-system`, herkese açık, ana dal `main`.
 - Commit'ler doğrudan `main` dalına gider, ayrı onay istenmez. Kitap ve Storybook GitHub Pages'te aynı depodan yayınlanır.
 - `native-goruntuler` dalı yalnızca simülatör görüntülerini taşır, `main` ile birleşmez.
 - Her bileşen tek commit: iki platformun kodu, testi, hikâyesi ve belgesi birlikte.

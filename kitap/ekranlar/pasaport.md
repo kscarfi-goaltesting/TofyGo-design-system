@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Pasaport
 
-[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-pasaport--belge) telefon, tablet ve masaüstü boyunda deneyin.
+[Bu ekranı Storybook'ta](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-pasaport--belge) telefon, tablet ve masaüstü boyunda deneyin.
 
 ## Canlı ekran
 
@@ -20,13 +20,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -40,13 +40,13 @@ Yeni damga yokken pasaport: çocuğun bastığı izler yerindedir, sıradaki şe
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--stamped&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--stamped&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--stamped&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--stamped&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -60,13 +60,13 @@ Yeni damga yokken pasaport: çocuğun bastığı izler yerindedir, sıradaki şe
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--not-loaded&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--not-loaded&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--not-loaded&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-pasaport--not-loaded&viewMode=story&example=1" %}
 
 {% endtab %}
 

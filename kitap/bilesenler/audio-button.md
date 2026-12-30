@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-button--belge) |
+| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/audio-button--belge) |
 
 ## Ne zaman kullanılır
 
@@ -29,13 +29,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=audio-button--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=audio-button--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=audio-button--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=audio-button--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

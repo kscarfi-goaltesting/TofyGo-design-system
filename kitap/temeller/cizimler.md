@@ -10,7 +10,7 @@ keywords:
 
 # Çizimler
 
-[Bütün çizimleri Storybook'ta görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-cizimler--belge)
+[Bütün çizimleri Storybook'ta görün](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-cizimler--belge)
 
 ## Sahneler
 

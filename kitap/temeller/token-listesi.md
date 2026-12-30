@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Token listesi
 
-Storybook'ta [token gezgini](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge#gezgin) değerin yolunu, [harita](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge) onu okuyan parçaları gösterir.
+Storybook'ta [token gezgini](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge#gezgin) değerin yolunu, [harita](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge) onu okuyan parçaları gösterir.
 
 Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`. Satırında “CSS’te yok” yazan değer yalnızca kodda okunur.
 

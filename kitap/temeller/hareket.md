@@ -11,7 +11,7 @@ keywords:
 
 # Hareket
 
-[Eğrileri ve cevap anını Storybook'ta oynatın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)
+[Eğrileri ve cevap anını Storybook'ta oynatın](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)
 
 ## Dört eğri
 

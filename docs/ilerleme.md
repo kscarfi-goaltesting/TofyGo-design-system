@@ -8,7 +8,7 @@ Yeni oturum buradan devam eder.
 |---|---|
 | Kararlar | [docs/decisions](decisions/) |
 | Pati izi nerede durur, Tofy ne kadar büyüktür | [0019](decisions/0019-amblemin-yeri.md) ve [0020](decisions/0020-karakterin-boyu.md) |
-| Seçilen ve bekleyen öneriler | [Öneriler sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/); kaynağı `oneriler` dalında |
+| Seçilen ve bekleyen öneriler | [Öneriler sayfası](https://kscarfi.github.io/TofyGo-design-system/oneriler/); kaynağı `oneriler` dalında |
 | Bulunan ve kapanan kusurlar | [bulgular](son-tur/bulgular.md) |
 | Her bileşenin yedi ölçüyle sonucu | [karne](son-tur/bilesen-karnesi.md) |
 | Hangi bileşen neden var, hangisi neden yok | [galeri karşılaştırması](son-tur/galeri-karsilastirmasi.md) |

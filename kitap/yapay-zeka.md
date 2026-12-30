@@ -29,8 +29,8 @@ Bu sayfaların her biri düz Markdown olarak da yayınlanır. Adresin sonuna `.m
 
 {% code title="Aynı sayfa, iki biçim" %}
 ```text
-https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/button/
-https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/button.md
+https://kscarfi.github.io/TofyGo-design-system/bilesenler/button/
+https://kscarfi.github.io/TofyGo-design-system/bilesenler/button.md
 ```
 {% endcode %}
 

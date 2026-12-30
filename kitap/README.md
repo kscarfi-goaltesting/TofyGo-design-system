@@ -16,7 +16,7 @@ layout: landing
 {% columns %}
 {% column %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-karsilama--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-karsilama--default&viewMode=story&example=1" %}
 
 ### [Karşılama](ekranlar/karsilama.md)
 
@@ -25,7 +25,7 @@ Tofy pasaportu verir, çocuk ilk şehrini seçer.
 {% endcolumn %}
 {% column %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-soru--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-soru--default&viewMode=story&example=1" %}
 
 ### [Soru](ekranlar/soru.md)
 
@@ -34,7 +34,7 @@ Tofy pasaportu verir, çocuk ilk şehrini seçer.
 {% endcolumn %}
 {% column %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1" %}
 
 ### [Pasaport](ekranlar/pasaport.md)
 
@@ -49,19 +49,19 @@ Basılan her damga burada kalır.
 
 ## Kendiniz deneyin
 
-Kitap okumak içindir. Bileşeni canlı açıp değiştirmek için [atölyeye, yani Storybook’a](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) geçin.
+Kitap okumak içindir. Bileşeni canlı açıp değiştirmek için [atölyeye, yani Storybook’a](https://kscarfi.github.io/TofyGo-design-system/storybook/) geçin.
 
-* [Ses](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge)\
+* [Ses](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge)\
   Oynata basın, damga basılsın.
-* [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)\
+* [Markalar](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)\
   Butona basın, marka değişsin.
-* [Token](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge)\
+* [Token](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge)\
   Renge basın, sıradaki gelsin.
-* [Harita](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge)\
+* [Harita](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge)\
   Bir ada basın, bağları görün.
-* [İkon bul](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge)\
+* [İkon bul](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge)\
   İkona basın, adı kopyalansın.
-* [Koyu mod](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-koyu-mod--belge)\
+* [Koyu mod](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-koyu-mod--belge)\
   Çizgiyi çekin, gece olsun.
 
 ## İçinde ne var

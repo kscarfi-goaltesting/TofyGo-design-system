@@ -9,7 +9,7 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
   </picture>
 </p>
 
-**[Belgeyi açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/)** · **[Web bileşenlerini deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesine bakın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/)**
+**[Belgeyi açın](https://kscarfi.github.io/TofyGo-design-system/)** · **[Web bileşenlerini deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesine bakın](https://kscarfi.github.io/TofyGo-design-system/native/)**
 
 ## Bir dakikada başlayın
 
@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-3.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-3.0.1.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz
 ```
 
 `src/App.tsx`:
@@ -54,10 +54,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-native-3.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-motion-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-native-3.0.1.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-motion-3.0.1.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \
@@ -105,7 +105,7 @@ export default function App() {
 ```
 <!-- ds:end -->
 
-Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Expo projesi açık temaya kilitli gelir: `app.json` içinde `userInterfaceStyle` değerini `automatic` yapın. Lint kuralları ve pnpm'in istediği satır [kurulum sayfasındadır](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/).
+Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Expo projesi açık temaya kilitli gelir: `app.json` içinde `userInterfaceStyle` değerini `automatic` yapın. Lint kuralları ve pnpm'in istediği satır [kurulum sayfasındadır](https://kscarfi.github.io/TofyGo-design-system/baslangic/kurulum/).
 
 ## İçinde ne var
 
@@ -125,10 +125,10 @@ Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Exp
 
 | Siz | Önce | Sonra |
 | --- | --- | --- |
-| **Tasarımcı** | [İlkeler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ilkeler/) | [Renk](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/renk/), [hareket](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/hareket/), [Figma değişkenleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar/) |
-| **Geliştirici** | [Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/) | [Yarım saatte soru ekranı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ilk-ekran/), [bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/) |
-| **Ürün yöneticisi** | [Örnek ekranlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/) | [Kabul listesi](docs/kabul-listesi.md), [kararlar](docs/decisions/) |
-| **Yapay zekâ aracı** | [AGENTS.md](AGENTS.md) | [DESIGN.md](DESIGN.md), [llms.txt](llms.txt), [MCP sunucusu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/yapay-zeka/) |
+| **Tasarımcı** | [İlkeler](https://kscarfi.github.io/TofyGo-design-system/temeller/ilkeler/) | [Renk](https://kscarfi.github.io/TofyGo-design-system/temeller/renk/), [hareket](https://kscarfi.github.io/TofyGo-design-system/temeller/hareket/), [Figma değişkenleri](https://kscarfi.github.io/TofyGo-design-system/temeller/tokenlar/) |
+| **Geliştirici** | [Kurulum](https://kscarfi.github.io/TofyGo-design-system/baslangic/kurulum/) | [Yarım saatte soru ekranı](https://kscarfi.github.io/TofyGo-design-system/baslangic/ilk-ekran/), [bütün bileşenler](https://kscarfi.github.io/TofyGo-design-system/bilesenler/) |
+| **Ürün yöneticisi** | [Örnek ekranlar](https://kscarfi.github.io/TofyGo-design-system/ekranlar/) | [Kabul listesi](docs/kabul-listesi.md), [kararlar](docs/decisions/) |
+| **Yapay zekâ aracı** | [AGENTS.md](AGENTS.md) | [DESIGN.md](DESIGN.md), [llms.txt](llms.txt), [MCP sunucusu](https://kscarfi.github.io/TofyGo-design-system/yapay-zeka/) |
 
 ## Nasıl kurulu
 
@@ -164,13 +164,13 @@ Font, köşe ve logo da gelince bütün bileşenler yeni markayla açılır. Bil
   </picture>
 </p>
 
-Soldan sağa: TofyGo, Kerte ve Pırpır. Son ikisi sistemi denemek için uydurulmuş markalardır. Örnek ekranların hepsi üç markada yan yana: [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge).
+Soldan sağa: TofyGo, Kerte ve Pırpır. Son ikisi sistemi denemek için uydurulmuş markalardır. Örnek ekranların hepsi üç markada yan yana: [Markalar](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge).
 
 ```bash
 BRAND=acme pnpm storybook
 ```
 
-Adım adım: [Yeni marka çıkarma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/yeni-marka/). Kararın gerekçesi: [Marka tek klasördür](docs/decisions/0015-marka-paketi.md).
+Adım adım: [Yeni marka çıkarma](https://kscarfi.github.io/TofyGo-design-system/baslangic/yeni-marka/). Kararın gerekçesi: [Marka tek klasördür](docs/decisions/0015-marka-paketi.md).
 
 ## Kısa örnekler
 
@@ -320,10 +320,10 @@ En eski sürümler, kodun kullandığı özelliklerden ve kurulu paketlerden hes
 
 ## Sürüm ve katkı
 
-- **Sürümler** [GitHub'dan iner](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases). Numaranın ne anlattığı [sürümler sayfasındadır](https://kscarfi-goaltesting.github.io/TofyGo-design-system/surumler/).
-- **Yayın** kendiliğindendir. `main` dalına giden her değişiklik [bütün kapılardan](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions) geçer, sonra site yenilenir.
+- **Sürümler** [GitHub'dan iner](https://github.com/kscarfi/TofyGo-design-system/releases). Numaranın ne anlattığı [sürümler sayfasındadır](https://kscarfi.github.io/TofyGo-design-system/surumler/).
+- **Yayın** kendiliğindendir. `main` dalına giden her değişiklik [bütün kapılardan](https://github.com/kscarfi/TofyGo-design-system/actions) geçer, sonra site yenilenir.
 - **Bir bileşen tek commit'tir:** iki platformun kodu, testi, örneği ve belgesi birlikte gider.
-- **Adım adım:** [katkı sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/katki/). Kısa özeti [CLAUDE.md](CLAUDE.md) içindedir.
+- **Adım adım:** [katkı sayfası](https://kscarfi.github.io/TofyGo-design-system/katki/). Kısa özeti [CLAUDE.md](CLAUDE.md) içindedir.
 
 ## Bilinen sınırlar
 

@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pull-to-refresh--belge) |
+| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/pull-to-refresh--belge) |
 
 ## Ne zaman kullanılır
 
@@ -29,7 +29,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=pull-to-refresh--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=pull-to-refresh--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

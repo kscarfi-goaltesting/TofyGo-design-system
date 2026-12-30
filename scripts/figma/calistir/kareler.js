@@ -10,7 +10,7 @@ for (const [n, [name, seconds, loop, cols, rows, still, count, hash, about]] of 
   const imageHash = src.fills[0].imageHash;
   const c = figma.createComponent(); page.appendChild(c); c.name = `tofy/${name}`; c.resize(512, 512); c.fills = []; c.clipsContent = true; c.x = (n % 8) * 592; c.y = 700 + Math.floor(n / 8) * 640;
   c.description = `${about}\n${seconds} sn${loop ? ', döner' : ', bir kez'}. Figma önizlemesidir, üründe .lottie kullanılır (${name}.lottie).`;
-  c.documentationLinks = [{ uri: 'https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-character--belge' }];
+  c.documentationLinks = [{ uri: 'https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-character--belge' }];
   const frames = Array.from({ length: count }, (_, i) => (name === 'peek-in' ? [i ? (i + 1) / 12 : 0, i] : [i / 12, i]));
   const cells = frames.some(([, cell]) => cell === still) ? frames : [...frames, [null, still]];
   for (const [i, [at, cell]] of cells.entries()) {
@@ -23,7 +23,7 @@ for (const [n, [name, seconds, loop, cols, rows, still, count, hash, about]] of 
     r.applyManualKeyframeTrack({ type: 'PROPERTY', name: 'OPACITY' }, { keyframes: k }); out.layers++;
   }
   c.children[0].setTimelineDuration(c.children[0].timelines[0].id, seconds);
-  c.annotations = [{ labelMarkdown: `Figma önizlemesidir, üründe .lottie kullanılır: \`${name}.lottie\`\n\n[Storybook: Tofy](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-character--belge)`, categoryId: '1:1' }];
+  c.annotations = [{ labelMarkdown: `Figma önizlemesidir, üründe .lottie kullanılır: \`${name}.lottie\`\n\n[Storybook: Tofy](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-character--belge)`, categoryId: '1:1' }];
   out.ids[name] = c.id; src.remove();
 }
 for (const s of yuk.children.filter((x) => /^correct-\d\d$/.test(x.name))) s.remove();

@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ebeveyn raporu
 
-[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-ebeveyn-raporu--belge) telefon, tablet ve masaüstü boyunda deneyin.
+[Bu ekranı Storybook'ta](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-ebeveyn-raporu--belge) telefon, tablet ve masaüstü boyunda deneyin.
 
 ## Canlı ekran
 
@@ -20,13 +20,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -40,13 +40,13 @@ Sınırı aşan cümle kesilmez ve küçülmez: alt satıra iner, kartlar aşağ
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--long-sentence&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--long-sentence&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--long-sentence&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--long-sentence&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -60,13 +60,13 @@ Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1&device=phone" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -80,7 +80,7 @@ Telefon uygulamasında rapor aşağı çekilince ya da butonuyla yenilenir.
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--refreshed&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--refreshed&viewMode=story&example=1" %}
 
 {% endtab %}
 

@@ -6,7 +6,7 @@ tone: calm
 
 # Başlangıç
 
-[İlk soruyu Storybook'ta çalıştırıp deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/baslangic--belge)
+[İlk soruyu Storybook'ta çalıştırıp deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/baslangic--belge)
 
 ## Rolünüzü seçin
 
@@ -85,8 +85,8 @@ TofyGo Design System tek kaynaktan iki kütüphane çıkarır. Bir renk değişi
 | Site | Ne için |
 |---|---|
 | Bu kitap | Okumak: ne zaman kullanılır, doğrusu ne, neden böyle |
-| [Atölye (Storybook)](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) | Denemek: boyu, rengi ve yazıyı değiştirin, kodu kopyalayın |
-| [Telefon önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/) | React Native bileşenlerini tarayıcıda görmek |
+| [Atölye (Storybook)](https://kscarfi.github.io/TofyGo-design-system/storybook/) | Denemek: boyu, rengi ve yazıyı değiştirin, kodu kopyalayın |
+| [Telefon önizlemesi](https://kscarfi.github.io/TofyGo-design-system/native/) | React Native bileşenlerini tarayıcıda görmek |
 
 ## Kitabı nasıl okursunuz
 

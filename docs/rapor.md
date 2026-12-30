@@ -6,12 +6,12 @@
 
 | Ne | Adres |
 |---|---|
-| Kitap | https://kscarfi-goaltesting.github.io/TofyGo-design-system/ |
-| Storybook | https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/ |
-| React Native önizlemesi | https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/ |
-| Öneriler | https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/ |
-| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.1 |
-| Emülatör ve simülatör görüntüleri | https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/native-goruntuler |
+| Kitap | https://kscarfi.github.io/TofyGo-design-system/ |
+| Storybook | https://kscarfi.github.io/TofyGo-design-system/storybook/ |
+| React Native önizlemesi | https://kscarfi.github.io/TofyGo-design-system/native/ |
+| Öneriler | https://kscarfi.github.io/TofyGo-design-system/oneriler/ |
+| Kurulabilir paketler | https://github.com/kscarfi/TofyGo-design-system/releases/tag/v3.0.1 |
+| Emülatör ve simülatör görüntüleri | https://github.com/kscarfi/TofyGo-design-system/tree/native-goruntuler |
 
 ## Sonuç
 
@@ -85,7 +85,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 | 11. İkon | Yaklaşık 150 Solar Bold, 19 TofyGo ikonu, üretici | 227 ikon ve `pnpm icons:new` |
 | 12. Duolingo | Hissi incelenir, görüntüsü alınmaz | [Karşılaştırma](benchmark-duolingo.md) |
 | 13. Belge | Bileşen başına 11 bölüm, altı ekran, yapay zekâ katmanı | 176 belge sayfası, 13 örnek ekran, MCP sunucusu, `AGENTS.md`, `DESIGN.md`, `llms.txt` |
-| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 27 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
+| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 27 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
 | 16. Çalışma biçimi | Küçük, tek konulu gönderimler | Ana dala doğrudan yazıldı; bunu siz istediniz |
 | 17. Yapma | Gölge, gradyan, cam, emoji ikon, TOEFL, "wrong" | Lint ve marka denetçisi her gönderimde tarıyor: 0. Kırmızı kuralını siz değiştirdiniz |
 
@@ -108,7 +108,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 
 Ekranları, belgeyi ve sesi ödül jürisi gibi 45 alanda gezdim, puanları ben verdim. Awwwards ölçüleriyle belge sitesi 10 üzerinden 7,8 aldı. Red Dot ölçüleriyle arayüz 7,2, ses 7,5 aldı. Bir insan tasarımcı bakmadı, sesleri dinleyemedim.
 
-Bu puanlar önerilerden önceki hâlin. Puanı kıran her alanın karşısına bir öneri koymuştum; seçtiğiniz 23'ü artık sistemde. Kalan dokuzu [öneriler sayfasında](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/) numarasıyla duruyor. Yeni hâli yeniden puanlamadım: yapan kişi olarak puanım bir şey kanıtlamaz.
+Bu puanlar önerilerden önceki hâlin. Puanı kıran her alanın karşısına bir öneri koymuştum; seçtiğiniz 23'ü artık sistemde. Kalan dokuzu [öneriler sayfasında](https://kscarfi.github.io/TofyGo-design-system/oneriler/) numarasıyla duruyor. Yeni hâli yeniden puanlamadım: yapan kişi olarak puanım bir şey kanıtlamaz.
 
 İki öneriyi bilerek yapmadım, ikisi de marka ekibinin kararı:
 
@@ -121,7 +121,7 @@ Bu puanlar önerilerden önceki hâlin. Puanı kıran her alanın karşısına b
 |---|---|---|---|
 | Gerçek telefon ve tablet | Bu ortamda cihaz yok | Android emülatörü ve iPhone simülatörü, GitHub'da | Aşağıdaki listeyi deneyin |
 | Titreşimin hissi, sessiz mod, kulaklık gecikmesi | Elle hissedilir | Her anın vuruşları testte ölçülüyor | [Deneme kartı](son-tur/titresim-deneme-karti.md), iki telefonda on dakika |
-| Sesleri dinlemek | Bu ortamda ses yok | Dosyalar marka deposunun aynısı, vuruşların yeri dosyadan ölçüldü | [Ses stüdyosunda](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge) dinleyin |
+| Sesleri dinlemek | Bu ortamda ses yok | Dosyalar marka deposunun aynısı, vuruşların yeri dosyadan ölçüldü | [Ses stüdyosunda](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge) dinleyin |
 | VoiceOver, TalkBack ve NVDA | Elle dinlenir | Rol, ad ve durum testleri; Android'de okunan ağaç | [Ekran okuyucu listesi](../kitap/temeller/ekran-okuyucu.md) |
 | Orta seviye telefonda 60 kare | Cihaz ister | Hareket arayüz iş parçacığında, yalnızca `transform` ve `opacity` | Android'de kare sayacını açıp soru ekranını oynayın |
 | Gerçek mikrofon ve konuşma tanıma | Uygulamanın servisi seçilmedi | Sahte bağdaştırıcıyla bütün hâller denendi | [Ses sayfasındaki](../kitap/baslangic/ses-ve-video.md) iskeleti servisinize bağlayın |
@@ -165,7 +165,7 @@ Bu puanlar önerilerden önceki hâlin. Puanı kıran her alanın karşısına b
 
 Yaklaşık 40 dakika sürer. Bir iPhone, bir Android telefon ve varsa bir iPad yeter. Beklenmeyen bir şey görürseniz adımın numarasını yazın.
 
-1. [Storybook'u](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) telefonda açın, Ekranlar > Soru sayfasında bir yanlış, bir doğru cevap verin.
+1. [Storybook'u](https://kscarfi.github.io/TofyGo-design-system/storybook/) telefonda açın, Ekranlar > Soru sayfasında bir yanlış, bir doğru cevap verin.
 2. Telefonun yazı boyunu en büyüğe getirin, aynı ekranı yeniden açın. Hiçbir kelime kesilmemeli.
 3. Telefonu yan çevirin. Ana buton ekranda kalmalı.
 4. Karanlık moda geçin. Renkler kendiliğinden değişmeli.

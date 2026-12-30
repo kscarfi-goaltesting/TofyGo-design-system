@@ -18,7 +18,7 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1
+R=https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1
 npm install $R/tofygo-react-3.0.1.tgz $R/tofygo-icons-3.0.1.tgz $R/tofygo-art-3.0.1.tgz
 ```
 
@@ -40,7 +40,7 @@ export default function Root() {
 React Native, with Expo:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1
+R=https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1
 npm install $R/tofygo-react-native-3.0.1.tgz $R/tofygo-icons-3.0.1.tgz $R/tofygo-art-3.0.1.tgz $R/tofygo-motion-3.0.1.tgz
 npx expo install expo-font lottie-react-native react-native-gesture-handler react-native-keyboard-controller react-native-reanimated react-native-safe-area-context react-native-svg react-native-worklets
 ```
@@ -80,7 +80,7 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1
+R=https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1
 npm install $R/tofygo-player-3.0.1.tgz
 ```
 

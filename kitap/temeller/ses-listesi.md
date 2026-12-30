@@ -10,7 +10,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ses listesi
 
-[Sesleri Storybook'ta dinleyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
+[Sesleri Storybook'ta dinleyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
 
 <figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi: tahta, kâğıt, mürekkep, ıslık"></figure>
 

@@ -11,7 +11,7 @@ keywords:
 
 # İkonlar
 
-[İkonu Storybook'ta adıyla bulun](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#bul)
+[İkonu Storybook'ta adıyla bulun](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#bul)
 
 <figure><img src="../.gitbook/assets/sema/ikon/learning.svg" alt="Öğrenme ikonları"></figure>
 
@@ -123,7 +123,7 @@ Denetleyici bu kuralları ölçer, sonra ikonu en yakın 12 Solar ikonuyla yan y
 
 ## İkonun küçük hareketi
 
-11 hareket var, her ikonun hareketi kendindedir. Bir kez oynar, en çok 420 ms sürer. [Dokunup deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#hareket).
+11 hareket var, her ikonun hareketi kendindedir. Bir kez oynar, en çok 420 ms sürer. [Dokunup deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#hareket).
 
 <figure><img src="../.gitbook/assets/sema/ikonlar/hareket.svg" alt="Her hareketten bir ikon, sırayla bir kez oynar"></figure>
 

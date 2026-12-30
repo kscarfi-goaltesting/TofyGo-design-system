@@ -34,7 +34,7 @@ Aşağıdakiler geçerlidir. Ayrıntısı ve sonradan değişeni `docs/decisions
 
 | Konu | Karar | Neden |
 |---|---|---|
-| Depo | `kscarfi-goaltesting/TofyGo-design-system`, herkese açık | Belge ve Storybook GitHub Pages'te yayında |
+| Depo | `kscarfi/TofyGo-design-system`, herkese açık | Belge ve Storybook GitHub Pages'te yayında |
 | Kütüphane yapısı | Web ve native ayrı kod; tip, davranış, metin ve token ortak | Tek kod React Native Web'e bağlanır; web'de anlamsal HTML ve hız kaybolur |
 | Web davranış katmanı | React Aria ([karar 0004](decisions/0004-web-davranis-katmani.md)) | Odak, klavye ve ekran okuyucu yeniden yazılmaz |
 | Native hareket | Reanimated ve Gesture Handler | Arayüz iş parçacığında çalışır |

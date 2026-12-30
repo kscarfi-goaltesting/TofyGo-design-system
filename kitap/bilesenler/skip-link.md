@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | Yalnızca React | Çocuk ve Yetişkin | [Storybook'ta 2 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skip-link--belge) |
+| [Gezinme](grup-gezinme.md) | Yalnızca React | Çocuk ve Yetişkin | [Storybook'ta 2 hâl](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/skip-link--belge) |
 
 ## Ne zaman kullanılır
 
@@ -29,7 +29,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=skip-link--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi.github.io/TofyGo-design-system/storybook/iframe.html?id=skip-link--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

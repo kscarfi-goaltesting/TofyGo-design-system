@@ -12,7 +12,7 @@ keywords:
 
 # Erişilebilirlik
 
-[Odağı ve dokunma alanını Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-erisilebilirlik--belge#odak)
+[Odağı ve dokunma alanını Storybook'ta deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-erisilebilirlik--belge#odak)
 
 ## Alt sınır
 

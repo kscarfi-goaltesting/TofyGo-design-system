@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Uzun yol
 
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+[Hareketi Storybook'ta deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
 
 <figure><img src="../.gitbook/assets/sema/hareket/uzun-yol.svg" alt="Harf ötekilerin üstünden kayar, yerine oturur."></figure>
 

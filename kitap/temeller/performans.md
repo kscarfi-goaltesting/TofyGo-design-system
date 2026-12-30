@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Performans
 
-[Her bileşenin ağırlığını Storybook'ta görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-performans--belge#bilesenler)
+[Her bileşenin ağırlığını Storybook'ta görün](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-performans--belge#bilesenler)
 
 ## Bütçe
 

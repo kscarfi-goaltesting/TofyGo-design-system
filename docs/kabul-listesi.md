@@ -30,7 +30,7 @@ Kullanıcının 23-28 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 | 16 | Bileşen ve ikon mikro etkileşimleri. Kolay kullanım | Durum anlatan ikonlar canlı. Kod tek tıkla kopyalanır | ✅ 63 ikonun kendi hareketi var. 564 kod kutusu dosyanın aynısını kopyaladı |
 | 17 | Performanslı, yükleme süresini artırmıyor | Boyut sınırları `pnpm verify` içinde | ⚠️ Web'de Button 5,5 KB, soru ekranı 37,4 KB. Bütün kütüphane 228,4 KB: görev dosyasının 110 KB hedefi tutmadı, sınır bileşen sayısıyla büyüyor. Telefon uygulamasına kütüphane 1,4 MB kod ve 4,3 MB çizim ekler |
 | 18 | Solar ikonları. Yetmediğinde Solar gibi ikon üreten bir düzen | `pnpm icons:new` örnek ikonla denenir | ✅ 227 ikon. Yeni ikon komutu ve denetleyicisi testte koşuyor |
-| 19 | GitBook düzeninde kitap ve Storybook aynı sitede açık | Yayından sonra açık adres tarayıcıda denenir | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
+| 19 | GitBook düzeninde kitap ve Storybook aynı sitede açık | Yayından sonra açık adres tarayıcıda denenir | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
 | 20 | Uçtan uca son deneme ve rapor | Bu tablo dolu | ✅ Bu tablo ve [rapor](rapor.md) |
 
 ## Son tur
@@ -44,7 +44,7 @@ Kullanıcının 23-28 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 | Faz ve durma noktası dili kalkar, matristeki `phase` dahil | Kural dosyaları, kararlar ve belge taranır | ✅ Güncel dosyalarda yok. Yalnızca görev dosyası kendi metninde anıyor |
 | Üretilen dosyalar kaynağıyla aynı | `node scripts/verify.ts --only taze` | ✅ Her gönderimde koşar |
 | Kitabın kaynağı depoda, kitap ve site derlenir | `node scripts/verify.ts --only tip,kitap,site` | ✅ 219 sayfa: kırık bağlantı, taşma ve erişilebilirlik ihlali 0 |
-| Siteyi yayınlayan iş akışı | "Denetim ve yayın" | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
+| Siteyi yayınlayan iş akışı | "Denetim ve yayın" | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
 | Görsel karşılaştırmanın referansı | `gorsel-referans` dalı | ✅ 1.408 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | 375 × 667'de `FeedbackBar` kartı örtmez, %200 yazı dahil | `node scripts/acceptance.ts --only cubuk` | ✅ Dokuz ayarda seçilen kart, kelimesi ve durum sözü görünür |
 | Durum yazısı gelince kelimeler kaymaz | İki platformda `AnswerGroup` testi | ✅ Yazının yeri baştan ayrılır |
@@ -135,9 +135,9 @@ Kullanıcının 23-28 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 |---|---|---|
 | Kapılar geçmeden yayın yok, altlıkta sürüm ve commit | "Denetim ve yayın", `node scripts/live.ts` | ✅ Bir kapı düşerse canlıda son sağlam sürüm kalır. Altlıkta sürüm ve gönderim yazar, canlı denetim gönderimi karşılaştırır |
 | GitHub sürümü, paketler boş web ve telefon projesinde | "Sürüm" iş akışı, `pnpm test:install` | ✅ Boş Vite, Expo ve düz React Native projesine kuruldu. Her örnek kurulan paketle derlendi, soru ekranı tarayıcıda oynandı. Web'de kurulan paket kaynakla öğe öğe aynı |
-| Bütün adımlar, eşik gevşetilmeden, aynı commit'te | `pnpm verify`, GitHub'da | ✅ 27 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
+| Bütün adımlar, eşik gevşetilmeden, aynı commit'te | `pnpm verify`, GitHub'da | ✅ 27 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
 | Boyut sınırları korunur, aşan yazılır | `pnpm size` | ⚠️ Dokuz sınırın hepsi tutuyor. Stil payı bileşen başına 0,43 KB'tan son turda 0,44, bu turda 0,47 KB'a çıktı, ölçümü [0018](decisions/0018-boyut-butcesi.md) içinde |
-| Görsel ve deneyim önerileri | [`/oneriler/`](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/) | ✅ 32 öneri, üçü büyük fikir. 23'ü seçildi ve [ana sisteme girdi](#seçilen-öneriler), kalan dokuzu sayfada numarasıyla duruyor |
+| Görsel ve deneyim önerileri | [`/oneriler/`](https://kscarfi.github.io/TofyGo-design-system/oneriler/) | ✅ 32 öneri, üçü büyük fikir. 23'ü seçildi ve [ana sisteme girdi](#seçilen-öneriler), kalan dokuzu sayfada numarasıyla duruyor |
 
 ## Seçilen öneriler
 

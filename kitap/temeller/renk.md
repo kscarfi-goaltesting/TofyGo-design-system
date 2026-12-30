@@ -16,7 +16,7 @@ keywords:
 
 # Renk
 
-Storybook'ta [renk rampalarını](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#aile) açın, [kontrastı canlı deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#denetim).
+Storybook'ta [renk rampalarını](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#aile) açın, [kontrastı canlı deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#denetim).
 
 ## Marka renkleri
 

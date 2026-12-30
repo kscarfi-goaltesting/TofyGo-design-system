@@ -12,7 +12,7 @@ keywords:
 
 # Ses ve titreşim
 
-[Sesi ve titreşimi Storybook'taki stüdyoda deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
+[Sesi ve titreşimi Storybook'taki stüdyoda deneyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
 
 <figure><img src="../.gitbook/assets/sema/ses/an.svg" alt="Şehir kutlaması, tek zaman çizgisinde. Damga vururken ses ve en güçlü titreşim aynı karededir. Ardından beş nota gelir, her biri kendi titreşimiyle."></figure>
 
@@ -32,7 +32,7 @@ Oynatıcıyı uygulama açılırken bir kez kurun ve sağlayıcıya verin. Başk
 
 {% code title="Terminal" %}
 ```bash
-npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-player-3.0.1.tgz
+npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-player-3.0.1.tgz
 ```
 {% endcode %}
 
@@ -55,7 +55,7 @@ const player = createPlayer();
 
 {% code title="Terminal" %}
 ```bash
-npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v3.0.1/tofygo-player-3.0.1.tgz
+npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-player-3.0.1.tgz
 npx expo install expo-audio expo-haptics
 ```
 {% endcode %}
@@ -126,6 +126,6 @@ Tarayıcılardan yalnızca Android'deki Chrome titrer. Öbürlerinde titreşimin
 
 Her nokta bir sestir. Sağa gittikçe ses yükselir.
 
-[Seslerin dalgalarını yan yana görün, dinleyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#dalga)
+[Seslerin dalgalarını yan yana görün, dinleyin](https://kscarfi.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#dalga)
 
 Öğretilen kelimenin sesi ayrı kurulur: [Ses, video ve mikrofon](../baslangic/ses-ve-video.md).
