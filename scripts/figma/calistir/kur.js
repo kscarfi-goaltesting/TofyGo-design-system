@@ -1,4 +1,6 @@
 // Ağacı Figma düğümlerine çevirir. Bileşen kümesi de belge sayfası da bununla kurulur.
+// Kapalı seçmeli parçanın (ikon) içi de okunur: rengi kapalıyken de doğru olmalı.
+figma.skipInvisibleInstanceChildren = false;
 const { icons, arts = {}, sets = {}, derived = [] } = data;
 /** Kurulan bileşen kümesi. Belge sayfasında yoktur. */
 let set;
@@ -203,8 +205,10 @@ async function dress(node, t, o, root = false) {
     else shape.strokes = [await paintOf(t.fill)];
   }
   // Örneğin kümesinden ayrılan rengi, varyantı seçildikten sonra yazılır.
-  for (const { n, i, fill, stroke, rad } of t.over ?? []) {
-    const part = n ? node.findAll((x) => x.name === n)[i] : node;
+  for (const { n, i, of, kind, fill, stroke, rad } of t.over ?? []) {
+    const named = n ? node.findAll((x) => x.name === n) : [node];
+    // Kümede tek katman, sayfada iki katman olan parça: türündeki sırasıyla bulunur.
+    const part = !kind || named.length === of ? named[i] : node.findAll((x) => (kind[0] === 'T' ? x.type === 'TEXT' : x.type === 'INSTANCE' && x.children.length === 1 && x.children[0].name === 'shape'))[kind[1]];
     if (rad && part) await putAll(part, radii, rad);
     if (!part) throw new Error(`${t.of}: "${n}" ${i} yok, rengi yazılamadı`);
     if (fill) part.fills = [await paintOf(fill)];

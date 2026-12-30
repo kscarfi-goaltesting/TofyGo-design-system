@@ -4,84 +4,71 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Capture } from '../../apps/docs/figma/sahne.tsx';
 import type { Combo } from '../../apps/docs/figma/spec.ts';
 import { serve } from '../lib/serve.ts';
-import { convert, keyOf, type Bound, type Derived, type Node } from './agac.ts';
+import { convert, keyOf, type Derived, type Node } from './agac.ts';
 import { readPage, type Block, type PageText, type Rich, type SectionText } from './belge-oku.ts';
-import { idOf, idsOf, knownIn, state, usedIn } from './durum.ts';
+import { box, cover, drawText, hashOf, paper, round, text, tokenValues, v, width, wordsOf } from './belge-sablon.ts';
+import { bookIdOf, idOf, idsOf, knownIn, state, usedIn } from './durum.ts';
 import { capture, openStage } from './sahne.ts';
 import { digest, outDir, root, writePayload } from './yuk.ts';
 
-// Şablon: sayfa 1200, bölüm kâğıdı 1104, içi 1056. Doğru ile yanlış yan yana 516 + 24 + 516; sahnenin içi 484 (`apps/docs/figma/belge.tsx`).
-const width = { page: 1200, paper: 1104, half: 516, name: 240, types: 320 };
-const tones: Record<string, [tone: string, mode?: 'light' | 'dark']> = { 'Yazı ve düzen': ['record'], Eylem: ['accent', 'light'], Form: ['calm'], Gezinme: ['success'], 'Açılır katman': ['welcome'], 'Veri ve içerik': ['notice'], Soru: ['brand', 'dark'], 'Ses ve konuşma': ['play'], Oyun: ['success'], Yolculuk: ['finale', 'dark'], Tofy: ['calm'], Durum: ['record'], Rapor: ['notice'] };
-const tokenValues = new Map((JSON.parse(readFileSync(new URL('packages/tokens/dist/meta.json', root), 'utf8')) as { id: string; value: unknown }[]).map(({ id, value }) => [id, parseFloat(String(value))]));
-const v = (id: string): Bound => [tokenValues.get(id)!, id.replaceAll('.', '/')];
-const nothing: Bound = [0];
-
-type Box = Partial<Omit<Node, 't' | 'n' | 'k' | 'pad'>> & { pad?: string | [string, string]; wide?: number };
-/** Kutu. `wide`: sabit en; verilmezse kabını doldurur. */
-function box(name: string, lay: 'H' | 'V', { pad, wide, gap, ...rest }: Box, kids: Node[]): Node {
-  const [y, x] = Array.isArray(pad) ? pad : [pad, pad];
-  const side = (id: string | undefined) => (id ? v(id) : nothing);
-  return { t: 'F', n: name, b: [0, 0, wide ?? 100, 10], lay, sh: wide ? 'FIXED' : 'FILL', sv: 'HUG', ...(gap ? { gap } : {}), ...(pad ? { pad: [side(y), side(x), side(y), side(x)] } : {}), ...rest, k: kids };
-}
-const round = (id: string): Bound[] => [v(id), v(id), v(id), v(id)];
-/** Ters tırnak arasındaki sözcük koddur. */
-function plain(rich: Rich): { text: string; codes: [number, number][] } {
-  const codes: [number, number][] = [];
-  let text = '';
-  for (const [i, part] of rich.split('`').entries()) {
-    if (i % 2 && part) codes.push([text.length, text.length + part.length]);
-    text += part;
-  }
-  return { text, codes };
-}
-function text(rich: Rich, style: string, fill = 'text/default', rest: Partial<Node> = {}): Node {
-  const { text: shown, codes } = plain(rich);
-  return { t: 'T', n: 'metin', b: [0, 0, 100, 10], text: shown, style, fill, sh: 'FILL', sv: 'HUG', ...(codes.length ? { codes } : {}), ...rest };
-}
-const fixedText = (rich: Rich, style: string, wide: number, fill?: string): Node => box('ad', 'V', { wide }, [text(rich, style, fill)]);
-
 /** Sayfada çizilen örnek: gerçek bileşenlerden kurulu ağaç. */
 function sample(tree: Node, pad: string): Node {
-  return box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad, cross: 'CENTER' }, [{ ...tree, n: 'ornek-cizim', sh: 'FIXED', sv: 'HUG', sample: 1 }]);
+  return box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad, cross: 'CENTER', clip: 1 }, [{ ...tree, n: 'ornek-cizim', sh: 'FIXED', sv: 'HUG', sample: 1 }]);
 }
+/**
+ * Parça numaraları çizimin dışında durur, ince çizgi parçanın kenarına iner. Kenar, başka parçayı en az kesen ve en yakın olandır.
+ */
 function numbers(tree: Node, parts: Capture['parts']): Node {
-  const size = tokenValues.get('space.md')!;
-  const badges = (parts ?? []).flatMap((at, i): Node[] => at ? [{ t: 'F', n: 'numara', b: [at[0] - size / 2, at[1] - size / 2, size, size], lay: 'H', main: 'CENTER', cross: 'CENTER', abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: v('space.md'), h: v('space.md'), fill: 'fill/primary/default', rad: round('radius.full'), k: [{ t: 'T', n: 'sayi', b: [0, 0, 8, 10], text: String(i + 1), style: 'label', fill: 'text/on-primary', sh: 'HUG', sv: 'HUG' }] }] : []);
-  return { ...tree, k: [...(tree.k ?? []), ...badges] };
-}
-
-/** Bir bloğun sayfadaki sırasıyla bütün sözleri. Figma'dan okunan metinle karşılaştırılır. */
-const wordsOf = (block: Block): string[] => {
-  switch (block.k) {
-    case 'list': return block.items;
-    case 'pairs': return block.rows.flat();
-    case 'table': return [block.caption ?? '', ...(block.head ?? []), ...block.rows.flat()];
-    case 'code': return [block.title, block.text];
-    case 'rule': return [...block.do, ...block.dont, block.why];
-    default: return [block.text];
+  const [size, room, thin] = [tokenValues.get('space.md')!, tokenValues.get('space.xs')!, 2];
+  const [, , wide, high] = tree.b;
+  const known = (parts ?? []).flatMap((at, i) => (at ? [{ i, at }] : []));
+  const inside = (a: number[], b: number[]) => a[0]! >= b[0]! - 1 && a[1]! >= b[1]! - 1 && a[0]! + a[2]! <= b[0]! + b[2]! + 1 && a[1]! + a[3]! <= b[1]! + b[3]! + 1;
+  const sides = (['left', 'right', 'top', 'bottom'] as const).map((side) => ({ side, flat: side === 'left' || side === 'right', before: side === 'left' || side === 'top' }));
+  const placed = known.map(({ i, at }) => {
+    const middle = [at[0] + at[2] / 2, at[1] + at[3] / 2] as const;
+    const best = sides.map((side) => {
+      const along = side.flat ? 0 : 1;
+      const cross = 1 - along;
+      const end = side.before ? at[along]! : at[along]! + at[along + 2]!;
+      const away = side.before ? end : (side.flat ? wide : high) - end;
+      const hits = known.filter((other) => other.i !== i && !inside(at, other.at) && !inside(other.at, at) && other.at[cross]! < middle[cross]! && other.at[cross]! + other.at[cross + 2]! > middle[cross]! && (side.before ? other.at[along]! < end : other.at[along]! + other.at[along + 2]! > end)).length;
+      return { ...side, along, cross, end, cost: hits * 10_000 + away + (side.flat ? 0 : 40) };
+    }).sort((a, b) => a.cost - b.cost)[0]!;
+    return { i, at, ...best, line: middle[best.cross]!, spot: middle[best.cross]! };
+  });
+  // Aynı kenardaki numaralar üst üste binmez: sıraları korunur, araları açılır.
+  for (const { side } of sides) {
+    const row = placed.filter((part) => part.side === side).sort((a, b) => a.spot - b.spot || a.i - b.i);
+    for (let turn = 0; turn < 20; turn++) for (const [k, part] of row.entries()) {
+      const next = row[k + 1];
+      const push = next ? size + 4 - (next.spot - part.spot) : 0;
+      if (next && push > 0) { part.spot -= push / 2; next.spot += push / 2; }
+    }
   }
-};
-const hashOf = (words: string[]) => digest(words.map((word) => word.replaceAll('`', '')).join('').replace(/\s+/g, ''));
-
-const line = { stroke: 'border/divider', sw: [nothing, nothing, v('line-width.divider'), nothing] };
-function row(cells: Rich[], head = false): Node {
-  const widths = cells.length === 2 ? [width.name] : cells.length === 3 ? [width.name, undefined, width.types] : [];
-  return box('satir', 'H', { gap: v('space.md'), pad: ['space.xs', 'space.none'], ...line }, cells.map((cell, i) => {
-    const [style, fill] = head ? ['label', 'text/soft'] : ['helper', 'text/default'];
-    return widths[i] ? fixedText(cell, style!, widths[i], fill) : text(cell, style!, fill);
-  }));
+  const bar = (part: (typeof placed)[number], from: number, to: number, at: number): Node => {
+    const [low, length] = [Math.min(from, to), Math.max(Math.abs(to - from), thin)];
+    return { t: 'R', n: 'çizgi', b: part.along === 0 ? [low, at - thin / 2, length, thin] : [at - thin / 2, low, thin, length], abs: ['MIN', 'MIN'], fill: 'fill/primary/default' };
+  };
+  const across = (part: (typeof placed)[number], from: number, to: number, at: number) => bar({ ...part, along: 1 - part.along }, from, to, at);
+  const lines = placed.flatMap((part): Node[] => {
+    const edge = part.before ? -room : (part.flat ? wide : high) + room;
+    const [start, span] = [part.at[part.cross]!, part.at[part.cross + 2]!];
+    // Numara parçanın hizasındaysa çizgi düzdür, değilse numaranın önünde bir kez kırılır.
+    const line = part.spot > start + 2 && part.spot < start + span - 2 ? part.spot : part.line;
+    const bend = edge + (part.before ? 1 : -1) * 2;
+    return [across(part, start, start + span, part.end), bar(part, edge, part.end, line), ...(Math.abs(line - part.spot) > size / 2 - 4 ? [across(part, line, part.spot, bend)] : [])];
+  });
+  const badges = placed.map((part): Node => {
+    const out = part.before ? -room - size : (part.flat ? wide : high) + room;
+    const at = part.along === 0 ? [out, part.spot - size / 2] : [part.spot - size / 2, out];
+    return { t: 'F', n: 'numara', b: [at[0]!, at[1]!, size, size], lay: 'H', main: 'CENTER', cross: 'CENTER', abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: v('space.md'), h: v('space.md'), fill: 'fill/primary/default', rad: round('radius.full'), k: [{ t: 'T', n: 'sayi', b: [0, 0, 8, 10], text: String(part.i + 1), style: 'label', fill: 'text/on-primary', sh: 'HUG', sv: 'HUG' }] };
+  });
+  return { ...tree, k: [...(tree.k ?? []), ...lines, ...badges] };
 }
+
+
 function draw(block: Block, doc: Doc): Node {
   switch (block.k) {
-    case 'h': return text(block.text, block.small ? 'label' : 'card/wide/child');
-    case 'p': return text(block.text, 'body');
-    case 'note': return text(block.text, 'body', 'text/soft');
-    // Maddenin içindeki satır sonu yeni madde açmaz.
-    case 'list': return text(block.items.map((item) => item.replaceAll('\n', '\u2028')).join('\n'), 'body', 'text/default', { list: block.mark === 'number' ? 'ORDERED' : 'UNORDERED', gap: v('space.xs') });
-    case 'pairs': return box('ciftler', 'V', {}, block.rows.map(([name, value]) => box('satir', 'H', { gap: v('space.md'), pad: ['space.sm', 'space.none'], ...line }, [fixedText(name, 'body-strong', width.name), text(value, 'body')])));
-    case 'table': return box('tablo', 'V', {}, [...(block.caption ? [text(block.caption, 'body')] : []), ...(block.head ? [row(block.head, true)] : []), ...block.rows.map((cells) => row(cells))]);
-    case 'code': return box('kod', 'V', { fill: 'surface/sunken', rad: round('radius.inner'), pad: 'space.sm', gap: v('space.xs') }, [...(block.title ? [text(block.title, 'label', 'text/soft')] : []), { ...text('', 'helper'), text: block.text }]);
     case 'rule': {
       const id = doc.rules[doc.nextRule++]!;
       const side = (which: 'do' | 'dont', [word, sentence]: [string, Rich]): Node => {
@@ -94,6 +81,7 @@ function draw(block: Block, doc: Doc): Node {
       };
       return box(`kural-${id}`, 'V', { gap: v('space.md') }, [box('cift', block.wide ? 'V' : 'H', { gap: v('space.md') }, [side('do', block.do), side('dont', block.dont)]), text(block.why, 'body', 'text/soft')]);
     }
+    default: return drawText(block);
   }
 }
 
@@ -116,15 +104,10 @@ function section({ id, title, blocks }: SectionText, doc: Doc) {
   const first: Node[] = [];
   if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 0, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG' }]));
   const anatomy = doc.examples.get('anatomi');
-  if (id === 'parcalar' && anatomy) first.push(sample(numbers(anatomy, doc.parts), 'space.lg'));
+  if (id === 'parcalar' && anatomy) first.push(sample(numbers(anatomy, doc.parts), 'space.xl'));
   if (id === 'cesitler') first.push(...gallery(doc));
-  const tree = box(`bolum/${id}`, 'V', { wide: width.paper, fill: 'surface/raised', rad: round('radius.card'), pad: 'space.md', gap: v('space.md') }, [text(title, 'title/wide/child'), ...first, ...blocks.map((block) => draw(block, doc))]);
+  const tree = paper(id, title, [...first, ...blocks.map((block) => draw(block, doc))]);
   return { tree, hash: hashOf([title, ...blocks.flatMap(wordsOf)]) };
-}
-function cover({ group, title, summary }: PageText) {
-  const [tone, mode] = tones[group.split(',')[0]!] ?? ['record'];
-  const tree = box('bolum/kapak', 'V', { fill: `tone/${tone}/surface`, pad: 'space.xl', gap: v('space.xs'), ...(mode ? { mode } : {}) }, [text(group, 'label'), text(title, 'display/wide/child'), ...summary.map((words) => text(words, 'body'))]);
-  return { tree, hash: hashOf([group, title, ...summary]) };
 }
 
 const { site } = JSON.parse(readFileSync(new URL('docs/yayin.json', root), 'utf8')) as { site: string };
@@ -145,7 +128,7 @@ function markdown(block: Block): string {
 const noCode = (blocks: Block[]) => blocks.filter((block) => block.k !== 'code' && !(block.k === 'h' && /^Kodu/.test(block.text)));
 function notes(doc: Doc, trees: Node[] | undefined) {
   const { page, name, component } = doc;
-  const id = idOf(name);
+  const id = bookIdOf(name);
   const web = `${site}/storybook/?path=/docs/${id}--belge`;
   const part = (section: string, blocks = find(page, section)) => `**${page.sections.find((each) => each.id === section)!.title}**\n${noCode(blocks).map(markdown).join('\n')}`;
   const links = [`[Storybook, web](${web})`, `[Storybook, React Native](${site}/native/?path=/docs/${id}--belge)`].join('\n');
@@ -210,7 +193,7 @@ if (!old) {
         const pages = await Promise.all([0, 1, 2].map(() => stage.browser.newPage({ viewport: { width: 1400, height: 1000 } })));
         const queue = [...names];
         await Promise.all(pages.map(async (page) => {
-          for (let name = queue.shift(); name; name = queue.shift()) writeFileSync(new URL(`metin-${name}.json`, outDir), JSON.stringify(await readPage(page, `${server.url}/iframe.html?viewMode=docs&id=${idOf(name)}--belge`)));
+          for (let name = queue.shift(); name; name = queue.shift()) writeFileSync(new URL(`metin-${name}.json`, outDir), JSON.stringify(await readPage(page, `${server.url}/iframe.html?viewMode=docs&id=${bookIdOf(name)}--belge`)));
         }));
       })(),
     ]);

@@ -58,7 +58,8 @@ export interface Node {
   only?: string;
   turn?: number;
   /** Kendi temasını taşıyan kutu */
-  over?: { n: string; i: number; fill?: string; stroke?: string; rad?: Bound[] }[];
+  /** `of`: aynı adlı parçaların sayısı; `kind`: türü içindeki sırası. Kümede katman sayısı başkaysa tür sırası geçerlidir. */
+  over?: { n: string; i: number; of?: number; kind?: ['T' | 'I', number]; fill?: string; stroke?: string; rad?: Bound[] }[];
   mode?: string;
   /** Kopyanın varyantı, yazıları ve ikonları */
   variant?: string;
@@ -110,6 +111,7 @@ const rgbOf = (value: unknown): string | undefined => {
   return parts.length ? `#${parts.map((x) => Number(x).toString(16).padStart(2, '0')).join('')}` : undefined;
 };
 const colorNames = [...byVariable.values()].filter(({ type, name }) => type === 'COLOR' && !name.startsWith('ref/')).map(({ name }) => name);
+const rawNames = [...byVariable.values()].filter(({ type, name }) => type === 'COLOR' && name.startsWith('ref/')).map(({ name }) => name);
 /** Yazı stillerinin boyu, kalınlığı ve satır aralığı. */
 const textTypes = new Map(figmaTokens.textStyles.map(({ name, bind }) => [name, { size: valueOf(bind.fontSize!), weight: valueOf(bind.fontWeight!), line: valueOf(bind.lineHeight!) }]));
 export function convert(capture: Capture, component: string, target: (name: string) => Capture | undefined = () => undefined, quick = false) {
@@ -204,8 +206,14 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const value = four.f.s[name];
     if (clear(value)) return undefined;
     const id = fine.color[String(value)];
-    if (!id) problem(`${what} ${value} bağsız`);
-    if (!id) return undefined;
+    if (!id) {
+      // Token'ı doğrudan değeriyle gösteren örnek (renk sayfasındaki kutular): iki temada da aynı rengi veren değişken, önce ham katmandan.
+      const both = [four.p, four.d].map((raw) => rgbOf(raw?.s[name]));
+      const same = (key: string) => ['Açık', 'Koyu'].every((mode, i) => !both[i] || colorOf(key, mode) === both[i]);
+      const named = both[0] && (rawNames.find(same) ?? colorNames.find((key) => !byVariable.get(key)!.hidden && same(key)));
+      if (!named) problem(`${what} ${value} bağsız`);
+      return named || undefined;
+    }
     // Bileşenin token'ı bir zeminin üstünde başka bir anlamsal renge bağlanabilir (mor zeminde beyaz düğme): adın verdiği renk ekrandakiyle iki temada da aynı olmalı.
     const seen = [four.p, four.d].map((raw) => rgbOf(raw?.s[name]));
     const page = ['Açık', 'Koyu'];
@@ -329,7 +337,13 @@ export function convert(capture: Capture, component: string, target: (name: stri
       }
       if (node.lay === 'V' && kids.every((kid) => Math.abs(kid.b[0] - start - (start + inner - kid.b[0] - kid.b[2])) < 1.5) && kids.some((kid) => kid.b[0] - start > 1)) node.cross = 'CENTER';
     }
+    // Yuvanın eni ağaçta yazmaz: içerik iki yandan eşit ve az içerideyse yuvayı doldurur.
+    if (node.t === 'C' && node.sh !== 'HUG') for (const kid of Object.values(node.slots ?? {}).flat()) {
+      const [before, after] = [kid.b[0] - node.b[0], node.b[0] + node.b[2] - kid.b[0] - kid.b[2]];
+      if (kid.sh === 'HUG' && 'FTSC'.includes(kid.t) && Math.abs(before - after) < 1 && before < 48 && kid.b[2] > node.b[2] / 2) kid.sh = 'FILL';
+    }
     node.k?.forEach(settle);
+    Object.values(node.slots ?? {}).flat().forEach(settle);
   };
   /** Gerilen parça: CSS kabı kadar uzatır, Figma'da bunu "Fill" söyler. Fark azalmıyorsa geri alınır. */
   const repair = (tree: Node) => {
@@ -377,7 +391,17 @@ export function convert(capture: Capture, component: string, target: (name: stri
       if (!next) return;
       const { node, dw, dh, path } = next;
       at = { ...at, path: `/${path}` };
-      if (Math.abs(dw) > 1 && node.sh === 'HUG') Object.assign(node, { sh: 'FIXED', w: measured(node, 2) });
+      if (Math.abs(dw) > 1 && node.sh === 'HUG') {
+        // Sonda kalan küçük boşluk iç paydır (yana kaydırılmış yazı gibi): kutu yazısıyla uzamayı sürdürür.
+        const slack = node.b[2] - natural(node);
+        const starts = node.lay === 'H' ? (node.main ?? 'MIN') === 'MIN' : (node.cross ?? 'MIN') === 'MIN';
+        if (node === tree && slack > 1 && slack <= 24 && starts && !node.wrap && node.k?.some((kid) => !kid.abs && kid.t !== 'I' && kid.t !== 'A')) {
+          const rest = (node.pad?.[1]?.[0] ?? 0) + slack;
+          (node.pad ??= [[0], [0], [0], [0]])[1] = size(rest, rest, rest, 'iç pay');
+          continue;
+        }
+        Object.assign(node, { sh: 'FIXED', w: measured(node, 2) });
+      }
       if (Math.abs(dh) > 1 && node.sv === 'HUG') Object.assign(node, { sv: 'FIXED', h: measured(node, 3) });
     }
   };
@@ -431,8 +455,10 @@ export function convert(capture: Capture, component: string, target: (name: stri
     return false;
   };
   const loosen = (tree: Node) => {
-    for (let round = 0; round < 40; round++) {
-      const first = gapsOf(tree)[0];
+    // Çözülemeyen fark atlanır, arkasındakiler yine çözülür.
+    const stuck = new Set<Node>();
+    for (let round = 0; round < 80; round++) {
+      const first = gapsOf(tree).find(({ node }) => !stuck.has(node));
       if (!first) return;
       if (first.parent && inset(tree, first.parent)) continue;
       if (first.parent) {
@@ -445,7 +471,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         hold(first.parent);
         if (process.env.ACIKLA) console.log(JSON.stringify(capture.combos[at.combo]), first.path, first.dx, first.dy, kids.map((kid) => `${kid.t}:${kid.n}[${kid.b.map((x) => Math.round(x * 10) / 10)}] ${kid.sh} op${kid.op?.[0] ?? 1}`).join(' | '), JSON.stringify({ ...first.parent, k: 0, fill: 0 }).slice(0, 260));
         problem(`serbest yerleşim: ${first.path.split('/').slice(0, -1).join('/')}`);
-      } else if (!hold(first.node)) return;
+      } else if (!hold(first.node)) stuck.add(first.node);
     }
   };
   const hold = (node: Node): boolean => {
@@ -531,10 +557,14 @@ export function convert(capture: Capture, component: string, target: (name: stri
       const paint = (each: Node, up: string): void => {
         const i = count.get(each.n) ?? 0;
         if (each !== box) count.set(each.n, i + 1);
-        if ((apart.has(each.n) || (each.n === 'surface' && apart.has(up))) && (each.fill || each.stroke || each.rad)) over.push({ n: each === box ? '' : each.n, i, ...(round.has(each.n) || (each.n === 'surface' && round.has(up)) ? { rad: each.rad ?? [[0], [0], [0], [0]] } : {}), ...(each.fill && (tinted.has(each.n) || tinted.has(up)) ? { fill: each.fill } : {}), ...(each.stroke && (tinted.has(each.n) || tinted.has(up)) ? { stroke: each.stroke } : {}) });
+        const type = each.t === 'T' || each.t === 'I' ? each.t : undefined;
+        const turn = type && (count.get(`@${type}`) ?? 0);
+        if (type) count.set(`@${type}`, turn! + 1);
+        if ((apart.has(each.n) || (each.n === 'surface' && apart.has(up))) && (each.fill || each.stroke || each.rad)) over.push({ n: each === box ? '' : each.n, i, ...(type ? { kind: [type, turn!] as ['T' | 'I', number] } : {}), ...(round.has(each.n) || (each.n === 'surface' && round.has(up)) ? { rad: each.rad ?? [[0], [0], [0], [0]] } : {}), ...(each.fill && (tinted.has(each.n) || tinted.has(up)) ? { fill: each.fill } : {}), ...(each.stroke && (tinted.has(each.n) || tinted.has(up)) ? { stroke: each.stroke } : {}) });
         each.k?.forEach((kid) => paint(kid, each.n));
       };
       paint(box, '');
+      for (const one of over) if (one.kind) one.of = count.get(one.n)!;
       if (over.length) node.over = over;
     }
     const slots = Object.entries(copy.slots).map(([key, paths]) => [key, paths.flatMap((path) => {
@@ -582,7 +612,10 @@ export function convert(capture: Capture, component: string, target: (name: stri
         const pin = (start: number, end: number, whole: number, moves: boolean) => (Math.abs(start - end) < 1 && start < 1 + whole * 0.02 ? 'STRETCH' : Math.abs(start - end) < 1 ? 'CENTER' : moves || end < start ? 'MAX' : 'MIN');
         const right = px + pw - x - width;
         const bottom = py + ph - y - height;
-        if (['before', 'after', 'state'].includes(p.name)) node.abs = ['STRETCH', 'STRETCH'];
+        // Sözde öğe kabıyla uzar; kabın yarısından dar olup bir kenara yaslanan ise (yol çizgisi) yerinde kalır.
+        const reach = (start: number, end: number, whole: number, own: number) => (Math.abs(start - end) < 1 || own > whole / 2 ? 'STRETCH' : end < start ? 'MAX' : 'MIN');
+        if (/^(before|after)$/.test(p.name)) node.abs = [reach(x - px, right, pw, width), reach(y - py, bottom, ph, height)];
+        else if (p.name === 'state') node.abs = ['STRETCH', 'STRETCH'];
         else node.abs = [grows ? 'STRETCH' : pin(x - px, right, pw, w.box[0] - p.box[0] - (parent.four.w.box[0] - px) > 16), pin(y - py, bottom, ph, false)];
       }
       if (p.t === 'text') {
@@ -750,8 +783,15 @@ export function convert(capture: Capture, component: string, target: (name: stri
         // Aynı gözdeki ikinci parça (ızgarada üst üste duran) akıştan çıkar.
         if (!flex && first && kid !== first && flow.includes(kid) && over(first, kid)) {
           if (kid.p.s.opacity === 0) continue;
-          built.abs = ['CENTER', 'CENTER'];
+          // İlk parçayla aynı ende duran, kabıyla birlikte uzar.
+          const whole = built.t === 'F' && Math.abs(kid.p.box[2] - first.p.box[2]) < 0.6 && kid.p.kids.length > 0 && kid.p.kids.every((one) => one.box[2] < kid.p.box[2] - 1);
+          built.abs = [whole ? 'STRETCH' : 'CENTER', 'CENTER'];
+          if (whole) Object.assign(built, { sh: 'FIXED', w: size(kid.p.box[2], kid.f.box[2], kid.o.box[2], 'en') });
         }
+        // Yana kaydırılmış parça (dolan çubuk) akışta yer tutmaz: kaydığı yerde durur.
+        const slid = /^matrix\(1, 0, 0, 1, (-?[\d.]+), 0\)$/.exec(String(kid.p.s.transform));
+        if (built.t === 'F' && !built.abs && slid && Math.abs(Number(slid[1])) > 1 && kid.p.t !== 'copy')
+          Object.assign(built, { abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: size(kid.p.box[2], kid.f.box[2], kid.o.box[2], 'en'), h: size(kid.p.box[3], kid.f.box[3], kid.o.box[3], 'boy') });
         // Eksi boşluk: taşan kutu kısalır.
         const bleed: number[] = [];
         if (built.t === 'F' && !built.abs && kid.p.t !== 'copy')

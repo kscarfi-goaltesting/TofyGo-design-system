@@ -2,7 +2,7 @@
 const page = await pageOf(data.page);
 const report = { ids: {}, tracks: 0, errors: [] };
 const field = { opacity: 'OPACITY', scale: 'SCALE_XY', rotate: 'ROTATION', x: 'TRANSLATION_X', y: 'TRANSLATION_Y' };
-let left = 0;
+let left = Math.max(0, ...page.children.filter((n) => n.y === 0 && !data.items.some(({ name }) => name === n.name)).map((n) => n.x + n.width + 80));
 for (const { name, description, width, height, duration, nodes } of data.items) {
   let c = page.children.find((n) => n.type === 'COMPONENT' && n.name === name);
   if (!c) {
@@ -45,6 +45,7 @@ for (const { name, description, width, height, duration, nodes } of data.items) 
       v.name = item.n;
       v.fills = [await paint(item.fill)];
       if (item.op) v.setBoundVariable('opacity', await variable(item.op));
+      if (item.gone) v.opacity = 0;
       v.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
       moving.push([v, item.tracks]);
       return v;
@@ -77,6 +78,8 @@ for (const { name, description, width, height, duration, nodes } of data.items) 
   for (const [node, tracks] of moving) await animate(node, tracks);
   const first = moving.find(([, tracks]) => tracks && Object.keys(tracks).length)?.[0];
   if (first) first.setTimelineDuration(first.timelines[0].id, duration);
+  c.playbackSettings = { autoplay: true, loop: name.includes('loading'), muted: true };
+  if (first) c.annotations = [{ labelMarkdown: data.note, categoryId: '1:1' }];
   report.ids[name] = c.id;
 }
 return report;

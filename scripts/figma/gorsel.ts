@@ -79,9 +79,11 @@ const stage = await openStage();
 let bad = 0;
 for (const name of args) {
   try {
-    const shot = JSON.parse(readFileSync(new URL(`${name}.json`, outDir), 'utf8')) as Parameters<typeof convert>[0];
+    // Küçük harfle başlayan ad temel belge sayfasıdır (`temel-renk`): bölümleri karşılaştırılır.
+    const page = /^[a-z]/.test(name);
+    const shot = JSON.parse(readFileSync(new URL(`${page ? 'sayfa-' : ''}${name}.json`, outDir), 'utf8')) as Parameters<typeof convert>[0];
     const { trees } = convert(shot, idOf(name));
-    await stage.open(name);
+    await stage.open(name, 'light', [], page && shot.combos.map(({ bolum }) => String(bolum)));
     const { spec, combos } = await stage.page.evaluate(() => window.about());
     await stage.force(spec, combos);
     // Okurken elenen durumlar atlanır: hâller adlarıyla eşlenir.

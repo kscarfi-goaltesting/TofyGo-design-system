@@ -12,6 +12,8 @@ const require = createRequire(new URL('package.json', docs));
 const needed = JSON.parse(readFileSync(new URL('ek.json', import.meta.url), 'utf8')) as Record<string, string[]>;
 const states = { hover: ['hover'], pressed: ['hover', 'active'], focus: ['focus', 'focus-visible'] } as const;
 
+/** Belge örnekleri mi (`true`), temel sayfanın verilen bölümleri mi, bir ekranın hikâyesi mi? */
+export type Doc = boolean | string[] | { ekran: string };
 export async function openStage() {
   const { createServer } = (await import(require.resolve('vite'))) as typeof import('vite');
   const react = ((await import(require.resolve('@vitejs/plugin-react'))) as { default: () => import('vite').PluginOption }).default;
@@ -24,8 +26,8 @@ export async function openStage() {
   // Uzun pencere: ekranın boyuna bakan ölçüler en büyük hâlini alır.
   const page = await browser.newPage({ viewport: { width: 1400, height: 1400 } });
   page.on('pageerror', (error) => console.error(`sahne: ${error.message}`));
-  const open = async (name: string, theme = 'light', extra: string[] = [], doc = false) => {
-    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${doc ? '&belge' : ''}`);
+  const open = async (name: string, theme = 'light', extra: string[] = [], doc: Doc = false) => {
+    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${Array.isArray(doc) ? `&sayfa${doc.map((id) => `&bolum=${id}`).join('')}` : typeof doc === 'object' ? `&ekran=${doc.ekran}` : doc ? '&belge' : ''}`);
     await page.waitForFunction(() => 'about' in window || 'failed' in window, undefined, { timeout: 40_000 });
     const failed = await page.evaluate(() => window.failed);
     if (failed) throw new Error(failed);
@@ -56,7 +58,7 @@ export async function openStage() {
   return { browser, page, open, force, close: async () => (await browser.close(), await server.close()) };
 }
 
-export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name: string, extra: string[] = needed[name] ?? [], doc = false): Promise<Capture> {
+export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name: string, extra: string[] = needed[name] ?? [], doc: Doc = false): Promise<Capture> {
   await stage.open(name, 'light', extra, doc);
   const { spec, combos } = await stage.page.evaluate(() => window.about());
   await stage.force(spec, combos);
