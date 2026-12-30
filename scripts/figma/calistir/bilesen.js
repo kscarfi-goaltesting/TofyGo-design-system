@@ -21,7 +21,7 @@ const pause = () => (save(), { ...brief(), step, index, of: variants.length, don
 
 const page = await pageOf(data.page);
 /** Kutu, sıra ve parça aynıysa ağaç kopyalanabilir. */
-const shape = (t) => `${t.t}${t.n}${t.of ?? ''}${t.prop ?? ''}${t.abs ? 'a' : ''}(${(t.k ?? []).map(shape).join()})`;
+const shape = (t) => `${t.t}${t.n}${t.of ?? ''}${t.prop ?? ''}${t.abs ? 'a' : ''}${(t.over ?? []).map((x) => x.n + x.i).join()}(${(t.k ?? []).map(shape).join()})`;
 const distance = (t, o) => Object.keys({ ...t, ...o }).filter((key) => key !== 'k' && key !== 'b' && !eq(t[key], o[key])).length + (t.k ?? []).reduce((sum, kid, i) => sum + distance(kid, o.k[i]), 0);
 
 // 1. Varyantlar
@@ -72,11 +72,13 @@ if (step === 0) {
     if (tree.sv === 'FIXED' && !tree.h?.[1]) c.resize(c.width, tree.b[3]);
     // Akışın dışındakiler kökün son boyuna göre yerleşir.
     const all = pairs(c, tree);
+    // Kopyalanan yuva kümedeki özelliğe yeniden bağlanana kadar düz çerçevedir.
+    for (const [node, t] of all) if (t.t === 'S' && !node.componentPropertyReferences?.slotContentId) node.componentPropertyReferences = { ...node.componentPropertyReferences, slotContentId: keyOf(t.of) };
     // Kopyada seçmeli parça gizli gelir; ölçü onunla birlikte alınır.
     for (const [node, t] of all) {
       if (t.t === 'S' && node.parent !== c && !node.parent.visible) node.parent.visible = true;
       if ((t.prop || t.only) && !node.visible) node.visible = true;
-      if ((t.prop || t.only) && node.parent !== c && !node.parent.visible) node.parent.visible = true;
+      if (t.prop || t.only) for (let p = node.parent; p !== c; p = p.parent) if (!p.visible) p.visible = true;
     }
     await place(c, tree);
     // Görünmeyen parça küçülmüş ya da dönmüş bekler: ölçüsü karşılaştırılmaz.
@@ -126,7 +128,9 @@ if (step === 0) {
       if (kind.optional && !tied.has(t.prop)) {
         const shown = (keys[`${t.prop}?`] ??= keyOf(`${t.prop}?`) ?? set.addComponentProperty(`${t.prop}?`, 'BOOLEAN', false));
         // Kutusunda tek başına duran parça kutusuyla birlikte gizlenir.
-        if (node.parent !== c && node.parent.children.length === 1) node.parent.componentPropertyReferences = { visible: shown };
+        let box = node;
+        while (box.parent !== c && box.parent.children.length === 1) box = box.parent;
+        if (box !== node) box.componentPropertyReferences = { visible: shown };
         else own.visible = shown;
       }
       node.componentPropertyReferences = own;

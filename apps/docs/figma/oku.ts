@@ -119,8 +119,10 @@ function pseudo(el: Element, which: '::before' | '::after', origin: DOMRect): Ra
     const spare = own.alignItems === 'center' ? (at.height - h) / 2 : 0;
     return { t: 'box', name: 'bar', box: [at.left - origin.left, at.top - origin.top + spare, w, h], s: { ...styleOf(el), ...s, display: 'block', width: s.width, height: h, transform: 'none', overflow: 'visible' }, kids: [] };
   }
-  const x = at.left - origin.left + edge('left') + inset.left;
-  const y = at.top - origin.top + edge('top') + inset.top;
+  // `translateX(-50%)` ile ortalanan çizgi: kaydırması yerine katılır.
+  const [, dx = '0', dy = '0'] = /^matrix\(1, 0, 0, 1, ([-\d.e]+), ([-\d.e]+)\)$/.exec(cs.transform) ?? [];
+  const x = at.left - origin.left + edge('left') + inset.left + Number(dx);
+  const y = at.top - origin.top + edge('top') + inset.top + Number(dy);
   return { t: 'box', name: which.slice(2), box: [x, y, at.width - edge('left') - edge('right') - inset.left - inset.right, at.height - edge('top') - edge('bottom') - inset.top - inset.bottom], s, kids: [] };
 }
 

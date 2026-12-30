@@ -8,8 +8,17 @@ const clampH = (node: Node, x: number) => Math.max(v(node.minH), Math.min(node.m
 const padOf = (node: Node) => (node.pad ?? [[0], [0], [0], [0]]).map(v) as [number, number, number, number];
 const flowOf = (node: Node) => (node.k ?? []).filter((kid) => !kid.abs);
 
+/** Bir hesap sürerken ağaç değişmez: aynı parçanın eni bir kez bulunur. */
+let known: Map<Node, number> | undefined;
 /** İçeriğin istediği en. */
 export function natural(node: Node): number {
+  const before = known?.get(node);
+  if (before !== undefined) return before;
+  const wide = wanted(node);
+  known?.set(node, wide);
+  return wide;
+}
+function wanted(node: Node): number {
   if (node.t === 'T' && node.sh === 'FIXED') return node.b[2];
   if (node.t === 'T') return clampW(node, node.sh === 'FILL' && (node.lines ?? 0) !== 1 && node.b[3] > 40 ? Math.min(node.ink ?? node.b[2], node.b[2]) : (node.ink ?? node.b[2]));
   if (node.t !== 'F') return node.sh === 'FILL' && node.t !== 'C' && node.t !== 'S' ? 0 : node.w ? v(node.w) : node.b[2];
@@ -25,6 +34,8 @@ export interface Off { path: string; node: Node; parent?: Node; dw: number; dh: 
 /** Verilen kapta yerleşen ağacın ölçüsü; `off` ekrandakinden 1 px'ten çok ayrılanlar. */
 export function layout(root: Node, spots?: Off[]): Off[] {
   const off: Off[] = [];
+  known = new Map();
+  const heights = new Map<Node, Map<number | undefined, number>>();
   const place = (node: Node, path: string, given: { w?: number; h?: number }): Size => {
     const mark = off.length;
     const size = put(node, path, given);
@@ -85,9 +96,13 @@ export function layout(root: Node, spots?: Off[]): Off[] {
     return [w, h];
   };
   const measure = (node: Node, w: number | undefined): number => {
+    const seen = heights.get(node) ?? new Map<number | undefined, number>();
+    const before = seen.get(w);
+    if (before !== undefined) return before;
     const mark = off.length;
     const [, h] = put(node, '', { w });
     off.length = mark;
+    heights.set(node, seen.set(w, h));
     return h;
   };
   place(root, root.n, { w: root.b[2] });
@@ -126,5 +141,6 @@ export function layout(root: Node, spots?: Off[]): Off[] {
     walk(root, root.n, root.b[0], root.b[1], w, h);
     off.length = quiet;
   }
+  known = undefined;
   return off;
 }

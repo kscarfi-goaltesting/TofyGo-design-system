@@ -72,7 +72,10 @@ const fillIn = (node, t) => {
   const own = {};
   const defs = node.componentProperties;
   const at = (key) => Object.keys(defs).find((k) => k.startsWith(`${key}#`));
-  for (const [key, value] of Object.entries(t.texts ?? {})) if (at(key)) own[at(key)] = value;
+  for (const [key, value] of Object.entries(t.texts ?? {})) {
+    if (at(`${key}?`)) own[at(`${key}?`)] = true;
+    if (at(key)) own[at(key)] = value;
+  }
   for (const [key, value] of Object.entries(t.icons ?? {})) {
     if (at(`${key}?`)) own[at(`${key}?`)] = true;
     if (at(key)) own[at(key)] = icons[value];
@@ -80,6 +83,11 @@ const fillIn = (node, t) => {
   for (const [key, value] of Object.entries(t.arts ?? {})) {
     if (at(`${key}?`)) own[at(`${key}?`)] = true;
     if (at(key)) own[at(key)] = arts[value];
+  }
+  // Örnekte bulunmayan seçmeli parça kapalıdır.
+  for (const [key, { type }] of Object.entries(defs)) {
+    const [, prop] = /^(.+)\?#/.exec(key) ?? [];
+    if (prop && type === 'BOOLEAN' && !(key in own)) own[key] = prop in (t.slots ?? {});
   }
   if (Object.keys(own).length) node.setProperties(own);
   // Kopyanın özellikleri dıştaki bileşenin panelinde de görünür. Yalnızca bileşenin içinde olur.
@@ -103,8 +111,28 @@ const codeRange = async (node, from, to, style) => {
   await node.setRangeTextStyleIdAsync(from, to, strong.id);
   node.setRangeFills(from, to, [await paintOf('text/link')]);
 };
+/** Boyunu kabından alan örnek: çizim oranıyla büyür, resim oranını kilitler, yalnızca boyu değişen kutu uzar. */
+const fit = async (node, t) => {
+  const [k, l] = [t.b[2] / node.width, t.b[3] / node.height];
+  const even = Math.abs(l / k - 1) < 0.02;
+  if (node.layoutSizingVertical !== 'FIXED' && t.of !== 'Spinner') return;
+  if (/^(CharacterStage|Spinner|Stamp)$/.test(t.of)) {
+    if (even && Math.abs(k - 1) > 0.01) node.rescale(k);
+  } else if (even && Math.abs(k - 1) > 0.01 && !Object.keys(t.texts ?? {}).length) {
+    node.lockAspectRatio();
+    if (t.sh !== 'FILL') node.resize(t.b[2], t.b[3]);
+  } else if (Math.abs(node.height - t.b[3]) > 1) node.resize(node.width, t.b[3]);
+};
 /** Düğümü `t` hâline getirir. `o` düğümün bugünkü hâlidir; yalnızca değişen yazılır. */
 async function dress(node, t, o, root = false) {
+  // Eski varyantın alt sınırı yeni boyu büyütmesin: değişen sınır önce kalkar.
+  if (o)
+    for (const [key, field] of [['minW', 'minWidth'], ['maxW', 'maxWidth'], ['minH', 'minHeight'], ['maxH', 'maxHeight']])
+      if (o[key] && !eq(o[key], t[key])) {
+        if (o[key][1]) node.setBoundVariable(field, null);
+        node[field] = null;
+        o = { ...o, [key]: undefined };
+      }
   const has = (key) => !o || !eq(t[key], o[key]);
   if (t.t === 'F' || t.t === 'R') {
     if (!o) node.resize(Math.max(t.b[2], 0.01), Math.max(t.b[3], 0.01));
@@ -174,6 +202,14 @@ async function dress(node, t, o, root = false) {
     if (shape.fills.length || !shape.strokes.length) shape.fills = [await paintOf(t.fill)];
     else shape.strokes = [await paintOf(t.fill)];
   }
+  // Örneğin kümesinden ayrılan rengi, varyantı seçildikten sonra yazılır.
+  for (const { n, i, fill, stroke, rad } of t.over ?? []) {
+    const part = n ? node.findAll((x) => x.name === n)[i] : node;
+    if (rad && part) await putAll(part, radii, rad);
+    if (!part) throw new Error(`${t.of}: "${n}" ${i} yok, rengi yazılamadı`);
+    if (fill) part.fills = [await paintOf(fill)];
+    if (stroke) part.strokes = [await paintOf(stroke)];
+  }
   if (t.op || o?.op) await put(node, 'opacity', t.op ?? [1], o?.op);
   // Boyut kuralı
   if (root) {
@@ -189,7 +225,7 @@ async function dress(node, t, o, root = false) {
       node.constraints = { horizontal: t.abs[0], vertical: t.abs[1] };
     }
     if (t.t === 'T') {
-      if (has('sh') || !o) {
+      if (has('sh') || !o || (t.sh === 'FIXED' && t.b[2] !== o.b[2])) {
         const fill = t.sh === 'FILL' && !t.abs;
         node.textAutoResize = fill || t.sh === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
         if (fill) node.layoutSizingHorizontal = 'FILL';
@@ -206,10 +242,18 @@ async function dress(node, t, o, root = false) {
         node.layoutSizingHorizontal = t.sh;
         node.layoutSizingVertical = 'HUG';
         node.fills = [];
+        node.clipsContent = false;
       }
     } else if (t.t === 'C') {
-      if (t.sh === 'FIXED' && t.b[2] && !o) node.resize(t.b[2], node.height);
-      if (has('sh')) node.layoutSizingHorizontal = t.sh;
+      // Bileşenin kendisi sabit enliyse örnek de öyledir: "Hug" onu içeriğine kadar küçültür.
+      const pinned = node.layoutSizingHorizontal === 'FIXED';
+      const sized = !o || !eq(t.b.slice(2), o.b.slice(2)) || has('variant');
+      if (sized && t.b[2]) await fit(node, t);
+      // Figma yazıyı yarım piksel geniş ölçer: eni yazısı kadar olan örnek tam piksele yuvarlanır, yoksa satır kırılır.
+      if (t.sh === 'FIXED' && t.b[2] && sized) node.resize(Object.keys(t.texts ?? {}).length ? Math.ceil(t.b[2] + 0.4) : t.b[2], node.height);
+      if ((has('sh') || sized) && !(t.sh === 'HUG' && pinned)) node.layoutSizingHorizontal = t.sh;
+      // Alt alta düğmelerin hepsi en geniş olanın enindedir.
+      if (t.sh === 'HUG' && !pinned && sized && node.width < t.b[2] - 3) node.resize(Math.ceil(t.b[2]), node.height);
     } else if (t.t === 'F') {
       if (t.w?.[1]) await fixed(node, 'Horizontal', 'width', t.w, o?.w);
       else if (has('sh')) node.layoutSizingHorizontal = t.abs && t.sh === 'FILL' ? 'FIXED' : t.sh;
@@ -235,6 +279,15 @@ async function dress(node, t, o, root = false) {
       node[field] = null;
     }
 }
+const slotOf = (node, t, key) => {
+  const slot = node.findOne((n) => n.type === 'SLOT' && n.name === key);
+  if (!slot) throw new Error(`${t.of}: "${key}" yuvası yok`);
+  return slot;
+};
+/** Kopyanın yuvasına içerik. */
+async function fillSlots(node, t, owner) {
+  for (const [key, kids] of Object.entries(t.slots ?? {})) for (const kid of kids) await build(kid, slotOf(node, t, key), owner);
+}
 async function build(t, parent, owner) {
   let node;
   if (t.t === 'S') {
@@ -256,12 +309,7 @@ async function build(t, parent, owner) {
   parent.appendChild(node);
   await dress(node, t);
   for (const kid of t.k ?? []) await build(kid, node, owner);
-  // Kopyanın yuvasına içerik: yuvada zaten duran örnek boşluk önce kalkar.
-  for (const [key, kids] of Object.entries(t.slots ?? {})) {
-    const slot = node.findOne((n) => n.type === 'SLOT' && n.name === key);
-    if (!slot) throw new Error(`${t.of}: "${key}" yuvası yok`);
-    for (const kid of kids) await build(kid, slot, owner);
-  }
+  await fillSlots(node, t, owner);
   return node;
 }
 async function patch(node, t, o, root) {
@@ -269,6 +317,11 @@ async function patch(node, t, o, root) {
   const turned = t.lay !== o.lay;
   const free = (x) => ({ ...x, sh: undefined, sv: undefined, w: undefined, h: undefined });
   await dress(node, t, turned ? free(o) : o, root);
+  // Kopyanın yuvasındaki içerik değiştiyse yeniden yazılır.
+  if (t.t === 'C' && !eq(t.slots, o.slots)) {
+    for (const key of Object.keys(t.slots ?? {})) for (const old of [...slotOf(node, t, key).children]) old.remove();
+    await fillSlots(node, t);
+  }
   for (const [i, kid] of (t.k ?? []).entries()) await patch(node.children[i], kid, turned ? free(o.k[i]) : o.k[i]);
 }
 const pairs = (node, t, list = []) => {

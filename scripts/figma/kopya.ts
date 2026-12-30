@@ -7,7 +7,46 @@ export interface Copy { variant: string; index: number; texts: Record<string, st
 export type Match = { copy: Copy } | { why: string; needs?: string };
 const keyOf = (combo: Record<string, unknown>) => Object.entries(combo).map(([name, value]) => `${name}=${value}`).join(', ');
 
-export function matchCopy(seen: Raw, target: Capture, artName: (of: string) => string): Match {
+const clear = (value: unknown) => !value || value === 'transparent' || /, 0\)$/.test(String(value));
+/** Aynı yapıdaki iki çizimin görünüş farkları: yazı, zemin, kenar, örtü ve odak halkası. Yapı tutsa da örnek başka görünebilir. */
+export function lookOf(a: Raw, b: Raw | undefined): string[] {
+  if (!b || a.t !== b.t || a.t === 'copy' || a.t === 'slot') return [];
+  // İkisinde de görünmeyen örtünün rengi fark değildir.
+  if (Number(a.s.opacity) === 0 && Number(b.s.opacity) === 0) return [];
+  const keys = a.t === 'text' ? ['font-size', 'line-height', 'align', 'color'] : a.t === 'box' ? ['bg', 'border-color-top', 'opacity', 'outline', 'padding-left', ...['top-left', 'top-right', 'bottom-right', 'bottom-left'].map((corner) => `radius-${corner}`)] : ['color'];
+  const own = keys.filter((key) => {
+    const [x, y] = [a.s[key], b.s[key]].map((value) => String(value ?? ''));
+    if (x === y || (clear(x) && clear(y))) return false;
+    if (key === 'align') return /center/.test(x!) !== /center/.test(y!);
+    return key !== 'border-color-top' || Number(a.s['border-top']) > 0 || Number(b.s['border-top']) > 0;
+  }).map((key) => `${a.t} ${a.name} ${key} ${a.s[key]} ≠ ${b.s[key]}`);
+  return [...own, ...a.kids.flatMap((kid, i) => lookOf(kid, b.kids[i]))];
+}
+
+/** Kabın genişliği, üst öğeden gelen hiza ve o anki durum prop'larda yazmaz: görünüşü en çok tutan varyant seçilir. `theme`: örneğin durduğu kilitli tema. */
+export function matchCopy(seen: Raw, target: Capture, artName: (of: string) => string, theme?: 'light' | 'dark'): Match {
+  const off = (copy: Copy) => lookOf(seen.kids[0]!, (theme === 'dark' ? target.dark : target.plain)[copy.index]).length;
+  const first = matchOne(seen, target, artName, {});
+  const least = 'copy' in first ? off(first.copy) : Infinity;
+  if (!least) return first;
+  let best = { match: first, least };
+  const aligns = seen.props?.align === undefined ? (target.spec.axes?.align ?? []) : [];
+  // Gruptan gelen seçenek (ButtonGroup `shape`) düğmenin kendi prop'unda yazmaz.
+  const quiet = Object.entries(target.spec.axes ?? {}).filter(([key, values]) => key !== 'align' && typeof values[0] !== 'boolean' && seen.props?.[key] === undefined && seen.data?.[key] === undefined).flatMap(([key, values]) => values.slice(1).map((value) => ({ [key]: value })));
+  const states = (target.spec.states ?? []).filter((state) => state !== 'default');
+  for (const state of [undefined, ...states])
+    for (const kap of [undefined, ...Object.keys(target.spec.widths ?? {})])
+      for (const align of [undefined, ...aligns]) for (const group of [{}, ...quiet]) {
+        const match = matchOne(seen, target, artName, { ...group, ...(kap ? { kap } : {}), ...(align ? { align } : {}), ...(state ? { state } : {}) });
+        if (!('copy' in match)) continue;
+        const left = off(match.copy);
+        if (left < best.least) best = { match, least: left };
+        if (!left) return match;
+      }
+  return best.match;
+}
+
+function matchOne(seen: Raw, target: Capture, artName: (of: string) => string, fixed: Record<string, unknown>): Match {
   const { axes = {}, states = [], text = {}, optionalText = [], icons = {}, arts = {}, slots = {}, widths } = target.spec;
   const props = seen.props ?? {};
   const data = seen.data ?? {};
@@ -23,6 +62,7 @@ export function matchCopy(seen: Raw, target: Capture, artName: (of: string) => s
     combo.kap = (sorted.find(([, room]) => room <= seen.box[2] + 1) ?? sorted.at(-1)!)[0];
   }
   if (states.length) combo.state = 'default';
+  Object.assign(combo, fixed);
   const variant = keyOf(combo);
   const index = target.combos.findIndex((each) => keyOf(each) === variant);
   if (index < 0) return { why: `varyant yok: ${variant}`, needs: variant };
@@ -44,7 +84,7 @@ export function matchCopy(seen: Raw, target: Capture, artName: (of: string) => s
   const same = (a: Raw, b: Raw, path: number[]): boolean => {
     if (a.t !== b.t || (a.name !== b.name && a.t === 'box')) return fail(`${b.name}: başka parça (${a.t} ${a.name})`);
     const prop = propOf(b);
-    if (b.t === 'text') return a.text === b.text ? true : prop ? ((copy.texts[prop] = a.text!), true) : fail(`"${a.text}" prop değil`);
+    if (b.t === 'text') return a.text === b.text && !(prop && optionalText.includes(prop)) ? true : prop ? ((copy.texts[prop] = a.text!), true) : fail(`"${a.text}" prop değil`);
     if (b.t === 'icon') return prop ? ((copy.icons[prop] = a.of!), true) : a.of === b.of || fail(`ikon ${a.of} prop değil`);
     if (b.t === 'art') return prop ? ((copy.arts[prop] = artName(a.of ?? '')), true) : a.of === b.of || fail(`çizim ${a.name} prop değil`);
     if (b.t === 'copy') {

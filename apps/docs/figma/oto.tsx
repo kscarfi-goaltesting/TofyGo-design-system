@@ -24,6 +24,8 @@ export interface Exception {
   target?: string | null;
   width?: number | Record<string, number> | 'fit';
   height?: number;
+  /** Yuva sayılmayan içerik: örnekteki parça olduğu gibi durur. */
+  keep?: string[];
   most?: number;
   wrap?: (node: ReactNode) => ReactNode;
   /** Katman yerinde ve açık çizilir: her zaman ya da `open` varyantında. */
@@ -66,6 +68,8 @@ async function shoot(list: { node: ReactNode; width: number | 'fit' }[], root?: 
 const flat = (raw: Raw | undefined) => JSON.stringify(raw, (key, value: unknown) => (key === 'props' || key === 'data' ? undefined : typeof value === 'number' ? Math.round(value * 10) / 10 : value));
 /** Yerleşimin biçimi: parçalar, yönleri ve satırları. */
 const shape = (raw: Raw | undefined): string => (raw ? `${raw.t}${raw.name}${raw.s.dir}(${raw.kids.map((kid, i) => `${i && Math.abs(kid.box[1] - raw.kids[i - 1]!.box[1]) < 2 ? '|' : '/'}${shape(kid)}`).join('')})` : '');
+/** Bileşenin kendi parçalarının ölçüsü de yerleşimdir. İçteki örnekler sayılmaz: onların geniş hâli kendi kümesindedir. */
+const layout = (raw: Raw | undefined): string => (raw ? `${['display', 'dir', 'main', 'cross', 'padding-top', 'padding-left', 'row-gap', 'column-gap', 'align', ...(raw.t === 'text' ? ['font-size'] : []), ...(raw.t === 'art' ? ['width'] : [])].map((key) => raw.s[key]).join()}(${raw.t === 'copy' ? '' : raw.kids.map(layout).join('')})` : '');
 const texts = (raw: Raw | undefined): string[] => (raw ? [...(raw.text ? [raw.text] : []), ...raw.kids.flatMap(texts)] : []);
 
 export async function auto(name: string): Promise<FigmaSpec> {
@@ -100,7 +104,17 @@ export async function auto(name: string): Promise<FigmaSpec> {
   });
   const [plain, ...tried] = await shoot([{ node: element({}), width: wide }, ...candidates.map(([key, value]) => ({ node: element({ [key]: value }), width: wide }))], own.root);
   if (!plain) throw new Error(`${name}: çizilemedi`);
+  // Verilmeyince kendi yazısı görünen prop (OfflineState `title`) seçmeli değildir: örneği o yazıdır.
+  const usual: Record<string, string> = {};
   candidates.forEach(([key, value], i) => {
+    const [now, before] = [texts(tried[i]), texts(plain)];
+    if (typeof value === 'string' && now.includes(value) && now.length === before.length) {
+      const own = before.find((word) => !now.includes(word));
+      if (own) {
+        usual[key] = own;
+        return;
+      }
+    }
     if (tried[i] && flat(tried[i]) !== flat(plain) && (typeof value !== 'string' || texts(tried[i]).includes(value))) extra[key] = value;
   });
   // 2. Seçenekler: görünüşü değiştiren değer kalır.
@@ -133,9 +147,9 @@ export async function auto(name: string): Promise<FigmaSpec> {
   const icons: NonNullable<FigmaSpec['icons']> = {};
   const slots: NonNullable<FigmaSpec['slots']> = {};
   const arts: NonNullable<FigmaSpec['arts']> = {};
-  const nodes = props.filter((prop) => isNode(full[prop.name]));
+  const nodes = props.filter((prop) => isNode(full[prop.name]) && !own.keep?.includes(prop.name));
   for (const { name: key } of props) {
-    const value = full[key];
+    const value = full[key] ?? usual[key];
     const icon = iconOf(value);
     // Fotoğraf prop'u: Figma'da çizimler sayfasından değiştirilir.
     const photo = typeof value === 'string' && /([\w-]+\.webp)(\?|$)/.exec(value)?.[1];
@@ -161,7 +175,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
   if (!fit && own.width === undefined) {
     const steps = [600, 840, 1280];
     const [narrow, ...wider] = await shoot([342, ...steps].map((size) => ({ node: element(extra), width: size })), own.root);
-    const found = wider.findIndex((raw) => shape(raw) !== shape(narrow));
+    const found = wider.findIndex((raw) => shape(raw) !== shape(narrow) || layout(raw) !== layout(narrow));
     if (found >= 0) width = { narrow: 342, wide: steps[found]! };
   }
   // 5. Etkileşim: bileşenin kendi basılan parçası
