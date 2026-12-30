@@ -101,10 +101,13 @@ export const exceptions: Record<string, Exception> = {
   // Altında iş duran sayfada damgalar ikişerdir. Yeni damganın basılışı StampPress'tedir, durduğunda sayfa aynıdır.
   PassportPage: { width: { narrow: 342, wide: 840 }, given: { children: <Button fullWidth>Go to Tokyo</Button> }, skip: ['newStamp'] },
   // Kart ya çizimi ya oyunun ikonunu taşır.
+  SearchField: { axes: { loading: [false, true] } },
+  AudioButton: { axes: { loading: [false, true] } },
+  WordCard: { rare: ['word'] },
   GameCard: { axes: { word: ['undefined', 'umbrella', '*'] }, rare: ['word'] },
   FlashCard: { given: { audio: 'umbrella.mp3' }, axes: { word: ['umbrella', 'undefined', '*'] }, rare: ['word'] },
   // Sayılan iş küçük kareyle, bilinmeyen süre akan çizgiyle, bekleyen satır iskeletle çizilir: değerin kendi örneği gerekir.
-  ReportBars: { axes: { marks: ['bar', 'count', 'emblem'] }, along: { 'marks=count': 'Count', 'marks=emblem': 'Emblems' } },
+  ReportBars: { axes: { marks: ['bar', 'count', 'emblem'] }, along: { 'marks=count': 'Count', 'marks=emblem': 'Emblems', 'onSelectedChange=true': { selected: null } } },
   ProgressBar: { axes: { value: ['number', 'null'] }, along: { 'value=number': 'Default', 'value=null': { value: null } } },
   Table: { along: { 'loading=true': { rows: [] } } },
   Calendar: { given: { isUnavailable: (day: string) => [0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay()) } },
@@ -127,8 +130,8 @@ export const exceptions: Record<string, Exception> = {
   CoachMark: { preview: 'on', keep: ['children'] },
   // Yalnızca odaklanınca görünür.
   SkipLink: { preview: 'on', target: null },
-  Select: { ...picker, more: { description: 'Single words and short sounds' } },
-  Combobox: { ...picker, more: { description: 'Single words and short sounds' } },
+  Select: { ...picker, skip: ['onChange'], more: { description: 'Single words and short sounds' } },
+  Combobox: { ...picker, axes: { loading: [false, true] }, more: { description: 'Single words and short sounds' } },
   MultiSelect: picker,
   // Takvim paneli alandan geniştir: kap panelin enindedir, yoksa son gün kesilir.
   DatePicker: { ...panel, width: 372, more: { message: 'Choose January 4' } },

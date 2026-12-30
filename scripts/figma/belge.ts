@@ -103,10 +103,22 @@ const columnsOf = (block: Block, { component }: Doc): { names: string[]; combos:
   return own.every((value) => axes[value]?.includes(true)) ? { names, combos: values.map((value) => (value === 'varsayılan' ? {} : { [value]: true })), ...(own.length === 1 ? { key: own[0]! } : {}) } : undefined;
 };
 /** Sayfada canlı bileşenlerle duran hâl tablosu. Hücreler kümenin varyantlarıdır; küçük bileşen sütun sütun, büyüğü alt alta dizilir. */
-function matrix(block: Table, { names, combos }: { names: string[]; combos: Combo[] }, { name, component }: Doc): { tree: Node; words: string[] } | undefined {
+/** Adın altındaki pay. Yukarı taşan parçası olan bileşende (çubuğun arkasından çıkan karakter) ad örtülmez. */
+function named(tag: string, name: Node, kids: Node[], { plain }: Capture): Node {
+  // Kapalı listenin kaydırılmış satırları binlerce piksel yukarıda okunur, onlar görünmez.
+  const over = Math.max(0, ...plain.flatMap((raw) => (raw.kids ?? []).map((kid) => raw.box[1] - kid.box[1])).filter((up) => up < 400));
+  const bare = [name, ...kids];
+  // Bir boşluk token'ı yetmez: ad ile örnek arasına en büyük boşluk iki kez girer.
+  return over <= 16 ? box(tag, 'V', { gap: v('space.xs'), sh: 'HUG' }, bare) : box(tag, 'V', { gap: v('space.2xl'), sh: 'HUG' }, [{ ...box('ad-payi', 'V', { sh: 'HUG' }, [name]), pad: [nothing, nothing, v('space.xl'), nothing] }, ...kids]);
+}
+const apart = (a: Combo, b: Combo) => Object.keys(b).filter((key) => a[key] !== b[key]).length;
+function matrix(block: Table, { names, combos }: { names: string[]; combos: Combo[] }, doc: Doc): { tree: Node; words: string[] } | undefined {
+  const { name, component } = doc;
   if (!component) return undefined;
   const { axes = {} } = component.spec;
-  const base = component.combos[0]!;
+  // Hâller yalnız başka bir özellikle varsa (basılabilen kart, sıralanan tablo) duran hâl de o özelliğiyle gösterilir.
+  const lively = combos.some((column) => column.state === 'hover') ? component.combos.filter((one) => one.state === 'hover').sort((a, b) => apart(a, component.combos[0]!) - apart(b, component.combos[0]!))[0] : undefined;
+  const base = { ...(lively ?? component.combos[0]!), ...(component.combos[0]!.state ? { state: component.combos[0]!.state } : {}) };
   const known = new Set(component.combos.map(keyOf));
   // Canlı örneğin kendi yazıları (takvimin günleri) tablonun satırı değildir.
   const rows = block.rows.slice(1).filter((cells) => cells.length === 1 && /^`/.test(cells[0]!)).map(([cell]) => cell!);
@@ -115,10 +127,16 @@ function matrix(block: Table, { names, combos }: { names: string[]; combos: Comb
     const key = Object.keys(axes).find((each) => axes[each]!.some((x) => x === value));
     return key ? { [key]: value } : axes[value]?.includes(true) ? { [value]: true } : {};
   };
-  const cellsOf = (cell: string) => combos.map((column) => {
+  // Kodda ayrı görünüşü olmayan hâlde duran hâl gösterilir: kümede öyle bir varyant yoktur. Alanın durum rengi de üstüne gelince değişmez.
+  const plainLook = (row: Combo, { state }: Combo) => state !== undefined && state !== 'default' && (!component.spec.states?.includes(state as never) || (state === 'hover' && 'status' in row && row.status !== 'default' && /field|input/.test(component.spec.target ?? '')));
+  const cellsOf = (cell: string) => combos.map((asked) => {
+    const column = plainLook(own(cell), asked) ? { ...asked, state: 'default' } : asked;
     const combo = { ...base, ...own(cell), ...column };
-    const variant = keyOf(combo);
-    return known.has(variant) ? [{ t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' } satisfies Node] : [];
+    // Hâl yalnız başka bir özellikle görünüyorsa (sıralanan tablonun başlığı) ona en yakın varyant gösterilir.
+    const want = Object.entries({ ...own(cell), ...column });
+    const near = known.has(keyOf(combo)) ? combo : component.combos.filter((one) => want.every(([key, value]) => one[key] === value)).sort((a, b) => apart(a, combo) - apart(b, combo))[0] ?? combo;
+    const variant = keyOf(near);
+    return known.has(variant) ? [{ t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG', ...(variant.includes('loading=true') ? {} : slotsOf(doc)) } satisfies Node] : [];
   });
   const list = rows.length ? rows : [''];
   const small = component.plain[0]!.box[2] <= 176;
@@ -131,13 +149,32 @@ function matrix(block: Table, { names, combos }: { names: string[]; combos: Comb
       ])
     : box('haller', 'V', { gap: v('space.md') }, list.map((cell, i) => box('satir', 'V', { gap: v('space.sm') }, [
         ...(cell ? [text(cell, 'helper')] : []),
-        box(i ? 'ornek-satir' : 'satir', 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md') }, cellsOf(cell).map((kids, n) => box('hal', 'V', { gap: v('space.xs'), sh: 'HUG' }, [label(names[n]!), ...kids]))),
+        box(i ? 'ornek-satir' : 'satir', 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md') }, cellsOf(cell).map((kids, n) => named('hal', label(names[n]!), kids, component))),
       ])));
   // Büyük bileşende sütun adları ilk satırın içindedir: okunuş sırası ad, sonra hâller.
   return { tree, words: small ? [...names, ...rows] : [rows[0] ?? '', ...names, ...rows.slice(1)] };
 }
+/** Yuvası boş çizilen bileşenin (ActionBar, Card) örneği, belgenin kendi örneğindeki içerikle dolar. */
+function slotsOf(doc: Doc): { slots?: Record<string, Node[]> } {
+  const find = (node: Node): Record<string, Node[]> | undefined => {
+    const own = (node as { of?: string }).of === doc.name ? (node as { slots?: Record<string, Node[]> }).slots : undefined;
+    if (own && Object.keys(own).length) return own;
+    for (const kid of (node as { k?: Node[] }).k ?? []) {
+      const found = find(kid);
+      if (found) return found;
+    }
+    return undefined;
+  };
+  for (const key of ['anatomi', 'genel']) {
+    const tree = doc.examples.get(key);
+    const slots = tree && find(tree);
+    if (slots) return { slots };
+  }
+  return {};
+}
 /** Görünüş özelliklerinin her değeri: bileşenin kendi varyantları, adı ve değeriyle. */
-function gallery({ name, component }: Doc, tabled: Set<string>): Node[] {
+function gallery(doc: Doc, tabled: Set<string>): Node[] {
+  const { name, component } = doc;
   if (!component) return [];
   const { axes = {}, states: all = [] } = component.spec;
   // Kendi tablosu olan özellik orada durur.
@@ -149,12 +186,12 @@ function gallery({ name, component }: Doc, tabled: Set<string>): Node[] {
     const shown = values.map((value) => ({ value, variant: keyOf({ ...base, [key]: value }) })).filter(({ variant }) => heights.has(variant));
     if (shown.length < 2) return [];
     return [box(`ornek-${key}`, 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md'), fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md' }, shown.map(({ value, variant }): Node =>
-      box('ornek-deger', 'V', { gap: v('space.xs'), sh: 'HUG' }, [{ t: 'T', n: 'ad', b: [0, 0, 100, 10], text: `${key}: ${String(value)}`, style: 'label', fill: 'text/soft', sh: 'HUG', sv: 'HUG' }, { t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' }])))];
+      named('ornek-deger', { t: 'T', n: 'ad', b: [0, 0, 100, 10], text: `${key}: ${String(value)}`, style: 'label', fill: 'text/soft', sh: 'HUG', sv: 'HUG' }, [{ t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG', ...(variant.includes('loading=true') ? {} : slotsOf(doc)) }], component)))];
   });
 }
 function section({ id, title, blocks }: SectionText, doc: Doc) {
   const first: Node[] = [];
-  if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 0, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG' }]));
+  if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 0, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG', ...slotsOf(doc) }]));
   const anatomy = doc.examples.get('anatomi');
   if (id === 'parcalar' && anatomy) first.push(sample(numbers(anatomy, doc.parts), 'space.xl'));
   if (id !== 'cesitler') return { tree: paper(id, title, [...first, ...blocks.map((block) => draw(block, doc))]), hash: hashOf([title, ...blocks.flatMap(wordsOf)]) };

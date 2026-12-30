@@ -320,7 +320,7 @@
     "motion.fade",
     "motion.loading"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "varyant: loading, Figma Motion ile döner"
   }
  ],
  "ButtonGroup": [],
@@ -617,7 +617,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "varyant: loading, Figma Motion ile döner"
   },
   {
    "when": "Seçince",
@@ -1768,7 +1768,7 @@
     "motion.fade",
     "delay.bar"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "`marks` ile açılışta",
@@ -1777,14 +1777,14 @@
     "motion.fade",
     "delay.bar"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Satır açılınca",
    "tokens": [
     "motion.fade"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "ReportCard": [
@@ -1794,7 +1794,7 @@
     "motion.progress",
     "delay.bar"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   },
   {
    "when": "Rapor yüklenince",
@@ -2391,7 +2391,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   },
   {
    "when": "Satır eklenince",
@@ -2399,7 +2399,7 @@
     "motion.fade",
     "motion.slide"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   },
   {
    "when": "Satırın durumu gelince",
@@ -2407,7 +2407,7 @@
     "motion.fade",
     "motion.place"
    ],
-   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Yükleme bitince",
@@ -2753,7 +2753,7 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Kelime çalarken",

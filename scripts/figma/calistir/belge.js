@@ -1,7 +1,7 @@
 // Bir bileşenin belge sayfasını, Dev Mode notlarını ve varyant açıklamalarını yazar. Bütün metin ve ağaç hazır gelir.
 const { name, page: pageName, sections, notes, screens = [] } = data;
 const report = { name, built: [], hashes: {}, errors: [] };
-const temp = await figma.getNodeByIdAsync('1:2');
+const temp = (figma.root.children.find((x) => x.name === 'yük (geçici)') ?? Object.assign(figma.createPage(), { name: 'yük (geçici)' }));
 await temp.loadAsync();
 const run = digest(JSON.stringify(data));
 let mark = temp.children.find((n) => n.name.startsWith(`ilerleme.belge-${name}.${run}.`));
@@ -79,6 +79,7 @@ if (screens.length) {
     box.y = frame.y;
     return box;
   });
+  row.setBoundVariable('itemSpacing', await variable('space/2xl'));
   for (; index - sections.length < screens.length; index++) {
     if (outOfTime()) return save(), { ...report, index, of: sections.length + screens.length, done: false };
     const tree = screens[index - sections.length];

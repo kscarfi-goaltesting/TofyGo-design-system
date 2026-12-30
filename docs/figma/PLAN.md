@@ -13,7 +13,21 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Bitti |
 | D | Kalan bileşenler, belge ve notlarıyla | Bitti: 138 bileşen kümesi, 142 belge sayfası |
 | E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Bitti: 16 Tofy hareketi, 3 amblem, 18 temel sayfa, 13 ekran, 7 Guidelines dosyası |
-| F | Bağımsız denetim, yayın için kullanıcıya haber | |
+| F | Bağımsız denetim, yayın için kullanıcıya haber | Denetim bitti, aşağıda. Yayın kullanıcıda |
+
+### Son sayım (30 Aralık 2026)
+
+| Ölçüt | Sonuç |
+|---|---|
+| Bileşen | 135 küme ve 3 tek bileşen, 5.148 varyant, aynı adlı varyant 0 |
+| Değişken | 7.732: ham 194, anlamsal 537, bileşen 1.576, hesap 1.565, belge 3.860 |
+| Metin | 173 sayfa, 2.197 bölüm, 138 not ve 5.148 varyant açıklamasının özeti kaynakla aynı |
+| Bağsız değer | 0. Sayılmayan tek şey görünmez katmanın sıfır opaklığıdır |
+| Kopuk kopya, kopuk takma ad, deneme markası | 0 |
+| Kapsamı `ALL_SCOPES` olan | 201, hepsi süre ve eğri. Nedeni aşağıda |
+| Yazı stili | 36, yinelenen 0. Gölge ve renk stili 0 |
+| Storybook bağlantısı | Web 138, native 137, derlenmiş sitelerin dizininde kırık 0 |
+| Bağımsız denetim | 15 bileşen, 3 temel sayfa, 2 ekran. 22 bulgunun hepsi düzeltildi |
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
 
@@ -63,6 +77,10 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 - **Kod bloğu:** tek yazıdır, `helper` stilindedir ve renklendirilmez. Böylece seçilip kopyalanır.
 - **Kare dizisi:** Tofy'nin hareketi saniyede 12 karelik tek bir resimdir. Her kare bu resmin bir gözünü gösterir ve HOLD ile sırası gelince görünür. Kareleri `kareler.ts` hazırlar.
 - **Tek tonlu merdiven:** İlkeler sayfasındaki sıralama açık temada sarı, koyuda mordur. Figma'da iki temada da aynı mor ton kullanılır, çünkü tek değişken iki ayrı rolü taşıyamaz.
+- **Hâl tablosu:** kodda ayrı görünüşü olmayan hâl, duran hâl olarak çizilir. Hücre boş kalmaz.
+- **`olculen/…` değişkenleri:** en az genişlik, ince çizgi ve ara opaklık da burada durur (`olculen/cizgi-…`, `olculen/opaklik-…`, `olculen/<bileşen>/en-az-…`).
+- **Kümeye yeni eksen girince** `--koru` eski adlı varyantı bırakır, ikizi doğar. Eski varyant yeni ada geçirilir, ikizi silinir, sonra `--gecis` ve `esnek.ts` yinelenir.
+- **Geçici sayfa:** yükler `yük (geçici)` sayfasına konur. İş bitince silindi, betik gerekince yeniden açar. `upload_assets` için sayfanın yeni kimliği okunur.
 - **Karşılaştırma:** ölçüler kurulumda, görüntüler `scripts/figma/gorsel.ts` ile denetlenir.
 
 ## Denemelerin sonucu (29 Aralık 2026)
@@ -90,7 +108,7 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 | Boyu `inherit` olan kesirli satır | Figma satır boyunu tam piksele yuvarlar (23,4 → 24) | Satır başına en çok 0,6 px fark kalır |
 | Eşit enli rakam | Figma'da `tabular-nums` açılamıyor | Saat ve sayı 1-7 px farklı durur, kutusu aynıdır |
 | `text-wrap: balance` | Figma'da yok | Uzun başlık ve açıklama başka yerden bölünebilir |
-| Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor | Değer token'dan yazılır |
+| Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor. Metin özelliğine bağlı yazıda elle verilen çizgi de siliniyor | Dört yazı stili taşır: `link/inline`, `link/standalone` ve `-hover` hâlleri. Değer token'dan yazılır |
 | Markalar sayfası | Baştan sona Kerte ve Pırpır'ı anlatıyor, deneme markaları Figma'ya aktarılmaz | Storybook'ta durur |
 | VisuallyHidden | Ekranda görünmez, çizilecek bir şeyi yok | Kuralı erişilebilirlik sayfasında ve Guidelines'ta durur |
 
@@ -129,6 +147,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 - Rakamlar eşit enli olmadığı için saat, sayı ve yüzde kutuları 1-7 px dar ya da geniştir: ReportBars, RangeSlider, Stepper, Timestamp, Timeline, ProgressBar, NumberInput, InkCounter.
 - Yetişkin yazısının en geniş satırı (`measure`) kodda 680 px'tir. Değişken çocuk değerini, 400'ü taşır.
 - ReportBars çubuğunun eni verinin oranıdır, token değildir.
+- Slider, RangeSlider, ProgressBar ve LessonProgress kabı büyütülünce çubuk uzar ama değerin yeri orana göre kaymaz. Örnek ekranda dolu kısım katmanda ayarlanır.
 - Calendar kodda 320 px'lik ekranda beş sütuna iner. Kümede yedi sütunludur ve 336 px'in altına inmez.
 
 **Görünüş**
@@ -160,3 +179,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 - DatePicker, DateRangePicker ve TimePicker'da alan kabını doldurur, açılan panel 8 px aşağıda durur.
 - FoldCard yazısı, VisitedDays günleri ve LoadingState zemini 320 px'lik ekranda küçülür.
 - Sayfalar Storybook'un sırasındadır, bölümlerin arasında ayraç vardır.
+- Table ve Collapsible kabının enine uzar. LessonProgress'te çubuk kalan yeri alır, sayı kendi enindedir. RadioGroup ve CheckboxGroup dikeyken en az genişliğe bağlıdır, yoksa "Medium" ortadan bölünür.
+- NumberInput'taki beş boş gri kutu silindi. SpeakButton belgesinde dinleyen hâlin Tofy'si gizlidir.
+- ReportBars'ın seçilebilir varyantlarında dolu patilerin rengi, duran ikizinden alındı.
+- Combobox ve SearchField'daki `value` yazısı `calistir/dolu.js` ile eklenir.

@@ -89,8 +89,8 @@ function counterpart(shot: Capture, { when: given, tokens }: Moment): string {
   for (const [axis, [on, off]] of Object.entries(toggles)) if (axes[axis] && (on.test(when) || off.test(when))) return `geçiş: ${axis} false ↔ true, ${tokens[0]}`;
   if (touched.test(when) && states.includes('pressed')) return `geçiş: default → pressed, MOUSE_DOWN, ${tokens.find((token) => token === 'motion.press-in') ?? 'motion.press-in'}`;
   if (/^beklerken|^bekleme/.test(when) && looping.has(shot.name)) return 'Figma Motion: kendi kendine döner';
-  const status = ['status', 'state', 'phase', 'tone', 'value', 'done', 'visible', 'loading'].find((axis) => axes[axis]);
-  if (/bekle|yükle|playing|sürerken/i.test(when) && axes.loading) return 'varyant: loading, Figma Motion ile döner';
+  const status = ['status', 'state', 'phase', 'tone', 'value', 'done', 'visible'].find((axis) => axes[axis]);
+  if (/bekle|yükle|playing|sürerken|iş başla/i.test(when) && axes.loading) return 'varyant: loading, Figma Motion ile döner';
   if (status) return `varyant: ${status}. Değeri uygulama verir, önizlemede sağ panelden seçilir`;
   if (/dar pencerede/.test(when)) return 'not: telefonda Sheet biçimini alır, o hâl Sheet kümesindedir';
   if (/ekrana dokununca|içine basılınca/.test(when)) return 'not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur';

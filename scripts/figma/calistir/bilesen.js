@@ -2,7 +2,7 @@
 // Var olan varyantın kimliği korunur, içi yenilenir. Yarıda kalırsa geçici sayfadaki işaretten sürer.
 const { name, variants, props, columns } = data;
 const report = { name, made: 0, wired: 0, errors: [], off: [] };
-const temp = await figma.getNodeByIdAsync('1:2');
+const temp = (figma.root.children.find((x) => x.name === 'yük (geçici)') ?? Object.assign(figma.createPage(), { name: 'yük (geçici)' }));
 await temp.loadAsync();
 const run = digest(JSON.stringify(data));
 let mark = temp.children.find((n) => n.name.startsWith(`ilerleme.${name}.${run}.`));

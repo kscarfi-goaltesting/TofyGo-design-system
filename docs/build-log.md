@@ -926,4 +926,9 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *Eksik panele "boş yuva" demiştim.* `Popover` ve `DropdownMenu` açıkken içleri çizilmemişti. Sayımda yuva olarak görünüyordu, görüntüye bakınca eksik olduğu anlaşıldı. Kural: boş görünen her yuvanın kaynaktaki hâline bakılır.
 - *Telefon ekranları geniş pencerede okunuyordu.* Okuyucu pencereyi 1400 pikselde bırakmıştı, `useAtLeast` da geniş düzeni seçiyordu. Dört ekran yanlış çizilmişti.
 - *138 bağlantı var olmayan sayfaya gidiyordu.* React Native Storybook'unda belge sayfası yoktur, notlardaki adres ise belge sayfasını gösteriyordu. Kural: bağlantı, derlenmiş sitenin dizininden üretilir ve ona karşı denetlenir.
+- *Basılabilen kümelerde hâller eksikti.* `WordCard`, `JourneyMap`, `PassportPage` ve `ReportBars` ancak olay verilince basılır. Okuyucu olayı vermediği için üzerine gelme, basma ve odak hâlleri hiç çizilmemişti. Denetim de görmemişti, belge tablosundaki boş hücreler gösterdi. Kural: boş hücre betikte sayılır, sıfır olmadan yük gönderilmez.
+- *Bekleme işareti okunmadan geçilmişti.* İşaret bir saniye sonra belirir, okuyucu 300 ms bekliyordu. `SearchField` ve `AudioButton` bekleyen hâlde duran hâl gibi çizildi. Okuyucu artık 1200 ms bekliyor.
+- *Kelime ortadan bölündü.* `RadioGroup`ta "Med" ve "ium" iki satıra düştü, çünkü seçenek kabın en dar hâline kadar inebiliyordu. En az genişlik bağlandı, 150 sayfada bölünen kelime arandı, başka çıkmadı.
+- *Kopya eski kümede kaldı.* Küme yeniden kurulunca `AvatarGroup`taki altı avatar silinen kümeyi gösteriyordu. Kural: her yeniden kurulumdan sonra kopyaların ana bileşeni bir sayfaya kadar izlenir.
+- *Halka kartla büyümedi.* Kabına yaslanan 1.090 katmanın boyu ayrıca bir değişkene bağlıydı, bağ yaslanmayı eziyordu. Varsayılan boyda görünmedi, belgedeki kısa kart gösterdi. Kural: esneyen katmanın boyu bağlanmaz, `esnek.ts` bunu her kümede denetler.
 

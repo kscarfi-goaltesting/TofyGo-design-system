@@ -1,5 +1,5 @@
 // Geçici sayfada adı `yukleyici.<base64>` olan düğümde durur. `names`: sırayla çalışacak yükler.
-const page = await figma.getNodeByIdAsync('1:2');
+const page = (figma.root.children.find((x) => x.name === 'yük (geçici)') ?? Object.assign(figma.createPage(), { name: 'yük (geçici)' }));
 await page.loadAsync();
 const begun = Date.now();
 const results = {};
