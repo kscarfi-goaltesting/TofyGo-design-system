@@ -13,6 +13,8 @@ export interface Raw {
   ink?: number;
   text?: string;
   of?: string;
+  /** Büyütülmüş örneğin katı (%200 yazı) */
+  zoom?: number;
   /** Çizimin açısı, derece */
   turn?: number;
   /** Kendi temasını taşıyan öğe */

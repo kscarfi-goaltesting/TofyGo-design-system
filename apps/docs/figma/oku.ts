@@ -50,7 +50,7 @@ function styleOf(el: Element): Raw['s'] {
   const map = el.computedStyleMap();
   const cs = getComputedStyle(el);
   const s: Raw['s'] = {
-    display: cs.display, position: cs.position, dir: cs.flexDirection, wrap: cs.flexWrap, main: cs.justifyContent, cross: cs.alignItems, 'align-content': cs.alignContent, 'justify-items': cs.justifyItems, self: cs.alignSelf, grow: cs.flexGrow, shrink: cs.flexShrink,
+    display: cs.display, position: cs.position, dir: cs.flexDirection, wrap: cs.flexWrap, main: cs.justifyContent, cross: cs.alignItems, 'align-content': cs.alignContent, 'justify-items': cs.justifyItems, self: cs.alignSelf, grow: cs.flexGrow, basis: cs.flexBasis, shrink: cs.flexShrink,
     overflow: cs.overflowX, clip: cs.clipPath, bg: cs.backgroundColor, color: cs.color, opacity: number(map, 'opacity'), outline: cs.outlineStyle, 'outline-color': cs.outlineColor, align: cs.textAlign,
     transform: cs.transform, ...(cs.aspectRatio === 'auto' ? {} : { ratio: 1 }), z: cs.zIndex, visibility: cs.visibility, 'max-lines': cs.getPropertyValue('-webkit-line-clamp'), deco: cs.textDecorationLine, 'deco-line': px(cs.textDecorationThickness), 'deco-away': px(cs.textUnderlineOffset),
   };
@@ -67,6 +67,9 @@ function styleOf(el: Element): Raw['s'] {
     s[`border-color-${side}`] = cs.getPropertyValue(`border-${side}-color`);
     s[side] = cs.getPropertyValue(side);
   }
+  // Görünmeyen `::before` ayracı (haberin eylemi yazının hizasından başlar): ayrılan en iç paydır.
+  const lead = getComputedStyle(el, '::before');
+  if (cs.display === 'flex' && cs.flexDirection === 'row' && lead.content === '""' && lead.position === 'static' && /, 0\)$/.test(lead.backgroundColor) && parseFloat(lead.flexBasis) > 0) s['padding-left'] = Number(s['padding-left']) + parseFloat(lead.flexBasis);
   for (const corner of corners) s[`radius-${corner}`] = number(map, `border-${corner}-radius`);
   return s;
 }
@@ -220,7 +223,7 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
   if (!opened && el instanceof HTMLElement && el.parentElement && !(self.name && el.parentElement.matches('[data-case], [data-figma-pass]'))) {
     const by = drawnBy(el);
     // Kopya olup olamayacağına çevirici karar verir: içi de yazılır.
-    if (by) return { t: 'copy', name: nameOf(el), of: by.name, props: by.props, data: { ...el.dataset } as Record<string, string>, box, s, kids: [read(el, origin, true, above)!] };
+    if (by) return { t: 'copy', name: nameOf(el), of: by.name, props: by.props, data: { ...el.dataset } as Record<string, string>, ...(el.currentCSSZoom === 1 ? {} : { zoom: el.currentCSSZoom }), box, s, kids: [read(el, origin, true, above)!] };
   }
   // Oranı kutusundan başka olan çizim ezilmez: kutunun ortasında kendi oranıyla durur.
   const view = el instanceof SVGSVGElement && !iconOf(el) && el.viewBox.baseVal;

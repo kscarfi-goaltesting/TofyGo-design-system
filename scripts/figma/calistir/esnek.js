@@ -1,4 +1,5 @@
 // Kümeleri dar kapta dener: %80 ende taşan parça "Fill" yapılır. İçeriği kadar olan kapta "Fill" yazı uzayınca yine büyür, dar kapta satıra kayar.
+// Alt alta duran ve kabını dolduran kutudaki yazı da "Fill" olur: uzun yazı satıra kayar.
 // Yazısı olmayan parça (logo, ikon, damga) esnemez. Doğal boydaki görünüm değişirse geri alınır ve `kept` listesine yazılır.
 // Gizli parça da sırayı tutar: kopyada bulunan yer bileşende aynı yerdir.
 figma.skipInvisibleInstanceChildren = false;
@@ -34,6 +35,22 @@ const spilled = (inst, skip) => {
   };
   return look(inst, []);
 };
+/** Kabı ortalayan ya da sağa yaslayan parça "Fill" olunca geniş kapta sola kayar (düğme yazısı). Tek başına duran yazı ortalanarak esner, ikonla yan yana duran esnemez. */
+const sway = (kid) => {
+  const box = kid.parent;
+  const side = box.layoutMode === 'VERTICAL' ? box.counterAxisAlignItems : box.primaryAxisAlignItems;
+  if (side !== 'CENTER' && side !== 'MAX') return 'free';
+  if (kid.type === 'TEXT') return side === 'CENTER' && (box.layoutMode === 'VERTICAL' || box.children.filter((x) => x.layoutPositioning !== 'ABSOLUTE').length === 1) ? 'center' : 'stay';
+  return (kid.layoutMode === 'VERTICAL' ? kid.counterAxisAlignItems : kid.primaryAxisAlignItems) === side ? 'free' : 'stay';
+};
+/** Yerleşim bazen bayat ölçü verir: kök bir an sabitlenir, sonra yazıların boyu okunur. */
+const texts = (c) => {
+  if (c.layoutSizingHorizontal === 'HUG') {
+    c.layoutSizingHorizontal = 'FIXED';
+    c.layoutSizingHorizontal = 'HUG';
+  }
+  return c.findAll((x) => x.type === 'TEXT' && x.visible && !x.id.startsWith('I')).map((x) => x.height);
+};
 const tally = (list, name, key) => ((list[name] ??= {})[key] = (list[name][key] ?? 0) + 1);
 for (; index < data.sets.length; index++, done = 0) {
   const set = await figma.getNodeByIdAsync(data.sets[index]);
@@ -50,6 +67,27 @@ for (; index < data.sets.length; index++, done = 0) {
       if (visible && !row.componentPropertyReferences?.visible) row.componentPropertyReferences = { ...(row.componentPropertyReferences ?? {}), visible };
     }
     if (c.layoutMode === 'NONE' || c.width < 80) continue;
+    // Bütün değişikliklerden sonra bir yazı bir satır artmışsa hâl eski enlerine döner: birbirini saran parçalar ezilmiştir.
+    const [first, undo] = [texts(c), []];
+    const lone = c.findAll((x) => x.type === 'TEXT' && !x.id.startsWith('I') && x.layoutPositioning !== 'ABSOLUTE' && x.layoutSizingHorizontal === 'HUG' && x.textAutoResize === 'WIDTH_AND_HEIGHT' && x.parent.layoutMode === 'VERTICAL' && x.parent.layoutSizingHorizontal !== 'HUG' && x.visible);
+    for (const kid of lone) {
+      const how = sway(kid);
+      if (how === 'stay') continue;
+      const before = spots(c);
+      await figma.loadFontAsync(kid.fontName === figma.mixed ? kid.getRangeFontName(0, 1) : kid.fontName);
+      kid.textAutoResize = 'HEIGHT';
+      kid.layoutSizingHorizontal = 'FILL';
+      if (how === 'center') kid.textAlignHorizontal = 'CENTER';
+      const key = `${kid.parent.name}/${kid.name}`;
+      if (how === 'center' || alike(before, spots(c))) {
+        tally(report.fixed, set.name, key);
+        undo.push([kid, 'HUG', 'WIDTH_AND_HEIGHT', kid.width]);
+      } else {
+        kid.textAutoResize = 'WIDTH_AND_HEIGHT';
+        kid.layoutSizingHorizontal = 'HUG';
+        tally(report.kept, set.name, key);
+      }
+    }
     const skip = new Set();
     for (let turn = 0; turn < 12; turn++) {
       const inst = c.createInstance();
@@ -63,14 +101,18 @@ for (; index < data.sets.length; index++, done = 0) {
       const key = `${kid.parent === c ? '*' : kid.parent.name}/${kid.name}`;
       const [mode, width, auto] = [kid.layoutSizingHorizontal, kid.width, kid.textAutoResize];
       const before = spots(c);
+      const how = sway(kid);
       try {
+        if (how === 'stay') throw new Error('ortalı');
         if (kid.type === 'TEXT') {
           await figma.loadFontAsync(kid.fontName);
           if (auto === 'WIDTH_AND_HEIGHT') kid.textAutoResize = 'HEIGHT';
         }
         kid.layoutSizingHorizontal = 'FILL';
-        if (!alike(before, spots(c))) throw new Error('görünüm');
+        if (how === 'center') kid.textAlignHorizontal = 'CENTER';
+        else if (!alike(before, spots(c))) throw new Error('görünüm');
         tally(report.fixed, set.name, key);
+        undo.push([kid, mode, auto, width]);
       } catch {
         if (auto) kid.textAutoResize = auto;
         kid.layoutSizingHorizontal = mode;
@@ -79,6 +121,15 @@ for (; index < data.sets.length; index++, done = 0) {
         skip.add(hit.join());
         tally(report.kept, set.name, key);
       }
+    }
+    const last = texts(c);
+    if (undo.length && first.some((h, i) => last[i] > h + 6)) {
+      for (const [kid, mode, auto, width] of undo.reverse()) {
+        if (auto) kid.textAutoResize = auto;
+        kid.layoutSizingHorizontal = mode;
+        if (mode === 'FIXED') kid.resize(width, kid.height);
+      }
+      tally(report.kept, set.name, 'bütün hâl');
     }
   }
 }
