@@ -11,8 +11,8 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | A | Figma'nın yeteneklerini denemek | Bitti |
 | B | Belge betiği, değişkenler, yazı stilleri, ikonlar | Bitti |
 | C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Bitti |
-| D | Kalan bileşenler, belge ve notlarıyla | 138 bileşen kümesi ve 142 belge sayfası kuruldu |
-| E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Sürüyor. 16 Tofy hareketi, 3 amblem ve Guidelines dosyaları hazır |
+| D | Kalan bileşenler, belge ve notlarıyla | Bitti: 138 bileşen kümesi, 142 belge sayfası |
+| E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Bitti: 16 Tofy hareketi, 3 amblem, 18 temel sayfa, 13 ekran, 7 Guidelines dosyası |
 | F | Bağımsız denetim, yayın için kullanıcıya haber | |
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
@@ -23,6 +23,19 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 2. Yük SVG olarak `upload_assets` ile geçici sayfaya konur. Bir `use_figma` isteği 100 KB'ı geçemez, veri geçer. SVG'deki grup adı Figma'ya harfi harfine gelir.
 3. `scripts/figma/calistir/yukleyici.js` yükü okur, çalıştırır ve düğümünü siler.
 4. Kod yeniden çalışınca var olanı bulur, yalnızca değişeni yazar. Listede olmayanı silmez, adını söyler.
+
+| Betik | Ne üretir ya da denetler |
+|---|---|
+| `degiskenler.ts` | Değişkenler ve yazı stilleri |
+| `ikonlar.ts`, `cizimler.ts`, `kareler.ts`, `hareketler.ts` | İkonlar, çizimler, Tofy'nin kareleri, amblem hareketleri |
+| `bilesenler.ts <Ad>` | Bileşen kümesi. `--eski` son okumayı kullanır, `--koru` kimlikleri korur |
+| `esnek.ts <Ad>` | Dar kapta küçülme ve satıra kayma. Kümeden sonra çalışır |
+| `belge.ts`, `sayfa.ts`, `ekran.ts` | Bileşen belgesi ve notları, temel sayfa, örnek ekran |
+| `guidelines.ts` | `docs/figma/guidelines/` |
+| `ozet.ts` | Bütün metinlerin özetini Figma'dakiyle karşılaştıran yük |
+| `baglantilar.ts <web> <native>` | Storybook bağlantıları, derlenmiş iki sitenin dizininde |
+| `proplar.ts`, `eksik.ts`, `gorunus.ts` | Eksik prop, eksik çizim ve kopyaya yazılamayan görünüş farkı |
+| `gorsel.ts` | Storybook ile piksel karşılaştırması |
 
 ## Kararlar
 
@@ -76,3 +89,55 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 | Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor | Değer token'dan yazılır |
 | Markalar sayfası | Baştan sona Kerte ve Pırpır'ı anlatıyor, deneme markaları Figma'ya aktarılmaz | Storybook'ta durur |
 | VisuallyHidden | Ekranda görünmez, çizilecek bir şeyi yok | Kuralı erişilebilirlik sayfasında ve Guidelines'ta durur |
+
+## Panelde olmayan prop'lar
+
+Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
+
+| Prop | Neden |
+|---|---|
+| `value`, `items`, `options`, `days` gibi dizi ya da seçim | Figma'da liste özelliği yok. İçerik katmanda değiştirilir. Metin alanlarında `value` vardır |
+| Table'ın `stickyHeader` ve `empty`, MultiSelect'in `searchable` hâlleri | Açık ya da kaydırılmış ekranda görünür, tek karede çizilemez |
+| Popover `placement`, Sheet `size`, Stack `horizontalFrom` | Ekranın kendisine göre yerleşir, kümede ekran yok |
+| LearningImage `scene` ve `word`, SpellRow `word`, StampPress `children` | Çizim `source` özelliğinden değiştirilir ya da harfler katmanda yazılır |
+| PageHeader `character` ve `note`, SpeakButton `text` ve `character`, Avatar `city`, Image `fallback` | Örneği belge sayfasında çizilidir, ayrı varyant açılmadı |
+| DescriptionList ve ReportCard `emptyText`, Form `savingMessage` ve `savedMessage`, TimePicker `step`, Stepper ve JourneyMap `current` | Yazı ya da içerik katmanda değişir |
+| Button `fullWidth` | Figma'da `Fill container` aynı işi görür |
+
+## Bilinen farklar
+
+**Ölçü**
+
+- Satır boyu tam piksele yuvarlandığı için satır başına en çok 0,6 px. Üst üste binen satırlarda toplam 1-3 px olur: Table başlığı, Tabs, SpellRow, CoachMark, HintButton, PassportPage, Toast, SkillProgress, Calendar.
+- Rakamlar eşit enli olmadığı için saat, sayı ve yüzde kutuları 1-7 px dar ya da geniştir: ReportBars, RangeSlider, Stepper, Timestamp, Timeline, ProgressBar, NumberInput, InkCounter.
+- Yetişkin yazısının en geniş satırı (`measure`) kodda 680 px'tir. Değişken çocuk değerini, 400'ü taşır.
+- ReportBars çubuğunun eni verinin oranıdır, token değildir.
+- Calendar kodda 320 px'lik ekranda beş sütuna iner. Kümede yedi sütunludur ve 336 px'in altına inmez.
+
+**Görünüş**
+
+- Kesik çizgili "Yanlış" kartı Figma'da düz çizgilidir. Damganın kesik çizgisi boyla birlikte ölçeklenir.
+- ButtonGroup'ta odak halkası komşu düğmenin altında kalabilir: Figma'da çizim sırası odakla değişmez.
+- Button ve CopyButton etiketi ortalı kalsın diye satıra kaymaz. Uzun etiketi olan düğme genişler.
+- Dar kapta küçülmeyenler: AvatarGroup, PinInput hücreleri, Waveform, Toolbar, Pagination, HiddenObject sahnesi, NumberPad tuşları, SpellRow harfleri, PassportPage ve StampPress damgaları. Bunların boyu kodda da sabittir ya da kapsayan ekran küçülür.
+- Örneği olmayan yuva boştur: Card, Surface, Banner, Dialog, Sheet gibi içeriğini sizin koyduğunuz bileşenler.
+- DateRangePicker tek ayla çizilidir. Geniş ekrandaki iki aylı hâl belge sayfasında durur.
+
+**Serbest yerleşim**
+
+Şu parçalarda auto layout yerine yer ve bağ (constraint) kullanıldı, çünkü kodda da üst üste binerler: DateRangePicker alanı, MatchPair yüzü, StampPress mührü, Checkbox mesajı, ScrollArea çubuğu, OfflineState ve SoundWelcome sahnesi, Stepper çizgisi, Table'ın dar satırı, AudioPlayer ve ProgressBar yolu, TaskStars, SoundSettings anahtarı, PassportPage Tofy'si, Celebration yıldızları, TimePicker listesi, ReportBars çubuğu.
+
+**Kopya yerine kendi katmanı**
+
+1.736 iç parça bileşen kopyası değildir: hiçbir varyant görünüşünü tutmadığı için kendi katmanlarıyla çizilir. Renkleri ve ölçüleri yine değişkene bağlıdır.
+
+## Figma'da yerinde yapılanlar
+
+Şunlar betikte yoktur. Küme `--koru` verilmeden yeniden kurulursa elle yinelenir.
+
+- Carousel yolu kırpar ve kartları 302 px'tir. AvatarGroup harfleri büyük harf yüksekliğine göre ortalanır.
+- ActivityRow'un `time`, ListItem'ın `leading` ve `trailing`, ReportCard'ın `children` ve `action`, SplitView'in liste yuvasında örnek içerik durur.
+- ReportBars çubuğu kabıyla orantılı büyür. Skeleton'ın avatar ve düğme blokları kendi enine bağlıdır.
+- DatePicker, DateRangePicker ve TimePicker'da alan kabını doldurur, açılan panel 8 px aşağıda durur.
+- FoldCard yazısı, VisitedDays günleri ve LoadingState zemini 320 px'lik ekranda küçülür.
+- Sayfalar Storybook'un sırasındadır, bölümlerin arasında ayraç vardır.

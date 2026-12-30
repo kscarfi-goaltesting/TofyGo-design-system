@@ -484,7 +484,6 @@ export function convert(capture: Capture, component: string, target: (name: stri
           if (kid.sh === 'FILL' || kid.sv === 'FILL') hold(kid);
         }
         hold(first.parent);
-        if (process.env.ACIKLA) console.log(JSON.stringify(capture.combos[at.combo]), first.path, first.dx, first.dy, kids.map((kid) => `${kid.t}:${kid.n}[${kid.b.map((x) => Math.round(x * 10) / 10)}] ${kid.sh} op${kid.op?.[0] ?? 1}`).join(' | '), JSON.stringify({ ...first.parent, k: 0, fill: 0 }).slice(0, 260));
         problem(`serbest yerleşim: ${first.path.split('/').slice(0, -1).join('/')}`);
       } else if (!hold(first.node)) stuck.add(first.node);
     }

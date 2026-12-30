@@ -16,6 +16,7 @@ Yeni oturum buradan devam eder.
 | Hareketi olmayan bileşenlerin gerekçesi | [hareket kararları](son-tur/hareket-kararlari.md) |
 | Telefonda on dakikalık titreşim denemesi | [deneme kartı](son-tur/titresim-deneme-karti.md) |
 | Markalar: TofyGo ve iki deneme markası | [`brands/`](../brands), nasıl eklenir: [yeni marka](../kitap/baslangic/yeni-marka.md) |
+| Figma dosyası: karar, yöntem, bilinen farklar | [0024](decisions/0024-figma-dosyasi.md), [plan](figma/PLAN.md), kimlikler [durum.json](figma/durum.json) |
 | Bileşen, token, ikon ve test sayıları | [README](../README.md); kaynaktan yazılır |
 
 ## Bir sonraki oturum için
