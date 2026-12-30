@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Raw, Tags } from '../../apps/docs/figma/oku.ts';
 import type { Capture } from '../../apps/docs/figma/sahne.tsx';
 import { artNames } from './cizim-adlari.ts';
-import { matchCopy } from './kopya.ts';
+import { lookOf, matchCopy } from './kopya.ts';
 import { layout, natural, type Off } from './yerlesim.ts';
 import { root } from './yuk.ts';
 
@@ -58,6 +58,7 @@ export interface Node {
   only?: string;
   turn?: number;
   /** Kendi temasını taşıyan kutu */
+  over?: { n: string; i: number; fill?: string; stroke?: string; rad?: Bound[] }[];
   mode?: string;
   /** Kopyanın varyantı, yazıları ve ikonları */
   variant?: string;
@@ -142,6 +143,11 @@ export function convert(capture: Capture, component: string, target: (name: stri
     derived.set(name, { name, value: +value.toFixed(4), formula });
     return [+value.toFixed(4), name];
   };
+  /** Değişkenin takma adlar çözülünce kalan sayısı. */
+  const baseOf = (name: string): number | undefined => {
+    const value = Object.values(byVariable.get(name)?.values ?? {})[0] as number | { alias: string } | undefined;
+    return typeof value === 'object' ? baseOf(value.alias) : value;
+  };
   /** Ölçünün token'ı. `real` okurun gördüğü, `f` ve `o` iki izli turda okunan değerdir. */
   const size = (real: number, f: number, o: number, what: string): Bound => {
     if (Math.abs(real) < 0.01) return [0];
@@ -153,7 +159,12 @@ export function convert(capture: Capture, component: string, target: (name: stri
     if (known) return known;
     const find = (nearby: string[], last: boolean): Bound | undefined => {
       const one = sizes.filter((id) => near(fine.size[id]!, f) && near(other.size[id]!, o));
-      if (one.length) return [real, slashed(one.find((id) => id.startsWith(`${component}.`)) ?? one[0]!)];
+      if (one.length) {
+        const best = one.find((id) => id.startsWith(`${component}.`)) ?? one[0]!;
+        // Bileşen başka ailenin değişkenini kendi token'ıyla değiştirebilir (Timeline `icon`): adın değeri ekrandaki sayı olmalı.
+        const own = sizes.find((id) => id.startsWith(`${component}.`) && baseOf(slashed(id)) === real);
+        return [real, slashed(own && Math.abs((baseOf(slashed(best)) ?? real) - real) > 0.6 ? own : best)];
+      }
       const sum = (terms: [number, string][]) => near(terms.reduce((s, [k, id]) => s + k * fine.size[id]!, 0), f) && near(terms.reduce((s, [k, id]) => s + k * other.size[id]!, 0), o);
       for (const a of nearby) for (const k of [2, 0.5, -1]) if (sum([[k, a]])) return derive(real, [[k, a]]);
       for (const a of nearby) for (const b of nearby) for (const j of [1, 0.5, 2]) for (const k of [-1, 1, -2, 2, -0.5, 0.5]) if (sum([[j, a], [k, b]])) return derive(real, [[j, a], [k, b]]);
@@ -247,7 +258,12 @@ export function convert(capture: Capture, component: string, target: (name: stri
   const line = (four: Four, side: string): { width: Bound; tagged: number; other: number } => {
     const width = Number(four.p.s[`border-${side}`]);
     if (!width) return { width: [0], tagged: 0, other: 0 };
-    const id = sizes.find((x) => near(coarse.size[x]!, Number(four.c.s[`border-${side}`])));
+    const seen = Number(four.c.s[`border-${side}`]);
+    const ids = sizes.filter((x) => near(coarse.size[x]!, seen));
+    // Kaba turda başka bileşenin token'ı rastlantıyla aynı sayıyı verebilir: önce kendi token'ları, sonra ikisinin toplamı.
+    const close = ids.find((x) => nearby.includes(x)) ?? ids.find((x) => familyOf(at.path).includes(x));
+    if (!close && width > 4) for (const a of nearby) for (const b of nearby) if (a.startsWith(`${component}.`) && b.startsWith('line-width.') && near(coarse.size[a]! + coarse.size[b]!, seen) && Math.abs(fine.real[a]! + fine.real[b]! - width) < 0.01) return { width: derive(width, [[1, a], [1, b]]), tagged: fine.size[a]! + fine.size[b]!, other: other.size[a]! + other.size[b]! };
+    const id = close ?? ids[0];
     const same = sizes.find((x) => x.startsWith('line-width.') && fine.real[x] === width);
     if (!id && same) return { width: [width, slashed(same)], tagged: width, other: width };
     if (!id) problem(`kenar ${width} bağsız`);
@@ -491,7 +507,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const own = wordy.has(p.of!) && (words(p).some((word) => Object.values(text).includes(word)) || icon(p).some((name) => Object.values(icons).some((each) => each.name === name)));
     const known = own ? undefined : target(p.of!);
     if (!known) return build(inside, parent);
-    const match = matchCopy(p, known, artName);
+    const match = matchCopy(p, known, artName, at.mode);
     if (!('copy' in match)) {
       misses.push({ of: p.of!, ...match });
       return build(inside, parent);
@@ -503,11 +519,32 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const wide = known.wider[copy.index]!.box[2] - known.plain[copy.index]!.box[2] > 16;
     const node: Node = { t: 'C', n: p.name, b: box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
     if (Object.keys(copy.arts).length) node.arts = copy.arts;
+    // Zemininin rengini alan örnek (renkli düğmedeki ses dalgası): kümesinden ayrılan renk örneğin üstüne yazılır.
+    const drawn = (at.mode === 'dark' ? known.dark : known.plain)[copy.index]!;
+    const apart = new Set(lookOf(p.kids[0]!, drawn).filter((x) => /^\S+ \S+ (bg|color|border-color-top|radius-\S+) /.test(x)).map((x) => x.split(' ')[1]!));
+    // Birleşik düğmelerin içteki köşeleri düzleşir.
+    const tinted = new Set(lookOf(p.kids[0]!, drawn).filter((x) => /^\S+ \S+ (bg|color|border-color-top) /.test(x)).map((x) => x.split(' ')[1]!));
+    const round = new Set(lookOf(p.kids[0]!, drawn).filter((x) => / radius-/.test(x)).map((x) => x.split(' ')[1]!));
+    if (apart.size) {
+      const count = new Map<string, number>();
+      const over: NonNullable<Node['over']> = [];
+      const paint = (each: Node, up: string): void => {
+        const i = count.get(each.n) ?? 0;
+        if (each !== box) count.set(each.n, i + 1);
+        if ((apart.has(each.n) || (each.n === 'surface' && apart.has(up))) && (each.fill || each.stroke || each.rad)) over.push({ n: each === box ? '' : each.n, i, ...(round.has(each.n) || (each.n === 'surface' && round.has(up)) ? { rad: each.rad ?? [[0], [0], [0], [0]] } : {}), ...(each.fill && (tinted.has(each.n) || tinted.has(up)) ? { fill: each.fill } : {}), ...(each.stroke && (tinted.has(each.n) || tinted.has(up)) ? { stroke: each.stroke } : {}) });
+        each.k?.forEach((kid) => paint(kid, each.n));
+      };
+      paint(box, '');
+      if (over.length) node.over = over;
+    }
     const slots = Object.entries(copy.slots).map(([key, paths]) => [key, paths.flatMap((path) => {
       let at = inside;
       for (const i of path) at = kidsOf(at)[i]!;
       return build(at, { four: inside, lay: 'V' }) ?? [];
     })] as const);
+    // Örneğin yuvasındaki yazı dıştaki bileşenin özelliğine bağlanamaz: o zaman örnek değil, kendi katmanları kurulur.
+    const bound = (each: Node): boolean => !!(each.prop || each.only || each.t === 'S') || !!each.k?.some(bound);
+    if (slots.some(([, kids]) => kids.some(bound))) return box;
     if (slots.length) node.slots = Object.fromEntries(slots);
     if (grown.has(box)) grown.add(node);
     return node;
@@ -595,6 +632,10 @@ export function convert(capture: Capture, component: string, target: (name: stri
       }
       if (p.t === 'art') {
         node.of = p.of || p.name;
+        if (p.of?.startsWith('foto:')) {
+          const prop = Object.entries(capture.spec.arts ?? {}).find(([, art]) => art.name === p.of)?.[0];
+          if (prop) node.prop = prop;
+        }
         if (p.of?.startsWith('d:')) {
           // Dosyası olmayan şekil (balonun ucu, karekod) ekrandan alınır: `sekil/<kimlik>`.
           const known = artNames.get(p.of);
@@ -673,7 +714,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
       let lay: 'H' | 'V' = flex ? (String(p.s.dir).startsWith('column') ? 'V' : 'H') : 'V';
       if (!flex && flow.length > 1 && flow[1]!.p.box[1] < flow[0]!.p.box[1] + flow[0]!.p.box[3] - 1 && !over(flow[0]!, flow[1]!)) lay = 'H';
       // Her satırı tek parça olan sarma alt alta dizilimdir.
-      const stacked = lay === 'H' && p.s.wrap === 'wrap' && flow.length > 1 && flow.slice(1).every((kid, i) => kid.p.box[1] >= flow[i]!.p.box[1] + flow[i]!.p.box[3] - 1);
+      const stacked = lay === 'H' && String(p.s.wrap).startsWith('wrap') && flow.length > 1 && flow.slice(1).every((kid, i) => kid.p.box[1] >= flow[i]!.p.box[1] + flow[i]!.p.box[3] - 1);
       if (stacked) lay = 'V';
       node.lay = lay;
       node.k = [];
@@ -857,7 +898,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
       if (stacked) node.cross = 'MIN';
       else if (flex) {
         node.main = main === 'center' ? 'CENTER' : /end/.test(main) ? 'MAX' : main === 'space-between' ? 'SPACE_BETWEEN' : 'MIN';
-        node.cross = cross === 'center' ? 'CENTER' : /end/.test(cross) ? 'MAX' : /baseline/.test(cross) ? 'BASELINE' : 'MIN';
+        node.cross = cross === 'center' ? 'CENTER' : /end/.test(cross) ? 'MAX' : /baseline/.test(cross) && lay === 'H' ? 'BASELINE' : 'MIN';
       } else if (String(p.s.display).includes('grid') && lay === 'V') {
         if (cross === 'center' || p.s['align-content'] === 'center') node.main = 'CENTER';
         if (p.s['justify-items'] === 'center' || main === 'center') node.cross = 'CENTER';
@@ -1083,6 +1124,13 @@ export function convert(capture: Capture, component: string, target: (name: stri
     node.k?.forEach((kid) => plain(kid, hidden));
   };
   trees.forEach((tree) => plain(tree));
+  // Tek parçasını saran kök, o parça küçülünce onunla küçülür.
+  for (const tree of trees) {
+    const flow = tree.k?.filter((kid) => !kid.abs) ?? [];
+    if (tree.sv !== 'FIXED' || !tree.h?.[1]?.startsWith('olculen/') || flow.length !== 1 || flow[0]!.sv !== 'HUG' || Math.abs(flow[0]!.b[3] - tree.b[3]) > 0.6) continue;
+    tree.sv = 'HUG';
+    delete tree.h;
+  }
   // Figma'da sıra boyama sırasıdır: akışın dışındaki parça, tarayıcının boyadığı yere konur.
   let order = 0;
   const turnOf = new Map<Raw, number>();

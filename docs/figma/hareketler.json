@@ -324,6 +324,39 @@
   }
  ],
  "ButtonGroup": [],
+ "Calendar": [
+  {
+   "when": "Ay değişince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Ay ya da yıl listesi açılınca",
+   "tokens": [
+    "motion.fade",
+    "motion.toggle"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Gün seçilince",
+   "tokens": [
+    "motion.state",
+    "motion.press-in"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
  "Card": [
   {
    "when": "Basınca",
@@ -348,6 +381,30 @@
     "tilt.mark"
    ],
    "figma": "geçiş: selected false ↔ true, motion.check"
+  }
+ ],
+ "Carousel": [
+  {
+   "when": "Parmak kaydırırken",
+   "tokens": [
+    "motion.open"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Durak değişince",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
   }
  ],
  "Celebration": [
@@ -571,6 +628,24 @@
    "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   }
  ],
+ "ContextMenu": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
  "CopyButton": [
   {
    "when": "Basınca",
@@ -680,6 +755,29 @@
   }
  ],
  "DescriptionList": [],
+ "Dialog": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Açılırken içine basılınca",
+   "tokens": [],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
  "Divider": [],
  "DropdownMenu": [
   {
@@ -1414,7 +1512,67 @@
    "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   }
  ],
+ "PageHeader": [
+  {
+   "when": "Başlık yapışınca",
+   "tokens": [
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  }
+ ],
  "PagePreview": [],
+ "Pagination": [
+  {
+   "when": "Sayfa değişince",
+   "tokens": [
+    "motion.slide"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Zemin numaraya varınca",
+   "tokens": [
+    "motion.state",
+    "delay.answer"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Numaraya basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.press-out"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Azaltılmış harekette",
+   "tokens": [
+    "motion.reduced"
+   ],
+   "figma": "not: Figma önizlemesinin azaltılmış hareket hâli yoktur"
+  }
+ ],
+ "ParentGate": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.open",
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Tuşa basınca",
+   "tokens": [
+    "motion.press-in",
+    "motion.trace"
+   ],
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+  }
+ ],
  "PassportPage": [
   {
    "when": "Şehir bitince",
@@ -1790,6 +1948,31 @@
     "motion.close"
    ],
    "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+  }
+ ],
+ "Sheet": [
+  {
+   "when": "Açılınca",
+   "tokens": [
+    "motion.sheet",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Çekilirken",
+   "tokens": [
+    "motion.open"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+  },
+  {
+   "when": "Kapanınca",
+   "tokens": [
+    "motion.close",
+    "motion.fade"
+   ],
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   }
  ],
  "SideNavigation": [

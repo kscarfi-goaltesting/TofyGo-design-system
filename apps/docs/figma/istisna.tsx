@@ -30,23 +30,33 @@ export const exceptions: Record<string, Exception> = {
   // Verilen süre milisaniyedir, 0 süresizdir.
   // İkonsuz çipte seçim işaretinin yeri durur, yazı ortaya kayar: aç kapa ile anlatılamaz, iki ayrı çizimdir.
   Chip: { axes: { icon: [false, true] } },
+  // Boyunu kabın genişliği belirler: `@container` sınırı breakpoint.md (ekran başlığı) ve breakpoint.lg.
+  Breadcrumbs: { width: { narrow: 342, wide: 840 } },
+  PassportPage: { width: { narrow: 342, wide: 840 } },
+  Celebration: { width: { narrow: 342, wide: 840 } },
+  Timeline: { width: { narrow: 342, wide: 600 } },
+  // `from` en çok breakpoint.xl olabilir.
+  Stack: { width: { narrow: 342, wide: 1280 } },
+  Heading: { width: { narrow: 342, wide: 1200 }, root: '.ds-heading', wrap: (node) => <div style={{ containerType: 'inline-size', inlineSize: '100%' }}>{node}</div> },
   Banner: { ...grown('stretch'), axes: { closeAfter: [0, 60000] } },
   Dialog: layer,
   Sheet: layer,
-  AlertDialog: layer,
+  AlertDialog: { ...layer, width: { narrow: 342, wide: 600 } },
   ParentGate: layer,
   Popover: { preview: 'on' },
   DropdownMenu: { preview: 'on' },
   Tooltip: { preview: 'on' },
   ContextMenu: { preview: 'on' },
-  CoachMark: { preview: 'on' },
+  // Çerçeve gösterdiği butonu arar: boş yuvada bulamaz, örnekteki buton durur.
+  CoachMark: { preview: 'on', keep: ['children'] },
   // Yalnızca odaklanınca görünür.
   SkipLink: { preview: 'on', target: null },
   Select: picker,
   Combobox: picker,
   MultiSelect: picker,
-  DatePicker: panel,
-  DateRangePicker: panel,
+  // Takvim paneli alandan geniştir: kap panelin enindedir, yoksa son gün kesilir.
+  DatePicker: { ...panel, width: 372 },
+  DateRangePicker: { ...panel, width: 372 },
   TimePicker: panel,
   FilterBar: picker,
 };

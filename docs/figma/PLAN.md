@@ -9,9 +9,9 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | Aşama | İş | Durum |
 |---|---|---|
 | A | Figma'nın yeteneklerini denemek | Bitti |
-| B | Belge betiği, değişkenler, yazı stilleri, ikonlar | Değişkenler ve stiller bitti |
-| C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Başlamadı |
-| D | Kalan bileşenler, belge ve notlarıyla | |
+| B | Belge betiği, değişkenler, yazı stilleri, ikonlar | Bitti |
+| C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Kümeler kuruldu, belge sayfaları yeniden üretilecek |
+| D | Kalan bileşenler, belge ve notlarıyla | Sürüyor. İç içe geçme sırasıyla dört katman: 85, 43, 8 ve 3 bileşen |
 | E | Animasyonlar, temel sayfalar, Guidelines dosyaları, altı örnek ekran | |
 | F | Bağımsız denetim, yayın için kullanıcıya haber | |
 
@@ -31,6 +31,16 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 - **Çocuk ve yetişkin:** mod yoktur. Değişkende çocuk değeri durur, yetişkininki açıklamada yazar. Yazı stillerinde ikisi de vardır (`question/child`, `question/adult`).
 - **Kod adı:** yayımlanan paketin adıdır, `var(--tg-…)`. Ham token'ın kodda adı yoktur, kaynaktaki yolu yazılır.
 - **Gölge stili yoktur.** Yükseklik renkle anlatılır.
+- **`4 Hesap` koleksiyonu:** Figma iki değişkeni toplayamaz. `iç pay + çizgi` gibi değerler burada durur, formülü açıklamada yazar. `olculen/…` adlı olanın token'ı yoktur: kabın ya da ekranın genişliğinden çıkar.
+- **Ölçü nasıl bağlanır:** bileşen, her token'a ayrı bir değer verilerek üç kez çizilir. Ekrana hangi sayının geldiği hangi token'ın kullanıldığını söyler. Renk iki temada da ayrıca karşılaştırılır.
+- **Dar ve geniş hâl:** her örnek kendi kabının içinde çizilir. Yerleşimi, boşluğu ya da yazı boyu değişen bileşende `kap=narrow` ve `kap=wide` vardır.
+- **İçteki bileşen:** görünüşü en çok tutan varyantın kopyasıdır. Kümesinden ayrılan renk ve köşe kopyanın üstüne yazılır. Hiçbir varyant tutmuyorsa kendi katmanlarıyla çizilir.
+- **Seçmeli parça:** aç kapa özelliğinin adı `prop?` olur. Verilmeyince kendi yazısı görünen prop seçmeli değildir, örneği o yazıdır.
+- **Yuva:** `ReactNode` alan prop bir slottur. Örneğin yuvasındaki yazı dıştaki bileşenin özelliğine bağlanamaz, o yüzden böyle bir kopya kendi katmanlarıyla kurulur (AudioPlayer içindeki kart).
+- **Çizim ve resim:** Tofy, amblem ve damga oranıyla büyür. Resmin oranı kilitlidir, eni değişince boyu da değişir.
+- **Birleşim sınırı:** bir kümede en çok 120 varyant kurulur. Başka bileşenin içinde geçen hâller `scripts/figma/ek.json` ile eklenir.
+- **Görünüşü değiştirmeyen prop** (`animated`, `delayed`, `required` gibi) sağ panele çıkmaz, notta yazar.
+- **Karşılaştırma:** ölçüler kurulumda, görüntüler `scripts/figma/gorsel.ts` ile denetlenir.
 
 ## Denemelerin sonucu (29 Aralık 2026)
 
@@ -54,3 +64,8 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 | Satır aralığını oran token'ına bağlamak | Figma değişkeni piksel okuyor | `boyut × oran` piksel değişkeni. Hesabı ve oran token'ı açıklamadadır |
 | Dev Mode'a bağlantı eklemek (`addDevResourceAsync`) | Araç desteklemiyor | Storybook bağlantıları notta ve bileşenin belge bağlantısında |
 | `transition` ve `typography` türü | Figma'da birleşik değişken yok | Hareket üç değişken, yazı beş değişken ve bir stil |
+| Boyu `inherit` olan kesirli satır | Figma satır boyunu tam piksele yuvarlar (23,4 → 24) | Satır başına en çok 0,6 px fark kalır |
+| Eşit enli rakam | Figma'da `tabular-nums` açılamıyor | Saat ve sayı 1-7 px farklı durur, kutusu aynıdır |
+| `text-wrap: balance` | Figma'da yok | Uzun başlık ve açıklama başka yerden bölünebilir |
+| Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor | Değer token'dan yazılır |
+| VisuallyHidden | Ekranda görünmez, çizilecek bir şeyi yok | Kuralı erişilebilirlik sayfasında ve Guidelines'ta durur |

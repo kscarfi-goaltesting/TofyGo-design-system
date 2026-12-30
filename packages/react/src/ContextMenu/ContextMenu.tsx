@@ -5,13 +5,14 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { ListContext } from '../internal/list.ts';
 import { MenuLayer, type MenuLayerProps } from '../internal/menu.tsx';
+import { PreviewContext } from '../internal/preview.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface ContextMenuProps extends CoreContextMenuProps, WebProps<HTMLDivElement> {}
 
 export function ContextMenu({ children, label, items, size = 'md', testID, className, id, ref }: ContextMenuProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(use(PreviewContext));
   const [start, setStart] = useState<MenuLayerProps['start']>(true);
   /** Sağ tıklanan nokta. Görünen butonla açıldıysa yoktur, menü butonun yanında durur. */
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);

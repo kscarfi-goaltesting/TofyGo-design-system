@@ -33,7 +33,7 @@ const scene = (theme: 'light' | 'dark', without?: string) => (
   <StrictMode>
     <AppProvider theme={theme} audience="child" contrast="normal" motion="reduce" locale="en" className="figma-scope">
       {combos.map((combo, i) => (
-        <div key={i} data-case={i} style={{ inlineSize: `calc(${widthOf(combo)}px + var(--extra, 0px))`, marginBlockEnd: 24, position: 'relative', blockSize: spec.height?.(combo), display: spec.height?.(combo) ? 'grid' : spec.fit ? 'flex' : undefined, alignItems: spec.fit ? 'start' : undefined, '--ds-screen-height': '100%' } as CSSProperties}>
+        <div key={i} data-case={i} style={{ containerType: 'inline-size', inlineSize: `calc(${widthOf(combo)}px + var(--extra, 0px))`, marginBlockEnd: 24, position: 'relative', blockSize: spec.height?.(combo), display: spec.height?.(combo) ? 'grid' : spec.fit ? 'flex' : undefined, alignItems: spec.fit ? 'start' : undefined, '--ds-screen-height': '100%' } as CSSProperties}>
           {spec.draw({ ...combo, ...spec.text, ...(without ? { [without]: undefined } : {}) }, (id) => (id === without ? undefined : slot(id)))}
         </div>
       ))}
