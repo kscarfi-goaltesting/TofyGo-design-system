@@ -3,7 +3,7 @@
 // Yazısı olmayan parça (logo, ikon, damga) esnemez. Doğal boydaki görünüm değişirse geri alınır ve `kept` listesine yazılır.
 // Gizli parça da sırayı tutar: kopyada bulunan yer bileşende aynı yerdir.
 figma.skipInvisibleInstanceChildren = false;
-const temp = await figma.getNodeByIdAsync('1:2');
+const temp = (figma.root.children.find((x) => x.name === 'yük (geçici)') ?? Object.assign(figma.createPage(), { name: 'yük (geçici)' }));
 await temp.loadAsync();
 const key0 = digest(JSON.stringify(data));
 let mark = temp.children.find((n) => n.name.startsWith(`ilerleme.esnek.${key0}.`));
@@ -58,6 +58,14 @@ for (; index < data.sets.length; index++, done = 0) {
   while (page.type !== 'PAGE') page = page.parent;
   await page.loadAsync();
   const all = set.type === 'COMPONENT_SET' ? set.children : [set];
+  // Kabına yaslanan kutunun boyu değişkene bağlıysa kap büyüyünce yerinde kalır (kartın odak halkası). Çizim taşıyan kutu oranını korur, ona dokunulmaz.
+  if (!/^(SafeAreaScreen|CharacterStage|StampPress|AppOpening|Surface|Celebration|Image)$/.test(set.name)) {
+    for (const n of set.findAllWithCriteria({ types: ['FRAME'] })) {
+      if (n.id.startsWith('I') || n.layoutPositioning !== 'ABSOLUTE' || !n.constraints) continue;
+      if (n.boundVariables?.width && n.constraints.horizontal === 'STRETCH') n.setBoundVariable('width', null);
+      if (n.boundVariables?.height && n.constraints.vertical === 'STRETCH') n.setBoundVariable('height', null);
+    }
+  }
   for (; done < all.length; done++) {
     if (outOfTime()) return save(), { ...report, index, of: data.sets.length, done: false };
     const c = all[done];

@@ -1,7 +1,7 @@
 // Tofy'nin hareketlerini kare dizisi olarak kurar: her kare tek görselin bir gözünü gösterir, HOLD ile sırası gelince görünür.
 // Önce `kareler.ts` görselleri hazırlar, `upload_assets` onları geçici sayfaya koyar. Var olan hareket yeniden kurulmaz.
 // data.list: [ad, saniye, döner mi, sütun, satır, duran kare, kare sayısı, görselin sha1 başı, açıklama]
-const yuk = await figma.getNodeByIdAsync('1:2'); await yuk.loadAsync();
+const yuk = (figma.root.children.find((x) => x.name === 'yük (geçici)') ?? Object.assign(figma.createPage(), { name: 'yük (geçici)' })); await yuk.loadAsync();
 const page = await figma.getNodeByIdAsync('10:6'); await page.loadAsync();
 const out = { ids: {}, layers: 0 }; const hold = { type: 'HOLD' }; const v = (value) => ({ type: 'FLOAT', value });
 for (const [n, [name, seconds, loop, cols, rows, still, count, hash, about]] of data.list.entries()) {

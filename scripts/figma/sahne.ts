@@ -43,7 +43,8 @@ export async function openStage() {
       await page.waitForTimeout(1500);
       now = await page.evaluate(() => document.body.textContent!.length);
     }
-    await page.waitForTimeout(300);
+    // Bekleme işareti hemen değil, `loadingShow` kadar sonra gelir: okuma onu da görmelidir.
+    await page.waitForTimeout(1200);
   };
   /** Fare ve klavye durumları tarayıcının kendi sınıflarıyla verilir. */
   const force = async ({ target, focus }: Capture['spec'], combos: Capture['combos']) => {

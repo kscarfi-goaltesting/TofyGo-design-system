@@ -167,7 +167,10 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const rest = ids.filter((id) => !round.includes(id));
     if (terms.length > 1 && ids.some((id) => /^offset\.(?!focus)/.test(id))) return false;
     if (round.length > 1 || (round.length && !rest.every((id) => /^(offset\.focus|line-width\.)|\.(inset|ring|halo|padding)(\.|$)/.test(id)))) return false;
-    return terms.length < 3 || ids.filter((id) => byId.get(id)?.layer === 'component').length > 1;
+    if (terms.length < 3) return true;
+    // Üçüncü terim ya çizgi ya odak payıdır ya da iki yandan da düşülür.
+    const [, [k], [j, last]] = terms as [[number, string], [number, string], [number, string]];
+    return ids.filter((id) => byId.get(id)?.layer === 'component').length > 1 && (/^(offset\.focus|line-width\.)/.test(last) || (k === j && k < 0));
   };
   /** Ölçünün adı aynı türdeki kendi token'ında aranır: `min()` ile sınırlanan boyda iz okunmaz, sayı tutar. */
   const kinds: [RegExp, RegExp][] = [
@@ -306,19 +309,27 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const same = sizes.find((x) => x.startsWith('line-width.') && fine.real[x] === width);
     if (!id && same) return { width: [width, slashed(same)], tagged: width, other: width };
     if (!id) problem(`kenar ${width} bağsız`);
-    return id ? { width: [width, slashed(id)], tagged: fine.size[id]!, other: other.size[id]! } : { width: [width], tagged: width, other: width };
+    return id ? { width: [width, slashed(id)], tagged: fine.size[id]!, other: other.size[id]! } : { width: loner('cizgi', width), tagged: width, other: width };
   };
   const num = (four: Four, name: string, what = name): Bound | undefined => {
     const value = four.p.s[name];
     if (typeof value !== 'number' || typeof four.f.s[name] !== 'number') return undefined;
     return size(value, four.f.s[name], Number(four.o.s[name]), what);
   };
+  /** Kaynakta token'sız yazılmış ölçü: aynı sayı tek bir "ölçülen değer" değişkenini paylaşır. */
+  const loner = (kind: string, value: number, stored = value): Bound => {
+    const name = `olculen/${kind}-${String(stored).replace('.', '-')}`;
+    derived.set(name, { name, value: stored, formula: '' });
+    return [value, name];
+  };
   const opacity = ({ p, f, o }: Four): Bound | undefined => {
     const value = Number(p.s.opacity);
     const id = idsOf('number').find((x) => Math.abs(fine.number[x]! - Number(f.s.opacity)) < 0.0000011 && Math.abs(other.number[x]! - Number(o.s.opacity)) < 0.0000011);
     if (id) return [value, slashed(id)];
-    if (value !== 0 && value !== 1) problem(`opaklık ${value} bağsız`);
-    return value === 1 ? undefined : [value];
+    // 0,95'in üstü bitmek üzere olan bir geçiştir.
+    if (value > 0.95) return undefined;
+    if (value !== 0) problem(`opaklık ${value} bağsız`);
+    return value === 0 ? [value] : loner('opaklik', +value.toFixed(3), Math.round(value * 100));
   };
   const { text = {}, icons = {} } = capture.spec;
 
@@ -747,7 +758,9 @@ export function convert(capture: Capture, component: string, target: (name: stri
           const of = (map: Record<string, string>, list: unknown) => String(list).split('|').map((one) => map[one]);
           const [mine, theirs] = [of(fine.color, four.f.s.dyes), of(other.color, four.o.s.dyes)];
           if (mine.every((one, i) => one && one === theirs[i])) node.dyes = mine.map((one) => slashed(one!));
-        } else if (p.of?.endsWith('/inherit') || p.of === 'emblem-flat') {
+        }
+        // Parçalarının rengi token'a varmayan pati izi yazının rengindedir (dolu butondaki bekleme işareti).
+        if (!node.fill && !node.dyes && (p.of?.endsWith('/inherit') || p.of === 'emblem-flat')) {
           const fill = color(four, 'color', 'çizim rengi');
           if (fill) node.fill = fill;
         }
@@ -911,8 +924,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
             const top = Math.min(...r.map((x) => x.b[1]));
             const wide = Math.max(...r.map((x) => x.b[0] + x.b[2])) - left;
             const steps = r.slice(1).map((x, i) => x.b[0] - r[i]!.b[0] - r[i]!.b[2]);
-            const gap: Bound | undefined = between && steps.every((x) => Math.abs(x - between[0]) < 0.6) ? between : steps.length && steps.every((x) => Math.abs(x - steps[0]!) < 0.6) && Math.abs(steps[0]!) > 0.6 ? [+steps[0]!.toFixed(2)] : undefined;
-            if (gap && !gap[1] && gap[0]) problem(`satır aralığı ${gap[0]} bağsız`);
+            const gap: Bound | undefined = between && steps.every((x) => Math.abs(x - between[0]) < 0.6) ? between : steps.length && steps.every((x) => Math.abs(x - steps[0]!) < 0.6) && Math.abs(steps[0]!) > 0.6 ? size(+steps[0]!.toFixed(2), +steps[0]!.toFixed(2), +steps[0]!.toFixed(2), 'satır aralığı') : undefined;
             return { t: 'F', n: 'row', b: [left, top, wide, Math.max(...r.map((x) => x.b[1] + x.b[3])) - top], lay: 'H', sh: r.some((x) => x.sh === 'FILL') || grows ? 'FILL' : 'HUG', sv: 'HUG', ...(gap ? { gap } : {}), cross: r.every((x) => Math.abs(x.b[1] + x.b[3] / 2 - (r[0]!.b[1] + r[0]!.b[3] / 2)) < 1) && r.some((x) => Math.abs(x.b[3] - r[0]!.b[3]) > 1) ? 'CENTER' : 'MIN', k: r };
           }),
           ...node.k.filter((k) => k.abs),
@@ -1078,14 +1090,18 @@ export function convert(capture: Capture, component: string, target: (name: stri
         // Tarayıcı çizginin uzaklığını da tam piksele yuvarlar: iri turdan okunur.
         const away = sizes.find((x) => near(coarse.size[x]!, Number(four.c.s['outline-offset'])));
         const offset: Bound = [Number(p.s['outline-offset']), ...(away ? [slashed(away)] : [])] as Bound;
-        const inward = offset[0] < 0 && sizes.some((x) => near(-coarse.size[x]!, Number(four.c.s['outline-offset'])));
+        const inward = offset[0] < 0 ? sizes.find((x) => near(-coarse.size[x]!, Number(four.c.s['outline-offset']))) : undefined;
         if (!id || (offset[0] && !away && !inward)) problem('odak halkası bağsız');
         const stroke = color(four, 'outline-color', 'odak rengi');
         const grown = rad.map(([r, name]): Bound => {
-          if (!r || !name || !away) return [r];
+          // İçeri çizilen halkanın köşesi kenarınkinden çizginin kalınlığı kadar dardır; hap biçim hap kalır.
+          if (r && name && inward && (name === 'radius/full' || r >= 9999)) return [r, name];
+          if (r && name && inward && !derived.has(name)) return derive(r + offset[0], [[1, name.replaceAll('/', '.')], [-1, inward]]);
+          const step = away ?? inward;
+          if (!r || !name || !step) return [r];
           const own = derived.get(name);
-          if (!own) return derive(r + offset[0], [[1, name.replaceAll('/', '.')], [1, away]]);
-          const sum = { name: `${name}_${away.replaceAll('.', '-')}`, value: own.value + offset[0], formula: `${own.formula} + ${away}` };
+          if (!own) return derive(r + offset[0], [[1, name.replaceAll('/', '.')], [1, step]]);
+          const sum = { name: `${name}_${inward ? 'eksi-' : ''}${step.replaceAll('.', '-')}`, value: own.value + offset[0], formula: `${own.formula || name} ${inward ? '−' : '+'} ${step}` };
           derived.set(sum.name, sum);
           return [sum.value, sum.name];
         });
@@ -1216,6 +1232,13 @@ export function convert(capture: Capture, component: string, target: (name: stri
   const bounded = (node: Node) => {
     node.k = node.k?.map((kid): Node => {
       bounded(kid);
+      // Kendi özelliği olan yazı başka bir anahtarla kapanmaz: ikon kapanınca bağlantının adı da kayboluyordu.
+      if (kid.t === 'T' && kid.prop && kid.only && kid.only !== kid.prop) delete kid.only;
+      // Metin özelliği bağlanınca Figma elle verilen alt çizgiyi siler; stilden gelen çizgi kalır (`degiskenler.ts`).
+      if (kid.t === 'T' && kid.prop && kid.deco && kid.style) {
+        kid.style = `link/${kid.style === 'label' ? 'standalone' : 'inline'}${kid.deco[0] > 2 ? '-hover' : ''}`;
+        delete kid.deco;
+      }
       const limits = (['minW', 'maxW', 'minH', 'maxH'] as const).filter((key) => kid[key]);
       if (kid.t !== 'T' || !limits.length) return kid;
       const { only } = kid;
@@ -1289,6 +1312,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
     let raw = source.get(node)?.p;
     // Tek parçalı sargı ağaçta içindekiyle birleşir: katman sırası sargıda yazılı olabilir.
     for (let up = raw && above.get(raw); raw && up?.kids.length === 1 && up.box.every((x, i) => Math.abs(x - raw!.box[i]!) < 0.6); up = above.get(up)) if (!Number.isNaN(Number(up.s.z))) raw = up;
+    // Başka kümeden kopyalanan parçanın kaynağı yoktur: kabını dolduran zemin yine arkada boyanır.
+    if (!raw && node.t === 'R' && node.abs?.every((side) => side === 'STRETCH') && /^(before|state)$/.test(node.n)) return [node.n === 'state' ? -2 : -1, 0];
     if (!raw) return node.n === 'focus-ring' ? [99, 0] : [0, node.k?.length ? level(node.k[0]!)[1] : 0];
     const { z, position, transform, opacity } = raw.s;
     const own = Number.isNaN(Number(z)) ? 0 : Number(z);
@@ -1309,6 +1334,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
       delete node.k[0]!.w;
     }
     for (const kid of node.k ?? []) {
+      // Kaynakta iki satıra inen kod kutusu (code): yazı kutunun enini doldurur, yoksa tek satıra açılıp taşar.
+      if (node.n === 'code' && node.sh === 'FIXED' && kid.t === 'T' && kid.sh === 'HUG' && kid.b[3] > 1.6 * Number(source.get(kid)?.p.s['line-height'] ?? Infinity)) kid.sh = 'FILL';
       if (kid.t === 'F' && kid.sh === 'HUG' && !kid.abs && node.lay === 'V') {
         const words = kid.k?.find((one) => one.n === 'text' && one.t === 'F' && one.sh === 'HUG');
         if (kid.n === 'choice' && words) [kid, words].forEach((one) => (one.sh = 'FILL'));

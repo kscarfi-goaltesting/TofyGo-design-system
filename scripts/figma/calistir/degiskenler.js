@@ -78,6 +78,11 @@ for (const w of data.textStyles) {
   for (const [field, name] of Object.entries(w.bind)) if (s.boundVariables?.[field]?.id !== byName.get(name).id) s.setBoundVariable(field, byName.get(name));
   const missing = Object.keys(w.bind).filter((field) => !s.boundVariables?.[field]);
   if (missing.length) report.errors.push(`${w.name}: bağlanmadı ${missing.join(', ')}`);
+  if (w.underline) {
+    s.textDecoration = 'UNDERLINE';
+    s.textDecorationThickness = { unit: 'PIXELS', value: w.underline[0] };
+    s.textDecorationOffset = { unit: 'PIXELS', value: w.underline[1] };
+  }
   report.styles[w.name] = s.id;
 }
 return report;

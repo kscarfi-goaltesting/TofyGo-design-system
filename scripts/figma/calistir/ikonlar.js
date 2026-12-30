@@ -16,6 +16,7 @@ for (const group of data.groups) {
   }
   const grid = childOf(box, 'ikonlar', () => figma.createAutoLayout('HORIZONTAL', { layoutWrap: 'WRAP', itemSpacing: 24, counterAxisSpacing: 24 }));
   grid.fills = [];
+  for (const [node, key] of [[box, 'itemSpacing'], [grid, 'itemSpacing'], [grid, 'counterAxisSpacing']]) node.setBoundVariable(key, await variable('space/md'));
   grid.resize(24 * 24, grid.height);
   grid.layoutSizingHorizontal = 'FIXED';
   grid.layoutSizingVertical = 'HUG';

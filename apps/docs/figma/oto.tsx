@@ -228,21 +228,27 @@ export async function auto(name: string): Promise<FigmaSpec> {
   // 5. Etkileşim: bileşenin kendi basılan parçası
   // Belgedeki hâl tablosu hangi parçayı gösteriyorsa Figma'daki hâl de onundur.
   const row = stateRows[name];
-  const target = own.target === undefined ? row?.target ?? await pressable(element(extra), wide, own.root) : (own.target ?? undefined);
+  // Ancak olay verilince basılan bileşende (WordCard `onPress`) hâller olayın açık olduğu varyantlarındır.
+  const event = Object.keys(axes).find((key) => /^on[A-Z]/.test(key));
+  const still = own.target === undefined ? await pressable(element(extra), wide, own.root) : (own.target ?? undefined);
+  const lively = still === undefined && own.target === undefined ? event : undefined;
+  const target = own.target === null ? undefined : row?.target ?? still ?? (lively ? await pressable(element({ ...extra, [lively]: true }), wide, own.root) : undefined);
   // Kendi `state` prop'u olan bileşende (Stamp) eksen odur, basılma durumu yoktur.
   const ownState = 'state' in axes;
   const states: State[] = own.target === null || target === undefined || ownState ? [] : ['hover', ...(row?.field ? [] : (['pressed'] as const)), 'focus'];
   const most = own.most ?? 120;
-  const draft: FigmaSpec = { axes, states, interactive: ({ disabled, loading }) => disabled !== true && loading !== true, width, draw: () => null };
+  const draft: FigmaSpec = { axes, states, interactive: (combo) => combo.disabled !== true && combo.loading !== true && (!lively || combo[lively] === true), width, draw: () => null };
   const base0 = combosOf(draft)[0]!;
   const far = (combo: Combo) => Object.entries(combo).reduce((sum, [key, value]) => sum + (value === base0[key] ? 0 : own.rare?.includes(key) && axes[key]!.indexOf(value as Value) > 1 ? 2 : 1), 0);
   const all = combosOf(draft);
   let depth = Object.keys(base0).length;
   while (depth > 1 && all.filter((combo) => far(combo) <= depth).length > most) depth--;
+  // Belgenin hâl tablosu durumla hâli çarpar: o hücrelerin varyantı her zaman vardır.
+  const tabled = (combo: Combo) => Object.entries(combo).every(([key, value]) => value === base0[key] || ['status', 'state', 'disabled'].includes(key));
   const extraCombos = new Set(new URLSearchParams(location.search).getAll('ek'));
   return {
     ...draft,
-    only: (combo) => far(combo) <= depth || extraCombos.has(Object.entries(combo).map(([key, value]) => `${key}=${value}`).join(', ')),
+    only: (combo) => far(combo) <= depth || tabled(combo) || extraCombos.has(Object.entries(combo).map(([key, value]) => `${key}=${value}`).join(', ')),
     text,
     optionalText,
     shown: [...removable, ...Object.keys(own.text ?? {})],
@@ -269,7 +275,9 @@ async function pressable(node: ReactNode, width: number | 'fit', root?: string):
   const top = rootOf(box.querySelector('[data-case]'), root);
   const parts = 'button, a[href], input:not([type="hidden"]), textarea, select, [role="slider"], [role="tab"], [tabindex="0"]';
   const found = top?.matches(parts) ? top : [...(top?.querySelectorAll(parts) ?? [])].find((el) => !el.matches('[data-disabled], :disabled'));
-  const answer = !found ? undefined : found === top ? ':scope' : [...found.classList].find((x) => x.startsWith('ds-')) ? `.${[...found.classList].find((x) => x.startsWith('ds-'))!}` : found.tagName.toLowerCase();
+  // Bütünü basılan kartta düğme görünmez bir örtüdür, hâli kartın kendisi taşır.
+  const lone = found && getComputedStyle(found).position === 'absolute';
+  const answer = !found ? undefined : found === top || (lone && top?.matches('.ds-press')) ? ':scope' : [...found.classList].find((x) => x.startsWith('ds-')) ? `.${[...found.classList].find((x) => x.startsWith('ds-'))!}` : found.tagName.toLowerCase();
   own.unmount();
   box.remove();
   return answer;
