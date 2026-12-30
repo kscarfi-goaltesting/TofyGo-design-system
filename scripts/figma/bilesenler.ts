@@ -23,22 +23,29 @@ interface Moment { when: string; what: string; tokens: string[] }
 const momentsOf = async (name: string) => ((await import(new URL(`apps/docs/src/components/${name}/${name}.doc.ts`, root).href)) as { default: { motion?: { moments?: Moment[] } } }).default.motion?.moments ?? [];
 /** Dokununca değişen seçenekler ve kaydı: hangi sözcük açar, hangisi kapatır. */
 const toggles: Record<string, [on: RegExp, off: RegExp]> = {
-  open: [/açıl/i, /kapan/i],
+  open: [/açıl|süzgece basılır/i, /kapan|süzgece basılır/i],
   checked: [/işaretlen|seçil|seçin|açıl|değiş/i, /işaret kalk|kapan|değiş/i],
-  selected: [/seçil|seçin|değiş/i, /kalk|bırakıl|değiş/i],
+  selected: [/seçil|seçin|değiş|açılınca/i, /kalk|bırakıl|değiş|kapanınca/i],
+  flipped: [/^dokununca/i, /^dokununca/i],
+  playing: [/ses başla/i, /ses (bit|dur)/i],
+  showDetail: [/satıra basınca/i, /geri dönünce/i],
   collapsed: [/daral|değiş|kapan/i, /genişle|değiş|açıl/i],
 };
 const low = (text: string) => text.toLocaleLowerCase('tr');
 const pace = (moment: Moment | undefined) => {
-  const id = moment?.tokens.find((token) => /^motion\.(?!reduced)/.test(token) && / ms/.test(valueOf(token)));
+  const id = moment?.tokens.includes('motion.open') ? 'motion.open' : moment?.tokens.find((token) => /^motion\.(?!reduced)/.test(token) && / ms/.test(valueOf(token)));
   return id ? { id, ...motion(id) } : undefined;
 };
 /** Kaydın Figma'daki karşılığı: `docs/figma/hareketler.json`. */
+/** Kendi kendine dönen bileşenler: Figma Motion ile kurulu. */
+const looping = new Set(['Spinner', 'Skeleton']);
 const counterparts: Record<string, { when: string; tokens: string[]; figma: string }[]> = {};
 
 /** Fare, basma, klavye ve açma kapama geçişleri. */
 function wiresOf(combo: Combo, exists: (key: string) => boolean, moments: Moment[]) {
   const to = (state: string) => keyOf({ ...combo, state });
+  // Bırakınca geri gelişin süresi kayıttaki ikinci token'dır: satırlar `trace`, butonlar `press-out` ile döner.
+  const back = moments.find(({ when, tokens }) => touched.test(low(when)) && tokens[0] === 'motion.press-in')?.tokens[1] === 'motion.trace' ? trace! : pressOut;
   const wire = (trigger: object, state: string, move = trace!) => ({ trigger, to: to(state), ...move });
   const enter = { type: 'MOUSE_ENTER', delay: 0 };
   const leave = { type: 'MOUSE_LEAVE', delay: 0 };
@@ -48,7 +55,7 @@ function wiresOf(combo: Combo, exists: (key: string) => boolean, moments: Moment
   const all = {
     default: [wire(enter, 'hover'), wire(down, 'pressed', pressIn), wire(tab, 'focus', fade)],
     hover: [wire(leave, 'default'), wire(down, 'pressed', pressIn)],
-    pressed: [wire(up, 'hover', pressOut), wire(leave, 'default', pressOut)],
+    pressed: [wire(up, 'hover', back), wire(leave, 'default', back)],
     focus: [wire(tab, 'default', fade), wire(down, 'pressed', pressIn)],
   }[String(combo.state)];
   const list: { trigger: object; to: string; duration: number; ease: number[] }[] = (all ?? []).filter((x) => exists(x.to));
@@ -70,19 +77,25 @@ function wiresOf(combo: Combo, exists: (key: string) => boolean, moments: Moment
   }
   return list;
 }
+const touched = /(?<!ekrana |yere |harfe |yeniden |içine )(basınca|basılır|basılınca|dokununca|tutunca)/;
 function counterpart(shot: Capture, { when: given, tokens }: Moment): string {
   const when = low(given);
   const states = shot.spec.states ?? [];
   const axes = shot.spec.axes ?? {};
   if (/azalt/i.test(when)) return 'not: Figma önizlemesinin azaltılmış hareket hâli yoktur';
-  if (/^(tuşa |butona |satıra |karta )?(basınca|dokununca)/i.test(when) && states.includes('pressed')) return `geçiş: default → pressed, MOUSE_DOWN, ${tokens[0]}`;
   if (/^bırak/i.test(when) && states.includes('pressed')) return `geçiş: pressed → hover, MOUSE_UP, ${tokens[0]}`;
   if (/odak/i.test(when) && states.includes('focus')) return 'geçiş: default → focus, Tab';
   if (/üstüne|gezin/i.test(when) && states.includes('hover')) return 'geçiş: default → hover, MOUSE_ENTER';
   for (const [axis, [on, off]] of Object.entries(toggles)) if (axes[axis] && (on.test(when) || off.test(when))) return `geçiş: ${axis} false ↔ true, ${tokens[0]}`;
+  if (touched.test(when) && states.includes('pressed')) return `geçiş: default → pressed, MOUSE_DOWN, ${tokens.find((token) => token === 'motion.press-in') ?? 'motion.press-in'}`;
+  if (/^beklerken|^bekleme/.test(when) && looping.has(shot.name)) return 'Figma Motion: kendi kendine döner';
   const status = ['status', 'state', 'phase', 'tone', 'value', 'done', 'visible', 'loading'].find((axis) => axes[axis]);
   if (/bekle|yükle|playing|sürerken/i.test(when) && axes.loading) return 'varyant: loading, Figma Motion ile döner';
   if (status) return `varyant: ${status}. Değeri uygulama verir, önizlemede sağ panelden seçilir`;
+  if (/dar pencerede/.test(when)) return 'not: telefonda Sheet biçimini alır, o hâl Sheet kümesindedir';
+  if (/ekrana dokununca|içine basılınca/.test(when)) return 'not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur';
+  if (touched.test(when)) return 'not: basılan parça başka bir bileşenin kopyasıdır, hareketi o kümededir';
+  if (/gelin|gelir|geliş|gelirken|kapan|açıl|belir|çıkınca|yüklenin|kalmayınca|gidince/.test(when)) return 'not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz';
   return 'not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur';
 }
 
@@ -122,6 +135,9 @@ function payload(shot: Capture, moments: Moment[]) {
 const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 // `--eski`: sayfa yeniden okunmaz, son okunan kullanılır. `--koru`: Figma'daki varyantların kimliği korunur, içleri yenilenir.
 const old = process.argv.includes('--eski');
+// `--gecis`: küme kurulmaz, yalnız varyantların arasındaki prototip bağlantıları denetlenip yenilenir.
+const onlyWires = process.argv.includes('--gecis');
+const wiring: { set: string; name: string; wires: unknown[] }[] = [];
 mkdirSync(outDir, { recursive: true });
 const stage = old ? undefined : await openStage();
 try {
@@ -132,11 +148,16 @@ try {
     const moments = await momentsOf(name);
     const { data, problems } = payload(shot, moments);
     counterparts[name] = moments.map((moment) => ({ when: moment.when, tokens: moment.tokens, figma: counterpart(shot, moment) }));
+    if (onlyWires) {
+      wiring.push({ set: state.bilesenler[name]!.id, name, wires: data.variants.filter(({ wires }) => wires.length).map(({ key, wires }) => [key, wires]) });
+      continue;
+    }
     const counts = new Map<string, number>();
     for (const { path, what } of problems) counts.set(`${path}: ${what}`, (counts.get(`${path}: ${what}`) ?? 0) + 1);
     const { files } = writePayload(`bilesen-${idOf(name)}`, ['kur', 'bilesen'], process.argv.includes('--koru') ? { ...data, keep: true } : data);
     console.log(`${name}: ${data.variants.length} hâl, ${data.derived.length} hesap, ${files.length} parça`, [...counts].slice(0, 12).map(([what, n]) => `${what} ×${n}`));
   }
+  if (onlyWires) console.log('gecisler', wiring.length, writePayload('gecisler', ['gecisler'], { sets: wiring }).files.length);
   const before = existsSync(ledger) ? (JSON.parse(readFileSync(ledger, 'utf8')) as typeof counterparts) : {};
   writeFileSync(ledger, `${JSON.stringify(Object.fromEntries(Object.entries({ ...before, ...counterparts }).sort(([a], [b]) => a.localeCompare(b, 'en'))), null, 1)}\n`);
 } finally {

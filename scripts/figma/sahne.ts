@@ -81,8 +81,11 @@ export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name
   const shot = await stage.page.evaluate(() => window.capture());
   if (!combos.some(({ state }) => state)) return shot;
   // Görünüşü değiştirmeyen durum varyant olmaz.
-  const seen = new Map(combos.map((combo, i) => [JSON.stringify(combo), JSON.stringify(shot.plain[i])]));
-  const keep = combos.map((combo, i) => combo.state === 'default' || seen.get(JSON.stringify({ ...combo, state: 'default' })) !== JSON.stringify(shot.plain[i]));
+  // Kimlik, durum işareti ve küsurat görünüş değildir.
+  const look = (raw: unknown) => JSON.stringify(raw, (key, value: unknown) => (key === 'props' || key === 'data' ? undefined : typeof value === 'number' ? Math.round(value * 10) / 10 : value));
+  const seen = new Map(combos.map((combo, i) => [JSON.stringify(combo), look(shot.plain[i])]));
+  // Basılamayan satır odak da almaz: `onPress` yoksa yalnız durağan hâli vardır.
+  const keep = combos.map((combo, i) => combo.state === 'default' || (combo.onPress !== false && seen.get(JSON.stringify({ ...combo, state: 'default' })) !== look(shot.plain[i])));
   const states = (spec.states ?? []).filter((state) => combos.some((combo, i) => keep[i] && combo.state === state));
   const pick = <T,>(list: T[]) => list.filter((_, i) => keep[i]);
   // Bileşenin kendi `state` prop'u (Stamp) eksendir, kalır.

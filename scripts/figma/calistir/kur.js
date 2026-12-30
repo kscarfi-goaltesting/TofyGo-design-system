@@ -25,7 +25,7 @@ let set;
       v.hiddenFromPublishing = true;
       for (const platform of ['WEB', 'ANDROID', 'iOS']) v.setVariableCodeSyntax(platform, formula ? `calc(${formula})` : 'auto');
     }
-    const text = formula ? `Hesap: ${formula}. Token değişince betik yeniden yazar.` : 'Ölçülen değer: kodda kaba ya da ekrana bakan bir formülden gelir, token değildir.';
+    const text = formula ? `Hesap: ${formula}. Token değişince betik yeniden yazar.` : 'Ölçülen değer: ya kaba ve ekrana göre hesaplanır ya da kuralı token\'lardan çıkarılamadı. Kaynağı bileşenin CSS dosyasıdır.';
     if (v.description !== text) v.description = text;
     const [mode] = Object.keys(v.valuesByMode);
     if (v.valuesByMode[mode] !== value) v.setValueForMode(mode, value);

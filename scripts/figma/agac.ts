@@ -157,6 +157,28 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const value = Object.values(byVariable.get(name)?.values ?? {})[0] as number | { alias: string } | undefined;
     return typeof value === 'object' ? baseOf(value.alias) : value;
   };
+  /**
+   * Rastlantı: üç token'lı ya da türü karışık toplam sayıyı tutturur ama kural değildir (`radius.card − 2 × radius.control.xs + …`).
+   * Köşe yalnız köşeyle, odak payıyla, çizgiyle ya da bileşenin kendi iç payıyla toplanır. Üç terimin en az ikisi bileşen token'ıdır.
+   */
+  const sound = (terms: [number, string][]) => {
+    const ids = terms.map(([, id]) => id);
+    const round = ids.filter((id) => /(^|\.)radius(\.|$)/.test(id));
+    const rest = ids.filter((id) => !round.includes(id));
+    if (terms.length > 1 && ids.some((id) => /^offset\.(?!focus)/.test(id))) return false;
+    if (round.length > 1 || (round.length && !rest.every((id) => /^(offset\.focus|line-width\.)|\.(inset|ring|halo|padding)(\.|$)/.test(id)))) return false;
+    return terms.length < 3 || ids.filter((id) => byId.get(id)?.layer === 'component').length > 1;
+  };
+  /** Ölçünün adı aynı türdeki kendi token'ında aranır: `min()` ile sınırlanan boyda iz okunmaz, sayı tutar. */
+  const kinds: [RegExp, RegExp][] = [
+    [/köşe/, /radius/],
+    [/pay|aralık|içeri/, /padding|gap|inset|space/],
+    [/^(en|boy|max-width|min-width|min-height|çizim eni|çizim boyu|width|height)$/, /size|height|width|ring|line|heading|print|\.(xs|sm|md|lg|xl)$/],
+  ];
+  const ownOf = (what: string, real: number) => {
+    const kind = kinds.find(([name]) => name.test(what))?.[1];
+    return kind && sizes.find((id) => id.startsWith(`${component}.`) && kind.test(id) && (kind.source === 'radius' || !/radius|padding|gap/.test(id) || /padding/.test(kind.source)) && Math.abs((baseOf(slashed(id)) ?? NaN) - real) < 0.01);
+  };
   /** Ölçünün token'ı. `real` okurun gördüğü, `f` ve `o` iki izli turda okunan değerdir. */
   const size = (real: number, f: number, o: number, what: string): Bound => {
     if (Math.abs(real) < 0.01) return [0];
@@ -174,7 +196,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         const own = sizes.find((id) => id.startsWith(`${component}.`) && baseOf(slashed(id)) === real);
         return [real, slashed(own && Math.abs((baseOf(slashed(best)) ?? real) - real) > 0.6 ? own : best)];
       }
-      const sum = (terms: [number, string][]) => near(terms.reduce((s, [k, id]) => s + k * fine.size[id]!, 0), f) && near(terms.reduce((s, [k, id]) => s + k * other.size[id]!, 0), o);
+      const sum = (terms: [number, string][]) => sound(terms) && near(terms.reduce((s, [k, id]) => s + k * fine.size[id]!, 0), f) && near(terms.reduce((s, [k, id]) => s + k * other.size[id]!, 0), o);
       for (const a of nearby) for (const k of [2, 0.5, -1]) if (sum([[k, a]])) return derive(real, [[k, a]]);
       for (const a of nearby) for (const b of nearby) for (const j of [1, 0.5, 2]) for (const k of [-1, 1, -2, 2, -0.5, 0.5]) if (sum([[j, a], [k, b]])) return derive(real, [[j, a], [k, b]]);
       // Sayı token'ı çarpan olabilir: `iç pay + pill.room × boy`.
@@ -199,8 +221,10 @@ export function convert(capture: Capture, component: string, target: (name: stri
         for (const a of nearby) for (const [k, j] of [[0.5, -0.5], [-0.5, 0.5], [1, 2], [2, 2], [1, 1]] as const) if (fits(k, j, a)) return derive(real, [[k, id], [j, a]]);
       }
       if (!last) return undefined;
+      const own = ownOf(what, real);
+      if (own) return [real, slashed(own)];
       problem(`${what} ${+real.toFixed(2)} bağsız`);
-      // Kapta ya da ekranda ölçülen değer: token'ı yoktur, nedeni açıklamada durur.
+      // Kapta ya da ekranda ölçülen değer: kuralı token'lardan çıkarılamadı, nedeni açıklamada durur.
       const name = `olculen/${component}/${at.path.split('/').slice(2).join('-') || 'kok'}-${ascii(what)}-${String(+real.toFixed(2)).replace('.', '-')}`;
       derived.set(name, { name, value: +real.toFixed(3), formula: '' });
       return [+real.toFixed(3), name];
@@ -568,7 +592,9 @@ export function convert(capture: Capture, component: string, target: (name: stri
     }
     const box = build(inside, parent);
     if (!box) return undefined;
-    const grows = w.box[2] - p.box[2] > 16;
+    // Kabını dolduran ama içi başa yaslı duran çıplak kutu (sahnedeki dinle butonu) esnemez: Figma'da içi ortaya kayardı.
+    const left = p.kids[0]!.s['justify-items'] === 'start' && known.plain[copy.index]!.s['justify-items'] !== 'start' && p.box[2] - known.plain[copy.index]!.box[2] > 1;
+    const grows = !left && w.box[2] - p.box[2] > 16;
     const wide = known.wider[copy.index]!.box[2] - known.plain[copy.index]!.box[2] > 16;
     const node: Node = { t: 'C', n: p.name, b: box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
     if (Object.keys(copy.arts).length) node.arts = copy.arts;
@@ -656,6 +682,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
       if (p.t === 'text') {
         node.text = p.text!;
         if (p.ink !== undefined) node.ink = p.ink;
+        if (p.codes?.length) node.codes = p.codes;
         // Kod bloğu Figma'da `helper` stilindedir: tasarımcının bilgisayarında aynı eşit aralıklı yazı yoktur.
         const style = p.name === 'kod' ? 'helper' : styleOf(four);
         if (style) node.style = style;
@@ -744,7 +771,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
       }
       // Yarım boy köşe haptır: Figma'da `radius/full` aynı görünür.
       const pill = (r: number) => r > 0 && Math.abs(r - Math.min(p.box[2], p.box[3]) / 2) < 0.1 && !sizes.some((id) => near(fine.size[id]!, Number(four.f.s['radius-top-left'])));
-      const rad = corners.map((corner) => (four.p.s[`radius-${corner}`] === '50%' || pill(Number(four.p.s[`radius-${corner}`])) ? [9999, 'radius/full'] : (num(four, `radius-${corner}`, 'köşe') ?? [0]))) as Bound[];
+      const round = (baseOf(`${component}/radius`) ?? 0) >= 999 ? `${component}/radius` : 'radius/full';
+      const rad = corners.map((corner) => (four.p.s[`radius-${corner}`] === '50%' ? [9999, 'radius/full'] : pill(Number(four.p.s[`radius-${corner}`])) ? [9999, round] : (num(four, `radius-${corner}`, 'köşe') ?? [0]))) as Bound[];
       if (rad.some(([r]) => r > 0)) node.rad = rad;
       // Kapalı panel: boyu sıfırdır, içi görünmez.
       if (/hidden|clip/.test(String(p.s.overflow)) || (p.name === 'panel' && p.box[3] < 0.5)) node.clip = 1;

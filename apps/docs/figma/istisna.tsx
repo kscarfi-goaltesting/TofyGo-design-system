@@ -1,5 +1,6 @@
 // Otomatik tanımın yetmediği bileşenler ve nedeni.
-import { AppProvider } from '@ds/react';
+import { AppProvider, Button } from '@ds/react';
+import { PretendPlayer } from '../src/components/SoundSettings/pretend-player.tsx';
 import { cloneElement, useLayoutEffect, useRef, type ReactElement } from 'react';
 import type { Exception } from './oto.tsx';
 
@@ -12,7 +13,7 @@ const picker: Exception = { preview: 'axis' };
 const panel: Exception = { ...picker, width: 342, wrap: (node) => <div className="ds-picker" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ds-offset-touch)', inlineSize: '100%' }}>{node}</div> };
 
 /** Butonu ve paneli yan yana iki kök öğedir: bir kutuda alt alta durur, yoksa yalnızca butonu okunur. Boyu ancak açıkken belli olur. */
-const anchored: Exception = { preview: 'on', args: { open: true }, axes: { open: [false, true] }, wrap: (node) => <div className="ds-anchored" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ds-offset-touch)', inlineSize: 'fit-content' }}>{node}</div> };
+const anchored: Exception = { keep: ['trigger'], preview: 'on', args: { open: true }, axes: { open: [false, true] }, wrap: (node) => <div className="ds-anchored" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ds-offset-touch)', inlineSize: 'fit-content' }}>{node}</div> };
 
 /** Yalnızca yetişkin ekranında çizilen hâli olan bileşen: yetişkinin ekranında durur, ölçüsü çocuğun ölçüsüdür. */
 const grown = (align: 'flex-start' | 'stretch'): Exception => ({
@@ -59,7 +60,8 @@ export function narrowScreen(name: string) {
 export const exceptions: Record<string, Exception> = {
   // Çubuğun kabı iç payından sonra ölçülür: 600 px'te daha geniş hâline geçmez.
   // Hikâyelerin `args`ında olmayan içerik: örnek yazılar yine o bileşenin hikâyelerinden gelir.
-  CheckboxGroup: { more: { description: 'One short email every Sunday.' } },
+  // Yan yana dizilen kutular telefonda da sığan kısa adlarla görünür.
+  CheckboxGroup: { more: { description: 'One short email every Sunday.' }, along: { 'orientation=horizontal': { options: [{ value: 'music', label: 'Songs' }, { value: 'photos', label: 'Photos' }, { value: 'maps', label: 'Maps' }] } } },
   RadioGroup: { more: { description: 'Weekdays at 17:30.', message: 'Pick one to go on.' } },
   NumberInput: { more: { description: 'Without the teacher.', message: 'Add a number to go on.' } },
   PasswordField: { more: { description: 'You use it only on the parent page.', message: 'This is not your password. Try again.' } },
@@ -89,15 +91,31 @@ export const exceptions: Record<string, Exception> = {
   // İkonsuz çipte seçim işaretinin yeri durur, yazı ortaya kayar: aç kapa ile anlatılamaz, iki ayrı çizimdir.
   Avatar: { args: { name: 'Ada' }, root: '.ds-avatar', wrap: (node) => <WithInitial>{node as ReactElement<{ name?: string }>}</WithInitial>, text: { name: 'A' } },
   Chip: { axes: { icon: [false, true] } },
+  // Durumlar ilk hâlde aranır: satır basılabilir çizilir.
+  ActivityRow: { args: { onPress: () => {} } },
+  // `selected` hiç verilmeyen satır seçilmez, basılır ve ok taşır: `false` seçilebilen ama seçilmemiş satırdır.
+  ListItem: { axes: { selected: ['undefined', false, true] } },
+  ChildRow: { axes: { selected: ['undefined', false, true] } },
   // Boyunu kabın genişliği belirler: `@container` sınırı breakpoint.md (ekran başlığı) ve breakpoint.lg.
   Breadcrumbs: { width: { narrow: 342, wide: 840 } },
-  PassportPage: { width: { narrow: 342, wide: 840 } },
+  // Altında iş duran sayfada damgalar ikişerdir. Yeni damganın basılışı StampPress'tedir, durduğunda sayfa aynıdır.
+  PassportPage: { width: { narrow: 342, wide: 840 }, given: { children: <Button fullWidth>Go to Tokyo</Button> }, skip: ['newStamp'] },
+  // Kart ya çizimi ya oyunun ikonunu taşır.
+  GameCard: { axes: { word: ['undefined', 'umbrella', '*'] }, rare: ['word'] },
+  FlashCard: { given: { audio: 'umbrella.mp3' }, axes: { word: ['umbrella', 'undefined', '*'] }, rare: ['word'] },
+  // Sayılan iş küçük kareyle, bilinmeyen süre akan çizgiyle, bekleyen satır iskeletle çizilir: değerin kendi örneği gerekir.
+  ReportBars: { axes: { marks: ['bar', 'count', 'emblem'] }, along: { 'marks=count': 'Count', 'marks=emblem': 'Emblems' } },
+  ProgressBar: { axes: { value: ['number', 'null'] }, along: { 'value=number': 'Default', 'value=null': { value: null } } },
+  Table: { along: { 'loading=true': { rows: [] } } },
+  Calendar: { given: { isUnavailable: (day: string) => [0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay()) } },
+  // Oynatıcı yoksa "Hear a sound" kapalı çizilir.
+  SoundWelcome: { wrap: (node) => <PretendPlayer>{node}</PretendPlayer> },
   Celebration: { width: { narrow: 342, wide: 840 } },
   Timeline: { width: { narrow: 342, wide: 600 } },
   // `from` en çok breakpoint.xl olabilir.
   Stack: { width: { narrow: 342, wide: 1280 } },
   Heading: { width: { narrow: 342, wide: 1200 }, root: '.ds-heading', wrap: (node) => <div style={{ containerType: 'inline-size', inlineSize: '100%' }}>{node}</div> },
-  Banner: { ...grown('stretch'), axes: { closeAfter: [0, 60000] } },
+  Banner: { ...grown('stretch'), target: null, axes: { closeAfter: [0, 60000] } },
   Dialog: layer,
   AlertDialog: { ...layer, width: { narrow: 342, wide: 600 } },
   ParentGate: layer,

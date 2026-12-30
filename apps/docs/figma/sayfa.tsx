@@ -47,6 +47,8 @@ function Only({ of, View }: { of: string; View: ComponentType }) {
 const style = document.createElement('style');
 style.textContent = `.figma-page :is(.doc-hero, .doc-contents, .doc-section:not([data-figma-section]), .doc-section__head) { display: none !important; }
 .figma-page :is(.doc-page, .doc-body, .doc-main) { display: block !important; padding: 0 !important; margin: 0 !important; max-inline-size: none !important; inline-size: auto !important; }
+/* Kayan liste baştan görünür ve kutusunda kesilir: sayfanın kendisi seçili satıra kaydıramaz. */
+.figma-page .doc-tokens { overflow: clip !important; }
 /* Yan yana bağlantılar satıra kayan bir dizidir. */
 .figma-page .doc-index ul { display: flex; flex-wrap: wrap; column-gap: var(--ds-space-sm); }
 .figma-page .doc-index li { margin: 0; }

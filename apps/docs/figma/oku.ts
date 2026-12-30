@@ -116,6 +116,27 @@ const hasPaint = (s: Raw['s']) => !/^rgba\(.*, 0\)$/.test(String(s.bg)) || sides
 /** Yalnızca yazıdan oluşan öğe: içindeki parçalar da satır içidir. */
 const isText = (el: Element): boolean => el.textContent.replace(/\u2060/g, '').trim() !== '' && [...el.children].every((child) => !(child instanceof SVGElement) && !child.matches('[data-figma-slot], img, .ds-art') && getComputedStyle(child).display.startsWith('inline') && !hasPaint(styleOf(child)) && isText(child));
 
+/** Belge sayfasında cümlenin parçası: yazı, içindeki kod ya da bağlantı. Cümle Figma'da tek yazıdır, parça parça konunca satırlar üst üste biner. */
+const inPhrase = (node: Node): boolean => node.nodeType === Node.TEXT_NODE || (node instanceof Element && !(node instanceof SVGElement) && !node.matches('.figma-no, img') && getComputedStyle(node).display === 'inline' && [...node.childNodes].every(inPhrase));
+function phraseOf(nodes: Node[]): { text: string; codes: [number, number][] } | undefined {
+  let text = '';
+  let parts = 0;
+  const codes: [number, number][] = [];
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const next = node.textContent!.replace(/\u2060/g, '').replace(/\s+/g, ' ');
+      text += !text || text.endsWith(' ') ? next.trimStart() : next;
+      if (next.trim()) parts++;
+      return;
+    }
+    const from = text.length;
+    node.childNodes.forEach(walk);
+    if ((node as Element).matches('code') && text.length > from) codes.push([from, text.length]);
+  };
+  nodes.forEach(walk);
+  return parts > 1 ? { text: text.trimEnd(), codes } : undefined;
+}
+
 const iconOf = (svg: Element) => pathToIcon.get([...svg.querySelectorAll('path')].map((p) => p.getAttribute('d')).join());
 /** Aynı yol bir yerde dolu damga, başka yerde kesik çizgili boş yerdir: çizgisi olan ayrı şekildir. */
 const lineOf = (svg: Element) => {
@@ -333,7 +354,29 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
     const wide = el.clientWidth - parseFloat(own.paddingLeft) - parseFloat(own.paddingRight);
     kids.push({ t: 'text', name: 'kod', box: [seen.left - origin.left, seen.top - origin.top, wide, seen.height], s: { ...styleOf(code[0]!), position: 'static' }, kids: [], text: code.map((line) => line.textContent!.replace(/\n$/, '')).join('\n'), ink: wide });
   }
-  for (const node of code && code.length ? [] : nodesOf(el)) {
+  const queue = code && code.length ? [] : nodesOf(el);
+  const page = el.closest('.figma-page') !== null;
+  for (let i = 0; i < queue.length; i++) {
+    const node = queue[i]!;
+    if (page && inPhrase(node)) {
+      let end = i;
+      while (end + 1 < queue.length && inPhrase(queue[end + 1]!)) end++;
+      const group = queue.slice(i, end + 1);
+      const phrase = phraseOf(group);
+      if (phrase) {
+        const range = document.createRange();
+        range.setStartBefore(group[0]!);
+        range.setEndAfter(group.at(-1)!);
+        const r = range.getBoundingClientRect();
+        const line = Number(s['line-height']) || r.height;
+        const rows = Math.max(1, Math.round(r.height / line));
+        const own = getComputedStyle(el);
+        const room = el.clientWidth - parseFloat(own.paddingLeft) - parseFloat(own.paddingRight);
+        kids.push({ t: 'text', name: 'text', box: [r.left - origin.left, r.top + r.height / 2 - (rows * line) / 2 - origin.top, rows > 1 && room > 0 ? Math.max(room, r.width) : r.width, rows * line], s: { ...s, position: 'static', opacity: 1, 'max-width': 'none' }, kids: [], ...phrase });
+        i = end;
+        continue;
+      }
+    }
     if (node instanceof Element) {
       const kid = read(node, origin, false, tilt);
       if (kid) kids.push(kid);
