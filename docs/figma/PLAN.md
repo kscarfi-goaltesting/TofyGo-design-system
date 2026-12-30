@@ -146,6 +146,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 | `value`, `items`, `options`, `days` gibi dizi ya da seçim | Figma'da liste özelliği yok. İçerik katmanda değiştirilir. Metin alanlarında `value` vardır |
 | Table'ın `stickyHeader` ve `empty`, MultiSelect'in `searchable` hâlleri | Açık ya da kaydırılmış ekranda görünür, tek karede çizilemez |
 | Popover `placement`, Sheet `size`, Stack `horizontalFrom` | Ekranın kendisine göre yerleşir, kümede ekran yok |
+| DropdownMenu ve Popover `trigger` | Açan düğme kendi katmanıdır, değişikliği o katmanda yapılır |
 | LearningImage `scene` ve `word`, SpellRow `word`, StampPress `children` | Çizim `source` özelliğinden değiştirilir ya da harfler katmanda yazılır |
 | PageHeader `character` ve `note`, SpeakButton `text` ve `character`, Avatar `city`, Image `fallback` | Örneği belge sayfasında çizilidir, ayrı varyant açılmadı |
 | DescriptionList ve ReportCard `emptyText`, Form `savingMessage` ve `savedMessage`, TimePicker `step`, Stepper ve JourneyMap `current` | Yazı ya da içerik katmanda değişir |

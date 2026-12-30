@@ -189,5 +189,9 @@ if (step === 2) {
     report.wired += wires.length;
   }
 }
+// 4. Hiçbir katmana bağlı olmayan özellik kalmaz: Figma böyle bileşeni yayımlamaz ("Unused properties", "Conflicting property names").
+const idle = new Set(Object.entries(definitions()).filter(([, each]) => each.type !== 'VARIANT').map(([key]) => key));
+for (const node of set.findAll((each) => !!each.componentPropertyReferences)) for (const key of Object.values(node.componentPropertyReferences)) idle.delete(key);
+for (const key of idle) set.deleteComponentProperty(key);
 mark.remove();
 return { ...brief(), id: set.id, page: page.id, variants: single ? 1 : set.children.length, size: [set.width, set.height], props: Object.entries(definitions()).map(([k, v]) => `${k}:${v.type}`) };
