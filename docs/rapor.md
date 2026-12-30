@@ -62,7 +62,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |
 | Ses ve titreşim | Hareketin vurduğu karede, hedef 25 ms | ✅ 42 anda görüntü, ses ve titreşim en çok 22 ms arayla vuruyor. Hissi gerçek telefonda denenmedi |
 | Üç marka | Aynı ekranlar, aynı denetimler | ✅ 13 örnek ekran üç markada, iki platformda, açık ve koyuda çizildi. Kerte ve Pırpır'ın bütün hikâyelerinde de axe ihlali ve taşma 0 |
-| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ Android emülatöründe ve iPhone simülatöründe son kodla 884'er hikâye, 1.062'şer görüntü ve 15'er dokunma denemesi: hata 0. Ekran okuyucu elle denenmedi |
+| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ Android emülatöründe 3.0.0 ile 886 hikâye, 1.062 görüntü ve 15 dokunma denemesi: hata 0. iPhone simülatöründe son deneme 2.1.0 ile yapıldı, hata 0'dı; 3.0.x denenmedi, çünkü GitHub boş Mac veremedi. Ekran okuyucu elle denenmedi |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 142 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | Kitaptaki 537 kod kutusu kütüphanenin tipleriyle derlenir. Bileşen örnekleri ayrıca boş web, Expo ve düz React Native projesinde kurulan paketle derlenir |
 | Paket | Boş web ve telefon projesinde çalışıyor | ✅ Boş Vite, Expo ve düz React Native projesinde. Web'de Kerte ve Pırpır'ın paketleri de. Web'de kurulan paket, kaynakla öğe öğe karşılaştırılıyor: 16.471 öğede fark 0 |

@@ -72,6 +72,7 @@ export const exceptions: Record<string, Exception> = {
   ErrorSummary: { more: { title: 'Two rows of the list need another look' } },
   DayDone: { more: { title: 'That was a good day.' } },
   // Yalnızca bir hâlinde görünen yazılar: örnekleri baştan verilir.
+  // eslint-disable-next-line ds/no-forbidden-copy -- cümle yetişkin hikâyesinden gelir (LoadingState InCard)
   LoadingState: { args: { title: 'Making the report…', longMessage: 'Still working. The report will be here when you come back.', action: <div /> } },
   Form: { args: { failedMessage: 'Not saved. Fix two things and try again.' } },
   // Biçim yalnızca buton iskeletinde, liste eni yalnızca geniş kapta görünür.

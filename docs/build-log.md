@@ -918,3 +918,12 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Ortak kural, uzaktaki bileşen.** 26 Aralık'ta iki ortak kuralı değiştirdim: yan yana dizide kim daralır ve basılan parça dışarıdan ne alır. Bütün birim testleri geçti. Önceki ve sonraki görüntüleri karşılaştırınca iki bileşenin bozulduğunu gördüm: `Skeleton` avatarı bir noktaya inmişti, `MemoryTile` kenarını yitirmişti. Aynı kusuru bütün hikâyelerde aratınca iki tane daha çıktı: silinebilen `Chip` basılınca ton göstermiyordu, basılabilen pasaport sayfası çizgi kalınlığını alamıyordu. Kural: ortak bir kural değişince görüntüler karşılaştırılmadan iş bitmiş sayılmaz. Aramanın kendisi de artık denetçide duruyor (`lost`).
 
 **Gerçek ekran, bileşen denemesinin görmediğini buldu.** Aile hesabı ekranını kurarken on dört kusur çıktı, on beşincisini onları düzeltirken kodda gördüm. Hiçbiri tek bileşenin sayfasında görünmüyordu: koyu temada renkli zeminin üstünde kaybolan kart, kapalı bölümde kalan hatalı alan, pencerenin içindeki formun arkadaki ekranı kaydırması. Kural: yeni bileşen, kullanılacağı ekranın içinde de denenir.
+
+**Figma'ya aktarırken çıkan kusurlar.** 30 Aralık'ta bileşenlerin her hâli tarayıcıda okunup Figma'da çizildi. Bu okuma sistemin kendi kusurlarını da gösterdi, kopyalamanın kusurları da oldu:
+
+- *`closeAfter={0}` ekrana "0" yazıyordu.* `Banner`da süre `&&` ile denetleniyordu, sıfır da çizildi. İki platformda düzeldi. Kural: sayı `&&` ile çizim koşulu olmaz.
+- *Kapalı `ContextMenu` önizlemesi boştu.* Belgenin sahnesi menüyü açmadan ölçüyordu.
+- *Eksik panele "boş yuva" demiştim.* `Popover` ve `DropdownMenu` açıkken içleri çizilmemişti. Sayımda yuva olarak görünüyordu, görüntüye bakınca eksik olduğu anlaşıldı. Kural: boş görünen her yuvanın kaynaktaki hâline bakılır.
+- *Telefon ekranları geniş pencerede okunuyordu.* Okuyucu pencereyi 1400 pikselde bırakmıştı, `useAtLeast` da geniş düzeni seçiyordu. Dört ekran yanlış çizilmişti.
+- *138 bağlantı var olmayan sayfaya gidiyordu.* React Native Storybook'unda belge sayfası yoktur, notlardaki adres ise belge sayfasını gösteriyordu. Kural: bağlantı, derlenmiş sitenin dizininden üretilir ve ona karşı denetlenir.
+

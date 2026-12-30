@@ -183,12 +183,16 @@ function markdown(block: Block): string {
   }
 }
 const noCode = (blocks: Block[]) => blocks.filter((block) => block.k !== 'code' && !(block.k === 'h' && /^Kodu/.test(block.text)));
+// Native Storybook'ta belge sayfası yoktur, bağlantı ilk hikâyeyi açar. Kimlikler derlenmiş dizinden gelir: `pnpm --filter ./apps/docs-native build`.
+const nativeIds = Object.keys((JSON.parse(readFileSync(new URL('apps/docs-native/storybook-static/index.json', root), 'utf8')) as { entries: object }).entries);
+const nativeStory = (id: string) => nativeIds.find((each) => each === `${id}--default`) ?? nativeIds.find((each) => each.startsWith(`${id}--`));
 function notes(doc: Doc, trees: Node[] | undefined) {
   const { page, name, component } = doc;
   const id = bookIdOf(name);
   const web = `${site}/storybook/?path=/docs/${id}--belge`;
   const part = (section: string, blocks = find(page, section)) => `**${page.sections.find((each) => each.id === section)!.title}**\n${noCode(blocks).map(markdown).join('\n')}`;
-  const links = [`[Storybook, web](${web})`, `[Storybook, React Native](${site}/native/?path=/docs/${id}--belge)`].join('\n');
+  const story = nativeStory(id);
+  const links = [`[Storybook, web](${web})`, ...(story ? [`[Storybook, React Native](${site}/native/?path=/story/${story})`] : [])].join('\n');
   const codes = find(page, 'kod').filter((block) => block.k === 'code');
   const annotations = [
     { categoryId: '1:0', labelMarkdown: [part('ne-zaman'), part('proplar'), links, ...codes.map(markdown)].join('\n\n') },
