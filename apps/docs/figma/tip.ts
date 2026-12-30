@@ -11,6 +11,8 @@ export interface Raw {
   kids: Raw[];
   /** Yazının kendi eni */
   ink?: number;
+  /** Yazının içindeki kod parçaları: başı ve sonu. */
+  codes?: [number, number][];
   text?: string;
   of?: string;
   /** Büyütülmüş örneğin katı (%200 yazı) */

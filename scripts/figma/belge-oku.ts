@@ -61,7 +61,8 @@ function inPage(): PageText {
     if (el.matches('dl')) return [{ k: 'pairs', rows: [...el.querySelectorAll('dt')].map((dt) => [read(dt), read(dt.nextElementSibling!)]) }];
     if (el.matches('.doc-timeline')) return [{ k: 'table', rows: [...el.children].map((row) => [...row.children].map(read).filter(Boolean)) }];
     if (el.matches('.doc-token-list')) return [{ k: 'table', rows: [...el.children].map((row) => [...row.children].map(read)) }];
-    if (el.matches('.doc-words')) return [{ k: 'table', rows: [...el.children].map((row) => [...row.children].map(read)) }];
+    // İşaretin adı ("Yazılır", "Yazılmaz") sütunun başlığıdır.
+    if (el.matches('.doc-words')) return [{ k: 'table', head: ['', ...['good', 'bad'].map((side) => el.querySelector(`.doc-words__${side} .ds-icon`)!.getAttribute('aria-label')!)], rows: [...el.children].map((row) => [...row.children].map(read)) }];
     if (el.matches('.doc-moments')) return [{ k: 'table', rows: [...el.children].map((row) => [read(row.querySelector('strong')!), read(row.querySelector('.doc-moments__facts')!)]) }];
     if (el.matches('.doc-measure__tags, .doc-measure__list')) return [{ k: 'table', rows: [...el.children].map((row) => [...(row.children.length > 1 ? row.children : row.firstElementChild!.children)].map(read).filter(Boolean)) }];
     if (el.matches('.doc-anatomy__list')) return [{ k: 'list', mark: 'number', items: [...el.children].map((row) => read([...row.children].find((part) => !part.matches('.doc-anatomy__number') && read(part))!)) }];

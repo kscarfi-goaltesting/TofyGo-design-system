@@ -5,8 +5,8 @@ import { readApi } from '../lib/api.ts';
 import { outDir } from './yuk.ts';
 
 const api = readApi();
-/** Görünüşü olmayan prop'lar: kimlik, olay, yalnızca okunan ad. */
-const silent = /^(on[A-Z]|id$|className|style|testID|ref$|messages|accessibilityLabel|default[A-Z]|name$|locale)/;
+/** Görünüşü olmayan prop'lar: kimlik ve yalnızca okunan ad. Olay ve `name` de sorulur: ChildRow'da ikisi de görünür. */
+const silent = /^(id$|className|style|testID|ref$|messages|accessibilityLabel|default[A-Z]|locale|on(Change|Focus|Blur|KeyDown|Submit|End|ChangeEnd)$)/;
 let missing = 0;
 for (const file of readdirSync(outDir).filter((x) => /^[A-Z][A-Za-z]+\.json$/.test(x)).sort()) {
   const name = file.slice(0, -5);

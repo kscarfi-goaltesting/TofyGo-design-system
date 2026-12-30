@@ -176,13 +176,17 @@ function markdown(block: Block): string {
     case 'h': return `**${block.text}**`;
     case 'list': return block.items.map((item) => `- ${cell(item)}`).join('\n');
     case 'pairs': return block.rows.map(([name, value]) => `- **${name}:** ${value}`).join('\n');
-    case 'table': return [...(block.caption ? [block.caption] : []), ...block.rows.map((cells) => `- ${cells.map(cell).reduce((line, next) => (/[.!?:]$/.test(line) ? `${line} ${next}` : `${line}: ${next}`))}`)].join('\n');
+    case 'table': if (block.head?.[0] === '') return block.rows.map(([who, ...cells]) => `- ${who}. ${cells.map((text, i) => `${block.head![i + 1]}: ${text}`).join(' · ')}`).join('\n');
+      return [...(block.caption ? [block.caption] : []), ...block.rows.map((cells) => `- ${cells.map(cell).reduce((line, next) => (/[.!?:]$/.test(line) ? `${line} ${next}` : `${line}: ${next}`))}`)].join('\n');
     case 'code': return `**${block.title}**\n\`\`\`tsx\n${block.text}\n\`\`\``;
     case 'rule': return `- ${block.do.join(': ')} ${block.dont.join(': ')} ${block.why}`;
     default: return block.text;
   }
 }
-const noCode = (blocks: Block[]) => blocks.filter((block) => block.k !== 'code' && !(block.k === 'h' && /^Kodu/.test(block.text)));
+/** Kodun başlığı kodla birlikte gider: Dev Mode'da kod kutusu notun sonunda durmalıdır. */
+const ofCode = (blocks: Block[], i: number) => blocks[i]!.k === 'code' || (blocks[i]!.k === 'h' && blocks[i + 1]?.k === 'code');
+const noCode = (blocks: Block[]) => blocks.filter((_, i) => !ofCode(blocks, i));
+const onlyCode = (blocks: Block[]) => blocks.filter((_, i) => ofCode(blocks, i));
 // Native Storybook'ta belge sayfası yoktur, bağlantı ilk hikâyeyi açar. Kimlikler derlenmiş dizinden gelir: `pnpm --filter ./apps/docs-native build`.
 const nativeIds = Object.keys((JSON.parse(readFileSync(new URL('apps/docs-native/storybook-static/index.json', root), 'utf8')) as { entries: object }).entries);
 const nativeStory = (id: string) => nativeIds.find((each) => each === `${id}--default`) ?? nativeIds.find((each) => each.startsWith(`${id}--`));
@@ -196,7 +200,7 @@ function notes(doc: Doc, trees: Node[] | undefined) {
   const codes = find(page, 'kod').filter((block) => block.k === 'code');
   const annotations = [
     { categoryId: '1:0', labelMarkdown: [part('ne-zaman'), part('proplar'), links, ...codes.map(markdown)].join('\n\n') },
-    { categoryId: '1:1', labelMarkdown: [part('davranis'), part('hareket')].join('\n\n') },
+    { categoryId: '1:1', labelMarkdown: [part('davranis'), part('hareket'), ...onlyCode(find(page, 'hareket')).map(markdown)].join('\n\n') },
     { categoryId: '1:2', labelMarkdown: part('erisilebilirlik') },
     { categoryId: '1:3', labelMarkdown: part('metin') },
   ];

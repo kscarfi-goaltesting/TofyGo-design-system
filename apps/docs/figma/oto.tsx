@@ -25,6 +25,12 @@ export interface Exception {
   skip?: string[];
   /** Eksenin değerleri, ilki varsayılan */
   axes?: Record<string, readonly Value[]>;
+  /** Verilip verilmemesi yerleşimi değiştiren içerik (GameCard `icon`): eksen olur, açık hâlinde bu örnek durur. */
+  given?: Props;
+  /** Değerin görünmesi için gereken öbür prop'lar: kendisi ya da hikâyenin adı. Anahtar `prop=değer`. */
+  along?: Record<string, Props | string>;
+  /** Uzun eksen (`word`): ilk ikisinden sonraki değerler öbür prop'larla çarpılmaz. */
+  rare?: string[];
   /** Çizimin okunacağı öğe */
   root?: string;
   target?: string | null;
@@ -40,7 +46,7 @@ export interface Exception {
   preview?: 'on' | 'axis';
 }
 
-const never = /^(testID|className|id|ref|style|key|lang|headingLevel|level|name|form|autoComplete|enterKeyHint|inputMode|href|target|as)$|^on[A-Z]|^accessibility|^default[A-Z]|^auto[A-Z]|^animated$|^delayed$/;
+const never = /^(testID|className|id|ref|style|key|lang|headingLevel|level|form|autoComplete|enterKeyHint|inputMode|href|target|as)$|^on[A-Z]|^accessibility|^default[A-Z]|^auto[A-Z]|^animated$|^delayed$/;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const iconOf = (value: unknown): string | undefined => (value && typeof value === 'object' && 'paths' in value && 'name' in value ? String(value.name) : undefined);
 const iconsIn = (raw: Raw | undefined): string[] => (raw ? [...(raw.t === 'icon' && raw.of ? [raw.of] : []), ...raw.kids.flatMap(iconsIn)] : []);
@@ -91,22 +97,25 @@ export async function auto(name: string): Promise<FigmaSpec> {
   const others = Object.entries(module).filter(([key]) => key !== 'default').map(([, story]) => story?.args ?? {});
   const props: ComponentApi['parts'][number]['props'] = (api as Record<string, ComponentApi>)[name]!.parts[0]!.props.filter((prop) => prop.only !== 'native' && !never.test(prop.name) && !own.skip?.includes(prop.name));
   const base: Props = { ...meta.args, ...own.args };
+  // Verilince görünüşü değişen olay (ChildRow `onPress`, Chip `onRemove`) aç kapa eksenidir: işlevin kendisi Figma'da yoktur, varlığı vardır.
+  const events = (api as Record<string, ComponentApi>)[name]!.parts[0]!.props.filter((prop) => prop.only !== 'native' && !prop.required && /^on[A-Z]/.test(prop.name) && !own.skip?.includes(prop.name)).map((prop) => prop.name);
   const fit = own.width === 'fit' || (own.width === undefined && Boolean(meta.parameters?.center));
   const first = own.width === undefined || own.width === 'fit' ? 342 : typeof own.width === 'number' ? own.width : Object.values(own.width)[0]!;
   const wide = fit ? ('fit' as const) : first;
   // İkonu eksen olan bileşende `true` hikâyenin ikonudur.
   const iconFor = (key: string) => others.map((args) => args[key]).find((x) => iconOf(x)) ?? iconSet.StarIcon;
   const element = (given: Props) => {
-    const more = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, typeof value === 'boolean' && own.axes?.[key] && props.find((prop) => prop.name === key)?.type === 'IconData' ? (value ? iconFor(key) : undefined) : value]));
+    const more = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, typeof value === 'boolean' && own.given && key in own.given ? (value ? own.given[key] : undefined) : typeof value === 'boolean' && /^on[A-Z]/.test(key) ? (value ? () => {} : undefined) : value === 'undefined' ? undefined : typeof value === 'boolean' && own.axes?.[key] && props.find((prop) => prop.name === key)?.type === 'IconData' ? (value ? iconFor(key) : undefined) : value]));
     const { open, ...rest } = more;
-    const drawn = createElement(Component, { ...base, ...(own.preview === 'axis' ? rest : more) });
+    const along = Object.entries(given).map(([key, value]) => own.along?.[`${key}=${value}`]).map((extra) => (typeof extra === 'string' ? module[extra]!.args : extra));
+    const drawn = createElement(Component, Object.assign({ ...base, ...(own.preview === 'axis' ? rest : more) }, ...along));
     const node = own.preview === 'on' || (own.preview === 'axis' && open === true) ? <OverlayPreview>{drawn}</OverlayPreview> : drawn;
     return own.wrap ? own.wrap(node) : node;
   };
 
   // 1. Hikâyelerden seçmeli içerik: açıklama, ikon, düğme.
   const extra: Props = {};
-  const candidates = props.filter((prop) => base[prop.name] === undefined && !prop.values && prop.type !== 'boolean').flatMap((prop) => {
+  const candidates = props.filter((prop) => base[prop.name] === undefined && !(own.given && prop.name in own.given) && !prop.values && prop.type !== 'boolean').flatMap((prop) => {
     const value = own.more?.[prop.name] ?? others.map((args) => args[prop.name]).find((x) => typeof x === 'string' || iconOf(x) || isNode(x));
     if (value !== undefined) return [[prop.name, value] as const];
     return prop.type === 'IconData' ? [[prop.name, iconSet.StarIcon] as const] : [];
@@ -144,7 +153,8 @@ export async function auto(name: string): Promise<FigmaSpec> {
   // 2. Seçenekler: görünüşü değiştiren değer kalır.
   const full = { ...base, ...extra };
   const options = props.flatMap((prop): [string, Value[]][] => {
-    if (own.axes?.[prop.name]) return [[prop.name, [...own.axes[prop.name]!]]];
+    if (own.axes?.[prop.name]) return [[prop.name, own.axes[prop.name]!.flatMap((value) => (value === '*' ? prop.values!.map((one) => one.slice(1, -1)).filter((one) => !own.axes![prop.name]!.includes(one)) : [value]))]];
+    if (own.given && prop.name in own.given) return [[prop.name, base[prop.name] ? [true, false] : [false, true]]];
     const now = base[prop.name];
     if (prop.type === 'boolean') return [[prop.name, now === true ? [true, false] : [false, true]]];
     if (!prop.values) return [];
@@ -152,6 +162,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
     const usual = now ?? /^'(.*)'$/.exec(prop.default ?? '')?.[1];
     return values.length > 1 ? [[prop.name, usual !== undefined && values.includes(usual as Value) ? [usual as Value, ...values.filter((value) => value !== usual)] : values]] : [];
   });
+  for (const key of events) options.push([key, base[key] ? [true, false] : [false, true]]);
   if (own.preview === 'axis') options.push(['open', [false, true]]);
   const trials = options.flatMap(([key, values]) => values.map((value) => ({ key, value })));
   const [start, ...shots] = await shoot([{ node: element(extra), width: wide }, ...trials.map(({ key, value }) => ({ node: element({ ...extra, [key]: value }), width: wide }))], own.root);
@@ -178,7 +189,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
       if (icon && !Object.values(icons).some((each) => each.name === icon)) icons[i ? `${key} (${trials[i - 1]!.value})` : key] = { name: icon };
     });
   }
-  const nodes = props.filter((prop) => isNode(full[prop.name]) && !own.keep?.includes(prop.name));
+  const nodes = props.filter((prop) => isNode(full[prop.name]) && !own.keep?.includes(prop.name) && !(own.given && prop.name in own.given));
   for (const { name: key } of props) {
     const value = full[key] ?? usual[key];
     const icon = iconOf(value);
@@ -224,7 +235,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
   const most = own.most ?? 120;
   const draft: FigmaSpec = { axes, states, interactive: ({ disabled, loading }) => disabled !== true && loading !== true, width, draw: () => null };
   const base0 = combosOf(draft)[0]!;
-  const far = (combo: Combo) => Object.entries(combo).filter(([key, value]) => value !== base0[key]).length;
+  const far = (combo: Combo) => Object.entries(combo).reduce((sum, [key, value]) => sum + (value === base0[key] ? 0 : own.rare?.includes(key) && axes[key]!.indexOf(value as Value) > 1 ? 2 : 1), 0);
   const all = combosOf(draft);
   let depth = Object.keys(base0).length;
   while (depth > 1 && all.filter((combo) => far(combo) <= depth).length > most) depth--;

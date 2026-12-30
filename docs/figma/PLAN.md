@@ -32,6 +32,10 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 | `esnek.ts <Ad>` | Dar kapta küçülme ve satıra kayma. Kümeden sonra çalışır |
 | `belge.ts`, `sayfa.ts`, `ekran.ts` | Bileşen belgesi ve notları, temel sayfa, örnek ekran |
 | `guidelines.ts` | `docs/figma/guidelines/` |
+| `oku.ts <Ad>` | Yalnız okur: bileşenin bütün hâllerini `dist-figma/`e yazar |
+| `bilesenler.ts <Ad> --eski --gecis` | Yalnız prototip bağlantıları: süre ve eğri değişince, varyant silinince koşar |
+| `calistir/adlar.js` | Kümeye özellik girince eski varyantların adını yeniler, kimlikleri korur |
+| `fark.ts`, `calistir/kareler.js` | Figma ile Storybook ölçü farkı, Tofy karelerinin dizilişi |
 | `ozet.ts` | Bütün metinlerin özetini Figma'dakiyle karşılaştıran yük |
 | `baglantilar.ts <web> <native>` | Storybook bağlantıları, derlenmiş iki sitenin dizininde |
 | `proplar.ts`, `eksik.ts`, `gorunus.ts` | Eksik prop, eksik çizim ve kopyaya yazılamayan görünüş farkı |
@@ -44,7 +48,7 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 - **Çocuk ve yetişkin:** mod yoktur. Değişkende çocuk değeri durur, yetişkininki açıklamada yazar. Yazı stillerinde ikisi de vardır (`question/child`, `question/adult`).
 - **Kod adı:** yayımlanan paketin adıdır, `var(--tg-…)`. Ham token'ın kodda adı yoktur, kaynaktaki yolu yazılır.
 - **Gölge stili yoktur.** Yükseklik renkle anlatılır.
-- **`4 Hesap` koleksiyonu:** Figma iki değişkeni toplayamaz. `iç pay + çizgi` gibi değerler burada durur, formülü açıklamada yazar. `olculen/…` adlı olanın token'ı yoktur: kabın ya da ekranın genişliğinden çıkar.
+- **`4 Hesap` koleksiyonu:** Figma iki değişkeni toplayamaz. `iç pay + çizgi` gibi değerler burada durur, formülü açıklamada yazar. `olculen/…` adlı olan ya kabın ve ekranın genişliğinden çıkar ya da kuralı token'lardan çıkarılamamıştır. Bileşenin aynı değerde kendi token'ı varsa değişken ona takma adla bağlıdır.
 - **Ölçü nasıl bağlanır:** bileşen, her token'a ayrı bir değer verilerek üç kez çizilir. Ekrana hangi sayının geldiği hangi token'ın kullanıldığını söyler. Renk iki temada da ayrıca karşılaştırılır.
 - **Dar ve geniş hâl:** her örnek kendi kabının içinde çizilir. Yerleşimi, boşluğu ya da yazı boyu değişen bileşende `kap=narrow` ve `kap=wide` vardır.
 - **İçteki bileşen:** görünüşü en çok tutan varyantın kopyasıdır. Kümesinden ayrılan renk ve köşe kopyanın üstüne yazılır. Hiçbir varyant tutmuyorsa kendi katmanlarıyla çizilir.
@@ -103,6 +107,19 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 | PageHeader `character` ve `note`, SpeakButton `text` ve `character`, Avatar `city`, Image `fallback` | Örneği belge sayfasında çizilidir, ayrı varyant açılmadı |
 | DescriptionList ve ReportCard `emptyText`, Form `savingMessage` ve `savedMessage`, TimePicker `step`, Stepper ve JourneyMap `current` | Yazı ya da içerik katmanda değişir |
 | Button `fullWidth` | Figma'da `Fill container` aynı işi görür |
+| ChildRow `avatar`, SafeAreaScreen `edges`, Stamp `tilt` ve `ink`, PassportPage `newStamp` | Nesne ya da ekran payı alırlar. İçteki kopya sağ panelden değişir, eğim ve pay katmanda yazılır |
+| Popover ve DropdownMenu'nün telefondaki alttan açılan hâli | O hâl Sheet'in kendisidir, Sheet kümesinden alınır |
+| `onPress`, `onClose` gibi olaylar | Görünüşü değiştiriyorsa aç kapa özelliğidir (ok, kapatma butonu). Değiştirmiyorsa yalnız belgede yazar |
+| `accessibilityLabel`, `id`, `testID`, `locale` | Görünmezler |
+
+Şu değerler panelde vardır ama bu örnekte görünüşü değiştirmez:
+
+- Stack `grow`, `wrap`, `justify` ve `align="baseline"`: içerik sığdığı için fark çıkmaz, dar ya da uzun kapta çıkar.
+- Fieldset `disabled`: kutuyu değil içindeki alanları kapatır. İçerideki kopyalar ayrıca kapatılır.
+- Select `required`: yalnız ekran okuyucuya söylenir. DayDone `reason`: hazır başlığı seçer, panelde başlık ayrıca yazılır.
+- ActionBar `keepSpace`, Tooltip `placement` ve CharacterStage `interactive`: ekrandaki yere ya da dokunuşa bağlıdır.
+- Dialog `size`: telefon eninde üç boy da kabını doldurur.
+- MemoryTile `word`: kart kapalıyken yalnız sırtı görünür.
 
 ## Bilinen farklar
 
@@ -136,6 +153,8 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 Şunlar betikte yoktur. Küme `--koru` verilmeden yeniden kurulursa elle yinelenir.
 
 - Carousel yolu kırpar ve kartları 302 px'tir. AvatarGroup harfleri büyük harf yüksekliğine göre ortalanır.
+- Skeleton'ın nefesi Figma Motion ile kuruludur: `motion.loading` ve `skeleton.breath`. Kodda bir saniye sonra başlar, önizlemede baştan oynar.
+- GameCard, PassportPage ve Chip yazıları dar kapta satıra kayar ya da kutuyu büyütür.
 - ActivityRow'un `time`, ListItem'ın `leading` ve `trailing`, ReportCard'ın `children` ve `action`, SplitView'in liste yuvasında örnek içerik durur.
 - ReportBars çubuğu kabıyla orantılı büyür. Skeleton'ın avatar ve düğme blokları kendi enine bağlıdır.
 - DatePicker, DateRangePicker ve TimePicker'da alan kabını doldurur, açılan panel 8 px aşağıda durur.

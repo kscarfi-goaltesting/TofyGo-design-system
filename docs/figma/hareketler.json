@@ -6,7 +6,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Basınca",
@@ -31,14 +31,14 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "İş kalmayınca",
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "İçerik kayınca",
@@ -53,7 +53,7 @@
     "motion.press-in",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   }
  ],
  "Alert": [
@@ -118,7 +118,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Cevaptan sonra",
@@ -206,14 +206,14 @@
     "motion.place",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: playing false ↔ true, motion.icon"
   },
   {
    "when": "Ses bitince",
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: playing false ↔ true, motion.fade"
   }
  ],
  "AudioPlayer": [
@@ -230,7 +230,7 @@
    "tokens": [
     "motion.press-out"
    ],
-   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Metin açılınca",
@@ -248,7 +248,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "AvatarGroup": [],
@@ -294,7 +294,7 @@
     "motion.press-in",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   }
  ],
  "Button": [
@@ -339,7 +339,7 @@
     "motion.fade",
     "motion.toggle"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Gün seçilince",
@@ -439,7 +439,7 @@
    "tokens": [
     "delay.breath"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Poz verildiyse, hareket bitince",
@@ -635,7 +635,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Kapanınca",
@@ -643,7 +643,7 @@
     "motion.close",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "CopyButton": [
@@ -751,7 +751,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "DescriptionList": [],
@@ -762,7 +762,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Kapanınca",
@@ -770,12 +770,12 @@
     "motion.close",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Açılırken içine basılınca",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur"
   }
  ],
  "Divider": [],
@@ -818,7 +818,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "ErrorSummary": [
@@ -830,7 +830,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Bir alan düzelir",
@@ -845,7 +845,7 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   }
  ],
  "FeedbackBar": [
@@ -856,7 +856,7 @@
     "motion.slide",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Çubuk durunca",
@@ -872,7 +872,7 @@
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Azaltılmış harekette",
@@ -967,7 +967,7 @@
     "motion.press-out",
     "motion.open"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: open false ↔ true, motion.press-in"
   },
   {
    "when": "Liste açılır",
@@ -992,7 +992,7 @@
     "motion.flip",
     "motion.fade"
    ],
-   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.flip"
+   "figma": "geçiş: flipped false ↔ true, motion.flip"
   },
   {
    "when": "Dönerken",
@@ -1179,7 +1179,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "Indicator": [
@@ -1242,7 +1242,7 @@
   {
    "when": "Ekrana dokununca",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur"
   }
  ],
  "Label": [],
@@ -1260,7 +1260,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "LearningImage": [
@@ -1269,7 +1269,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "LessonProgress": [
@@ -1321,7 +1321,7 @@
     "motion.press-in",
     "motion.trace"
    ],
-   "figma": "varyant: tone. Değeri uygulama verir, önizlemede sağ panelden seçilir"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   }
  ],
  "ListItem": [
@@ -1544,7 +1544,7 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Azaltılmış harekette",
@@ -1562,7 +1562,7 @@
     "motion.sheet",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Tuşa basınca",
@@ -1592,7 +1592,7 @@
   {
    "when": "Ekrana dokununca",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur"
   }
  ],
  "PasswordField": [
@@ -1637,7 +1637,7 @@
    "tokens": [
     "motion.sheet"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: telefonda Sheet biçimini alır, o hâl Sheet kümesindedir"
   }
  ],
  "ProcessFrames": [
@@ -1702,12 +1702,12 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Ekranla birlikte gelince",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "RadioGroup": [
@@ -1743,7 +1743,7 @@
     "motion.press-in",
     "scale.lifted"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Bırakınca",
@@ -1813,7 +1813,7 @@
     "motion.lift",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: playing false ↔ true, motion.lift"
   },
   {
    "when": "Ses durunca",
@@ -1821,7 +1821,7 @@
     "motion.press-in",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: playing false ↔ true, motion.press-in"
   },
   {
    "when": "Azaltılmış harekette",
@@ -1854,7 +1854,7 @@
     "motion.cover-grow",
     "motion.cover-open"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Gün bitince",
@@ -1871,7 +1871,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "SearchField": [
@@ -1881,14 +1881,14 @@
     "motion.place",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Yazı kalmayınca",
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Sil butonuna basınca",
@@ -1897,7 +1897,7 @@
     "motion.press-out",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: basılan parça başka bir bileşenin kopyasıdır, hareketi o kümededir"
   }
  ],
  "SegmentedControl": [
@@ -1957,7 +1957,7 @@
     "motion.sheet",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Çekilirken",
@@ -1972,7 +1972,7 @@
     "motion.close",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "SideNavigation": [
@@ -2008,14 +2008,14 @@
     "motion.loading",
     "skeleton.breath"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "Figma Motion: kendi kendine döner"
   },
   {
    "when": "İçerik gelince",
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Azaltılmış harekette",
@@ -2038,7 +2038,7 @@
    "tokens": [
     "delay.segment"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Dördüncü parmaktan sonra",
@@ -2050,7 +2050,7 @@
   {
    "when": "Ekrana dokununca",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: dokunuş süren hareketi keser, önizlemede kesilecek hareket yoktur"
   }
  ],
  "SkipLink": [
@@ -2060,7 +2060,7 @@
     "motion.open",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "Slider": [
@@ -2070,7 +2070,7 @@
     "motion.press-in",
     "scale.lifted"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Bırakınca",
@@ -2085,7 +2085,7 @@
    "tokens": [
     "motion.slide"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Azaltılmış harekette",
@@ -2110,7 +2110,7 @@
     "motion.toggle",
     "motion.state"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Butona basınca",
@@ -2118,14 +2118,14 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: basılan parça başka bir bileşenin kopyasıdır, hareketi o kümededir"
   }
  ],
  "SoundWelcome": [
   {
    "when": "Ekran açılır",
    "tokens": [],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Örnek çalar",
@@ -2141,7 +2141,7 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   }
  ],
  "SpeakButton": [
@@ -2197,7 +2197,7 @@
     "motion.appear",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "SpellRow": [
@@ -2243,14 +2243,14 @@
     "motion.loading",
     "delay.loading-segment"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "Figma Motion: kendi kendine döner"
   },
   {
    "when": "Belirirken",
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Azaltılmış harekette",
@@ -2267,7 +2267,7 @@
     "motion.slide",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: showDetail false ↔ true, motion.slide"
   },
   {
    "when": "Geri dönünce",
@@ -2275,7 +2275,7 @@
     "motion.slide",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: showDetail false ↔ true, motion.slide"
   },
   {
    "when": "Geniş kapta",
@@ -2330,7 +2330,7 @@
     "delay.stamp-soak",
     "ease.lift"
    ],
-   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+   "figma": "not: basılan parça başka bir bileşenin kopyasıdır, hareketi o kümededir"
   },
   {
    "when": "Bırakınca",
@@ -2338,7 +2338,7 @@
     "motion.icon",
     "scale.stamp"
    ],
-   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.icon"
+   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
   }
  ],
  "Stepper": [
@@ -2391,7 +2391,7 @@
    "tokens": [
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   },
   {
    "when": "Satır eklenince",
@@ -2399,7 +2399,7 @@
     "motion.fade",
     "motion.slide"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   },
   {
    "when": "Satırın durumu gelince",
@@ -2407,14 +2407,14 @@
     "motion.fade",
     "motion.place"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: loading. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   },
   {
    "when": "Yükleme bitince",
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: loading, Figma Motion ile döner"
   }
  ],
  "Tabs": [
@@ -2554,14 +2554,14 @@
     "motion.place",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Yer açılırken",
    "tokens": [
     "motion.slide"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   },
   {
    "when": "Azaltılmış harekette",
@@ -2659,7 +2659,7 @@
     "motion.fade",
     "motion.check"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: selected false ↔ true, motion.state"
   },
   {
    "when": "Kapanınca",
@@ -2667,7 +2667,7 @@
     "motion.fade",
     "motion.state"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: selected false ↔ true, motion.fade"
   }
  ],
  "Toolbar": [
@@ -2692,7 +2692,7 @@
     "motion.close",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "not: bileşenin sahnede olmadığı hâl kümede yoktur, geliş ve gidiş önizlemede oynamaz"
   }
  ],
  "VideoPlayer": [

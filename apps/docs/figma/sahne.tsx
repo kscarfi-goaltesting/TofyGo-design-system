@@ -16,7 +16,7 @@ const name = query.get('bilesen')!;
 /** Belge sayfasının örnekleri de aynı sahnede çizilir ve okunur. */
 const page = query.has('ekran') ? await import('./ekran.tsx').then(({ screenSpec }) => screenSpec(name, query.get('ekran')!)) : query.has('sayfa') ? await import('./sayfa.tsx').then(({ pageSpec }) => pageSpec(name, query.getAll('bolum'))) : query.has('belge') ? await import('./belge.tsx').then(({ docSpec }) => docSpec(name)) : undefined;
 const style = document.createElement('style');
-style.textContent = '*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;caret-color:transparent!important}body{margin:0}[data-doc-hidden]{display:none!important}';
+style.textContent = '*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;caret-color:transparent!important}.ds-time-line__fill{animation:none!important;transform:scaleX(.6)!important}body{margin:0}[data-doc-hidden]{display:none!important}';
 document.head.append(style);
 if (!page) self.name = name;
 if (!page) narrowScreen(name);
