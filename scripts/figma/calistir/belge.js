@@ -24,16 +24,42 @@ const frame = childOf(page, 'belge', () => {
   box.y = others.length ? Math.min(...others.map((n) => n.y)) : 0;
   return box;
 });
-frame.fills = [await paintOf('surface/canvas')];
+if (!data.measure) frame.fills = [await paintOf('surface/canvas')];
 frame.counterAxisAlignItems = 'CENTER';
 frame.setBoundVariable('itemSpacing', await variable('space/md'));
 frame.setBoundVariable('paddingBottom', await variable('space/xl'));
 /** Bölümün metni, örnekler ve bileşen kopyaları hariç. Boşluk sayılmaz: satırlar başka yerden bölünür. */
 const textOf = (node) => (node.name.startsWith('ornek') || node.type === 'INSTANCE' ? '' : node.type === 'TEXT' ? node.characters : 'children' in node ? node.children.map(textOf).join('') : '');
+/** Örneğin her katmanı Figma'da ölçülür: yeri ya da boyu kaynaktan 3 pikselden çok ayrılan yazılır. */
+report.moved = [];
+const measure = (node, t, path = t.n, top = [node.absoluteTransform[0][2] - t.b[0], node.absoluteTransform[1][2] - t.b[1]]) => {
+  const own = [node.absoluteTransform[0][2] - top[0], node.absoluteTransform[1][2] - top[1], node.width, node.height];
+  const off = t.turn || t.t === 'T' ? [] : own.map((x, i) => Math.round((x - t.b[i]) * 10) / 10);
+  // Üstteki kaydıysa içindekiler yeniden sayılmaz.
+  if (off.some((x) => Math.abs(x) > 3)) return void report.moved.push(`${data.measure ? `${node.id} ` : ''}${path.replace('ornek-cizim/', '')} ${off.join(' ')}`);
+  if (t.t === 'C') for (const [n, kid] of data.measure ? [] : inSlots(node, t)) measure(n, kid, `${path}/${kid.n}`, top);
+  if (node.type !== 'INSTANCE') (t.k ?? []).forEach((kid, i) => node.children[i] && measure(node.children[i], kid, `${path}/${kid.n}`, top));
+};
 const samples = async (node, t) => {
-  if (t.sample) await place(node, t);
+  if (t.sample) {
+    if (!data.measure) {
+      await place(node, t);
+      // İkinci tur: içi oturan kutunun yaslandığı kap ilk turda büyümüş olabilir.
+      for (let turn = 0; turn < 2; turn++) await settle(node, t);
+    }
+    if (!t.clip) measure(node, { ...t, b: t.b });
+    else (t.k ?? []).forEach((kid, i) => measure(node.children[i], kid, kid.n, [node.absoluteTransform[0][2] - t.b[0], node.absoluteTransform[1][2] - t.b[1]]));
+    return;
+  }
   for (const [i, kid] of (t.k ?? []).entries()) await samples(node.children[i], kid);
 };
+if (data.measure) {
+  // Yalnızca ölçüm: var olan sayfa okunur, hiçbir şey değişmez.
+  const before = report.moved;
+  for (const { tree } of sections) { const node = frame.children.find((n) => n.name === tree.n); if (node) await samples(node, tree); else report.errors.push(`yok: ${tree.n}`); }
+  mark.remove();
+  return { id: frame.id, errors: before.length || report.errors.length ? [...report.errors, `kayan ${before.length}: ${[...new Map(before.map((x) => [x.split(' ').slice(1).join(' '), x])).values()].slice(0, data.measure).join(' | ')}`] : [] };
+}
 for (; index < sections.length; index++) {
   if (outOfTime()) return save(), { ...report, index, of: sections.length, done: false };
   const { tree } = sections[index];
@@ -67,6 +93,7 @@ for (const node of frame.children) report.hashes[node.name] = digest(textOf(node
 report.wrong = sections.filter(({ tree, hash }) => report.hashes[tree.n] !== hash).map(({ tree }) => tree.n);
 report.hashes = Object.keys(report.hashes).length;
 if (report.wrong.length) report.errors.push(`özet tutmuyor: ${report.wrong.join(', ')}`);
+if (report.moved.length) report.errors.push(`kayan ${report.moved.length}: ${report.moved.slice(0, 4).join(' | ')}`);
 if (report.hashes !== sections.length) report.errors.push(`bölüm sayısı ${report.hashes}/${sections.length}`);
 if (notes) {
   const owner = await figma.getNodeByIdAsync(notes.set);

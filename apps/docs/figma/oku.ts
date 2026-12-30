@@ -136,9 +136,15 @@ const hasPaint = (s: Raw['s']) => !/^rgba\(.*, 0\)$/.test(String(s.bg)) || sides
 const isText = (el: Element): boolean => el.textContent.replace(/\u2060/g, '').trim() !== '' && [...el.children].every((child) => !(child instanceof SVGElement) && !child.matches('[data-figma-slot], img, .ds-art') && getComputedStyle(child).display.startsWith('inline') && !hasPaint(styleOf(child)) && isText(child));
 
 const iconOf = (svg: Element) => pathToIcon.get([...svg.querySelectorAll('path')].map((p) => p.getAttribute('d')).join());
+/** Aynı yol bir yerde dolu damga, başka yerde kesik çizgili boş yerdir: çizgisi olan ayrı şekildir. */
+const lineOf = (svg: Element) => {
+  const [path, more] = svg.querySelectorAll('path[d]');
+  const s = path && !more && getComputedStyle(path);
+  return !s || s.fill !== 'none' || s.stroke === 'none' ? '' : s.strokeDasharray === 'none' ? '-cizgi' : '-kesik';
+};
 /** Çizimin kimliği: ilk yolunun rakamları. */
 const artOf = (svg: Element) => {
-  const key = artKey([...svg.querySelectorAll('path[d]')].map((path) => path.getAttribute('d')!), svg.querySelector('filter') !== null);
+  const key = artKey([...svg.querySelectorAll('path[d]')].map((path) => path.getAttribute('d')!), svg.querySelector('filter') !== null) + lineOf(svg);
   if (!drawings.has(key)) drawings.set(key, drawingOf(svg));
   return key;
 };
@@ -166,6 +172,19 @@ function drawingOf(svg: Element): string {
   copy.setAttribute('height', String(height));
   copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   return copy.outerHTML;
+}
+
+/** Vite küçük çizim dosyasını adrese gömer (`data:image/svg+xml`): adı yoktur, yollarından tanınır. */
+function inlined(img: HTMLImageElement): string | undefined {
+  if (!img.src.startsWith('data:image/svg+xml')) return undefined;
+  const [head, body] = [img.src.slice(0, img.src.indexOf(',')), img.src.slice(img.src.indexOf(',') + 1)];
+  const svg = new DOMParser().parseFromString(head.endsWith(';base64') ? new TextDecoder().decode(Uint8Array.from(atob(body), (c) => c.charCodeAt(0))) : decodeURIComponent(body), 'image/svg+xml').documentElement;
+  const key = artKey([...svg.querySelectorAll('path[d]')].map((path) => path.getAttribute('d')!), svg.querySelector('filter') !== null);
+  const { width, height } = img.getBoundingClientRect();
+  svg.setAttribute('width', String(width));
+  svg.setAttribute('height', String(height));
+  if (!drawings.has(key)) drawings.set(key, svg.outerHTML);
+  return key;
 }
 
 /** Kısa yazıda iki ayrı biçim (etiket ve yanındaki "optional"): Figma'da yan yana iki yazı olur, etiket düzenlenebilir kalır. */
@@ -276,7 +295,7 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
   if (el instanceof HTMLImageElement) {
     // Belgenin sunduğu çizim dosyası Figma'da kendi adıyla durur: `cizim/stamp/london.svg` → `stamp/london`, duran hareket karesi → `tofy/hello`.
     const [, kind, file] = /\/(?:cizim|hareket)\/(?:.*\/)?([\w-]+)\/([\w-]+)\.svg/.exec(el.src) ?? [];
-    return { t: 'art', name: nameOf(el), of: kind ? `${kind === 'still' ? 'tofy' : kind === 'pose' ? 'tofy-pose' : kind}/${file}` : `foto:${el.src.split('/').at(-1)!.split('?')[0]!}`, box, s, kids: [] };
+    return { t: 'art', name: nameOf(el), of: kind ? `${kind === 'still' ? 'tofy' : kind === 'pose' ? 'tofy-pose' : kind}/${file}` : inlined(el) ?? `foto:${el.src.split('/').at(-1)!.split('?')[0]!}`, box, s, kids: [] };
   }
   if ((el instanceof HTMLInputElement && !/^(checkbox|radio|range|file|hidden|button|submit)$/.test(el.type)) || el instanceof HTMLTextAreaElement) {
     // Alanın yazısı bir düğüm değildir: değeri, yoksa ipucu okunur.

@@ -57,7 +57,7 @@ function html(node: Node, mode: string, from: [number, number], drawings: Record
     const get = (key: string) => valueOf(bind![key]!, mode);
     if (bind) css.push(`font:${get('fontWeight')} ${get('fontSize')}px/${node.b[3] / Math.max(1, Math.round(node.b[3] / Number(get('lineHeight'))))}px "${get('fontFamily')}"`);
     else if (node.font) css.push(`font:${node.font[0]} ${node.font[1][0]}px/${node.font[2][0]}px "${node.font[3]}"`);
-    css.push(`color:${paint(node.fill)}`, `text-align:${(node.align ?? 'LEFT').toLowerCase()}`, node.sh === 'HUG' ? 'white-space:nowrap' : 'text-wrap:pretty', node.deco ? `text-decoration:underline ${node.deco[0] || 'auto'}px;text-underline-offset:${node.deco[1] || 'auto'}px` : '', node.lines ? 'white-space:nowrap;overflow:hidden' : '');
+    css.push(`color:${paint(node.fill)}`, `text-align:${(node.align ?? 'LEFT').toLowerCase()}`, node.sh === 'HUG' ? 'white-space:pre' : 'white-space:pre-wrap;text-wrap:pretty', node.deco ? `text-decoration:underline ${node.deco[0] || 'auto'}px;text-underline-offset:${node.deco[1] || 'auto'}px` : '', node.lines ? 'white-space:nowrap;overflow:hidden' : '');
     const text = String(node.text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
     return `<div style='${css.join(';')}'>${text}</div>`;
   }
@@ -80,10 +80,13 @@ let bad = 0;
 for (const name of args) {
   try {
     // Küçük harfle başlayan ad temel belge sayfasıdır (`temel-renk`): bölümleri karşılaştırılır.
-    const page = /^[a-z]/.test(name);
+    // `ekran-Welcome-Default` örnek ekrandır.
+    const [, screen, story] = /^ekran-(\w+)-(\w+)$/.exec(name) ?? [];
+    const page = !screen && /^[a-z]/.test(name);
     const shot = JSON.parse(readFileSync(new URL(`${page ? 'sayfa-' : ''}${name}.json`, outDir), 'utf8')) as Parameters<typeof convert>[0];
-    const { trees } = convert(shot, idOf(name));
-    await stage.open(name, 'light', [], page && shot.combos.map(({ bolum }) => String(bolum)));
+    const { trees } = convert(shot, screen ? name.toLowerCase() : idOf(name));
+    if (screen) await stage.page.setViewportSize({ width: Math.round(trees[0]!.b[2]), height: shot.heights[0]! });
+    await stage.open(screen ?? name, 'light', [], screen ? { ekran: story! } : page && shot.combos.map(({ bolum }) => String(bolum)));
     const { spec, combos } = await stage.page.evaluate(() => window.about());
     await stage.force(spec, combos);
     // Okurken elenen durumlar atlanır: hâller adlarıyla eşlenir.
@@ -97,12 +100,12 @@ for (const name of args) {
       const ground = String(valueOf('surface/canvas', mode));
       for (const [i, at] of chosen) {
         const tree = trees[i]!;
-        const [w, h] = [Math.ceil(tree.b[2]) + 16, Math.ceil(tree.b[3]) + 16];
+        const [w, h] = [Math.ceil(tree.b[2]) + 16, screen ? shot.heights[0]! : Math.ceil(tree.b[3]) + 16];
         const drawn = html(tree, mode, [-8, -8], shot.drawings);
         // Gerçek hâl ile ağacı aynı yere, sırayla koyar.
-        const place = await stage.page.evaluate(({ at, drawn, w, h, ground }) => {
+        const place = await stage.page.evaluate(({ at, drawn, w, h, ground, block }) => {
           const real = document.querySelector<HTMLElement>(`[data-case="${at}"] [data-figma-root]`) ?? (document.querySelector(`[data-case="${at}"]`)!.firstElementChild as HTMLElement);
-          real.scrollIntoView({ block: 'center' });
+          real.scrollIntoView({ block });
           const seen = real.getBoundingClientRect();
           // Basılınca inen bileşen: ağaçta kutu yerinde durur, içi iner.
           const css = getComputedStyle(real);
@@ -117,7 +120,7 @@ for (const name of args) {
           host.innerHTML = drawn;
           document.body.append(host);
           return { x: box.left - 8, y: box.top - 8, masks: [...host.querySelectorAll('[data-ort]')].map((el) => el.getBoundingClientRect()).map((r) => [r.left - box.left + 8, r.top - box.top + 8, r.width, r.height]) };
-        }, { at: at!, drawn, w, h, ground });
+        }, { at: at!, drawn, w, h, ground, block: screen ? ('start' as const) : ('center' as const) });
         const clip = { x: Math.max(0, place.x), y: Math.max(0, place.y), width: Math.min(w, 1390), height: Math.min(h, 1390) };
         const take = async () => PNG.sync.read(await stage.page.screenshot({ clip }));
         const real = await take();

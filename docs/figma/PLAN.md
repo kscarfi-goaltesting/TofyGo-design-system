@@ -10,9 +10,9 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 |---|---|---|
 | A | Figma'nın yeteneklerini denemek | Bitti |
 | B | Belge betiği, değişkenler, yazı stilleri, ikonlar | Bitti |
-| C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Kümeler kuruldu, belge sayfaları yeniden üretilecek |
-| D | Kalan bileşenler, belge ve notlarıyla | Sürüyor. İç içe geçme sırasıyla dört katman: 85, 43, 8 ve 3 bileşen |
-| E | Animasyonlar, temel sayfalar, Guidelines dosyaları, altı örnek ekran | |
+| C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Bitti |
+| D | Kalan bileşenler, belge ve notlarıyla | 138 bileşen kümesi ve 142 belge sayfası kuruldu |
+| E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Sürüyor. 16 Tofy hareketi, 3 amblem ve Guidelines dosyaları hazır |
 | F | Bağımsız denetim, yayın için kullanıcıya haber | |
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
@@ -40,6 +40,12 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 - **Çizim ve resim:** Tofy, amblem ve damga oranıyla büyür. Resmin oranı kilitlidir, eni değişince boyu da değişir.
 - **Birleşim sınırı:** bir kümede en çok 120 varyant kurulur. Başka bileşenin içinde geçen hâller `scripts/figma/ek.json` ile eklenir.
 - **Görünüşü değiştirmeyen prop** (`animated`, `delayed`, `required` gibi) sağ panele çıkmaz, notta yazar.
+- **Belge sayfası:** kâğıt 1200, içi 1056 px'tir. Bileşen sayfasını `belge.ts`, temel sayfayı `sayfa.ts`, ekranı `ekran.ts` üretir. Üçü de `belge-sablon.ts`'teki tek şablonu kullanır.
+- **Temel sayfa:** Storybook'un çizdiği sayfa bölüm bölüm okunur, içindeki bileşenler kopya olur. Metin, derlenmiş sayfadaki kelimelerle karşılaştırılır; eksik kelime varsa betik durur.
+- **Örnek ekran:** kendi cihazının boyunda ve belgesinin yanında durur. Cihazın boyu token değildir.
+- **Kod bloğu:** tek yazıdır, `helper` stilindedir ve renklendirilmez. Böylece seçilip kopyalanır.
+- **Kare dizisi:** Tofy'nin hareketi saniyede 12 karelik tek bir resimdir. Her kare bu resmin bir gözünü gösterir ve HOLD ile sırası gelince görünür. Kareleri `kareler.ts` hazırlar.
+- **Tek tonlu merdiven:** İlkeler sayfasındaki sıralama açık temada sarı, koyuda mordur. Figma'da iki temada da aynı mor ton kullanılır, çünkü tek değişken iki ayrı rolü taşıyamaz.
 - **Karşılaştırma:** ölçüler kurulumda, görüntüler `scripts/figma/gorsel.ts` ile denetlenir.
 
 ## Denemelerin sonucu (29 Aralık 2026)
@@ -68,4 +74,5 @@ Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi 
 | Eşit enli rakam | Figma'da `tabular-nums` açılamıyor | Saat ve sayı 1-7 px farklı durur, kutusu aynıdır |
 | `text-wrap: balance` | Figma'da yok | Uzun başlık ve açıklama başka yerden bölünebilir |
 | Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor | Değer token'dan yazılır |
+| Markalar sayfası | Baştan sona Kerte ve Pırpır'ı anlatıyor, deneme markaları Figma'ya aktarılmaz | Storybook'ta durur |
 | VisuallyHidden | Ekranda görünmez, çizilecek bir şeyi yok | Kuralı erişilebilirlik sayfasında ve Guidelines'ta durur |

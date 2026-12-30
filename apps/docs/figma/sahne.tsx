@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { AppProvider } from '@ds/react';
 import '@ds/art/fonts.css';
 import '@ds/react/styles.css';
+import { narrowScreen } from './istisna.tsx';
 import { drawings, read, rootOf, self, tag, untag, type Raw, type Tags } from './oku.ts';
 import { combosOf, type Combo, type FigmaSpec } from './spec.ts';
 
@@ -14,9 +15,10 @@ const name = query.get('bilesen')!;
 /** Belge sayfasının örnekleri de aynı sahnede çizilir ve okunur. */
 const page = query.has('ekran') ? await import('./ekran.tsx').then(({ screenSpec }) => screenSpec(name, query.get('ekran')!)) : query.has('sayfa') ? await import('./sayfa.tsx').then(({ pageSpec }) => pageSpec(name, query.getAll('bolum'))) : query.has('belge') ? await import('./belge.tsx').then(({ docSpec }) => docSpec(name)) : undefined;
 const style = document.createElement('style');
-style.textContent = '*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;caret-color:transparent!important}body{margin:0}';
+style.textContent = '*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;caret-color:transparent!important}body{margin:0}[data-doc-hidden]{display:none!important}';
 document.head.append(style);
 if (!page) self.name = name;
+if (!page) narrowScreen(name);
 const spec = page?.spec ?? (await (files[`./bilesen/${name}.tsx`]?.() ?? import('./oto.tsx').then(({ auto }) => auto(name))).catch((error: unknown) => {
   window.failed = String(error);
   throw error;
@@ -76,9 +78,16 @@ declare global {
 const scope = () => document.querySelector<HTMLElement>('.figma-scope')!;
 const all = () => [...document.querySelectorAll('[data-case]')].map((frame) => read(rootOf(frame, spec.root)!)!);
 const { axes, states, text, optionalText, icons, arts, slots, target, root, width } = spec;
+/** Parça çizimi belge sayfasındaki gibidir: tek örnek kalır, eni kabından gelen bileşen (pencere) kabını doldurur. */
+const pick = page && 'parts' in page && page.parts.length ? (await import('../src/doc/anatomy.tsx')).keepOne : undefined;
 const facts = { axes, states, text, optionalText, root, icons, arts, slots, target, ...(typeof width === 'object' ? { kap: Object.keys(width), widths: width } : {}) };
 window.about = () => {
   // Durumlar verilmeden önce: sonradan yeniden çizmek `:has(:focus-visible)` halkasını düşürüyor.
+  const drawn = pick && rootOf(document.querySelector('[data-case="0"]'));
+  if (pick && drawn) {
+    for (let el = drawn as HTMLElement | null | undefined, i = 0; el && i < 6; i++, el = [...el.children].find((kid) => getComputedStyle(kid).display !== 'none') as HTMLElement | undefined) if (el.getBoundingClientRect().width < 20) el.style.inlineSize = '100%';
+    pick(drawn as HTMLElement, page.parts);
+  }
   lock();
   for (const frame of document.querySelectorAll('[data-case]')) rootOf(frame, spec.root)?.setAttribute('data-figma-root', '');
   return { spec: facts, combos };

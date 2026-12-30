@@ -41,12 +41,13 @@ export const wordsOf = (block: Block): string[] => {
     case 'list': return block.items;
     case 'pairs': return block.rows.flat();
     case 'table': return [block.caption ?? '', ...(block.head ?? []), ...block.rows.flat()];
-    case 'code': return [block.title, block.text];
+    // Kodun ters tırnağı kodun parçasıdır, işaret değildir: özetten silinmez.
+    case 'code': return [block.title, block.text.replaceAll('`', '\uE000')];
     case 'rule': return [...block.do, ...block.dont, block.why];
     default: return [block.text];
   }
 };
-export const hashOf = (words: string[]) => digest(words.map((word) => word.replaceAll('`', '')).join('').replace(/\s+/g, ''));
+export const hashOf = (words: string[]) => digest(words.map((word) => word.replaceAll('`', '')).join('').replaceAll('\uE000', '`').replace(/\s+/g, ''));
 
 /** Bölümün kâğıdı. */
 export const paper = (id: string, title: string, kids: Node[]): Node => box(`bolum/${id}`, 'V', { wide: width.paper, fill: 'surface/raised', rad: round('radius.card'), pad: 'space.md', gap: v('space.md') }, [text(title, 'title/wide/child'), ...kids]);

@@ -379,3 +379,62 @@ const place = async (node, t) => {
     await place(n, kid);
   }
 };
+/** Uzun yazı kopyanın içinde satıra kayar: bileşende yazısı kadar olan satır, dar örnekte kabını doldurur. */
+const wrapInside = async (node, t) => {
+  const edge = () => node.absoluteTransform[0][2] + Math.min(node.width, t.b[2] + 1);
+  const long = () => node.findAllWithCriteria({ types: ['TEXT'] }).filter((x) => x.visible && x.absoluteBoundingBox && x.absoluteTransform[0][2] + x.width > edge() + 2);
+  const texts = long();
+  if (!texts.length || node.height > t.b[3] + 3) return;
+  for (const text of texts) {
+    await figma.loadFontAsync(text.fontName === figma.mixed ? text.getRangeFontName(0, 1) : text.fontName);
+    if (text.textAutoResize !== 'TRUNCATE') text.textAutoResize = 'HEIGHT';
+    for (let x = text; x !== node; x = x.parent) if (x.parent.layoutMode !== 'NONE' && x.layoutPositioning !== 'ABSOLUTE') x.layoutSizingHorizontal = 'FILL';
+  }
+  if (node.layoutSizingHorizontal !== 'FILL') node.resize(Math.ceil(t.b[2] + 0.4), node.height);
+  report.wrapped = (report.wrapped ?? 0) + 1;
+};
+const inSlots = (node, t) => Object.entries(t.slots ?? {}).flatMap(([key, kids]) => { const slot = slotOf(node, t, key); return kids.map((kid, i) => [slot.children[i], kid]).filter(([n]) => n); });
+/**
+ * Örneğin son ölçüsü kaynağınkidir. Figma'nın yerleşimi bir kutuyu 3 pikselden çok kaydırdıysa boyu sabitlenir;
+ * çocukları hâlâ kayıksa o kutunun içi ölçülen yerine konur. Kopyaların içine girilmez.
+ */
+const settle = async (node, t, top = true) => {
+  if (t.t === 'C') {
+    // Yuvanın içi de ölçülür: kopyanın dışından gelen içerik orada durur.
+    for (const [n, kid] of inSlots(node, t)) {
+      await place(n, kid);
+      await settle(n, kid);
+    }
+    return wrapInside(node, t);
+  }
+  const kids = (t.k ?? []).map((kid, i) => [node.children[i], kid]).filter(([n]) => n);
+  if (t.wrap && kids.every(([, kid]) => Math.abs(kid.b[1] + kid.b[3] / 2 - t.k[0].b[1] - t.k[0].b[3] / 2) < 4)) node.layoutWrap = 'NO_WRAP';
+  for (const [n, kid] of kids) await settle(n, kid, false);
+  if (t.t !== 'F' && t.t !== 'R') return;
+  const far = (a, b) => Math.abs(a - b) > 3;
+  if (!t.turn && !(top && node.layoutSizingVertical === 'FILL') && (far(node.width, t.b[2]) || far(node.height, t.b[3]))) {
+    if (far(node.width, t.b[2]) && t.t === 'F') node.layoutSizingHorizontal = 'FIXED';
+    if (far(node.height, t.b[3]) && t.t === 'F') node.layoutSizingVertical = 'FIXED';
+    node.resize(Math.max(far(node.width, t.b[2]) ? t.b[2] : node.width, 0.01), Math.max(far(node.height, t.b[3]) ? t.b[3] : node.height, 0.01));
+    report.held = (report.held ?? 0) + 1;
+  }
+  if (t.t !== 'F') return;
+  // Kabı bir ara küçülen, iki kenara yaslı parça ters döner: yeri doğru görünür, çizimi aynalanır.
+  for (const [n, kid] of kids) if (!kid.turn && (n.relativeTransform[0][0] < 0 || n.relativeTransform[1][1] < 0)) n.relativeTransform = [[1, 0, kid.b[0] - t.b[0]], [0, 1, kid.b[1] - t.b[1]]];
+  const spots = kids.filter(([, kid]) => !kid.turn).map(([n, kid]) => [n, kid, kid.b[0] - t.b[0], kid.b[1] - t.b[1]]);
+  const off = spots.filter(([n, , x, y]) => far(n.x, x) || far(n.y, y));
+  if (!off.length) return;
+  if (off.some(([, kid]) => !kid.abs)) {
+    const size = [node.width, node.height];
+    node.layoutSizingHorizontal = 'FIXED';
+    node.layoutSizingVertical = 'FIXED';
+    node.resize(...size);
+    for (const [n, kid] of spots) if (!kid.abs) {
+      const own = [n.width, n.height];
+      n.layoutPositioning = 'ABSOLUTE';
+      if (Math.abs(n.width - own[0]) > 0.5) n.resize(...own);
+    }
+  }
+  for (const [n, , x, y] of spots) if (n.layoutPositioning === 'ABSOLUTE') [n.x, n.y] = [x, y];
+  report.placed = (report.placed ?? 0) + 1;
+};
