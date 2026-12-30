@@ -335,6 +335,13 @@ describe('ScreenTransition', () => {
       const { x, y, width, height } = part.getBoundingClientRect();
       return { x: x + width / 2, y: y + height / 2, width, height };
     };
+    /** Kaynağın durduğu yer. Giriş hareketi sürerken ölçülürse yavaş makinede geçişin gördüğü yerden kayar. */
+    const settled = (part: Element) => {
+      for (let at: Element | null = part; at; at = at.parentElement) {
+        at.getAnimations().forEach((motion) => Number.isFinite(motion.effect!.getComputedTiming().endTime) && motion.finish());
+      }
+      return middle(part);
+    };
     const near = (seen: number, wanted: number) => expect(Math.abs(seen - wanted), `${seen} yerine ${wanted}`).toBeLessThan(1.5);
     const lasts = (container: Element) => Math.round(Math.max(...motionsAt(container, 0).map((motion) => Number(motion.effect!.getComputedTiming().endTime))));
 
@@ -402,7 +409,7 @@ describe('ScreenTransition', () => {
 
     it.skipIf(!passport)('pasaport karakterin elindeki yerden kalkar, 660 ms\'de yeni ekran olur', async () => {
       const { container, update } = await render(at('one', 'cover'));
-      const pose = middle(container.querySelector('.ds-character-stage__pose')!);
+      const pose = settled(container.querySelector('.ds-character-stage__pose')!);
       await update(at('two', 'cover'));
       expect(lasts(container)).toBe(660);
       const { aspectRatio, x, y, width } = passport!;
@@ -423,7 +430,7 @@ describe('ScreenTransition', () => {
     it.skipIf(!emblemShape.own)('gece günün izinden büyür: tam onun üstünde başlar, iz söner, veda gece kaplayınca belirir', async () => {
       const { container, update } = await render(at('one', 'night'));
       const mark = container.querySelector('.ds-skill-progress__emblem')!;
-      const own = middle(mark);
+      const own = settled(mark);
       await update(at('two', 'night'));
       expect(lasts(container)).toBe(426);
       const print = middle(container.querySelector('.ds-screen-transition__night')!);
@@ -450,7 +457,7 @@ describe('ScreenTransition', () => {
 
     it.skipIf(!emblemShape.own)('gece damgalı günde damganın, izi olmayan ekranda basılan butonun ortasından büyür', async () => {
       const shown = await render(at('one', 'night', <Stamp city="london" />));
-      const stamp = middle(shown.container.querySelector('.ds-stamp')!);
+      const stamp = settled(shown.container.querySelector('.ds-stamp')!);
       await shown.update(at('two', 'night'));
       motionsAt(shown.container, 0);
       const onStamp = middle(shown.container.querySelector('.ds-screen-transition__night')!);
@@ -466,7 +473,7 @@ describe('ScreenTransition', () => {
       );
       const { container, getByRole, update } = await render(at('one', 'night', finish));
       await getByRole('button', { name: 'Finish the day' }).click();
-      const button = middle(container.querySelector('button')!);
+      const button = settled(container.querySelector('button')!);
       await update(at('two', 'night'));
       motionsAt(container, 0);
       const onButton = middle(container.querySelector('.ds-screen-transition__night')!);
