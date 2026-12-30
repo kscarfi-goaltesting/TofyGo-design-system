@@ -33,6 +33,12 @@ export async function openStage() {
     if (failed) throw new Error(failed);
     await page.evaluate(() => window.ready);
     await page.waitForFunction(() => document.querySelectorAll('.ds-art:not([data-ready])').length === 0, undefined, { timeout: 20_000 });
+    // Temel sayfanın kod örnekleri sonradan iner: yazısı durulana kadar beklenir.
+    for (let seen = -1, now = 0; Array.isArray(doc) && seen !== now; ) {
+      seen = now;
+      await page.waitForTimeout(1500);
+      now = await page.evaluate(() => document.body.textContent!.length);
+    }
     await page.waitForTimeout(300);
   };
   /** Fare ve klavye durumları tarayıcının kendi sınıflarıyla verilir. */

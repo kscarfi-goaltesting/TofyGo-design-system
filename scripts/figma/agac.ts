@@ -539,6 +539,19 @@ export function convert(capture: Capture, component: string, target: (name: stri
       return build(inside, parent);
     }
     const { copy } = match;
+    // Kopyanın içindeki çizim kabının boyuna göre küçülemez: başka boyda duran şık kendi katmanlarıyla çizilir.
+    const artsIn = (raw: Raw): Raw['box'][] => [...(raw.t === 'art' ? [raw.box] : []), ...raw.kids.flatMap(artsIn)];
+    const [mine, base, wider] = [p, known.plain[copy.index]!, known.wider[copy.index]!].map(artsIn) as [Raw['box'][], Raw['box'][], Raw['box'][]];
+    const [now, then] = [p.box[2], known.plain[copy.index]!.box[2]];
+    const fits = mine.length !== base.length || mine.every((art, i) => {
+      const [own, big] = [base[i]!, wider[i] ?? base[i]!];
+      const grown = own[2] + (big[2] - own[2] > 16 ? now - then : 0);
+      return [[grown, (own[3] * grown) / own[2]], [(own[2] * now) / then, (own[3] * now) / then], [own[2], own[3]]].some(([w, h]) => Math.abs(art[2] - w!) < 3 && Math.abs(art[3] - h!) < 3);
+    });
+    if (!fits) {
+      misses.push({ of: p.of!, ...match });
+      return build(inside, parent);
+    }
     const box = build(inside, parent);
     if (!box) return undefined;
     const grows = w.box[2] - p.box[2] > 16;
@@ -621,7 +634,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
       if (p.t === 'text') {
         node.text = p.text!;
         if (p.ink !== undefined) node.ink = p.ink;
-        const style = styleOf(four);
+        // Kod bloğu Figma'da `helper` stilindedir: tasarımcının bilgisayarında aynı eşit aralıklı yazı yoktur.
+        const style = p.name === 'kod' ? 'helper' : styleOf(four);
         if (style) node.style = style;
         else {
           // Stili olmayan boy (küçültülmüş önizleme, takvimin kâğıt başlığı): ölçülen boy değişkenden gelir.
@@ -790,7 +804,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         }
         // Yana kaydırılmış parça (dolan çubuk) akışta yer tutmaz: kaydığı yerde durur.
         const slid = /^matrix\(1, 0, 0, 1, (-?[\d.]+), 0\)$/.exec(String(kid.p.s.transform));
-        if (built.t === 'F' && !built.abs && slid && Math.abs(Number(slid[1])) > 1 && kid.p.t !== 'copy')
+        if (built.t === 'F' && !built.abs && slid && Math.abs(Number(slid[1])) > 1 && kid.p.t !== 'copy' && kid.p.box[0] < p.box[0] - 1)
           Object.assign(built, { abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: size(kid.p.box[2], kid.f.box[2], kid.o.box[2], 'en'), h: size(kid.p.box[3], kid.f.box[3], kid.o.box[3], 'boy') });
         // Eksi boşluk: taşan kutu kısalır.
         const bleed: number[] = [];

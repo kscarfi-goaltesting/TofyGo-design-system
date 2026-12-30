@@ -8,7 +8,7 @@ export const artNames = new Map(
   Object.entries(folders).flatMap(([folder, name]) =>
     readdirSync(new URL(`brands/tofygo/${folder}`, root)).filter((file) => file.endsWith('.svg')).map((file): [string, string] => {
       const svg = readFileSync(new URL(`brands/tofygo/${folder}/${file}`, root), 'utf8');
-      return [artKey([...svg.matchAll(/<path[^>]*? d="([^"]+)"/g)].map(([, d]) => d!), svg.includes('<filter')), `${name}/${file.slice(0, -4)}`];
-    }),
+      return [artKey([...svg.matchAll(/<path[^>]*? d="([^"]+)"/g)].map(([, d]) => d!), svg.includes('<filter')), `${name}/${file.slice(0, -4)}`] as [string, string];
+    }).flatMap(([key, name]) => (key.startsWith('d:1-') ? ['', '-cizgi', '-kesik'] : ['']).map((line): [string, string] => [key + line, name])),
   ),
 );

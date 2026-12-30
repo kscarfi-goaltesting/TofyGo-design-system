@@ -326,7 +326,7 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
 const tall = 420;
 
 /** Aynı bileşenin birkaç örneği alt alta uzuyorsa, bütün parçaları taşıyan tek örnek kalır. */
-function keepOne(root: HTMLElement, selectors: string[]): void {
+export function keepOne(root: HTMLElement, selectors: string[]): void {
   for (const hidden of root.querySelectorAll('[data-doc-hidden]')) hidden.removeAttribute('data-doc-hidden');
   if (root.getBoundingClientRect().height < tall) return;
   const count = (element: Element) => selectors.filter((selector) => element.querySelector(selector)).length;

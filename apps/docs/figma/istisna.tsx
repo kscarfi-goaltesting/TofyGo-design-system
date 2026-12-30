@@ -22,6 +22,18 @@ const grown = (align: 'flex-start' | 'stretch'): Exception => ({
   ),
 });
 
+/** Ekranın enine JavaScript'le bakan bileşen: sahne geniş açılır, kod bu eni görür. */
+const screens: Record<string, number> = { DateRangePicker: 700 };
+export function narrowScreen(name: string) {
+  const width = screens[name];
+  if (!width) return;
+  const ask = window.matchMedia.bind(window);
+  window.matchMedia = (text) => {
+    const least = /^\(min-width: (\d+)px\)$/.exec(text);
+    return ask(least && width < Number(least[1]) ? 'not all' : text);
+  };
+}
+
 export const exceptions: Record<string, Exception> = {
   // Çocuk ekranında dış bağlantı yazıya döner, sayı ve süre çizgisi hiç çizilmez.
   Link: grown('flex-start'),
@@ -56,6 +68,7 @@ export const exceptions: Record<string, Exception> = {
   MultiSelect: picker,
   // Takvim paneli alandan geniştir: kap panelin enindedir, yoksa son gün kesilir.
   DatePicker: { ...panel, width: 372 },
+  // Geniş ekranda iki ay yan yana açılır, 372 px'lik kapta üst üste binerdi: tek ay açılan ekranın enindeki gibi çizilir.
   DateRangePicker: { ...panel, width: 372 },
   TimePicker: panel,
   FilterBar: picker,

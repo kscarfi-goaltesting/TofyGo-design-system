@@ -43,11 +43,11 @@ const payloads = {
 /** Dosyası olmayan şekiller (balonun ucu, karekod, yıldız): bileşenin çizdiği SVG, `bilesenler.ts` okurken saklar. */
 function shapes() {
   const found = new Map<string, { svg: string; by: Set<string> }>();
-  for (const file of readdirSync(outDir).filter((name) => /^([A-Z]\w+|sayfa-(?!metin)[\w-]+)\.json$/.test(name.replace(/^belge-/, '')))) {
+  for (const file of readdirSync(outDir).filter((name) => /^([A-Z]\w+|(?:sayfa|ekran)-(?!metin)[\w-]+)\.json$/.test(name.replace(/^belge-/, '')))) {
     const { drawings = {} } = JSON.parse(readFileSync(new URL(file, outDir), 'utf8')) as { drawings?: Record<string, string> };
     for (const [key, svg] of Object.entries(drawings)) {
       if (artNames.has(key)) continue;
-      if (!found.has(key)) found.set(key, { svg, by: new Set() });
+      if (!found.has(key)) found.set(key, { svg: svg.replace(/calc\(([\d.]+px)\)/g, '$1'), by: new Set() });
       found.get(key)!.by.add(file.slice(0, -5).replace(/^belge-/, ''));
     }
   }
