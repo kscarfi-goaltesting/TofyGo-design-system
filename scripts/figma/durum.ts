@@ -1,7 +1,7 @@
 // Figma'da ne var: kimlikler `docs/figma/durum.json` içindedir.
 import { existsSync, readFileSync } from 'node:fs';
 import type { Node } from './agac.ts';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import { outDir, root } from './yuk.ts';
 
 export const state = JSON.parse(readFileSync(new URL('docs/figma/durum.json', root), 'utf8')) as { ikonlar: Record<string, string>; cizimler: Record<string, string>; bilesenler: Record<string, { id: string; sayfa: string }> };

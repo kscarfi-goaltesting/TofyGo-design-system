@@ -15,6 +15,8 @@ export interface FigmaSpec {
   interactive?: (combo: Combo) => boolean;
   /** Durumun verildiği öğe. Verilmezse kök. */
   target?: string;
+  /** Klavye odağının durduğu öğe. Verilmezse `target`. */
+  focus?: string;
   /** Yazı prop'ları ve örnek metinleri. Metin ekranda aynen aranır. */
   text?: Record<string, string>;
   /** İkon prop'ları ve örnek ikonun adı. `optional`: kapatılabilir. */
@@ -28,6 +30,8 @@ export interface FigmaSpec {
   height?: (combo: Combo) => number | undefined;
   /** Kapatılabilen yazılar */
   optionalText?: string[];
+  /** Kapatılabilen ama açık başlayan içerik: örnekte de durur. */
+  shown?: string[];
   /** Kendi eni kadar çizilir. */
   fit?: boolean;
   /** Okunacak öğe. Verilmezse çizimin ilk öğesi. */

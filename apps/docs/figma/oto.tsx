@@ -9,6 +9,8 @@ import api from 'virtual:ds/api';
 import { read, rootOf, type Raw } from './oku.ts';
 import { combosOf, type Combo, type FigmaSpec, type State, type Value } from './spec.ts';
 import { exceptions } from './istisna.tsx';
+import { stateRows } from '../src/doc/states.ts';
+import type { ComponentApi } from '../../../scripts/lib/api.ts';
 
 type Props = Record<string, unknown>;
 interface Module { default: { args?: Props; parameters?: { center?: boolean; audience?: string }; component?: unknown }; [story: string]: { args?: Props } | undefined }
@@ -26,6 +28,8 @@ export interface Exception {
   height?: number;
   /** Yuva sayılmayan içerik: örnekteki parça olduğu gibi durur. */
   keep?: string[];
+  /** Kodda başka bir prop'tan türeyen yazı: örneği sağ panelden değişir, kapatılabilir. */
+  text?: Record<string, string>;
   most?: number;
   wrap?: (node: ReactNode) => ReactNode;
   /** Katman yerinde ve açık çizilir: her zaman ya da `open` varyantında. */
@@ -80,7 +84,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
   const Component = (library as unknown as Record<string, ComponentType<Props>>)[name]!;
   const meta = module.default;
   const others = Object.entries(module).filter(([key]) => key !== 'default').map(([, story]) => story?.args ?? {});
-  const props = api[name]!.parts[0]!.props.filter((prop) => prop.only !== 'native' && !never.test(prop.name) && !own.skip?.includes(prop.name));
+  const props: ComponentApi['parts'][number]['props'] = (api as Record<string, ComponentApi>)[name]!.parts[0]!.props.filter((prop) => prop.only !== 'native' && !never.test(prop.name) && !own.skip?.includes(prop.name));
   const base: Props = { ...meta.args, ...own.args };
   const fit = own.width === 'fit' || (own.width === undefined && Boolean(meta.parameters?.center));
   const first = own.width === undefined || own.width === 'fit' ? 342 : typeof own.width === 'number' ? own.width : Object.values(own.width)[0]!;
@@ -88,7 +92,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
   // İkonu eksen olan bileşende `true` hikâyenin ikonudur.
   const iconFor = (key: string) => others.map((args) => args[key]).find((x) => iconOf(x)) ?? iconSet.StarIcon;
   const element = (given: Props) => {
-    const more = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, typeof value === 'boolean' && own.axes?.[key] && api[name]!.parts[0]!.props.find((prop) => prop.name === key)?.type === 'IconData' ? (value ? iconFor(key) : undefined) : value]));
+    const more = Object.fromEntries(Object.entries(given).map(([key, value]) => [key, typeof value === 'boolean' && own.axes?.[key] && props.find((prop) => prop.name === key)?.type === 'IconData' ? (value ? iconFor(key) : undefined) : value]));
     const { open, ...rest } = more;
     const drawn = createElement(Component, { ...base, ...(own.preview === 'axis' ? rest : more) });
     const node = own.preview === 'on' || (own.preview === 'axis' && open === true) ? <OverlayPreview>{drawn}</OverlayPreview> : drawn;
@@ -117,6 +121,11 @@ export async function auto(name: string): Promise<FigmaSpec> {
     }
     if (tried[i] && flat(tried[i]) !== flat(plain) && (typeof value !== 'string' || texts(tried[i]).includes(value))) extra[key] = value;
   });
+  // Örnekte duran ama zorunlu olmayan içerik kapatılabilir; sağ panelde açık başlar.
+  const given = props.filter((prop) => !prop.required && prop.type !== 'boolean' && !prop.values && !own.axes?.[prop.name] && (typeof base[prop.name] === 'string' || iconOf(base[prop.name]) || (isNode(base[prop.name]) && !own.keep?.includes(prop.name)))).map((prop) => prop.name);
+  const bared = await shoot([{ node: element({}), width: wide }, ...given.map((key) => ({ node: element({ [key]: undefined }), width: wide }))], own.root);
+  // Kaldırılınca yerine kendi yazısı gelen prop zorunlu gibidir.
+  const removable = new Set(given.filter((_, i) => bared[i + 1] && flat(bared[i + 1]) !== flat(plain) && texts(bared[i + 1]).every((word) => texts(plain).includes(word))));
   // 2. Seçenekler: görünüşü değiştiren değer kalır.
   const full = { ...base, ...extra };
   const options = props.flatMap((prop): [string, Value[]][] => {
@@ -141,7 +150,8 @@ export async function auto(name: string): Promise<FigmaSpec> {
     if (new Set(looks.filter(Boolean)).size > 1) axes[key] = drawn;
   }
   // 3. Yazılar, ikonlar, yuvalar
-  const spoken = texts(start);
+  // Kapalı başlayan bileşenin (Collapsible) yazısı ancak açık hâlinde görünür.
+  const said = [start, ...shots].map(texts);
   const text: Record<string, string> = {};
   const optionalText: string[] = [];
   const icons: NonNullable<FigmaSpec['icons']> = {};
@@ -153,12 +163,16 @@ export async function auto(name: string): Promise<FigmaSpec> {
     const icon = iconOf(value);
     // Fotoğraf prop'u: Figma'da çizimler sayfasından değiştirilir.
     const photo = typeof value === 'string' && /([\w-]+\.webp)(\?|$)/.exec(value)?.[1];
-    if (photo) arts[key] = { name: `foto:${photo}`, ...(key in extra ? { optional: true } : {}) };
-    if (icon) icons[key] = { name: icon, optional: !axes[key] && (base[key] === undefined || !props.find((prop) => prop.name === key)!.required) };
-    if (typeof value === 'string' && !axes[key] && spoken.filter((x) => x === value).length === 1) {
+    if (photo) arts[key] = { name: `foto:${photo}`, ...(key in extra || removable.has(key) ? { optional: true } : {}) };
+    if (icon) icons[key] = { name: icon, optional: !axes[key] && (base[key] === undefined || removable.has(key)) };
+    if (typeof value === 'string' && !axes[key] && said.some((words) => words.filter((x) => x === value).length === 1)) {
       text[key] = value;
-      if (key in extra) optionalText.push(key);
+      if (key in extra || removable.has(key)) optionalText.push(key);
     }
+  }
+  for (const [key, value] of Object.entries(own.text ?? {})) {
+    text[key] = value;
+    optionalText.push(key);
   }
   if (nodes.length) {
     const marks = Object.fromEntries(nodes.map(({ name: key }) => [key, <div key={key} data-figma-slot={key} style={{ inlineSize: '100%', blockSize: 48 }} />]));
@@ -167,7 +181,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
     for (const { name: key } of nodes) {
       const mark = find(marked, key);
       // Enini içeriğinden alan yuva örnek bir kareyle durur.
-      if (mark) slots[key] = { height: 48, ...(mark.box[2] < 1 || fit ? { width: 48, fill: false } : {}), ...(key in extra ? { optional: true } : {}) };
+      if (mark) slots[key] = { height: 48, ...(mark.box[2] < 1 || fit ? { width: 48, fill: false } : {}), ...(key in extra || removable.has(key) ? { optional: true } : {}) };
     }
   }
   // 4. Genişlikle değişen yerleşim. Sınırlar kırılım token'larıdır.
@@ -179,10 +193,12 @@ export async function auto(name: string): Promise<FigmaSpec> {
     if (found >= 0) width = { narrow: 342, wide: steps[found]! };
   }
   // 5. Etkileşim: bileşenin kendi basılan parçası
-  const target = own.target === undefined ? await pressable(element(extra), wide, own.root) : (own.target ?? undefined);
+  // Belgedeki hâl tablosu hangi parçayı gösteriyorsa Figma'daki hâl de onundur.
+  const row = stateRows[name];
+  const target = own.target === undefined ? row?.target ?? await pressable(element(extra), wide, own.root) : (own.target ?? undefined);
   // Kendi `state` prop'u olan bileşende (Stamp) eksen odur, basılma durumu yoktur.
   const ownState = 'state' in axes;
-  const states: State[] = own.target === null || target === undefined || ownState ? [] : ['hover', 'pressed', 'focus'];
+  const states: State[] = own.target === null || target === undefined || ownState ? [] : ['hover', ...(row?.field ? [] : (['pressed'] as const)), 'focus'];
   const most = own.most ?? 120;
   const draft: FigmaSpec = { axes, states, interactive: ({ disabled, loading }) => disabled !== true && loading !== true, width, draw: () => null };
   const base0 = combosOf(draft)[0]!;
@@ -196,11 +212,13 @@ export async function auto(name: string): Promise<FigmaSpec> {
     only: (combo) => far(combo) <= depth || extraCombos.has(Object.entries(combo).map(([key, value]) => `${key}=${value}`).join(', ')),
     text,
     optionalText,
+    shown: [...removable, ...Object.keys(own.text ?? {})],
     icons,
     arts,
     slots,
     fit,
     ...(target ? { target } : {}),
+    ...(target && row?.focus ? { focus: row.focus } : {}),
     ...(own.root ? { root: own.root } : {}),
     ...(own.height ? { height: () => own.height } : {}),
     draw: ({ state, kap: _, ...combo }, slot) => element({ ...extra, ...combo, ...(ownState ? { state } : {}), ...Object.fromEntries(Object.keys(slots).map((key) => [key, slot(key)])) }),

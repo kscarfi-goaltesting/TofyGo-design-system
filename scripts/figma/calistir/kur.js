@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars -- Parçalar tek betikte birleşir: buradakileri öbür dosyalar kullanır. */
 // Ağacı Figma düğümlerine çevirir. Bileşen kümesi de belge sayfası da bununla kurulur.
 // Kapalı seçmeli parçanın (ikon) içi de okunur: rengi kapalıyken de doğru olmalı.
 figma.skipInvisibleInstanceChildren = false;
@@ -7,9 +8,11 @@ let set;
 // Hesaplanan değerler: Figma iki değişkeni toplayamaz. Sonuç yazılır, hesabı açıklamada durur.
 {
   const all = await figma.variables.getLocalVariableCollectionsAsync();
-  let box = all.find((c) => c.name === '4 Hesap');
+  // Bir koleksiyon en çok 5000 değişken alır: belgelerdeki örneklerin ölçüleri ayrı koleksiyondadır.
+  const title = data.sections ? '5 Belge ölçüsü' : '4 Hesap';
+  let box = all.find((c) => c.name === title);
   if (derived.length && !box) {
-    box = figma.variables.createVariableCollection('4 Hesap');
+    box = figma.variables.createVariableCollection(title);
     box.renameMode(box.modes[0].modeId, 'Değer');
     box.hiddenFromPublishing = true;
   }
@@ -24,7 +27,8 @@ let set;
     }
     const text = formula ? `Hesap: ${formula}. Token değişince betik yeniden yazar.` : 'Ölçülen değer: kodda kaba ya da ekrana bakan bir formülden gelir, token değildir.';
     if (v.description !== text) v.description = text;
-    if (v.valuesByMode[box.modes[0].modeId] !== value) v.setValueForMode(box.modes[0].modeId, value);
+    const [mode] = Object.keys(v.valuesByMode);
+    if (v.valuesByMode[mode] !== value) v.setValueForMode(mode, value);
   }
 }
 const definitions = () => set.componentPropertyDefinitions;
@@ -86,8 +90,8 @@ const fillIn = (node, t) => {
     if (at(`${key}?`)) own[at(`${key}?`)] = true;
     if (at(key)) own[at(key)] = arts[value];
   }
-  // Örnekte bulunmayan seçmeli parça kapalıdır.
-  for (const [key, { type }] of Object.entries(defs)) {
+  // Örnekte bulunmayan seçmeli parça kapalıdır. Tablodaki örnek kümenin ilk hâliyle durur.
+  if (t.texts) for (const [key, { type }] of Object.entries(defs)) {
     const [, prop] = /^(.+)\?#/.exec(key) ?? [];
     if (prop && type === 'BOOLEAN' && !(key in own)) own[key] = prop in (t.slots ?? {});
   }
@@ -194,6 +198,8 @@ async function dress(node, t, o, root = false) {
       if (t.deco && t.deco[0]) node.textDecorationThickness = { unit: 'PIXELS', value: t.deco[0] };
       if (t.deco && t.deco[1]) node.textDecorationOffset = { unit: 'PIXELS', value: t.deco[1] };
     }
+    // `text-box: trim-both cap alphabetic`: kutu büyük harfin boyudur.
+    if (t.b[3] < (node.lineHeight.value ?? 0) * 0.65) node.leadingTrim = 'CAP_HEIGHT';
     if (has('lines') && t.lines) {
       node.textTruncation = 'ENDING';
       node.maxLines = t.lines;
@@ -211,7 +217,10 @@ async function dress(node, t, o, root = false) {
     const part = !kind || named.length === of ? named[i] : node.findAll((x) => (kind[0] === 'T' ? x.type === 'TEXT' : x.type === 'INSTANCE' && x.children.length === 1 && x.children[0].name === 'shape'))[kind[1]];
     if (rad && part) await putAll(part, radii, rad);
     if (!part) throw new Error(`${t.of}: "${n}" ${i} yok, rengi yazılamadı`);
-    if (fill) part.fills = [await paintOf(fill)];
+    // İkonun rengi şeklindedir: kopyanın kendisi boyanırsa kare görünür.
+    const shapes = part.type === 'INSTANCE' && part.children.length === 1 && part.children[0].name === 'shape' ? part.children : [part];
+    if (fill === '') part.fills = [];
+    if (fill) for (const shape of shapes) shape.fills = [await paintOf(fill)];
     if (stroke) part.strokes = [await paintOf(stroke)];
   }
   if (t.op || o?.op) await put(node, 'opacity', t.op ?? [1], o?.op);
@@ -250,12 +259,14 @@ async function dress(node, t, o, root = false) {
       }
     } else if (t.t === 'C') {
       // Bileşenin kendisi sabit enliyse örnek de öyledir: "Hug" onu içeriğine kadar küçültür.
-      const pinned = node.layoutSizingHorizontal === 'FIXED';
+      const pinned = (await node.getMainComponentAsync()).layoutSizingHorizontal === 'FIXED';
       const sized = !o || !eq(t.b.slice(2), o.b.slice(2)) || has('variant');
       if (sized && t.b[2]) await fit(node, t);
       // Figma yazıyı yarım piksel geniş ölçer: eni yazısı kadar olan örnek tam piksele yuvarlanır, yoksa satır kırılır.
       if (t.sh === 'FIXED' && t.b[2] && sized) node.resize(Object.keys(t.texts ?? {}).length ? Math.ceil(t.b[2] + 0.4) : t.b[2], node.height);
       if ((has('sh') || sized) && !(t.sh === 'HUG' && pinned)) node.layoutSizingHorizontal = t.sh;
+      // Sütundan satıra dönen kapta dikey "Fill" kalmış olabilir.
+      if (node.layoutSizingVertical === 'FILL' && t.sv === 'HUG') node.layoutSizingVertical = 'HUG';
       // Alt alta düğmelerin hepsi en geniş olanın enindedir.
       if (t.sh === 'HUG' && !pinned && sized && node.width < t.b[2] - 3) node.resize(Math.ceil(t.b[2]), node.height);
     } else if (t.t === 'F') {
@@ -383,7 +394,9 @@ const place = async (node, t) => {
 const wrapInside = async (node, t) => {
   const edge = () => node.absoluteTransform[0][2] + Math.min(node.width, t.b[2] + 1);
   const long = () => node.findAllWithCriteria({ types: ['TEXT'] }).filter((x) => x.visible && x.absoluteBoundingBox && x.absoluteTransform[0][2] + x.width > edge() + 2);
-  const texts = long();
+  // Yana kayan rayın dışında duran kart taşmış sayılmaz.
+  const railed = (x) => { for (let up = x.parent; up !== node; up = up.parent) if (up.clipsContent && up.layoutMode === 'HORIZONTAL') return true; return false; };
+  const texts = long().filter((x) => !railed(x));
   if (!texts.length || node.height > t.b[3] + 3) return;
   for (const text of texts) {
     await figma.loadFontAsync(text.fontName === figma.mixed ? text.getRangeFontName(0, 1) : text.fontName);
@@ -404,6 +417,31 @@ const settle = async (node, t, top = true) => {
     for (const [n, kid] of inSlots(node, t)) {
       await place(n, kid);
       await settle(n, kid);
+    }
+    const tall = node.layoutSizingVertical;
+    if (!t.turn && Math.abs(node.width - t.b[2]) > 3) {
+      node.layoutSizingHorizontal = 'FIXED';
+      node.resize(t.b[2], node.height);
+      node.layoutSizingVertical = tall;
+      report.held = (report.held ?? 0) + 1;
+    }
+    // Bu örnekte boş kalan yuva yer kaplamaz.
+    if (node.height > t.b[3] + 8) for (const slot of node.findAllWithCriteria({ types: ['SLOT'] })) if (!slot.children.length && slot.visible) slot.visible = false;
+    // Izgaranın hücresi düğmeyi satırın boyuna uzatır.
+    if (t.of === 'Button' && node.parent.name === 'grid' && t.b[3] > node.height + 3) {
+      node.layoutSizingVertical = 'FIXED';
+      node.resize(node.width, t.b[3]);
+    }
+    // Yarım piksel yüzünden alt satıra inen yazı: kopya 2 ile 8 px arası genişler.
+    if ((t.sh === 'FIXED' || t.sh === 'FILL') && node.height > t.b[3] + 12 && node.layoutPositioning !== 'ABSOLUTE') {
+      const [w, h] = [node.width, node.height];
+      node.layoutSizingHorizontal = 'FIXED';
+      node.resize(w + Math.max(2, Math.min(8, w * 0.06)), h);
+      node.layoutSizingVertical = tall;
+      if (node.height > h - 8) {
+        node.resize(w, node.height);
+        node.layoutSizingHorizontal = t.sh;
+      }
     }
     return wrapInside(node, t);
   }

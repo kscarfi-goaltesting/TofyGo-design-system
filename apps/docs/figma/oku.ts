@@ -1,4 +1,5 @@
 // Çizilmiş bileşeni okur: kutular, yerleşim, renk, yazı. Hangi değerin hangi token'dan geldiği, token'lara benzersiz değer verilip yeniden okunarak bulunur.
+import type { Raw, Tags } from './tip.ts';
 import * as icons from '@ds/icons';
 import metaJson from '@ds/tokens/meta.json';
 import * as library from '@ds/react';
@@ -6,30 +7,7 @@ import { artKey } from './cizim-kimligi.ts';
 import type { Combo, Value } from './spec.ts';
 
 interface Meta { id: string; type: string; css?: string; layer: string }
-export interface Raw {
-  /** Kutu mu, yazı mı, ikon mu, çizim mi, slot mu */
-  t: 'box' | 'text' | 'icon' | 'art' | 'slot' | 'copy';
-  name: string;
-  /** x, y, en, boy; kendi kökünün sol üstüne göre */
-  box: [number, number, number, number];
-  s: Record<string, string | number>;
-  kids: Raw[];
-  /** Yazının kendi eni */
-  ink?: number;
-  text?: string;
-  of?: string;
-  /** Çizimin açısı, derece */
-  turn?: number;
-  /** Kendi temasını taşıyan öğe */
-  theme?: string;
-  /** Kopyanın özellikleri */
-  props?: Combo;
-  data?: Record<string, string>;
-  /** Yalnızca bu seçmeli prop verilince var olan parça. */
-  only?: string;
-  /** Seçmeli prop yokken başka olan iç pay: gerçek, `fine` ve `other` turunun değeri. */
-  bare?: { key: string; side: 'left' | 'right'; pad: [number, number, number] }[];
-}
+export type { Raw, Tags } from './tip.ts';
 /** Çizilen bileşen: sahne bunun içini kopya saymaz. */
 export const self: { name: string | undefined } = { name: undefined };
 /** Yerleşim kutuları: içindekiler okunur, kendileri kopya olmaz. Figma'da karşılıkları auto layout'tur. */
@@ -56,7 +34,7 @@ function drawnBy(el: Element): { name: string; props: Combo } | undefined {
   return found;
 }
 
-const pathToIcon = new Map(Object.values(icons as Record<string, unknown>).flatMap((icon) => (icon && typeof icon === 'object' && 'paths' in icon ? [[(icon as { paths: { d: string }[] }).paths.map((p) => p.d).join(), (icon as { name: string }).name] as const] : [])));
+const pathToIcon = new Map(Object.values(icons as Record<string, unknown>).flatMap((icon) => (icon && typeof icon === 'object' && 'paths' in icon ? [[(icon as { paths: { d: string }[] }).paths.map((p) => p.d).join(), (icon as unknown as { name: string }).name] as const] : [])));
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 const corners = ['top-left', 'top-right', 'bottom-right', 'bottom-left'] as const;
 
@@ -74,7 +52,7 @@ function styleOf(el: Element): Raw['s'] {
   const s: Raw['s'] = {
     display: cs.display, position: cs.position, dir: cs.flexDirection, wrap: cs.flexWrap, main: cs.justifyContent, cross: cs.alignItems, 'align-content': cs.alignContent, 'justify-items': cs.justifyItems, self: cs.alignSelf, grow: cs.flexGrow, shrink: cs.flexShrink,
     overflow: cs.overflowX, clip: cs.clipPath, bg: cs.backgroundColor, color: cs.color, opacity: number(map, 'opacity'), outline: cs.outlineStyle, 'outline-color': cs.outlineColor, align: cs.textAlign,
-    transform: cs.transform, z: cs.zIndex, visibility: cs.visibility, 'max-lines': cs.getPropertyValue('-webkit-line-clamp'), deco: cs.textDecorationLine, 'deco-line': px(cs.textDecorationThickness), 'deco-away': px(cs.textUnderlineOffset),
+    transform: cs.transform, ...(cs.aspectRatio === 'auto' ? {} : { ratio: 1 }), z: cs.zIndex, visibility: cs.visibility, 'max-lines': cs.getPropertyValue('-webkit-line-clamp'), deco: cs.textDecorationLine, 'deco-line': px(cs.textDecorationThickness), 'deco-away': px(cs.textUnderlineOffset),
   };
   for (const name of ['row-gap', 'column-gap', 'min-width', 'max-width', 'min-height', 'max-height', 'width', 'height', 'font-size', 'outline-width', 'outline-offset', 'letter-spacing']) s[name] = number(map, name);
   s['font-weight'] = cs.fontWeight;
@@ -235,6 +213,8 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
   const s = styleOf(el);
   if (s.display === 'none' || el.matches('.ds-hidden, script, style') || s.visibility === 'hidden') return;
   const box: Raw['box'] = [at.left - origin.left, at.top - origin.top, at.width, at.height];
+  // Kapalı panel (`hidden="until-found"`): kutusu durur, içi çizilmez.
+  if (getComputedStyle(el).contentVisibility === 'hidden') return { t: 'box', name: nameOf(el), box, s, kids: [] };
   const slot = el.getAttribute('data-figma-slot');
   if (slot) return { t: 'slot', name: slot, of: slot, box, s, kids: [] };
   if (!opened && el instanceof HTMLElement && el.parentElement && !(self.name && el.parentElement.matches('[data-case], [data-figma-pass]'))) {
@@ -372,7 +352,6 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
 
 const meta = metaJson as unknown as Meta[];
 const known = meta.filter((t): t is Meta & { css: string } => t.css !== undefined);
-export interface Tags { color: Record<string, string>; size: Record<string, number>; number: Record<string, number>; font: Record<string, number>; real: Record<string, number> }
 /**
  * Her token'a benzersiz bir değer verir ve hangisine ne verdiğini döndürür.
  * `fine`: ölçüye gözle görülmeyecek bir pay eklenir, yerleşim aynı kalır. `coarse`: ölçü bambaşka bir tam sayıdır; kenar kalınlığı tarayıcıda tam piksele yuvarlandığı için yalnızca böyle okunur.

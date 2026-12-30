@@ -364,7 +364,7 @@
     "motion.press-in",
     "offset.press"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Bırakınca",
@@ -372,7 +372,7 @@
     "motion.press-out",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.press-out"
   },
   {
    "when": "Seçilince",
@@ -1476,7 +1476,7 @@
     "motion.press-in",
     "motion.press-out"
    ],
-   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   }
  ],
  "NumberPad": [
@@ -1750,7 +1750,7 @@
    "tokens": [
     "motion.place"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.place"
   },
   {
    "when": "Azaltılmış harekette",
@@ -1914,7 +1914,7 @@
     "motion.press-in",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Azaltılmış harekette",
@@ -2078,7 +2078,7 @@
     "motion.place",
     "motion.press-out"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: pressed → hover, MOUSE_UP, motion.place"
   },
   {
    "when": "Şeride ya da tuşa basınca",
@@ -2432,7 +2432,7 @@
     "motion.press-in",
     "motion.trace"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "geçiş: default → pressed, MOUSE_DOWN, motion.press-in"
   },
   {
    "when": "Azaltılmış harekette",

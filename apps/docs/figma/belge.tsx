@@ -26,6 +26,11 @@ export async function docSpec(name: string): Promise<{ spec: FigmaSpec; parts: s
     const View = composeStory(story as never, module.default as never) as unknown as ComponentType<Record<string, unknown>>;
     draws.anatomi = { width: doc.anatomy.width ?? (small ? stageWidth : 560), draw: () => place(<View {...doc.anatomy.args} />, !small) };
   }
+  // "Bir arada": uzun yazıların ve seçeneklerin yan yana durduğu hikâye.
+  if (module?.Overview) {
+    const Overview = composeStory(module.Overview as never, module.default as never) as unknown as ComponentType;
+    draws.genel = { width: wideStage, draw: () => place(<Overview />, true) };
+  }
   for (const { id, wide } of doc.rules)
     for (const side of ['do', 'dont'] as const) if (examples[id]) draws[`${id}.${side}`] = { width: wide ? wideStage : stageWidth, draw: () => place(examples[id]![side], !small) };
   return {

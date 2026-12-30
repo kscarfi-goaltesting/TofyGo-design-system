@@ -1,5 +1,6 @@
 // Otomatik tanımın yetmediği bileşenler ve nedeni.
 import { AppProvider } from '@ds/react';
+import { cloneElement, useLayoutEffect, useRef, type ReactElement } from 'react';
 import type { Exception } from './oto.tsx';
 
 /** Kendi katmanını açar: kapalıyken görünecek bir şeyi yoktur, açık çizilir. */
@@ -22,6 +23,24 @@ const grown = (align: 'flex-start' | 'stretch'): Exception => ({
   ),
 });
 
+/** Avatar kodda ya adın baş harfini ya da nesneyi gösterir. Figma'da ikisi de durur, sağ panelden biri açılır. */
+function WithInitial({ children }: { children: ReactElement<{ name?: string }> }) {
+  const named = children.props.name !== undefined;
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const avatar = box.current?.querySelector<HTMLElement>('.ds-avatar');
+    const drawn = avatar?.querySelector('.ds-avatar__initial');
+    if (!named) drawn?.remove();
+    if (!named || !avatar || drawn) return;
+    const letter = document.createElement('span');
+    letter.className = 'ds-avatar__initial';
+    letter.textContent = 'A';
+    avatar.append(letter);
+    for (const part of avatar.children) (part as HTMLElement).style.gridArea = '1 / 1';
+  });
+  return <div ref={box} style={{ display: 'contents' }}>{cloneElement(children, { name: children.props.name ?? 'Ada' })}</div>;
+}
+
 /** Ekranın enine JavaScript'le bakan bileşen: sahne geniş açılır, kod bu eni görür. */
 const screens: Record<string, number> = { DateRangePicker: 700 };
 export function narrowScreen(name: string) {
@@ -35,12 +54,15 @@ export function narrowScreen(name: string) {
 }
 
 export const exceptions: Record<string, Exception> = {
+  // Çubuğun kabı iç payından sonra ölçülür: 600 px'te daha geniş hâline geçmez.
+  ActionBar: { width: { narrow: 342, wide: 840 } },
   // Çocuk ekranında dış bağlantı yazıya döner, sayı ve süre çizgisi hiç çizilmez.
   Link: grown('flex-start'),
   Indicator: grown('flex-start'),
   Toast: grown('stretch'),
   // Verilen süre milisaniyedir, 0 süresizdir.
   // İkonsuz çipte seçim işaretinin yeri durur, yazı ortaya kayar: aç kapa ile anlatılamaz, iki ayrı çizimdir.
+  Avatar: { args: { name: 'Ada' }, root: '.ds-avatar', wrap: (node) => <WithInitial>{node as ReactElement<{ name?: string }>}</WithInitial>, text: { name: 'A' } },
   Chip: { axes: { icon: [false, true] } },
   // Boyunu kabın genişliği belirler: `@container` sınırı breakpoint.md (ekran başlığı) ve breakpoint.lg.
   Breadcrumbs: { width: { narrow: 342, wide: 840 } },

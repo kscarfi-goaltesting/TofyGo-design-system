@@ -6,7 +6,8 @@ import { AppProvider } from '@ds/react';
 import '@ds/art/fonts.css';
 import '@ds/react/styles.css';
 import { narrowScreen } from './istisna.tsx';
-import { drawings, read, rootOf, self, tag, untag, type Raw, type Tags } from './oku.ts';
+import { drawings, read, rootOf, self, tag, untag, type Raw } from './oku.ts';
+import type { Capture } from './tip.ts';
 import { combosOf, type Combo, type FigmaSpec } from './spec.ts';
 
 const files = import.meta.glob<FigmaSpec>('./bilesen/*.tsx', { import: 'default' });
@@ -28,15 +29,16 @@ const widthOf = (combo: Combo) => (typeof spec.width === 'function' ? spec.width
 
 const slot = (id: string) => {
   const { width, height, fill } = spec.slots![id]!;
-  return <div data-figma-slot={id} style={{ inlineSize: fill === false ? width : '100%', blockSize: height }} />;
+  return <div data-figma-slot={id} style={{ inlineSize: fill === false ? width : '100%', minInlineSize: 48, blockSize: height }} />;
 };
 const stage = createRoot(document.getElementById('root')!);
 const scene = (theme: 'light' | 'dark', without?: string) => (
   <StrictMode>
     <AppProvider theme={theme} audience="child" contrast="normal" motion="reduce" locale="en" className="figma-scope">
       {combos.map((combo, i) => (
+        // token-dışı: sahnede hâller arasındaki boşluk, Figma'ya gitmez
         <div key={i} data-case={i} style={{ containerType: 'inline-size', inlineSize: `calc(${widthOf(combo)}px + var(--extra, 0px))`, marginBlockEnd: 24, position: 'relative', blockSize: spec.height?.(combo), display: spec.height?.(combo) ? 'grid' : spec.fit ? 'flex' : undefined, alignItems: spec.fit ? 'start' : undefined, '--ds-screen-height': '100%' } as CSSProperties}>
-          {spec.draw({ ...combo, ...spec.text, ...(without ? { [without]: undefined } : {}) }, (id) => (id === without ? undefined : slot(id)))}
+          {spec.draw({ ...combo, ...spec.text, ...(without ? { [without]: undefined } : {}) } as Combo & Record<string, unknown>, (id) => (id === without ? undefined : slot(id)))}
         </div>
       ))}
     </AppProvider>
@@ -44,49 +46,18 @@ const scene = (theme: 'light' | 'dark', without?: string) => (
 );
 stage.render(scene((query.get('tema') ?? 'light') as 'light'));
 
-export interface Capture {
-  name: string;
-  spec: Pick<FigmaSpec, 'axes' | 'states' | 'text' | 'icons' | 'arts' | 'slots' | 'target' | 'optionalText' | 'root'> & { kap?: string[]; widths?: Record<string, number> };
-  combos: Combo[];
-  /** Boyu verilen hâllerde kabın boyu. */
-  heights: (number | undefined)[];
-  plain: Raw[];
-  /** Aynı hâller koyu temada: yalnızca renkleri okunur. */
-  dark: Raw[];
-  /** Kap 64 px genişken aynı ağaç: hangi parça büyüyor? */
-  wider: Raw[];
-  fine: Raw[];
-  other: Raw[];
-  coarse: Raw[];
-  tags: Record<'fine' | 'other' | 'coarse', Tags>;
-  /** Belge: numaralı parçaların parça çizimindeki yeri. */
-  parts?: (Raw['box'] | null)[];
-  rules?: string[];
-  /** Görülen çizimler: kimliği ve SVG'si */
-  drawings: Record<string, string>;
-}
-declare global {
-  interface Window {
-    failed?: string;
-    about: () => Pick<Capture, 'spec' | 'combos'>;
-    capture: () => Capture;
-    /** Sahneyi öbür temada yeniden çizer. */
-    paint: (theme: 'light' | 'dark') => void;
-    ready: Promise<unknown>;
-  }
-}
 const scope = () => document.querySelector<HTMLElement>('.figma-scope')!;
 const all = () => [...document.querySelectorAll('[data-case]')].map((frame) => read(rootOf(frame, spec.root)!)!);
-const { axes, states, text, optionalText, icons, arts, slots, target, root, width } = spec;
+const { axes, states, text, optionalText, shown, icons, arts, slots, target, focus, root, width } = spec;
 /** Parça çizimi belge sayfasındaki gibidir: tek örnek kalır, eni kabından gelen bileşen (pencere) kabını doldurur. */
 const pick = page && 'parts' in page && page.parts.length ? (await import('../src/doc/anatomy.tsx')).keepOne : undefined;
-const facts = { axes, states, text, optionalText, root, icons, arts, slots, target, ...(typeof width === 'object' ? { kap: Object.keys(width), widths: width } : {}) };
+const facts = { axes, states, text, optionalText, shown, root, icons, arts, slots, target, focus, ...(typeof width === 'object' ? { kap: Object.keys(width), widths: width } : {}) };
 window.about = () => {
   // Durumlar verilmeden önce: sonradan yeniden çizmek `:has(:focus-visible)` halkasını düşürüyor.
   const drawn = pick && rootOf(document.querySelector('[data-case="0"]'));
   if (pick && drawn) {
     for (let el = drawn as HTMLElement | null | undefined, i = 0; el && i < 6; i++, el = [...el.children].find((kid) => getComputedStyle(kid).display !== 'none') as HTMLElement | undefined) if (el.getBoundingClientRect().width < 20) el.style.inlineSize = '100%';
-    pick(drawn as HTMLElement, page.parts);
+    pick(drawn as HTMLElement, page!.parts);
   }
   lock();
   for (const frame of document.querySelectorAll('[data-case]')) rootOf(frame, spec.root)?.setAttribute('data-figma-root', '');

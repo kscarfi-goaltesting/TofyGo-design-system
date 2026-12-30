@@ -1,7 +1,7 @@
 // Bileşenlerin Figma yükü: koddan okunan ağaç, varyant adları, geçişler.
 //   node scripts/figma/bilesenler.ts Button Text …
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import type { Combo } from '../../apps/docs/figma/spec.ts';
 import { convert, keyOf } from './agac.ts';
 import { idOf, idsOf, knownIn, state, usedIn } from './durum.ts';
@@ -91,16 +91,17 @@ function payload(shot: Capture, moments: Moment[]) {
   const { trees, derived, problems } = convert(shot, idOf(shot.name), known);
   const used = usedIn(trees);
   const props: Record<string, object> = {};
-  for (const [name, value] of Object.entries(shot.spec.text ?? {})) props[name] = { type: 'TEXT', value, optional: shot.spec.optionalText?.includes(name) };
+  const on = (name: string) => (shot.spec.shown?.includes(name) ? { on: true } : {});
+  for (const [name, value] of Object.entries(shot.spec.text ?? {})) props[name] = { type: 'TEXT', value, optional: shot.spec.optionalText?.includes(name), ...on(name) };
   for (const [name, { name: icon, optional }] of Object.entries(shot.spec.icons ?? {})) {
-    props[name] = { type: 'ICON', value: icon, optional };
+    props[name] = { type: 'ICON', value: icon, optional, ...on(name) };
     used.icons.add(icon);
   }
   for (const [name, { name: art, optional }] of Object.entries(shot.spec.arts ?? {})) {
-    props[name] = { type: 'ART', value: art, optional };
+    props[name] = { type: 'ART', value: art, optional, ...on(name) };
     used.arts.add(art);
   }
-  for (const [name, { optional }] of Object.entries(shot.spec.slots ?? {})) props[name] = { type: 'SLOT', optional };
+  for (const [name, { optional }] of Object.entries(shot.spec.slots ?? {})) props[name] = { type: 'SLOT', optional, ...on(name) };
   const keys = new Set(shot.combos.map(keyOf));
   const states = shot.spec.states?.length ?? 0;
   const [last] = Object.values(shot.spec.axes ?? {}).slice(-1);

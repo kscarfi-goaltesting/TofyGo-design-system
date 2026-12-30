@@ -3,7 +3,7 @@
 // Metin sayfanın kendisinden gelir; ağaca girmeyen kelime `eksik` diye yazılır.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import type { Capture } from '../../apps/docs/figma/tip.ts';
 import { serve } from '../lib/serve.ts';
 import { convert, type Node } from './agac.ts';
 import { cover, paper, wordsOf } from './belge-sablon.ts';
