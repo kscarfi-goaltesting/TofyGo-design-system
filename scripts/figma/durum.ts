@@ -6,6 +6,8 @@ import { outDir, root } from './yuk.ts';
 
 export const state = JSON.parse(readFileSync(new URL('docs/figma/durum.json', root), 'utf8')) as { ikonlar: Record<string, string>; cizimler: Record<string, string>; bilesenler: Record<string, { id: string; sayfa: string }> };
 export const idOf = (name: string) => name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase();
+/** Storybook'taki sayfanın kimliği. */
+export const bookIdOf = (name: string) => (name === 'QRCode' ? 'qrcode' : idOf(name));
 
 export interface Used { icons: Set<string>; arts: Set<string>; sets: Set<string> }
 /** Ağaçların kullandığı ikon, çizim ve bileşenler. */

@@ -111,13 +111,17 @@ function pseudo(el: Element, which: '::before' | '::after', origin: DOMRect): Ra
     s[`border-color-${side}`] = cs.getPropertyValue(`border-${side}-color`);
   }
   if (!/absolute|fixed/.test(cs.position)) {
-    // Akıştaki sözde öğe kendi boyundadır: kabın başında, çapraz eksende kabın hizasında durur.
+    // Akıştaki sözde öğe kendi boyundadır: kabın başında ya da sonunda, çapraz eksende kabın hizasında durur.
     const [w, h] = [parseFloat(cs.width), parseFloat(cs.height)];
     s.position = cs.position;
     s.width = Math.abs(w - at.width) < 0.6 ? '100%' : w;
     s.height = h;
-    const spare = own.alignItems === 'center' ? (at.height - h) / 2 : 0;
-    return { t: 'box', name: 'bar', box: [at.left - origin.left, at.top - origin.top + spare, w, h], s: { ...styleOf(el), ...s, display: 'block', width: s.width, height: h, transform: 'none', overflow: 'visible' }, kids: [] };
+    const column = own.flexDirection === 'column' && own.display.includes('flex');
+    const free = own.alignItems === 'center' ? (column ? (at.width - w) / 2 : (at.height - h) / 2) : 0;
+    // Sondaki öğe, son çocuğun ardından başlar. Izgarada ikisi aynı hücrededir.
+    const last = which === '::after' && own.display.includes('flex') ? el.lastElementChild?.getBoundingClientRect() : undefined;
+    const from = last ? (column ? last.bottom - at.top + (parseFloat(own.rowGap) || 0) : last.right - at.left + (parseFloat(own.columnGap) || 0)) : 0;
+    return { t: 'box', name: 'bar', box: [at.left - origin.left + (column ? free : from), at.top - origin.top + (column ? from : free), w, h], s: { ...styleOf(el), ...s, display: 'block', width: s.width, height: h, transform: 'none', overflow: 'visible' }, kids: [] };
   }
   // `translateX(-50%)` ile ortalanan çizgi: kaydırması yerine katılır.
   const [, dx = '0', dy = '0'] = /^matrix\(1, 0, 0, 1, ([-\d.e]+), ([-\d.e]+)\)$/.exec(cs.transform) ?? [];
@@ -231,6 +235,8 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
       return { t: 'box', name: 'frame', box, s: { ...s, display: 'flex', dir: 'row', main: 'center', cross: 'center' }, kids: [inner] };
     }
   }
+  // Soldan yüzdeyle kesilen kutu (açık ve koyu karşılaştırması): Figma'da dar ve kesen bir kutu, içi yerinde durur.
+  const aside = /^inset\(0(?:px|%)? 0(?:px|%)? 0(?:px|%)? ([\d.]+)%\)$/.exec(String(s.clip));
   const cut = /^inset\(.* ([\d.]+)px\)$/.exec(String(s.clip));
   if (cut) {
     // Alttan kesilen kutu: Figma'da boyu kısalır, taşanı gizler.
@@ -267,7 +273,11 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
     return { t: 'art', name: nameOf(el), of: spinner ? `emblem-loading/${spinner.getAttribute('data-tone')}` : el.classList.contains('ds-emblem') ? 'emblem-flat' : artOf(el), box, s, kids: [], ...(turn ? { turn } : {}) };
   }
   if (el instanceof HTMLVideoElement && el.poster) return { t: 'art', name: 'poster', of: `foto:${el.poster.split('/').at(-1)!.split('?')[0]!}`, box, s, kids: [] };
-  if (el instanceof HTMLImageElement) return { t: 'art', name: nameOf(el), of: `foto:${el.src.split('/').at(-1)!.split('?')[0]!}`, box, s, kids: [] };
+  if (el instanceof HTMLImageElement) {
+    // Belgenin sunduğu çizim dosyası Figma'da kendi adıyla durur: `cizim/stamp/london.svg` → `stamp/london`, duran hareket karesi → `tofy/hello`.
+    const [, kind, file] = /\/(?:cizim|hareket)\/(?:.*\/)?([\w-]+)\/([\w-]+)\.svg/.exec(el.src) ?? [];
+    return { t: 'art', name: nameOf(el), of: kind ? `${kind === 'still' ? 'tofy' : kind === 'pose' ? 'tofy-pose' : kind}/${file}` : `foto:${el.src.split('/').at(-1)!.split('?')[0]!}`, box, s, kids: [] };
+  }
   if ((el instanceof HTMLInputElement && !/^(checkbox|radio|range|file|hidden|button|submit)$/.test(el.type)) || el instanceof HTMLTextAreaElement) {
     // Alanın yazısı bir düğüm değildir: değeri, yoksa ipucu okunur.
     const shown = el.value || el.placeholder;
@@ -284,11 +294,30 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
     const line = Number(s['line-height']);
     if (line && Math.abs(box[3] - rows * line) > 0.6) [box[1], box[3]] = [box[1] + box[3] / 2 - (rows * line) / 2, rows * line];
   }
-  if (isText(el) && !mixed(el) && !hasPaint(s) && !/flex|grid/.test(String(s.display))) return { t: 'text', name: nameOf(el), box, s, kids: [], text: el.textContent.replace(/\s+/g, ' ').trim(), ink: inkOf(el) };
+  if (isText(el) && !mixed(el) && !hasPaint(s) && !/flex|grid/.test(String(s.display))) {
+    // Bütün yazı tek bir bağlantıysa çizgisi ve rengi de yazınındır.
+    const [only] = el.children;
+    if (only?.matches('a') && el.children.length === 1 && only.textContent!.trim() === el.textContent.trim()) {
+      const link = styleOf(only);
+      for (const name of ['deco', 'deco-line', 'deco-away', 'color', 'font-weight']) s[name] = link[name]!;
+    }
+    return { t: 'text', name: nameOf(el), box, s, kids: [], text: el.textContent.replace(/\s+/g, ' ').trim(), ink: inkOf(el) };
+  }
   const kids: Raw[] = [];
   // `display: contents` kutu değildir: içindekiler üsttekinin çocuğudur.
   const nodesOf = (parent: Element): ChildNode[] => [...parent.childNodes].flatMap((node) => (node instanceof Element && getComputedStyle(node).display === 'contents' ? nodesOf(node) : [node]));
-  for (const node of nodesOf(el)) {
+  // Kod bloğu tek yazıdır: Figma'da seçilip kopyalanır, sözcük sözcük bölünmez.
+  const code = el.matches('pre') && [...el.querySelectorAll('.line')];
+  if (code && code.length) {
+    const range = document.createRange();
+    range.setStartBefore(code[0]!);
+    range.setEndAfter(code.at(-1)!);
+    const seen = range.getBoundingClientRect();
+    const own = getComputedStyle(el);
+    const wide = el.clientWidth - parseFloat(own.paddingLeft) - parseFloat(own.paddingRight);
+    kids.push({ t: 'text', name: 'kod', box: [seen.left - origin.left, seen.top - origin.top, wide, seen.height], s: { ...styleOf(code[0]!), position: 'static' }, kids: [], text: code.map((line) => line.textContent!.replace(/\n$/, '')).join('\n'), ink: wide });
+  }
+  for (const node of code && code.length ? [] : nodesOf(el)) {
     if (node instanceof Element) {
       const kid = read(node, origin, false, tilt);
       if (kid) kids.push(kid);
@@ -305,6 +334,15 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
       const rows = Math.max(1, Math.round(r.height / line));
       kids.push({ t: 'text', name: 'text', box: [r.left - origin.left, top - (rows * line) / 2 - origin.top, r.width, rows * line], s: { ...s, position: 'static', opacity: 1, 'max-width': 'none' }, kids: [], text: node.textContent!.replace(/\s+/g, ' ').trim() });
     }
+  }
+  if (aside) {
+    const off = (box[2] * Number(aside[1])) / 100;
+    box[0] += off;
+    box[2] -= off;
+    s.overflow = 'hidden';
+    s.width = box[2];
+    s.left = `${off}px`;
+    for (const kid of kids) kid.s.position = 'absolute';
   }
   const [before, after] = [pseudo(el, '::before', origin), pseudo(el, '::after', origin)];
   if (before) kids.unshift(before);

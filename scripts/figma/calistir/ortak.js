@@ -38,7 +38,18 @@ const variable = async (name) => {
   if (!found) throw new Error(`değişken yok: ${name}`);
   return found;
 };
-const paint = async (name) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', await variable(name));
+/** Değişkenin açık moddaki rengi: takma ad zinciri sonuna kadar izlenir. */
+const colorOf = async (v) => {
+  const { valuesByMode } = v;
+  const value = Object.values(valuesByMode)[0];
+  return value.type === 'VARIABLE_ALIAS' ? colorOf(await figma.variables.getVariableByIdAsync(value.id)) : value;
+};
+// Bağlı boyanın yazılı rengi de doğru olsun: Figma kopyalarda bazen bağı değil yazılı rengi gösterir.
+const paint = async (name) => {
+  const v = await variable(name);
+  const { r, g, b } = await colorOf(v);
+  return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r, g, b } }, 'color', v);
+};
 let textStyles;
 const styled = async (node, name) => {
   textStyles ??= new Map((await figma.getLocalTextStylesAsync()).map((s) => [s.name, s]));

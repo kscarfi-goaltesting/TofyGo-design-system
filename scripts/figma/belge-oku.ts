@@ -48,8 +48,8 @@ function inPage(): PageText {
     if (el.matches('summary')) return read(el) ? [{ k: 'h', text: read(el), small: true }] : [];
     if (el.matches('pre')) return [{ k: 'code', title: '', text: [...el.querySelectorAll('.line')].map((line) => line.textContent!.replace(/\n$/, '')).join('\n') || el.textContent! }];
     if (el.matches('.doc-snippet, .doc-source')) {
-      const title = el.querySelector('.doc-snippet__head > span, .doc-source__title')!;
-      return [...el.querySelectorAll('pre')].flatMap(blocksOf).map((block) => ({ ...block, title: read(title) }) as Block);
+      const title = el.querySelector('.doc-snippet__head > span, .doc-source__title');
+      return [...el.querySelectorAll('pre')].flatMap(blocksOf).map((block) => ({ ...block, title: title ? read(title) : '' }) as Block);
     }
     if (el.matches('.doc-rule')) {
       const [good, bad] = ['do', 'dont'].map((side) => {
@@ -101,12 +101,16 @@ function inPage(): PageText {
     // Sayfada görünen her kelime bir bloğa girmiş olmalı.
     asked = section;
     const all = ` ${words(`${title} ${blocks.map(textOf).join(' ')}`).join(' ')} `;
-    for (const word of words(rich(section))) if (!all.includes(word.replace(/^[“"]|[”"]$/g, ''))) missing.push(`${section.id}: ${word}`);
+    // Yan yana duran iki sekme adı arada boşluk olmadan okunur.
+    const tight = all.replaceAll(' ', '');
+    for (const word of words(rich(section))) if (!all.includes(word.replace(/^[“"]|[”"]$/g, '')) && !tight.includes(word)) missing.push(`${section.id}: ${word}`);
     return { id: section.id, title, blocks };
   });
   const hero = document.querySelector('.doc-hero')!;
+  const group = hero.querySelector('.doc-hero__group > span');
   return {
-    group: read(hero.querySelector('.doc-hero__group > span')!),
+    // Başlangıç sayfası bir grubun içinde değildir.
+    group: group ? read(group) : '',
     title: hero.querySelector('h1')!.textContent!,
     summary: [...hero.querySelectorAll('.doc-hero__lead > p')].map(read),
     sections,
@@ -114,9 +118,9 @@ function inPage(): PageText {
   };
 }
 
-export async function readPage(page: Page, url: string): Promise<PageText> {
+export async function readPage(page: Page, url: string, last = '.doc-section#baglar'): Promise<PageText> {
   await page.goto(url);
-  await page.waitForSelector('.doc-section#baglar', { timeout: 60_000 });
+  await page.waitForSelector(last, { timeout: 60_000 });
   // Ölçü çizimi ve tablolar ölçüldükten sonra yazılır.
   await page.waitForFunction(() => !document.querySelector('.doc-measure') || document.querySelector('.doc-measure__tags li, .doc-measure__list li, .doc-measure__why, .doc-measure__stage[data-empty]'), undefined, { timeout: 30_000 }).catch(() => undefined);
   await page.waitForTimeout(1500);
