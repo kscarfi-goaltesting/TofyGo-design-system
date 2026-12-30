@@ -39,6 +39,7 @@ export interface Exception {
 const never = /^(testID|className|id|ref|style|key|lang|headingLevel|level|name|form|autoComplete|enterKeyHint|inputMode|href|target|as)$|^on[A-Z]|^accessibility|^default[A-Z]|^auto[A-Z]|^animated$|^delayed$/;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const iconOf = (value: unknown): string | undefined => (value && typeof value === 'object' && 'paths' in value && 'name' in value ? String(value.name) : undefined);
+const iconsIn = (raw: Raw | undefined): string[] => (raw ? [...(raw.t === 'icon' && raw.of ? [raw.of] : []), ...raw.kids.flatMap(iconsIn)] : []);
 const isNode = (value: unknown) => typeof value === 'object' && value !== null && '$$typeof' in value;
 
 /** Prop'larla çizer, okur, siler. Çizilemeyen birleşim `undefined` döner. */
@@ -110,7 +111,17 @@ export async function auto(name: string): Promise<FigmaSpec> {
   if (!plain) throw new Error(`${name}: çizilemedi`);
   // Verilmeyince kendi yazısı görünen prop (OfflineState `title`) seçmeli değildir: örneği o yazıdır.
   const usual: Record<string, string> = {};
+  // Verilmeyince tonun kendi ikonu görünen prop (Alert `icon`) seçmeli değildir: her tonun ikonu ayrı bir özelliktir.
+  const builtIn = new Map<string, number>();
   candidates.forEach(([key, value], i) => {
+    if (iconOf(value) && tried[i]) {
+      const [now, before] = [iconsIn(tried[i]), iconsIn(plain)];
+      const place = now.findIndex((icon, at) => icon !== before[at]);
+      if (place >= 0 && now.length === before.length) {
+        builtIn.set(key, place);
+        return;
+      }
+    }
     const [now, before] = [texts(tried[i]), texts(plain)];
     if (typeof value === 'string' && now.includes(value) && now.length === before.length) {
       const own = before.find((word) => !now.includes(word));
@@ -157,6 +168,12 @@ export async function auto(name: string): Promise<FigmaSpec> {
   const icons: NonNullable<FigmaSpec['icons']> = {};
   const slots: NonNullable<FigmaSpec['slots']> = {};
   const arts: NonNullable<FigmaSpec['arts']> = {};
+  for (const [key, place] of builtIn) {
+    [start, ...shots].forEach((shot, i) => {
+      const icon = iconsIn(shot)[place];
+      if (icon && !Object.values(icons).some((each) => each.name === icon)) icons[i ? `${key} (${trials[i - 1]!.value})` : key] = { name: icon };
+    });
+  }
   const nodes = props.filter((prop) => isNode(full[prop.name]) && !own.keep?.includes(prop.name));
   for (const { name: key } of props) {
     const value = full[key] ?? usual[key];

@@ -57,7 +57,9 @@ export function matchCopy(seen: Raw, target: Capture, artName: (of: string) => s
         const match = matchOne(seen, target, artName, { ...group, ...(kap ? { kap } : {}), ...(align ? { align } : {}), ...(state ? { state } : {}) });
         if (!('copy' in match)) continue;
         // Yalnızca boyu yaklaşıyor diye başka bir prop değeri (`size`) seçilmez: boy birebir tutmalıdır ya da görünüş farkı kapanmalıdır.
-        const left = off(match.copy) + (Object.keys(group).some((key) => key !== 'open' && !/^on[A-Z]/.test(key)) ? (gap(match.copy) < 1 ? 0.001 : 0.95) : 0);
+        // Dar ya da geniş hâl de öyledir: örneğin kendi eni hangi hâli söylüyorsa o yeğlenir (düğmeli Alert).
+        const other = Boolean(kap) && 'copy' in first && target.combos[match.copy.index]!.kap !== target.combos[first.copy.index]!.kap;
+        const left = off(match.copy) + (other || Object.keys(group).some((key) => key !== 'open' && !/^on[A-Z]/.test(key)) ? (gap(match.copy) < 1 ? 0.001 : 0.95) : 0);
         if (left < best.least) best = { match, least: left };
         if (!left) return match;
       }

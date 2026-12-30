@@ -65,6 +65,7 @@ export interface Node {
   variant?: string;
   texts?: Record<string, string>;
   icons?: Record<string, string>;
+  zoom?: number;
   arts?: Record<string, string>;
   /** Kopyanın yuvalarına konan içerik */
   slots?: Record<string, Node[]>;
@@ -567,6 +568,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const wide = known.wider[copy.index]!.box[2] - known.plain[copy.index]!.box[2] > 16;
     const node: Node = { t: 'C', n: p.name, b: box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
     if (Object.keys(copy.arts).length) node.arts = copy.arts;
+    if (p.zoom) node.zoom = p.zoom;
     // Katman sırası ve kenar boşluğu kopya olunca da okunduğu yerden gelir.
     source.set(node, source.get(box) ?? four);
     // Zemininin rengini alan örnek (renkli düğmedeki ses dalgası): kümesinden ayrılan renk örneğin üstüne yazılır.
@@ -958,6 +960,14 @@ export function convert(capture: Capture, component: string, target: (name: stri
           node.pad[i] = size(pads[0]! + margins[0]!, pads[1]! + margins[1]!, pads[2]! + margins[2]!, `iç pay ${side}`);
         });
       }
+      // Kalan yeri sıfırdan paylaşan parça (ikonun yanındaki yazı) satıra kaymaz, daralır. `min(100%, ölçü)` sınırının ölçüsü kalır.
+      const cap = (x: Raw) => Number(/^min\(100%, ([\d.]+)px\)$/.exec(String(x.s['max-width']))?.[1]);
+      const sharing = (k: Node) => k.t === 'F' && grown.has(k) && /^0(px|%)$/.test(String(source.get(k)?.p.s.basis)) && cap(source.get(k)!.p) > 0;
+      if (p.s.wrap === 'wrap' && lay === 'H' && !stacked && inFlow.every((k) => k.b[1] < inFlow[0]!.b[1] + inFlow[0]!.b[3])) for (const k of inFlow) if (sharing(k)) {
+        const { p, f, o } = source.get(k)!;
+        k.sh = 'FILL';
+        k.maxW = size(cap(p), cap(f), cap(o), 'max-width');
+      }
       if (p.s.wrap === 'wrap' && lay === 'H' && !inFlow.some((k) => k.sh === 'FILL')) {
         node.wrap = 1;
         const cgap = num(four, 'row-gap', 'satır arası');
@@ -1094,6 +1104,13 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const tree = build({ p, w: capture.wider[i]!, f: capture.fine[i]!, o: capture.other[i]!, c: capture.coarse[i]!, d: capture.dark?.[i] })!;
     // Bileşenin kökü her zaman kutudur.
     if (tree.k) tree.k = tree.k.map(collapse);
+    // Kabını dolduran ama sınırına dayanan kök: eni sınırıdır, içi o ene göre dolar.
+    if (tree.sh === 'HUG' && tree.maxW && Math.abs(tree.b[2] - tree.maxW[0]) < 1 && /^(block|flex|grid)$/.test(String(p.s.display))) {
+      tree.sh = 'FIXED';
+      tree.w = tree.maxW;
+    }
+    // İçeriği kadar olan ama kabına dayanan kök (iki satırlık haber) kabını doldurur.
+    if (tree.sh === 'HUG' && p.s.width === 'fit-content' && capture.wider[i]!.box[2] - p.box[2] > 1) tree.sh = 'FILL';
     settle(tree);
     repair(tree);
     pinned(tree);
@@ -1261,6 +1278,16 @@ export function convert(capture: Capture, component: string, target: (name: stri
     }
   };
   trees.forEach(loose);
+  // Bütün seçenekleri "Fill" olan grubu saran kök en dar parçaya ezilir (RadioGroup): kök okunan ende durur, içi onu doldurur.
+  for (const tree of trees) {
+    const group = tree.k?.find((kid) => kid.t === 'F' && kid.sh === 'HUG' && kid.lay === 'V' && !!kid.k?.length && kid.k.every((one) => one.abs || one.sh === 'FILL'));
+    if (tree.sh !== 'HUG' || tree.lay !== 'V' || !group) continue;
+    tree.sh = 'FIXED';
+    // Figma yazıyı bir pikselin altında geniş ölçer: küsurat yukarı yuvarlanır, seçenek bir satır artmaz.
+    tree.b[2] = Math.ceil(tree.b[2]);
+    tree.w = measured(tree, 2);
+    group.sh = 'FILL';
+  }
   const painted = (node: Node) => {
     node.k?.forEach(painted);
     Object.values(node.slots ?? {}).flat().forEach(painted);

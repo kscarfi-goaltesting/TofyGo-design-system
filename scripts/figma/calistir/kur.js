@@ -84,11 +84,12 @@ const fillIn = (node, t) => {
   }
   for (const [key, value] of Object.entries(t.icons ?? {})) {
     if (at(`${key}?`)) own[at(`${key}?`)] = true;
-    if (at(key)) own[at(key)] = icons[value];
+    // Aynı ikon yeniden takılırsa kümenin verdiği renk düşer: yalnızca başka ikon takılır.
+    if (at(key) && defs[at(key)].value !== icons[value]) own[at(key)] = icons[value];
   }
   for (const [key, value] of Object.entries(t.arts ?? {})) {
     if (at(`${key}?`)) own[at(`${key}?`)] = true;
-    if (at(key)) own[at(key)] = arts[value];
+    if (at(key) && defs[at(key)].value !== arts[value]) own[at(key)] = arts[value];
   }
   // Örnekte bulunmayan seçmeli parça kapalıdır. Tablodaki örnek kümenin ilk hâliyle durur.
   if (t.texts) for (const [key, { type }] of Object.entries(defs)) {
@@ -245,6 +246,9 @@ async function dress(node, t, o, root = false) {
         else if (t.sh === 'FIXED') {
           node.textAutoResize = 'HEIGHT';
           node.resize(t.b[2], node.height);
+          // Dengeli kırılan yazı Figma'da kıl payı geniş ölçülür ve bir satır artar: birkaç piksel pay satırı geri verir.
+          const tall = node.height;
+          for (const room of [1, 2, 4]) if (node.height > t.b[3] + 6 && node.height === tall) node.resize(Math.ceil(t.b[2] + room), node.height);
         }
         else if (o && !t.abs) node.layoutSizingHorizontal = 'HUG';
       }
@@ -260,6 +264,7 @@ async function dress(node, t, o, root = false) {
     } else if (t.t === 'C') {
       // Bileşenin kendisi sabit enliyse örnek de öyledir: "Hug" onu içeriğine kadar küçültür.
       const pinned = (await node.getMainComponentAsync()).layoutSizingHorizontal === 'FIXED';
+      if (t.zoom && !o) node.rescale(t.zoom);
       const sized = !o || !eq(t.b.slice(2), o.b.slice(2)) || has('variant');
       if (sized && t.b[2]) await fit(node, t);
       // Figma yazıyı yarım piksel geniş ölçer: eni yazısı kadar olan örnek tam piksele yuvarlanır, yoksa satır kırılır.
