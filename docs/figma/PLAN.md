@@ -26,7 +26,9 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | Kopuk kopya, kopuk takma ad, deneme markası | 0 |
 | Kapsamı `ALL_SCOPES` olan | 201, hepsi süre ve eğri. Nedeni aşağıda |
 | Yazı stili | 36, yinelenen 0. Gölge ve renk stili 0 |
-| Storybook bağlantısı | Web 138, native 137, derlenmiş sitelerin dizininde kırık 0 |
+| Storybook bağlantısı | Web 138, native 137. Canlı sitede hepsi açıldı, kırık 0 |
+| Hareket | `correct`, `walk`, üç amblem, bekleyen Button, Spinner ve Skeleton videoya alınıp kare kare izlendi. Kalan 14 Tofy hareketi aynı betikten çıkar, süreleri okundu, videosu izlenmedi |
+| Denenmeyen | Prototip geçişleri Figma'nın oynatıcısında elle denenmedi, bağlantıları okunarak denetlendi |
 | Bağımsız denetim | 15 bileşen, 3 temel sayfa, 2 ekran. 22 bulgunun hepsi düzeltildi |
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
