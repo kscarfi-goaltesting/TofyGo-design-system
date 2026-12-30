@@ -13,7 +13,7 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | C | Pilot: Button, Text, Card, AnswerOption, FeedbackBar, SafeAreaScreen | Bitti |
 | D | Kalan bileşenler, belge ve notlarıyla | Bitti: 138 bileşen kümesi, 142 belge sayfası |
 | E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Bitti: 16 Tofy hareketi, 3 amblem, 18 temel sayfa, 13 ekran, 7 Guidelines dosyası |
-| F | Bağımsız denetim, yayın için kullanıcıya haber | Denetim bitti, aşağıda. Yayın kullanıcıda |
+| F | Bağımsız denetim, yayın için kullanıcıya haber | Bitti: denetim aşağıda, kütüphane ve yedi Guidelines dosyası 30 Aralık'ta yayımlandı |
 | G | Dosyanın tasarımcı için düzenlenmesi | Bitti: kapak, rehber, günlük, 18 dizin sayfası, 142 bileşen sayfası |
 
 ### Son sayım (30 Aralık 2026)
@@ -129,6 +129,7 @@ Kullanıcı 30 Aralık'ta Orion Design System dosyasını örnek gösterdi. Orad
 | Prototipte süreyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor | Değer token'dan yazılır, token'ın adı notta durur |
 | Satır aralığını oran token'ına bağlamak | Figma değişkeni piksel okuyor | `boyut × oran` piksel değişkeni. Hesabı ve oran token'ı açıklamadadır |
 | Dev Mode'a bağlantı eklemek (`addDevResourceAsync`) | Araç desteklemiyor | Storybook bağlantıları notta ve bileşenin belge bağlantısında |
+| Code Connect | 30 Aralık'ta Button'da denendi. Figma yalnızca Organization ve Enterprise planında açıyor, hesap Pro | React ve React Native kodu bileşenin Dev Mode notunda |
 | `transition` ve `typography` türü | Figma'da birleşik değişken yok | Hareket üç değişken, yazı beş değişken ve bir stil |
 | Boyu `inherit` olan kesirli satır | Figma satır boyunu tam piksele yuvarlar (23,4 → 24) | Satır başına en çok 0,6 px fark kalır |
 | Eşit enli rakam | Figma'da `tabular-nums` açılamıyor | Saat ve sayı 1-7 px farklı durur, kutusu aynıdır |

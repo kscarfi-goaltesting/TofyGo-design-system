@@ -21,6 +21,6 @@ Figma'nın yapay zekâsı bu dosyaları okur. Yedi dosya `docs/figma/guidelines/
 
 Ayrıntı: [Figma yardım sayfası](https://help.figma.com/hc/en-us/articles/43509372175511-Add-guidelines-files-to-a-design-library). Kural değişince `node scripts/figma/guidelines.ts` dosyaları yeniden yazar.
 
-## 3. Haber verin
+## 3. Code Connect
 
-Yayından sonra React için Code Connect önce `Button`'da denenir. Planınız tek kütüphaneye izin veriyorsa React bağlanır. React ve React Native kodu her durumda bileşenin Dev Mode notundadır.
+30 Aralık 2026'da `Button`'da denendi, Figma reddetti: Code Connect yalnızca Organization ve Enterprise planlarında var. React ve React Native kodu bileşenin Dev Mode notundadır. Plan yükselirse yeniden denenir.
