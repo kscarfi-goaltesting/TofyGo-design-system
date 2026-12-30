@@ -10,6 +10,8 @@ const docs = new URL('apps/docs/', root);
 const require = createRequire(new URL('package.json', docs));
 /** Başka bileşenin içinde kullanıldığı için birleşim sınırına takılsa da kurulan hâller. `eksik.ts` yazar. */
 const needed = JSON.parse(readFileSync(new URL('ek.json', import.meta.url), 'utf8')) as Record<string, string[]>;
+/** Dar telefonda başka dizilen sayfa, telefonun boyunda okunur. */
+const heights: Record<string, number> = { StampPress: 844 };
 const states = { hover: ['hover'], pressed: ['hover', 'active'], focus: ['focus', 'focus-visible'] } as const;
 
 /** Belge örnekleri mi (`true`), temel sayfanın verilen bölümleri mi, bir ekranın hikâyesi mi? */
@@ -27,6 +29,7 @@ export async function openStage() {
   const page = await browser.newPage({ viewport: { width: 1400, height: 1400 } });
   page.on('pageerror', (error) => console.error(`sahne: ${error.message}`));
   const open = async (name: string, theme = 'light', extra: string[] = [], doc: Doc = false) => {
+    await page.setViewportSize({ width: 1400, height: (doc ? undefined : heights[name]) ?? 1400 });
     await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${Array.isArray(doc) ? `&sayfa${doc.map((id) => `&bolum=${id}`).join('')}` : typeof doc === 'object' ? `&ekran=${doc.ekran}` : doc ? '&belge' : ''}`);
     await page.waitForFunction(() => 'about' in window || 'failed' in window, undefined, { timeout: 40_000 });
     const failed = await page.evaluate(() => window.failed);

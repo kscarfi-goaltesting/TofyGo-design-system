@@ -124,8 +124,10 @@ const lineOf = (svg: Element) => {
   return !s || s.fill !== 'none' || s.stroke === 'none' ? '' : s.strokeDasharray === 'none' ? '-cizgi' : '-kesik';
 };
 /** Çizimin kimliği: ilk yolunun rakamları. */
+/** Tek yolun üstüne daire konan şekil (damganın gövdesi), aynı yolun yalın hâlinden ayrı durur. */
+const roundOf = (svg: Element) => (svg.querySelectorAll('path[d]').length === 1 && svg.querySelector('circle') ? '-daire' : '');
 const artOf = (svg: Element) => {
-  const key = artKey([...svg.querySelectorAll('path[d]')].map((path) => path.getAttribute('d')!), svg.querySelector('filter') !== null) + lineOf(svg);
+  const key = artKey([...svg.querySelectorAll('path[d]')].map((path) => path.getAttribute('d')!), svg.querySelector('filter') !== null) + lineOf(svg) + roundOf(svg);
   if (!drawings.has(key)) drawings.set(key, drawingOf(svg));
   return key;
 };
@@ -271,6 +273,9 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
     // Tek renkli çizimin rengi token'dan gelir.
     const [paint, another] = paintsOf(el);
     s.paint = another ? '' : (paint ?? '');
+    // İki üç renkli küçük şekil (logo yazısı, yıldız, balonun ucu): renkleri sırasıyla.
+    const several = paintsOf(el);
+    if (another && several.length <= 3) s.dyes = several.join('|');
     const spinner = el.closest('.ds-spinner');
     return { t: 'art', name: nameOf(el), of: spinner ? `emblem-loading/${spinner.getAttribute('data-tone')}` : el.classList.contains('ds-emblem') ? 'emblem-flat' : artOf(el), box, s, kids: [], ...(turn ? { turn } : {}) };
   }

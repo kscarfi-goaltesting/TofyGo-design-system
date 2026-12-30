@@ -18,6 +18,8 @@ export interface Node {
   t: 'F' | 'T' | 'I' | 'A' | 'S' | 'R' | 'C';
   n: string;
   b: [number, number, number, number];
+  /** Çok renkli çizimin renkleri, çizimde ilk göründükleri sırayla. */
+  dyes?: string[];
   lay?: 'H' | 'V';
   wrap?: 1;
   gap?: Bound;
@@ -340,7 +342,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         const capped = kid.maxW && Math.abs(kid.b[2] - kid.maxW[0]) < 1;
         if (kid.sh === 'HUG' && 'FTSC'.includes(kid.t) && (node.lay === 'V' ? capped || Math.abs(kid.b[2] - inner) < 1 : grown.has(kid) && !node.wrap)) kid.sh = 'FILL';
       }
-      if (node.lay === 'V' && kids.every((kid) => Math.abs(kid.b[0] - start - (start + inner - kid.b[0] - kid.b[2])) < 1.5) && kids.some((kid) => kid.b[0] - start > 1)) node.cross = 'CENTER';
+      if (node.lay === 'V' && kids.every((kid) => Math.abs(kid.b[0] - start - (start + inner - kid.b[0] - kid.b[2])) < 1.5) && kids.some((kid) => kid.b[0] - start > 1 || (node.clip && kid.b[0] - start < -1))) node.cross = 'CENTER';
     }
     // Yuvanın eni ağaçta yazmaz: içerik iki yandan eşit ve az içerideyse yuvayı doldurur.
     if (node.t === 'C' && node.sh !== 'HUG') for (const kid of Object.values(node.slots ?? {}).flat()) {
@@ -711,7 +713,12 @@ export function convert(capture: Capture, component: string, target: (name: stri
         if (p.turn) node.turn = +p.turn.toFixed(3);
         const paint = fine.color[String(four.f.s.paint)];
         if (paint && fine.color[String(four.f.s.paint)] === other.color[String(four.o.s.paint)]) node.fill = slashed(paint);
-        else if (p.of?.endsWith('/inherit') || p.of === 'emblem-flat') {
+        // Ekranda tek renge dönen çok parçalı çizim (renkli yüzeydeki logo) yüzeyin rengini taşır, bağlanmaz.
+        else if (four.f.s.dyes && p.s.dyes) {
+          const of = (map: Record<string, string>, list: unknown) => String(list).split('|').map((one) => map[one]);
+          const [mine, theirs] = [of(fine.color, four.f.s.dyes), of(other.color, four.o.s.dyes)];
+          if (mine.every((one, i) => one && one === theirs[i])) node.dyes = mine.map((one) => slashed(one!));
+        } else if (p.of?.endsWith('/inherit') || p.of === 'emblem-flat') {
           const fill = color(four, 'color', 'çizim rengi');
           if (fill) node.fill = fill;
         }
@@ -768,7 +775,9 @@ export function convert(capture: Capture, component: string, target: (name: stri
       const placed = kids.filter((kid) => !ghost(kid)).filter(({ p: k }) => k.s.position !== 'absolute' && k.s.position !== 'fixed').filter((kid) => !covers(kid));
       const flex = String(p.s.display).includes('flex');
       // Izgarada ekrandaki sıra koddakinden başka olabilir.
-      const flow = [...placed].sort((a, b) => (Math.abs(a.p.box[1] - b.p.box[1]) < 1 || (a.p.box[1] < b.p.box[1] + b.p.box[3] - 1 && b.p.box[1] < a.p.box[1] + a.p.box[3] - 1) ? a.p.box[0] - b.p.box[0] : a.p.box[1] - b.p.box[1]));
+      // Dikey dizilimde sıra yalnızca yukarıdan aşağıyadır: alttakine biraz binen parça onun yanında sayılmaz.
+      const upright = flex && String(p.s.dir).startsWith('column');
+      const flow = [...placed].sort((a, b) => (!upright && Math.abs(a.p.box[1] - b.p.box[1]) < 1 || (!upright && a.p.box[1] < b.p.box[1] + b.p.box[3] - 1 && b.p.box[1] < a.p.box[1] + a.p.box[3] - 1) ? a.p.box[0] - b.p.box[0] : a.p.box[1] - b.p.box[1]));
       // Yukarı taşan ilk parça: eksi boşluk kendi üst payından düşülür, taşanı kesmez.
       const [head] = flow;
       const lift = head ? Number(head.p.s['margin-top']) : 0;
