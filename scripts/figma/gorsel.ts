@@ -3,7 +3,7 @@
 // Figma'ya göndermeden yakalar: örtülen işaret, yanlış sıra, eksik parça, yanlış renk, tema kilidi.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import * as icons from '../../packages/icons/dist/index.js';
+import * as icons from '../../packages/icons/src/index.ts';
 import { convert, type Node } from './agac.ts';
 import { folders } from './cizim-adlari.ts';
 import { idOf } from './durum.ts';
