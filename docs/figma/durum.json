@@ -1,1203 +1,1204 @@
 {
-  "fileKey": "grURP89Sm9AsoXhiaTFf08",
-  "sessionId": "fa6aa12f-dbdb-4769-8f64-79154f8ac6d0",
-  "sayfalar": {
-    "yük (geçici)": "1:2",
-    "ilk sayfa (boş)": "0:1",
-    "İkonlar": "8:2352"
+ "fileKey": "grURP89Sm9AsoXhiaTFf08",
+ "sessionId": "fa6aa12f-dbdb-4769-8f64-79154f8ac6d0",
+ "sayfalar": {
+  "yük (geçici)": "1:2",
+  "ilk sayfa (boş)": "0:1",
+  "İkonlar": "8:2352"
+ },
+ "koleksiyonlar": {
+  "1 Ham": "VariableCollectionId:8:3",
+  "2 Renk": "VariableCollectionId:8:4",
+  "2 Ölçü": "VariableCollectionId:8:5",
+  "2 Hareket": "VariableCollectionId:8:6",
+  "2 Yazı": "VariableCollectionId:8:7",
+  "3 Bileşen": "VariableCollectionId:8:8"
+ },
+ "sayilar": {
+  "degisken": 2307,
+  "yaziStili": 32,
+  "ikon": 227
+ },
+ "bilesenler": {
+  "Button": {
+   "id": "63:5589",
+   "sayfa": "12:99",
+   "belge": "22:2889"
   },
-  "koleksiyonlar": {
-    "1 Ham": "VariableCollectionId:8:3",
-    "2 Renk": "VariableCollectionId:8:4",
-    "2 Ölçü": "VariableCollectionId:8:5",
-    "2 Hareket": "VariableCollectionId:8:6",
-    "2 Yazı": "VariableCollectionId:8:7",
-    "3 Bileşen": "VariableCollectionId:8:8"
+  "Card": {
+   "id": "139:258",
+   "sayfa": "17:1669",
+   "belge": "22:4512"
   },
-  "sayilar": {
-    "degisken": 2307,
-    "yaziStili": 32,
-    "ikon": 227
+  "Text": {
+   "id": "64:6063",
+   "sayfa": "17:2129",
+   "belge": "22:4057"
   },
-  "bilesenler": {
-    "Button": {
-      "id": "63:5589",
-      "sayfa": "12:99",
-      "belge": "22:2889"
-    },
-    "Card": {
-      "id": "139:258",
-      "sayfa": "17:1669",
-      "belge": "22:4512"
-    },
-    "Text": {
-      "id": "64:6063",
-      "sayfa": "17:2129",
-      "belge": "22:4057"
-    },
-    "AnswerOption": {
-      "id": "64:20061",
-      "sayfa": "17:3926",
-      "belge": "22:517"
-    },
-    "FeedbackBar": {
-      "id": "156:18787",
-      "sayfa": "17:4765",
-      "belge": "22:6311"
-    },
-    "SafeAreaScreen": {
-      "id": "61:7289",
-      "sayfa": "17:5153",
-      "belge": "101:37861"
-    },
-    "Logo": {
-      "id": "63:12283",
-      "sayfa": "16:1184",
-      "belge": "100:10923"
-    },
-    "Heading": {
-      "id": "72:383",
-      "sayfa": "29:775",
-      "belge": "97:18811"
-    },
-    "Avatar": {
-      "id": "134:123",
-      "sayfa": "29:792",
-      "belge": "96:7407"
-    },
-    "ScrollArea": {
-      "id": "64:21133",
-      "sayfa": "29:907",
-      "belge": "101:39199"
-    },
-    "Chip": {
-      "id": "100:555",
-      "sayfa": "29:976",
-      "belge": "96:42932"
-    },
-    "Textarea": {
-      "id": "152:18024",
-      "sayfa": "29:1161",
-      "belge": "104:45889"
-    },
-    "CheckboxGroup": {
-      "id": "139:3339",
-      "sayfa": "29:1711",
-      "belge": "104:50607"
-    },
-    "Surface": {
-      "id": "61:9458",
-      "sayfa": "33:3572",
-      "belge": "104:32"
-    },
-    "CopyButton": {
-      "id": "61:9596",
-      "sayfa": "33:3657",
-      "belge": "104:44109"
-    },
-    "Checkbox": {
-      "id": "139:8526",
-      "sayfa": "33:4241",
-      "belge": "104:48853"
-    },
-    "SegmentedControl": {
-      "id": "139:9979",
-      "sayfa": "33:5308",
-      "belge": "101:40056"
-    },
-    "FileUpload": {
-      "id": "152:19024",
-      "sayfa": "33:5899",
-      "belge": "97:6863"
-    },
-    "RangeSlider": {
-      "id": "139:12352",
-      "sayfa": "33:6498",
-      "belge": "101:34487"
-    },
-    "ErrorSummary": {
-      "id": "64:18397",
-      "sayfa": "33:6692",
-      "belge": "97:4553"
-    },
-    "FieldMessage": {
-      "id": "152:20137",
-      "sayfa": "33:6785",
-      "belge": "97:5542"
-    },
-    "Popover": {
-      "id": "64:13554",
-      "sayfa": "33:6809",
-      "belge": "101:33167"
-    },
-    "Banner": {
-      "id": "173:68132",
-      "sayfa": "33:6832",
-      "belge": "96:9916"
-    },
-    "DescriptionList": {
-      "id": "81:24185",
-      "sayfa": "33:7077",
-      "belge": "96:59145"
-    },
-    "AudioButton": {
-      "id": "64:14121",
-      "sayfa": "33:7113",
-      "belge": "96:4947"
-    },
-    "MatchPair": {
-      "id": "64:14806",
-      "sayfa": "33:7640",
-      "belge": "100:11484"
-    },
-    "Stamp": {
-      "id": "64:16065",
-      "sayfa": "33:8023",
-      "belge": "103:2781"
-    },
-    "SpeechBubble": {
-      "id": "64:16992",
-      "sayfa": "33:9040",
-      "belge": "102:6633"
-    },
-    "Badge": {
-      "id": "63:12006",
-      "sayfa": "35:17500",
-      "belge": "96:8809"
-    },
-    "TextField": {
-      "id": "152:21478",
-      "sayfa": "35:17835",
-      "belge": "104:44960"
-    },
-    "Select": {
-      "id": "66:17",
-      "sayfa": "35:23487",
-      "belge": "101:41179"
-    },
-    "PasswordField": {
-      "id": "139:15577",
-      "sayfa": "35:23826",
-      "belge": "101:31313"
-    },
-    "LanguageSwitch": {
-      "id": "139:16503",
-      "sayfa": "35:24526",
-      "belge": "97:40252"
-    },
-    "MultiSelect": {
-      "id": "81:814",
-      "sayfa": "35:24696",
-      "belge": "100:14078"
-    },
-    "Breadcrumbs": {
-      "id": "72:215",
-      "sayfa": "35:25021",
-      "belge": "96:10705"
-    },
-    "DropdownMenu": {
-      "id": "64:18653",
-      "sayfa": "35:25188",
-      "belge": "97:1264"
-    },
-    "ListItem": {
-      "id": "152:23079",
-      "sayfa": "35:25209",
-      "belge": "97:42908"
-    },
-    "Timestamp": {
-      "id": "64:19162",
-      "sayfa": "35:25671",
-      "belge": "104:32519"
-    },
-    "Waveform": {
-      "id": "64:19283",
-      "sayfa": "35:25760",
-      "belge": "104:37444"
-    },
-    "LetterTile": {
-      "id": "64:19446",
-      "sayfa": "35:25981",
-      "belge": "97:41454"
-    },
-    "VisitedDays": {
-      "id": "64:19767",
-      "sayfa": "35:26250",
-      "belge": "104:36173"
-    },
-    "ScreenTransition": {
-      "id": "64:19816",
-      "sayfa": "35:26347",
-      "belge": "101:38612"
-    },
-    "Icon": {
-      "id": "64:6177",
-      "sayfa": "35:26468",
-      "belge": "97:27740"
-    },
-    "Indicator": {
-      "id": "152:23686",
-      "sayfa": "36:501",
-      "belge": "97:35427"
-    },
-    "Link": {
-      "id": "64:6460",
-      "sayfa": "36:686",
-      "belge": "97:42243"
-    },
-    "RadioGroup": {
-      "id": "139:21318",
-      "sayfa": "36:1422",
-      "belge": "105:3"
-    },
-    "Combobox": {
-      "id": "152:25163",
-      "sayfa": "36:3482",
-      "belge": "96:48330"
-    },
-    "PinInput": {
-      "id": "152:28442",
-      "sayfa": "36:6567",
-      "belge": "101:32241"
-    },
-    "ThemeSwitch": {
-      "id": "139:29048",
-      "sayfa": "36:7224",
-      "belge": "104:7464"
-    },
-    "Stepper": {
-      "id": "64:25175",
-      "sayfa": "38:1117",
-      "belge": "103:64438"
-    },
-    "Tooltip": {
-      "id": "64:25645",
-      "sayfa": "38:1614",
-      "belge": "104:34917"
-    },
-    "ProgressBar": {
-      "id": "81:60741",
-      "sayfa": "38:1632",
-      "belge": "101:33781"
-    },
-    "QRCode": {
-      "id": "152:29284",
-      "sayfa": "38:1776",
-      "belge": "106:11554"
-    },
-    "WordCard": {
-      "id": "165:13520",
-      "sayfa": "38:1803",
-      "belge": "104:40546"
-    },
-    "HiddenObject": {
-      "id": "139:32408",
-      "sayfa": "38:2181",
-      "belge": "97:20454"
-    },
-    "InkCounter": {
-      "id": "64:31484",
-      "sayfa": "38:5944",
-      "belge": "97:37060"
-    },
-    "ActivityRow": {
-      "id": "152:29585",
-      "sayfa": "38:5962",
-      "belge": "96:1615"
-    },
-    "Divider": {
-      "id": "64:17241",
-      "sayfa": "38:6235",
-      "belge": "97:848"
-    },
-    "AspectRatio": {
-      "id": "64:17246",
-      "sayfa": "38:6252",
-      "belge": "96:4572"
-    },
-    "SearchField": {
-      "id": "152:29790",
-      "sayfa": "38:6467",
-      "belge": "104:46767"
-    },
-    "Switch": {
-      "id": "139:37069",
-      "sayfa": "38:6830",
-      "belge": "104:1003"
-    },
-    "NumberPad": {
-      "id": "139:38020",
-      "sayfa": "38:9141",
-      "belge": "100:16992"
-    },
-    "Label": {
-      "id": "63:1951",
-      "sayfa": "38:9602",
-      "belge": "97:39652"
-    },
-    "SkipLink": {
-      "id": "63:1956",
-      "sayfa": "38:9609",
-      "belge": "101:46188"
-    },
-    "Toast": {
-      "id": "167:193",
-      "sayfa": "38:9615",
-      "belge": "104:32930"
-    },
-    "Spinner": {
-      "id": "63:2216",
-      "sayfa": "38:9722",
-      "belge": "102:8570"
-    },
-    "PagePreview": {
-      "id": "63:2384",
-      "sayfa": "38:9784",
-      "belge": "105:2192"
-    },
-    "FlashCard": {
-      "id": "63:2678",
-      "sayfa": "41:7588",
-      "belge": "97:9824"
-    },
-    "GameCard": {
-      "id": "165:14750",
-      "sayfa": "41:7985",
-      "belge": "97:11953"
-    },
-    "TaskStars": {
-      "id": "63:3949",
-      "sayfa": "41:8459",
-      "belge": "104:6355"
-    },
-    "HintText": {
-      "id": "64:4176",
-      "sayfa": "41:24295",
-      "belge": "97:27131"
-    },
-    "ActionBar": {
-      "id": "152:35290",
-      "sayfa": "41:24302",
-      "belge": "96:1052"
-    },
-    "Alert": {
-      "id": "173:67633",
-      "sayfa": "41:24357",
-      "belge": "96:2271"
-    },
-    "Skeleton": {
-      "id": "64:4434",
-      "sayfa": "41:24571",
-      "belge": "101:45436"
-    },
-    "LessonProgress": {
-      "id": "64:4460",
-      "sayfa": "41:24596",
-      "belge": "97:40896"
-    },
-    "MemoryTile": {
-      "id": "165:15538",
-      "sayfa": "41:24627",
-      "belge": "100:13035"
-    },
-    "SkillProgress": {
-      "id": "64:4775",
-      "sayfa": "41:24826",
-      "belge": "101:46133"
-    },
-    "CharacterStage": {
-      "id": "64:5411",
-      "sayfa": "41:25000",
-      "belge": "96:37200"
-    },
-    "TagInput": {
-      "id": "152:32379",
-      "sayfa": "41:32269",
-      "belge": "104:5157"
-    },
-    "Form": {
-      "id": "152:33164",
-      "sayfa": "41:32852",
-      "belge": "97:10961"
-    },
-    "Fieldset": {
-      "id": "152:33216",
-      "sayfa": "41:37414",
-      "belge": "97:6346"
-    },
-    "Image": {
-      "id": "81:60866",
-      "sayfa": "41:40148",
-      "belge": "97:34896"
-    },
-    "NumberInput": {
-      "id": "64:21949",
-      "sayfa": "43:656",
-      "belge": "104:47689"
-    },
-    "Slider": {
-      "id": "139:41905",
-      "sayfa": "44:4280",
-      "belge": "101:46507"
-    },
-    "ToggleButton": {
-      "id": "165:15986",
-      "sayfa": "44:22920",
-      "belge": "104:43245"
-    },
-    "SplitView": {
-      "id": "165:16656",
-      "sayfa": "67:27325",
-      "belge": "103:30"
-    },
-    "SoundSettings": {
-      "id": "142:17700",
-      "sayfa": "73:241",
-      "belge": "102:117"
-    },
-    "CoachMark": {
-      "id": "156:21846",
-      "sayfa": "73:403",
-      "belge": "96:45099"
-    },
-    "AudioPlayer": {
-      "id": "76:1889",
-      "sayfa": "67:3230",
-      "belge": "96:5880"
-    },
-    "SceneCard": {
-      "id": "156:28764",
-      "sayfa": "73:2590",
-      "belge": "105:5239"
-    },
-    "SpeakButton": {
-      "id": "165:18622",
-      "sayfa": "73:4259",
-      "belge": "102:5305"
-    },
-    "Celebration": {
-      "id": "156:38678",
-      "sayfa": "73:6759",
-      "belge": "96:30960"
-    },
-    "SoundWelcome": {
-      "id": "76:15097",
-      "sayfa": "67:24967",
-      "belge": "102:2483"
-    },
-    "IconButton": {
-      "id": "76:17243",
-      "sayfa": "74:2613",
-      "belge": "97:28470"
-    },
-    "NavigationBar": {
-      "id": "152:96078",
-      "sayfa": "74:3233",
-      "belge": "100:15707"
-    },
-    "Table": {
-      "id": "76:18378",
-      "sayfa": "67:1524",
-      "belge": "104:2279"
-    },
-    "VideoPlayer": {
-      "id": "152:36092",
-      "sayfa": "74:5373",
-      "belge": "104:35433"
-    },
-    "LearningImage": {
-      "id": "165:21247",
-      "sayfa": "74:5532",
-      "belge": "105:8821"
-    },
-    "SpellRow": {
-      "id": "139:46093",
-      "sayfa": "74:5706",
-      "belge": "102:7288"
-    },
-    "LoadingState": {
-      "id": "76:20843",
-      "sayfa": "67:24807",
-      "belge": "97:44341"
-    },
-    "ReportCard": {
-      "id": "152:36608",
-      "sayfa": "74:6340",
-      "belge": "101:36475"
-    },
-    "Stack": {
-      "id": "142:18631",
-      "sayfa": "74:6615",
-      "belge": "103:884"
-    },
-    "Toolbar": {
-      "id": "76:21898",
-      "sayfa": "74:6982",
-      "belge": "93:8223"
-    },
-    "Tabs": {
-      "id": "139:46735",
-      "sayfa": "67:1254",
-      "belge": "104:4194"
-    },
-    "Accordion": {
-      "id": "152:37317",
-      "sayfa": "74:7555",
-      "belge": "96:155"
-    },
-    "Timeline": {
-      "id": "93:675",
-      "sayfa": "74:7835",
-      "belge": "91:662"
-    },
-    "ProcessFrames": {
-      "id": "76:22973",
-      "sayfa": "74:8091",
-      "belge": "105:9416"
-    },
-    "PassportPage": {
-      "id": "81:24592",
-      "sayfa": "67:4538",
-      "belge": "101:24356"
-    },
-    "OfflineState": {
-      "id": "152:37928",
-      "sayfa": "74:51199",
-      "belge": "100:18646"
-    },
-    "ReportBars": {
-      "id": "76:57621",
-      "sayfa": "74:52431",
-      "belge": "101:35241"
-    },
-    "AvatarGroup": {
-      "id": "76:57790",
-      "sayfa": "74:8217",
-      "belge": "96:8144"
-    },
-    "ButtonGroup": {
-      "id": "156:47949",
-      "sayfa": "67:242",
-      "belge": "104:42316"
-    },
-    "SideNavigation": {
-      "id": "152:94046",
-      "sayfa": "74:9444",
-      "belge": "101:43915"
-    },
-    "EmptyState": {
-      "id": "152:39253",
-      "sayfa": "74:10551",
-      "belge": "97:2935"
-    },
-    "AnswerGroup": {
-      "id": "76:61625",
-      "sayfa": "67:3336",
-      "belge": "105:12235"
-    },
-    "StampPress": {
-      "id": "156:78178",
-      "sayfa": "74:60884",
-      "belge": "103:24684"
-    },
-    "DayDone": {
-      "id": "81:324",
-      "sayfa": "76:85590",
-      "belge": "96:57982"
-    },
-    "ChildRow": {
-      "id": "76:86217",
-      "sayfa": "76:86131",
-      "belge": "96:40655"
-    },
-    "Grid": {
-      "id": "142:10287",
-      "sayfa": "67:220",
-      "belge": "97:17525"
-    },
-    "FilterBar": {
-      "id": "152:89170",
-      "sayfa": "67:27413",
-      "belge": "97:8591"
-    },
-    "AlertDialog": {
-      "id": "165:21932",
-      "sayfa": "74:15499",
-      "belge": "96:3071"
-    },
-    "Collapsible": {
-      "id": "152:91559",
-      "sayfa": "74:15872",
-      "belge": "96:47377"
-    },
-    "QuestionHeader": {
-      "id": "76:98206",
-      "sayfa": "67:3236",
-      "belge": "105:3220"
-    },
-    "HintButton": {
-      "id": "165:22376",
-      "sayfa": "74:16202",
-      "belge": "105:16095"
-    },
-    "JourneyMap": {
-      "id": "81:61337",
-      "sayfa": "74:17081",
-      "belge": "97:38020"
-    },
-    "AppOpening": {
-      "id": "81:24144",
-      "sayfa": "74:17645",
-      "belge": "96:3941"
-    },
-    "FoldCard": {
-      "id": "156:100848",
-      "sayfa": "74:11697",
-      "belge": "105:1380"
-    },
-    "PageHeader": {
-      "id": "83:102",
-      "sayfa": "83:84",
-      "belge": "100:19728"
-    },
-    "Dialog": {
-      "id": "152:91941",
-      "sayfa": "83:765",
-      "belge": "97:61"
-    },
-    "ContextMenu": {
-      "id": "86:3430",
-      "sayfa": "83:988",
-      "belge": "96:49594"
-    },
-    "ParentGate": {
-      "id": "155:12673",
-      "sayfa": "83:1004",
-      "belge": "100:21730"
-    },
-    "Calendar": {
-      "id": "165:25420",
-      "sayfa": "83:1293",
-      "belge": "93:4982"
-    },
-    "Pagination": {
-      "id": "83:2753",
-      "sayfa": "83:2739",
-      "belge": "100:20879"
-    },
-    "Sheet": {
-      "id": "83:4416",
-      "sayfa": "83:4396",
-      "belge": "101:42548"
-    },
-    "Carousel": {
-      "id": "83:5081",
-      "sayfa": "83:4501",
-      "belge": "96:22188"
-    },
-    "DatePicker": {
-      "id": "165:51873",
-      "sayfa": "38:7216",
-      "belge": "96:53031"
-    },
-    "TimePicker": {
-      "id": "141:3341",
-      "sayfa": "38:8182",
-      "belge": "104:29098"
-    },
-    "DateRangePicker": {
-      "id": "155:14552",
-      "sayfa": "36:7857",
-      "belge": "96:54598"
-    }
+  "AnswerOption": {
+   "id": "64:20061",
+   "sayfa": "17:3926",
+   "belge": "22:517"
   },
-  "ikonlar": {
-    "arrow-down": "8:2358",
-    "arrow-left": "8:2362",
-    "arrow-right": "8:2366",
-    "arrow-up": "8:2370",
-    "check": "8:2374",
-    "chevron-down": "8:2378",
-    "chevron-left": "8:2382",
-    "chevron-right": "8:2386",
-    "chevron-up": "8:2390",
-    "close": "8:2394",
-    "drag-handle": "8:2398",
-    "minus": "8:2402",
-    "more-horizontal": "8:2406",
-    "more-vertical": "8:2410",
-    "plus": "8:2414",
-    "retry": "8:2418",
-    "sort": "8:2422",
-    "external-link": "8:2430",
-    "home": "8:2434",
-    "library": "8:2438",
-    "list": "8:2442",
-    "menu": "8:2446",
-    "my-journey": "8:2450",
-    "passport": "8:2454",
-    "search": "8:2458",
-    "shop": "8:2463",
-    "sidebar-close": "8:2468",
-    "sidebar-open": "8:2473",
-    "archive": "8:2481",
-    "attach": "8:2485",
-    "backspace": "8:2489",
-    "bookmark": "8:2493",
-    "copy": "8:2498",
-    "download": "8:2503",
-    "edit": "8:2509",
-    "eye": "8:2513",
-    "eye-off": "8:2517",
-    "filter": "8:2521",
-    "link": "8:2525",
-    "pin": "8:2529",
-    "printer": "8:2533",
-    "redo": "8:2537",
-    "send": "8:2541",
-    "share": "8:2545",
-    "sign-in": "8:2549",
-    "sign-out": "8:2553",
-    "trash": "8:2558",
-    "tuning": "8:2564",
-    "undo": "8:2568",
-    "upload": "8:2573",
-    "zoom-in": "8:2577",
-    "zoom-out": "8:2581",
-    "alert": "8:2588",
-    "check-circle": "8:2592",
-    "close-circle": "8:2596",
-    "emblem": "8:2604",
-    "help": "8:2608",
-    "info": "8:2612",
-    "ink": "8:2616",
-    "minus-circle": "8:2620",
-    "not-yet": "8:2624",
-    "plus-circle": "8:2628",
-    "shield-check": "8:2632",
-    "shield-user": "8:2636",
-    "star": "8:2640",
-    "verified": "8:2644",
-    "warning": "8:2648",
-    "camera": "8:2655",
-    "exit-full-screen": "8:2659",
-    "fast-forward": "8:2663",
-    "film": "8:2670",
-    "full-screen": "8:2674",
-    "image": "8:2678",
-    "listen": "8:2684",
-    "microphone": "8:2689",
-    "microphone-off": "8:2694",
-    "music": "8:2698",
-    "pause": "8:2703",
-    "pause-circle": "8:2707",
-    "play": "8:2711",
-    "play-circle": "8:2715",
-    "rewind": "8:2719",
-    "skip-next": "8:2723",
-    "skip-previous": "8:2727",
-    "slow": "8:2732",
-    "sound-off": "8:2737",
-    "speaker": "8:2743",
-    "speed": "8:2748",
-    "stop": "8:2752",
-    "subtitles": "8:2756",
-    "video": "8:2760",
-    "waveform": "8:2764",
-    "blocks": "8:2774",
-    "book": "8:2779",
-    "book-bookmark": "8:2784",
-    "book-check": "8:2790",
-    "eraser": "8:2795",
-    "flag": "8:2799",
-    "flashcards": "8:2803",
-    "gamepad": "8:2807",
-    "hidden-objects": "8:2811",
-    "lightbulb": "8:2815",
-    "listening": "8:2819",
-    "match-the-words": "8:2823",
-    "memory-game": "8:2827",
-    "notebook": "8:2831",
-    "notes": "8:2836",
-    "number": "8:2841",
-    "paint-brush": "8:2847",
-    "palette": "8:2851",
-    "puzzle": "8:2855",
-    "quote": "8:2859",
-    "reading": "8:2863",
-    "speaking": "8:2867",
-    "spell-sprint": "8:2871",
-    "swap": "8:2875",
-    "text": "8:2879",
-    "translate": "8:2883",
-    "word-detective": "8:2887",
-    "writing": "8:2891",
-    "airplane": "8:2898",
-    "backpack": "8:2903",
-    "balloon": "8:2908",
-    "car": "8:2915",
-    "city": "8:2920",
-    "compass": "8:2924",
-    "earth": "8:2930",
-    "emblem-trail": "8:2935",
-    "globe": "8:2943",
-    "map-point": "8:2947",
-    "map-point-current": "8:2952",
-    "passport-stamp": "8:2957",
-    "rocket": "8:2963",
-    "school": "8:2969",
-    "signpost": "8:2973",
-    "suitcase": "8:2977",
-    "ticket": "8:2981",
-    "tram": "8:2986",
-    "class": "8:2998",
-    "graduation-cap": "8:3003",
-    "hand": "8:3007",
-    "like": "8:3012",
-    "mask": "8:3016",
-    "smile": "8:3020",
-    "user": "8:3025",
-    "user-check": "8:3031",
-    "user-circle": "8:3035",
-    "user-id": "8:3039",
-    "user-minus": "8:3045",
-    "user-plus": "8:3051",
-    "users": "8:3058",
-    "alarm": "8:3067",
-    "calendar": "8:3072",
-    "calendar-check": "8:3077",
-    "calendar-plus": "8:3082",
-    "chat": "8:3086",
-    "chat-question": "8:3090",
-    "clipboard-check": "8:3095",
-    "clipboard-list": "8:3100",
-    "clipboard-plus": "8:3105",
-    "clock": "8:3109",
-    "document": "8:3113",
-    "file": "8:3118",
-    "file-check": "8:3123",
-    "file-download": "8:3128",
-    "file-table": "8:3133",
-    "file-text": "8:3138",
-    "file-upload": "8:3143",
-    "folder": "8:3147",
-    "folder-open": "8:3152",
-    "inbox": "8:3157",
-    "mail": "8:3161",
-    "mail-open": "8:3166",
-    "megaphone": "8:3173",
-    "chart": "8:3180",
-    "chart-up": "8:3184",
-    "checklist": "8:3188",
-    "columns": "8:3194",
-    "dashboard": "8:3201",
-    "pie-chart": "8:3206",
-    "presentation": "8:3210",
-    "table": "8:3219",
-    "accessibility": "8:3226",
-    "bell": "8:3231",
-    "bell-off": "8:3236",
-    "cloud-check": "8:3241",
-    "code": "8:3245",
-    "contrast": "8:3249",
-    "devices": "8:3254",
-    "key": "8:3258",
-    "keyboard": "8:3262",
-    "laptop": "8:3267",
-    "lock": "8:3272",
-    "lock-open": "8:3277",
-    "monitor": "8:3282",
-    "moon": "8:3286",
-    "password": "8:3290",
-    "qr-code": "8:3294",
-    "settings": "8:3298",
-    "smartphone": "8:3302",
-    "sun": "8:3307",
-    "tablet": "8:3311",
-    "vibration": "8:3317",
-    "wifi": "8:3323",
-    "wifi-off": "8:3327",
-    "apple": "8:3334",
-    "atom": "8:3342",
-    "ball": "8:3351",
-    "bird": "8:3355",
-    "butterfly": "8:3359",
-    "cat": "8:3363",
-    "chef-hat": "8:3368",
-    "cloud": "8:3372",
-    "cloud-sun": "8:3378",
-    "cookie": "8:3382",
-    "cup": "8:3388",
-    "dog": "8:3393",
-    "fish": "8:3397",
-    "flower": "8:3401",
-    "leaf": "8:3409",
-    "magnet": "8:4441",
-    "moon-stars": "8:4448",
-    "mountains": "8:4454",
-    "pizza": "8:4460",
-    "rabbit": "8:4465",
-    "shoe": "8:4471",
-    "t-shirt": "8:4476"
+  "FeedbackBar": {
+   "id": "156:18787",
+   "sayfa": "17:4765",
+   "belge": "22:6311"
   },
-  "cizimler": {
-    "emblem-loading/default": "10:7",
-    "emblem-loading/inherit": "10:89",
-    "tofy/breathe": "16:35",
-    "tofy/correct": "16:78",
-    "tofy/found": "16:122",
-    "tofy/hello": "16:178",
-    "tofy/high-five": "16:234",
-    "tofy/jump": "16:288",
-    "tofy/listen": "16:348",
-    "tofy/not-yet": "16:396",
-    "tofy/pass-by": "16:447",
-    "tofy/peek-in": "16:514",
-    "tofy/point": "16:569",
-    "tofy/rest": "16:620",
-    "tofy/speak": "16:670",
-    "tofy/stamp": "16:734",
-    "tofy/think": "16:783",
-    "tofy/walk": "16:832",
-    "tofy-pose/istanbul": "16:879",
-    "tofy-pose/london": "16:889",
-    "tofy-pose/map": "16:899",
-    "tofy-pose/new-york": "16:909",
-    "tofy-pose/passport": "16:918",
-    "tofy-pose/reading": "16:927",
-    "tofy-pose/sign": "16:936",
-    "tofy-pose/suitcase": "16:945",
-    "tofy-pose/tokyo": "16:955",
-    "tofy-pose/waiting": "16:965",
-    "tofy-pose/writing": "16:973",
-    "word/apple": "16:984",
-    "word/backpack": "16:991",
-    "word/ball": "16:1002",
-    "word/bench": "16:1009",
-    "word/bicycle": "16:1016",
-    "word/boots": "16:1025",
-    "word/bottle": "16:1032",
-    "word/bread": "16:1041",
-    "word/bus": "16:1046",
-    "word/camera": "16:1055",
-    "word/cheese": "16:1066",
-    "word/clock": "16:1071",
-    "word/flower": "16:1080",
-    "word/hat": "16:1091",
-    "word/ice-cream": "16:1100",
-    "word/key": "16:1109",
-    "word/lamp": "16:1116",
-    "word/letter": "16:1123",
-    "word/map": "16:1134",
-    "word/orange": "16:1143",
-    "word/suitcase": "16:1150",
-    "word/tea": "16:1159",
-    "word/ticket": "16:1168",
-    "word/umbrella": "16:1175",
-    "logo/mono-dark": "16:1185",
-    "logo/mono-light": "16:1189",
-    "logo/on-dark": "16:1193",
-    "logo/primary": "16:1197",
-    "emblem-flat": "17:2375",
-    "foto:ant-nest.webp": "25:1176",
-    "foto:greenhouse.webp": "25:1177",
-    "foto:lake-van-1.webp": "25:1178",
-    "foto:lake-van-2.webp": "25:1179",
-    "foto:lake-van-3.webp": "25:1180",
-    "foto:lake-van-4.webp": "25:1181",
-    "foto:museum.webp": "25:1182",
-    "foto:scene-istanbul.webp": "25:1183",
-    "foto:scene-london.webp": "25:1184",
-    "foto:station.webp": "25:1185",
-    "foto:telescope.webp": "25:1186",
-    "foto:word-apple.webp": "25:1187",
-    "foto:word-bicycle.webp": "25:1188",
-    "foto:word-bread.webp": "25:1189",
-    "foto:word-camera.webp": "25:1190",
-    "foto:word-clock.webp": "25:1191",
-    "foto:word-hat.webp": "25:1192",
-    "foto:word-key.webp": "25:1193",
-    "foto:word-map.webp": "25:1194",
-    "foto:word-orange.webp": "25:1195",
-    "foto:word-suitcase.webp": "25:1196",
-    "foto:word-tea.webp": "25:1197",
-    "foto:word-umbrella.webp": "25:1198",
-    "sekil/6-2235-41d3a14f": "28:525",
-    "sekil/2-603-9dbcb52b": "28:533",
-    "sekil/2-39-d9fd19bb": "28:537",
-    "sekil/1-60-bb25717d": "28:542",
-    "sekil/2-2231-856e0fed": "28:545",
-    "sekil/2-83-b76389ff": "28:549",
-    "sekil/2-1521-3c0c2170": "28:553",
-    "sekil/1-13-bff1c8d8": "28:557",
-    "lockup/app-icon": "28:560",
-    "lockup/horizontal": "28:569",
-    "lockup/horizontal-on-dark": "28:581",
-    "lockup/stacked": "28:593",
-    "lockup/stacked-on-dark": "28:605",
-    "app-icon/favicon": "28:617",
-    "stamp/cairo": "28:625",
-    "stamp/istanbul": "28:637",
-    "stamp/lisbon": "28:715",
-    "stamp/london": "28:727",
-    "stamp/new-york": "28:799",
-    "stamp/rio": "28:872",
-    "stamp/seoul": "28:884",
-    "stamp/tokyo": "28:896",
-    "printed-stamp/cairo": "28:938",
-    "printed-stamp/istanbul": "28:951",
-    "printed-stamp/lisbon": "28:1030",
-    "printed-stamp/london": "28:1043",
-    "printed-stamp/new-york": "28:1116",
-    "printed-stamp/rio": "28:1190",
-    "printed-stamp/seoul": "28:1203",
-    "printed-stamp/tokyo": "28:1216",
-    "city-view/cairo": "28:1259",
-    "city-view/istanbul": "28:1273",
-    "city-view/lisbon": "28:1287",
-    "city-view/london": "28:1301",
-    "city-view/new-york": "28:1315",
-    "city-view/rio": "28:1329",
-    "city-view/seoul": "28:1343",
-    "city-view/tokyo": "28:1357",
-    "neighbour/child-on-bicycle": "28:1371",
-    "neighbour/father-and-child": "28:1382",
-    "neighbour/girl-with-umbrella": "28:1393",
-    "neighbour/grandfather-reading": "28:1408",
-    "neighbour/grandmother-with-flowers": "28:1419",
-    "neighbour/teen-with-ball": "28:1434",
-    "neighbour/woman-at-market": "28:1447",
-    "neighbour/woman-with-bread": "28:1462",
-    "scene/cairo": "28:1475",
-    "scene/istanbul": "28:1489",
-    "scene/lisbon": "28:1503",
-    "scene/london": "28:1517",
-    "scene/new-york": "28:1531",
-    "scene/night-train": "28:1545",
-    "scene/rio": "28:1559",
-    "scene/seoul": "28:1573",
-    "scene/tokyo": "28:1587",
-    "scene/world-map": "28:1601",
-    "arrow/curved": "28:1615",
-    "arrow/short": "28:1625",
-    "arrow/straight": "28:1635",
-    "pattern/day": "28:1645",
-    "pattern/night": "28:1840",
-    "sekil/2-1486-212e5f20": "100:287",
-    "sekil/2-5155-8fa71ed2": "100:291",
-    "sekil/2-1130-60d5398c": "100:295",
-    "svg/emblem-fill": "91:6",
-    "svg/emblem-loading": "10:7",
-    "svg/stamp-press": "91:93",
-    "sekil/2-45-12af8237": "111:50",
-    "sekil/2-58-3356a180": "111:56",
-    "sekil/2-45-caa639f7": "111:62",
-    "sekil/2-31-955426bd": "111:68",
-    "sekil/1-4-571683e0": "111:74",
-    "sekil/2-1107-674c6ed2": "111:78",
-    "sekil/1-40-4a5a0cbf": "111:84",
-    "sekil/1-52-f09b7f37": "111:87",
-    "sekil/1-207-a3f1baa7": "111:90",
-    "sekil/1-177-64b5a8f2": "111:93",
-    "sekil/1-181-7d07797f": "111:96",
-    "sekil/1-2186-c5bdb687": "111:99",
-    "sekil/1-859-947a2f4": "111:102",
-    "sekil/1-527-df0459ce": "111:105",
-    "sekil/1-1398-1de01f06": "111:108",
-    "sekil/1-1245-9109a820": "111:111",
-    "sekil/1-1035-73ac76e2": "111:114",
-    "sekil/1-1079-8e772e6": "111:117",
-    "sekil/1-1163-3bd8c5d3": "111:120",
-    "sekil/1-393-8d6a7ea6": "111:123",
-    "sekil/1-1303-cccd367b": "111:126",
-    "sekil/1-3294-b44380b3": "111:129",
-    "sekil/1-881-1ea2141a": "111:132",
-    "sekil/1-88-2dc5ff8d": "111:135",
-    "sekil/1-999-11c489ac": "111:138",
-    "sekil/1-1908-2ee98e2": "111:141",
-    "sekil/1-555-3c87a688": "111:144",
-    "sekil/1-2564-a04371ea": "111:147",
-    "sekil/1-2876-52f03ce2": "111:150",
-    "sekil/1-1752-e4aa1223": "111:153",
-    "sekil/1-325-5dfa5ea6": "111:156",
-    "sekil/1-527-9c8abfd4": "111:159",
-    "sekil/1-1025-1c987cb8": "111:162",
-    "sekil/1-237-e04b546e": "111:165",
-    "sekil/1-74-e45f9f06": "111:168",
-    "sekil/1-121-356b745c": "111:171",
-    "sekil/1-407-cef89ee": "111:174",
-    "sekil/1-409-2c39d8ff": "111:177",
-    "sekil/1-485-f2b4f682": "111:180",
-    "sekil/1-1183-9dea9b97": "111:183",
-    "sekil/1-729-b2909f54": "111:186",
-    "sekil/1-1083-d3d9a0bf": "111:189",
-    "sekil/1-929-76a64896": "111:192",
-    "sekil/1-2422-915d05a8": "111:195",
-    "sekil/1-3614-9b6e9f05": "111:198",
-    "sekil/1-60-bb25717d-kesik": "114:139498",
-    "sekil/1-60-bb25717d-cizgi": "114:139502",
-    "sekil/2-1512-7ec3fde7": "116:44",
-    "sekil/2-248-49909027": "142:20316",
-    "sekil/2-145-4102b477": "142:20322",
-    "sekil/2-2055-15d2ee1b": "142:20328"
+  "SafeAreaScreen": {
+   "id": "61:7289",
+   "sayfa": "17:5153",
+   "belge": "101:37861"
   },
-  "hareketler": {
-    "emblem-loading/default": "10:7",
-    "emblem-loading/inherit": "10:89",
-    "emblem-fill": "91:6",
-    "stamp-press": "91:93",
-    "hello": "90:18",
-    "peek-in": "90:151",
-    "breathe": "90:269",
-    "listen": "90:512",
-    "speak": "90:660",
-    "point": "90:808",
-    "correct": "90:926",
-    "not-yet": "90:981",
-    "think": "90:1074",
-    "found": "90:1267",
-    "stamp": "90:1360",
-    "high-five": "90:1478",
-    "jump": "90:1596",
-    "walk": "90:1729",
-    "pass-by": "90:1792",
-    "rest": "90:1937"
+  "Logo": {
+   "id": "63:12283",
+   "sayfa": "16:1184",
+   "belge": "100:10923"
   },
-  "belgeler": {
-    "KeyboardAwareForm": "97:39431",
-    "VisuallyHidden": "104:37112",
-    "PullToRefresh": "105:27988",
-    "SwipeActions": "105:28281",
-    "baslangic": "114:3748",
-    "katki": "111:19830",
-    "temel-ilkeler": "111:17270",
-    "temel-renk": "125:71789",
-    "temel-koyu-mod": "111:17714",
-    "temel-yazi": "125:73710",
-    "temel-bosluk": "111:18441",
-    "temel-hareket": "125:74963",
-    "temel-character": "125:76425",
-    "temel-ikonlar": "125:78245",
-    "temel-cizimler": "125:79532",
-    "temel-ses": "125:81078",
-    "temel-dil": "125:85948",
-    "temel-erisilebilirlik": "111:19158",
-    "temel-ekran-okuyucu": "125:82721",
-    "temel-performans": "111:19459",
-    "temel-tokenlar": "125:84013",
-    "temel-harita": "125:84972",
-    "ekran-Welcome": "111:20000",
-    "ekran-Question": "111:20119",
-    "ekran-Answer": "111:20386",
-    "ekran-ClassForm": "118:810",
-    "ekran-Speaking": "111:20917",
-    "ekran-Games": "111:21057",
-    "ekran-DayEnd": "111:21486",
-    "ekran-Passport": "111:21658",
-    "ekran-Settings": "111:23022",
-    "ekran-FamilyAccount": "111:23553",
-    "ekran-FamilyReport": "111:24008",
-    "ekran-TeacherPanel": "111:24598",
-    "ekran-ClassPage": "112:32"
+  "Heading": {
+   "id": "72:383",
+   "sayfa": "29:775",
+   "belge": "97:18811"
+  },
+  "Avatar": {
+   "id": "134:123",
+   "sayfa": "29:792",
+   "belge": "96:7407"
+  },
+  "ScrollArea": {
+   "id": "64:21133",
+   "sayfa": "29:907",
+   "belge": "101:39199"
+  },
+  "Chip": {
+   "id": "100:555",
+   "sayfa": "29:976",
+   "belge": "96:42932"
+  },
+  "Textarea": {
+   "id": "152:18024",
+   "sayfa": "29:1161",
+   "belge": "104:45889"
+  },
+  "CheckboxGroup": {
+   "id": "139:3339",
+   "sayfa": "29:1711",
+   "belge": "104:50607"
+  },
+  "Surface": {
+   "id": "61:9458",
+   "sayfa": "33:3572",
+   "belge": "104:32"
+  },
+  "CopyButton": {
+   "id": "61:9596",
+   "sayfa": "33:3657",
+   "belge": "104:44109"
+  },
+  "Checkbox": {
+   "id": "139:8526",
+   "sayfa": "33:4241",
+   "belge": "104:48853"
+  },
+  "SegmentedControl": {
+   "id": "139:9979",
+   "sayfa": "33:5308",
+   "belge": "101:40056"
+  },
+  "FileUpload": {
+   "id": "152:19024",
+   "sayfa": "33:5899",
+   "belge": "97:6863"
+  },
+  "RangeSlider": {
+   "id": "139:12352",
+   "sayfa": "33:6498",
+   "belge": "101:34487"
+  },
+  "ErrorSummary": {
+   "id": "64:18397",
+   "sayfa": "33:6692",
+   "belge": "97:4553"
+  },
+  "FieldMessage": {
+   "id": "152:20137",
+   "sayfa": "33:6785",
+   "belge": "97:5542"
+  },
+  "Popover": {
+   "id": "64:13554",
+   "sayfa": "33:6809",
+   "belge": "101:33167"
+  },
+  "Banner": {
+   "id": "173:68132",
+   "sayfa": "33:6832",
+   "belge": "96:9916"
+  },
+  "DescriptionList": {
+   "id": "81:24185",
+   "sayfa": "33:7077",
+   "belge": "96:59145"
+  },
+  "AudioButton": {
+   "id": "64:14121",
+   "sayfa": "33:7113",
+   "belge": "96:4947"
+  },
+  "MatchPair": {
+   "id": "64:14806",
+   "sayfa": "33:7640",
+   "belge": "100:11484"
+  },
+  "Stamp": {
+   "id": "64:16065",
+   "sayfa": "33:8023",
+   "belge": "103:2781"
+  },
+  "SpeechBubble": {
+   "id": "64:16992",
+   "sayfa": "33:9040",
+   "belge": "102:6633"
+  },
+  "Badge": {
+   "id": "63:12006",
+   "sayfa": "35:17500",
+   "belge": "96:8809"
+  },
+  "TextField": {
+   "id": "152:21478",
+   "sayfa": "35:17835",
+   "belge": "104:44960"
+  },
+  "Select": {
+   "id": "66:17",
+   "sayfa": "35:23487",
+   "belge": "101:41179"
+  },
+  "PasswordField": {
+   "id": "139:15577",
+   "sayfa": "35:23826",
+   "belge": "101:31313"
+  },
+  "LanguageSwitch": {
+   "id": "139:16503",
+   "sayfa": "35:24526",
+   "belge": "97:40252"
+  },
+  "MultiSelect": {
+   "id": "81:814",
+   "sayfa": "35:24696",
+   "belge": "100:14078"
+  },
+  "Breadcrumbs": {
+   "id": "72:215",
+   "sayfa": "35:25021",
+   "belge": "96:10705"
+  },
+  "DropdownMenu": {
+   "id": "64:18653",
+   "sayfa": "35:25188",
+   "belge": "97:1264"
+  },
+  "ListItem": {
+   "id": "152:23079",
+   "sayfa": "35:25209",
+   "belge": "97:42908"
+  },
+  "Timestamp": {
+   "id": "64:19162",
+   "sayfa": "35:25671",
+   "belge": "104:32519"
+  },
+  "Waveform": {
+   "id": "64:19283",
+   "sayfa": "35:25760",
+   "belge": "104:37444"
+  },
+  "LetterTile": {
+   "id": "64:19446",
+   "sayfa": "35:25981",
+   "belge": "97:41454"
+  },
+  "VisitedDays": {
+   "id": "64:19767",
+   "sayfa": "35:26250",
+   "belge": "104:36173"
+  },
+  "ScreenTransition": {
+   "id": "64:19816",
+   "sayfa": "35:26347",
+   "belge": "101:38612"
+  },
+  "Icon": {
+   "id": "64:6177",
+   "sayfa": "35:26468",
+   "belge": "97:27740"
+  },
+  "Indicator": {
+   "id": "152:23686",
+   "sayfa": "36:501",
+   "belge": "97:35427"
+  },
+  "Link": {
+   "id": "64:6460",
+   "sayfa": "36:686",
+   "belge": "97:42243"
+  },
+  "RadioGroup": {
+   "id": "139:21318",
+   "sayfa": "36:1422",
+   "belge": "105:3"
+  },
+  "Combobox": {
+   "id": "152:25163",
+   "sayfa": "36:3482",
+   "belge": "96:48330"
+  },
+  "PinInput": {
+   "id": "152:28442",
+   "sayfa": "36:6567",
+   "belge": "101:32241"
+  },
+  "ThemeSwitch": {
+   "id": "139:29048",
+   "sayfa": "36:7224",
+   "belge": "104:7464"
+  },
+  "Stepper": {
+   "id": "64:25175",
+   "sayfa": "38:1117",
+   "belge": "103:64438"
+  },
+  "Tooltip": {
+   "id": "64:25645",
+   "sayfa": "38:1614",
+   "belge": "104:34917"
+  },
+  "ProgressBar": {
+   "id": "81:60741",
+   "sayfa": "38:1632",
+   "belge": "101:33781"
+  },
+  "QRCode": {
+   "id": "152:29284",
+   "sayfa": "38:1776",
+   "belge": "106:11554"
+  },
+  "WordCard": {
+   "id": "165:13520",
+   "sayfa": "38:1803",
+   "belge": "104:40546"
+  },
+  "HiddenObject": {
+   "id": "139:32408",
+   "sayfa": "38:2181",
+   "belge": "97:20454"
+  },
+  "InkCounter": {
+   "id": "64:31484",
+   "sayfa": "38:5944",
+   "belge": "97:37060"
+  },
+  "ActivityRow": {
+   "id": "152:29585",
+   "sayfa": "38:5962",
+   "belge": "96:1615"
+  },
+  "Divider": {
+   "id": "64:17241",
+   "sayfa": "38:6235",
+   "belge": "97:848"
+  },
+  "AspectRatio": {
+   "id": "64:17246",
+   "sayfa": "38:6252",
+   "belge": "96:4572"
+  },
+  "SearchField": {
+   "id": "152:29790",
+   "sayfa": "38:6467",
+   "belge": "104:46767"
+  },
+  "Switch": {
+   "id": "139:37069",
+   "sayfa": "38:6830",
+   "belge": "104:1003"
+  },
+  "NumberPad": {
+   "id": "139:38020",
+   "sayfa": "38:9141",
+   "belge": "100:16992"
+  },
+  "Label": {
+   "id": "63:1951",
+   "sayfa": "38:9602",
+   "belge": "97:39652"
+  },
+  "SkipLink": {
+   "id": "63:1956",
+   "sayfa": "38:9609",
+   "belge": "101:46188"
+  },
+  "Toast": {
+   "id": "167:193",
+   "sayfa": "38:9615",
+   "belge": "104:32930"
+  },
+  "Spinner": {
+   "id": "63:2216",
+   "sayfa": "38:9722",
+   "belge": "102:8570"
+  },
+  "PagePreview": {
+   "id": "63:2384",
+   "sayfa": "38:9784",
+   "belge": "105:2192"
+  },
+  "FlashCard": {
+   "id": "63:2678",
+   "sayfa": "41:7588",
+   "belge": "97:9824"
+  },
+  "GameCard": {
+   "id": "165:14750",
+   "sayfa": "41:7985",
+   "belge": "97:11953"
+  },
+  "TaskStars": {
+   "id": "63:3949",
+   "sayfa": "41:8459",
+   "belge": "104:6355"
+  },
+  "HintText": {
+   "id": "64:4176",
+   "sayfa": "41:24295",
+   "belge": "97:27131"
+  },
+  "ActionBar": {
+   "id": "152:35290",
+   "sayfa": "41:24302",
+   "belge": "96:1052"
+  },
+  "Alert": {
+   "id": "173:67633",
+   "sayfa": "41:24357",
+   "belge": "96:2271"
+  },
+  "Skeleton": {
+   "id": "64:4434",
+   "sayfa": "41:24571",
+   "belge": "101:45436"
+  },
+  "LessonProgress": {
+   "id": "64:4460",
+   "sayfa": "41:24596",
+   "belge": "97:40896"
+  },
+  "MemoryTile": {
+   "id": "165:15538",
+   "sayfa": "41:24627",
+   "belge": "100:13035"
+  },
+  "SkillProgress": {
+   "id": "64:4775",
+   "sayfa": "41:24826",
+   "belge": "101:46133"
+  },
+  "CharacterStage": {
+   "id": "64:5411",
+   "sayfa": "41:25000",
+   "belge": "96:37200"
+  },
+  "TagInput": {
+   "id": "152:32379",
+   "sayfa": "41:32269",
+   "belge": "104:5157"
+  },
+  "Form": {
+   "id": "152:33164",
+   "sayfa": "41:32852",
+   "belge": "97:10961"
+  },
+  "Fieldset": {
+   "id": "152:33216",
+   "sayfa": "41:37414",
+   "belge": "97:6346"
+  },
+  "Image": {
+   "id": "81:60866",
+   "sayfa": "41:40148",
+   "belge": "97:34896"
+  },
+  "NumberInput": {
+   "id": "64:21949",
+   "sayfa": "43:656",
+   "belge": "104:47689"
+  },
+  "Slider": {
+   "id": "139:41905",
+   "sayfa": "44:4280",
+   "belge": "101:46507"
+  },
+  "ToggleButton": {
+   "id": "165:15986",
+   "sayfa": "44:22920",
+   "belge": "104:43245"
+  },
+  "SplitView": {
+   "id": "165:16656",
+   "sayfa": "67:27325",
+   "belge": "103:30"
+  },
+  "SoundSettings": {
+   "id": "142:17700",
+   "sayfa": "73:241",
+   "belge": "102:117"
+  },
+  "CoachMark": {
+   "id": "156:21846",
+   "sayfa": "73:403",
+   "belge": "96:45099"
+  },
+  "AudioPlayer": {
+   "id": "76:1889",
+   "sayfa": "67:3230",
+   "belge": "96:5880"
+  },
+  "SceneCard": {
+   "id": "156:28764",
+   "sayfa": "73:2590",
+   "belge": "105:5239"
+  },
+  "SpeakButton": {
+   "id": "165:18622",
+   "sayfa": "73:4259",
+   "belge": "102:5305"
+  },
+  "Celebration": {
+   "id": "156:38678",
+   "sayfa": "73:6759",
+   "belge": "96:30960"
+  },
+  "SoundWelcome": {
+   "id": "76:15097",
+   "sayfa": "67:24967",
+   "belge": "102:2483"
+  },
+  "IconButton": {
+   "id": "76:17243",
+   "sayfa": "74:2613",
+   "belge": "97:28470"
+  },
+  "NavigationBar": {
+   "id": "152:96078",
+   "sayfa": "74:3233",
+   "belge": "100:15707"
+  },
+  "Table": {
+   "id": "76:18378",
+   "sayfa": "67:1524",
+   "belge": "104:2279"
+  },
+  "VideoPlayer": {
+   "id": "152:36092",
+   "sayfa": "74:5373",
+   "belge": "104:35433"
+  },
+  "LearningImage": {
+   "id": "165:21247",
+   "sayfa": "74:5532",
+   "belge": "105:8821"
+  },
+  "SpellRow": {
+   "id": "139:46093",
+   "sayfa": "74:5706",
+   "belge": "102:7288"
+  },
+  "LoadingState": {
+   "id": "76:20843",
+   "sayfa": "67:24807",
+   "belge": "97:44341"
+  },
+  "ReportCard": {
+   "id": "152:36608",
+   "sayfa": "74:6340",
+   "belge": "101:36475"
+  },
+  "Stack": {
+   "id": "142:18631",
+   "sayfa": "74:6615",
+   "belge": "103:884"
+  },
+  "Toolbar": {
+   "id": "76:21898",
+   "sayfa": "74:6982",
+   "belge": "93:8223"
+  },
+  "Tabs": {
+   "id": "139:46735",
+   "sayfa": "67:1254",
+   "belge": "104:4194"
+  },
+  "Accordion": {
+   "id": "152:37317",
+   "sayfa": "74:7555",
+   "belge": "96:155"
+  },
+  "Timeline": {
+   "id": "93:675",
+   "sayfa": "74:7835",
+   "belge": "91:662"
+  },
+  "ProcessFrames": {
+   "id": "76:22973",
+   "sayfa": "74:8091",
+   "belge": "105:9416"
+  },
+  "PassportPage": {
+   "id": "81:24592",
+   "sayfa": "67:4538",
+   "belge": "101:24356"
+  },
+  "OfflineState": {
+   "id": "152:37928",
+   "sayfa": "74:51199",
+   "belge": "100:18646"
+  },
+  "ReportBars": {
+   "id": "76:57621",
+   "sayfa": "74:52431",
+   "belge": "101:35241"
+  },
+  "AvatarGroup": {
+   "id": "76:57790",
+   "sayfa": "74:8217",
+   "belge": "96:8144"
+  },
+  "ButtonGroup": {
+   "id": "156:47949",
+   "sayfa": "67:242",
+   "belge": "104:42316"
+  },
+  "SideNavigation": {
+   "id": "152:94046",
+   "sayfa": "74:9444",
+   "belge": "101:43915"
+  },
+  "EmptyState": {
+   "id": "152:39253",
+   "sayfa": "74:10551",
+   "belge": "97:2935"
+  },
+  "AnswerGroup": {
+   "id": "76:61625",
+   "sayfa": "67:3336",
+   "belge": "105:12235"
+  },
+  "StampPress": {
+   "id": "187:29772",
+   "sayfa": "74:60884",
+   "belge": "103:24684"
+  },
+  "DayDone": {
+   "id": "81:324",
+   "sayfa": "76:85590",
+   "belge": "96:57982"
+  },
+  "ChildRow": {
+   "id": "76:86217",
+   "sayfa": "76:86131",
+   "belge": "96:40655"
+  },
+  "Grid": {
+   "id": "142:10287",
+   "sayfa": "67:220",
+   "belge": "97:17525"
+  },
+  "FilterBar": {
+   "id": "152:89170",
+   "sayfa": "67:27413",
+   "belge": "97:8591"
+  },
+  "AlertDialog": {
+   "id": "165:21932",
+   "sayfa": "74:15499",
+   "belge": "96:3071"
+  },
+  "Collapsible": {
+   "id": "152:91559",
+   "sayfa": "74:15872",
+   "belge": "96:47377"
+  },
+  "QuestionHeader": {
+   "id": "76:98206",
+   "sayfa": "67:3236",
+   "belge": "105:3220"
+  },
+  "HintButton": {
+   "id": "165:22376",
+   "sayfa": "74:16202",
+   "belge": "105:16095"
+  },
+  "JourneyMap": {
+   "id": "81:61337",
+   "sayfa": "74:17081",
+   "belge": "97:38020"
+  },
+  "AppOpening": {
+   "id": "81:24144",
+   "sayfa": "74:17645",
+   "belge": "96:3941"
+  },
+  "FoldCard": {
+   "id": "156:100848",
+   "sayfa": "74:11697",
+   "belge": "105:1380"
+  },
+  "PageHeader": {
+   "id": "83:102",
+   "sayfa": "83:84",
+   "belge": "100:19728"
+  },
+  "Dialog": {
+   "id": "152:91941",
+   "sayfa": "83:765",
+   "belge": "97:61"
+  },
+  "ContextMenu": {
+   "id": "86:3430",
+   "sayfa": "83:988",
+   "belge": "96:49594"
+  },
+  "ParentGate": {
+   "id": "155:12673",
+   "sayfa": "83:1004",
+   "belge": "100:21730"
+  },
+  "Calendar": {
+   "id": "165:25420",
+   "sayfa": "83:1293",
+   "belge": "93:4982"
+  },
+  "Pagination": {
+   "id": "83:2753",
+   "sayfa": "83:2739",
+   "belge": "100:20879"
+  },
+  "Sheet": {
+   "id": "83:4416",
+   "sayfa": "83:4396",
+   "belge": "101:42548"
+  },
+  "Carousel": {
+   "id": "83:5081",
+   "sayfa": "83:4501",
+   "belge": "96:22188"
+  },
+  "DatePicker": {
+   "id": "165:51873",
+   "sayfa": "38:7216",
+   "belge": "96:53031"
+  },
+  "TimePicker": {
+   "id": "141:3341",
+   "sayfa": "38:8182",
+   "belge": "104:29098"
+  },
+  "DateRangePicker": {
+   "id": "155:14552",
+   "sayfa": "36:7857",
+   "belge": "96:54598"
   }
+ },
+ "ikonlar": {
+  "arrow-down": "8:2358",
+  "arrow-left": "8:2362",
+  "arrow-right": "8:2366",
+  "arrow-up": "8:2370",
+  "check": "8:2374",
+  "chevron-down": "8:2378",
+  "chevron-left": "8:2382",
+  "chevron-right": "8:2386",
+  "chevron-up": "8:2390",
+  "close": "8:2394",
+  "drag-handle": "8:2398",
+  "minus": "8:2402",
+  "more-horizontal": "8:2406",
+  "more-vertical": "8:2410",
+  "plus": "8:2414",
+  "retry": "8:2418",
+  "sort": "8:2422",
+  "external-link": "8:2430",
+  "home": "8:2434",
+  "library": "8:2438",
+  "list": "8:2442",
+  "menu": "8:2446",
+  "my-journey": "8:2450",
+  "passport": "8:2454",
+  "search": "8:2458",
+  "shop": "8:2463",
+  "sidebar-close": "8:2468",
+  "sidebar-open": "8:2473",
+  "archive": "8:2481",
+  "attach": "8:2485",
+  "backspace": "8:2489",
+  "bookmark": "8:2493",
+  "copy": "8:2498",
+  "download": "8:2503",
+  "edit": "8:2509",
+  "eye": "8:2513",
+  "eye-off": "8:2517",
+  "filter": "8:2521",
+  "link": "8:2525",
+  "pin": "8:2529",
+  "printer": "8:2533",
+  "redo": "8:2537",
+  "send": "8:2541",
+  "share": "8:2545",
+  "sign-in": "8:2549",
+  "sign-out": "8:2553",
+  "trash": "8:2558",
+  "tuning": "8:2564",
+  "undo": "8:2568",
+  "upload": "8:2573",
+  "zoom-in": "8:2577",
+  "zoom-out": "8:2581",
+  "alert": "8:2588",
+  "check-circle": "8:2592",
+  "close-circle": "8:2596",
+  "emblem": "8:2604",
+  "help": "8:2608",
+  "info": "8:2612",
+  "ink": "8:2616",
+  "minus-circle": "8:2620",
+  "not-yet": "8:2624",
+  "plus-circle": "8:2628",
+  "shield-check": "8:2632",
+  "shield-user": "8:2636",
+  "star": "8:2640",
+  "verified": "8:2644",
+  "warning": "8:2648",
+  "camera": "8:2655",
+  "exit-full-screen": "8:2659",
+  "fast-forward": "8:2663",
+  "film": "8:2670",
+  "full-screen": "8:2674",
+  "image": "8:2678",
+  "listen": "8:2684",
+  "microphone": "8:2689",
+  "microphone-off": "8:2694",
+  "music": "8:2698",
+  "pause": "8:2703",
+  "pause-circle": "8:2707",
+  "play": "8:2711",
+  "play-circle": "8:2715",
+  "rewind": "8:2719",
+  "skip-next": "8:2723",
+  "skip-previous": "8:2727",
+  "slow": "8:2732",
+  "sound-off": "8:2737",
+  "speaker": "8:2743",
+  "speed": "8:2748",
+  "stop": "8:2752",
+  "subtitles": "8:2756",
+  "video": "8:2760",
+  "waveform": "8:2764",
+  "blocks": "8:2774",
+  "book": "8:2779",
+  "book-bookmark": "8:2784",
+  "book-check": "8:2790",
+  "eraser": "8:2795",
+  "flag": "8:2799",
+  "flashcards": "8:2803",
+  "gamepad": "8:2807",
+  "hidden-objects": "8:2811",
+  "lightbulb": "8:2815",
+  "listening": "8:2819",
+  "match-the-words": "8:2823",
+  "memory-game": "8:2827",
+  "notebook": "8:2831",
+  "notes": "8:2836",
+  "number": "8:2841",
+  "paint-brush": "8:2847",
+  "palette": "8:2851",
+  "puzzle": "8:2855",
+  "quote": "8:2859",
+  "reading": "8:2863",
+  "speaking": "8:2867",
+  "spell-sprint": "8:2871",
+  "swap": "8:2875",
+  "text": "8:2879",
+  "translate": "8:2883",
+  "word-detective": "8:2887",
+  "writing": "8:2891",
+  "airplane": "8:2898",
+  "backpack": "8:2903",
+  "balloon": "8:2908",
+  "car": "8:2915",
+  "city": "8:2920",
+  "compass": "8:2924",
+  "earth": "8:2930",
+  "emblem-trail": "8:2935",
+  "globe": "8:2943",
+  "map-point": "8:2947",
+  "map-point-current": "8:2952",
+  "passport-stamp": "8:2957",
+  "rocket": "8:2963",
+  "school": "8:2969",
+  "signpost": "8:2973",
+  "suitcase": "8:2977",
+  "ticket": "8:2981",
+  "tram": "8:2986",
+  "class": "8:2998",
+  "graduation-cap": "8:3003",
+  "hand": "8:3007",
+  "like": "8:3012",
+  "mask": "8:3016",
+  "smile": "8:3020",
+  "user": "8:3025",
+  "user-check": "8:3031",
+  "user-circle": "8:3035",
+  "user-id": "8:3039",
+  "user-minus": "8:3045",
+  "user-plus": "8:3051",
+  "users": "8:3058",
+  "alarm": "8:3067",
+  "calendar": "8:3072",
+  "calendar-check": "8:3077",
+  "calendar-plus": "8:3082",
+  "chat": "8:3086",
+  "chat-question": "8:3090",
+  "clipboard-check": "8:3095",
+  "clipboard-list": "8:3100",
+  "clipboard-plus": "8:3105",
+  "clock": "8:3109",
+  "document": "8:3113",
+  "file": "8:3118",
+  "file-check": "8:3123",
+  "file-download": "8:3128",
+  "file-table": "8:3133",
+  "file-text": "8:3138",
+  "file-upload": "8:3143",
+  "folder": "8:3147",
+  "folder-open": "8:3152",
+  "inbox": "8:3157",
+  "mail": "8:3161",
+  "mail-open": "8:3166",
+  "megaphone": "8:3173",
+  "chart": "8:3180",
+  "chart-up": "8:3184",
+  "checklist": "8:3188",
+  "columns": "8:3194",
+  "dashboard": "8:3201",
+  "pie-chart": "8:3206",
+  "presentation": "8:3210",
+  "table": "8:3219",
+  "accessibility": "8:3226",
+  "bell": "8:3231",
+  "bell-off": "8:3236",
+  "cloud-check": "8:3241",
+  "code": "8:3245",
+  "contrast": "8:3249",
+  "devices": "8:3254",
+  "key": "8:3258",
+  "keyboard": "8:3262",
+  "laptop": "8:3267",
+  "lock": "8:3272",
+  "lock-open": "8:3277",
+  "monitor": "8:3282",
+  "moon": "8:3286",
+  "password": "8:3290",
+  "qr-code": "8:3294",
+  "settings": "8:3298",
+  "smartphone": "8:3302",
+  "sun": "8:3307",
+  "tablet": "8:3311",
+  "vibration": "8:3317",
+  "wifi": "8:3323",
+  "wifi-off": "8:3327",
+  "apple": "8:3334",
+  "atom": "8:3342",
+  "ball": "8:3351",
+  "bird": "8:3355",
+  "butterfly": "8:3359",
+  "cat": "8:3363",
+  "chef-hat": "8:3368",
+  "cloud": "8:3372",
+  "cloud-sun": "8:3378",
+  "cookie": "8:3382",
+  "cup": "8:3388",
+  "dog": "8:3393",
+  "fish": "8:3397",
+  "flower": "8:3401",
+  "leaf": "8:3409",
+  "magnet": "8:4441",
+  "moon-stars": "8:4448",
+  "mountains": "8:4454",
+  "pizza": "8:4460",
+  "rabbit": "8:4465",
+  "shoe": "8:4471",
+  "t-shirt": "8:4476"
+ },
+ "cizimler": {
+  "emblem-loading/default": "10:7",
+  "emblem-loading/inherit": "10:89",
+  "tofy/breathe": "16:35",
+  "tofy/correct": "16:78",
+  "tofy/found": "16:122",
+  "tofy/hello": "16:178",
+  "tofy/high-five": "16:234",
+  "tofy/jump": "16:288",
+  "tofy/listen": "16:348",
+  "tofy/not-yet": "16:396",
+  "tofy/pass-by": "16:447",
+  "tofy/peek-in": "16:514",
+  "tofy/point": "16:569",
+  "tofy/rest": "16:620",
+  "tofy/speak": "16:670",
+  "tofy/stamp": "16:734",
+  "tofy/think": "16:783",
+  "tofy/walk": "16:832",
+  "tofy-pose/istanbul": "16:879",
+  "tofy-pose/london": "16:889",
+  "tofy-pose/map": "16:899",
+  "tofy-pose/new-york": "16:909",
+  "tofy-pose/passport": "16:918",
+  "tofy-pose/reading": "16:927",
+  "tofy-pose/sign": "16:936",
+  "tofy-pose/suitcase": "16:945",
+  "tofy-pose/tokyo": "16:955",
+  "tofy-pose/waiting": "16:965",
+  "tofy-pose/writing": "16:973",
+  "word/apple": "16:984",
+  "word/backpack": "16:991",
+  "word/ball": "16:1002",
+  "word/bench": "16:1009",
+  "word/bicycle": "16:1016",
+  "word/boots": "16:1025",
+  "word/bottle": "16:1032",
+  "word/bread": "16:1041",
+  "word/bus": "16:1046",
+  "word/camera": "16:1055",
+  "word/cheese": "16:1066",
+  "word/clock": "16:1071",
+  "word/flower": "16:1080",
+  "word/hat": "16:1091",
+  "word/ice-cream": "16:1100",
+  "word/key": "16:1109",
+  "word/lamp": "16:1116",
+  "word/letter": "16:1123",
+  "word/map": "16:1134",
+  "word/orange": "16:1143",
+  "word/suitcase": "16:1150",
+  "word/tea": "16:1159",
+  "word/ticket": "16:1168",
+  "word/umbrella": "16:1175",
+  "logo/mono-dark": "16:1185",
+  "logo/mono-light": "16:1189",
+  "logo/on-dark": "16:1193",
+  "logo/primary": "16:1197",
+  "emblem-flat": "17:2375",
+  "foto:ant-nest.webp": "25:1176",
+  "foto:greenhouse.webp": "25:1177",
+  "foto:lake-van-1.webp": "25:1178",
+  "foto:lake-van-2.webp": "25:1179",
+  "foto:lake-van-3.webp": "25:1180",
+  "foto:lake-van-4.webp": "25:1181",
+  "foto:museum.webp": "25:1182",
+  "foto:scene-istanbul.webp": "25:1183",
+  "foto:scene-london.webp": "25:1184",
+  "foto:station.webp": "25:1185",
+  "foto:telescope.webp": "25:1186",
+  "foto:word-apple.webp": "25:1187",
+  "foto:word-bicycle.webp": "25:1188",
+  "foto:word-bread.webp": "25:1189",
+  "foto:word-camera.webp": "25:1190",
+  "foto:word-clock.webp": "25:1191",
+  "foto:word-hat.webp": "25:1192",
+  "foto:word-key.webp": "25:1193",
+  "foto:word-map.webp": "25:1194",
+  "foto:word-orange.webp": "25:1195",
+  "foto:word-suitcase.webp": "25:1196",
+  "foto:word-tea.webp": "25:1197",
+  "foto:word-umbrella.webp": "25:1198",
+  "sekil/6-2235-41d3a14f": "28:525",
+  "sekil/2-603-9dbcb52b": "28:533",
+  "sekil/2-39-d9fd19bb": "28:537",
+  "sekil/1-60-bb25717d": "28:542",
+  "sekil/2-2231-856e0fed": "28:545",
+  "sekil/2-83-b76389ff": "28:549",
+  "sekil/2-1521-3c0c2170": "28:553",
+  "sekil/1-13-bff1c8d8": "28:557",
+  "lockup/app-icon": "28:560",
+  "lockup/horizontal": "28:569",
+  "lockup/horizontal-on-dark": "28:581",
+  "lockup/stacked": "28:593",
+  "lockup/stacked-on-dark": "28:605",
+  "app-icon/favicon": "28:617",
+  "stamp/cairo": "28:625",
+  "stamp/istanbul": "28:637",
+  "stamp/lisbon": "28:715",
+  "stamp/london": "28:727",
+  "stamp/new-york": "28:799",
+  "stamp/rio": "28:872",
+  "stamp/seoul": "28:884",
+  "stamp/tokyo": "28:896",
+  "printed-stamp/cairo": "28:938",
+  "printed-stamp/istanbul": "28:951",
+  "printed-stamp/lisbon": "28:1030",
+  "printed-stamp/london": "28:1043",
+  "printed-stamp/new-york": "28:1116",
+  "printed-stamp/rio": "28:1190",
+  "printed-stamp/seoul": "28:1203",
+  "printed-stamp/tokyo": "28:1216",
+  "city-view/cairo": "28:1259",
+  "city-view/istanbul": "28:1273",
+  "city-view/lisbon": "28:1287",
+  "city-view/london": "28:1301",
+  "city-view/new-york": "28:1315",
+  "city-view/rio": "28:1329",
+  "city-view/seoul": "28:1343",
+  "city-view/tokyo": "28:1357",
+  "neighbour/child-on-bicycle": "28:1371",
+  "neighbour/father-and-child": "28:1382",
+  "neighbour/girl-with-umbrella": "28:1393",
+  "neighbour/grandfather-reading": "28:1408",
+  "neighbour/grandmother-with-flowers": "28:1419",
+  "neighbour/teen-with-ball": "28:1434",
+  "neighbour/woman-at-market": "28:1447",
+  "neighbour/woman-with-bread": "28:1462",
+  "scene/cairo": "28:1475",
+  "scene/istanbul": "28:1489",
+  "scene/lisbon": "28:1503",
+  "scene/london": "28:1517",
+  "scene/new-york": "28:1531",
+  "scene/night-train": "28:1545",
+  "scene/rio": "28:1559",
+  "scene/seoul": "28:1573",
+  "scene/tokyo": "28:1587",
+  "scene/world-map": "28:1601",
+  "arrow/curved": "28:1615",
+  "arrow/short": "28:1625",
+  "arrow/straight": "28:1635",
+  "pattern/day": "28:1645",
+  "pattern/night": "28:1840",
+  "sekil/2-1486-212e5f20": "100:287",
+  "sekil/2-5155-8fa71ed2": "100:291",
+  "sekil/2-1130-60d5398c": "100:295",
+  "svg/emblem-fill": "91:6",
+  "svg/emblem-loading": "10:7",
+  "svg/stamp-press": "91:93",
+  "sekil/2-45-12af8237": "111:50",
+  "sekil/2-58-3356a180": "111:56",
+  "sekil/2-45-caa639f7": "111:62",
+  "sekil/2-31-955426bd": "111:68",
+  "sekil/1-4-571683e0": "111:74",
+  "sekil/2-1107-674c6ed2": "111:78",
+  "sekil/1-40-4a5a0cbf": "111:84",
+  "sekil/1-52-f09b7f37": "111:87",
+  "sekil/1-207-a3f1baa7": "111:90",
+  "sekil/1-177-64b5a8f2": "111:93",
+  "sekil/1-181-7d07797f": "111:96",
+  "sekil/1-2186-c5bdb687": "111:99",
+  "sekil/1-859-947a2f4": "111:102",
+  "sekil/1-527-df0459ce": "111:105",
+  "sekil/1-1398-1de01f06": "111:108",
+  "sekil/1-1245-9109a820": "111:111",
+  "sekil/1-1035-73ac76e2": "111:114",
+  "sekil/1-1079-8e772e6": "111:117",
+  "sekil/1-1163-3bd8c5d3": "111:120",
+  "sekil/1-393-8d6a7ea6": "111:123",
+  "sekil/1-1303-cccd367b": "111:126",
+  "sekil/1-3294-b44380b3": "111:129",
+  "sekil/1-881-1ea2141a": "111:132",
+  "sekil/1-88-2dc5ff8d": "111:135",
+  "sekil/1-999-11c489ac": "111:138",
+  "sekil/1-1908-2ee98e2": "111:141",
+  "sekil/1-555-3c87a688": "111:144",
+  "sekil/1-2564-a04371ea": "111:147",
+  "sekil/1-2876-52f03ce2": "111:150",
+  "sekil/1-1752-e4aa1223": "111:153",
+  "sekil/1-325-5dfa5ea6": "111:156",
+  "sekil/1-527-9c8abfd4": "111:159",
+  "sekil/1-1025-1c987cb8": "111:162",
+  "sekil/1-237-e04b546e": "111:165",
+  "sekil/1-74-e45f9f06": "111:168",
+  "sekil/1-121-356b745c": "111:171",
+  "sekil/1-407-cef89ee": "111:174",
+  "sekil/1-409-2c39d8ff": "111:177",
+  "sekil/1-485-f2b4f682": "111:180",
+  "sekil/1-1183-9dea9b97": "111:183",
+  "sekil/1-729-b2909f54": "111:186",
+  "sekil/1-1083-d3d9a0bf": "111:189",
+  "sekil/1-929-76a64896": "111:192",
+  "sekil/1-2422-915d05a8": "111:195",
+  "sekil/1-3614-9b6e9f05": "111:198",
+  "sekil/1-60-bb25717d-kesik": "114:139498",
+  "sekil/1-60-bb25717d-cizgi": "114:139502",
+  "sekil/2-1512-7ec3fde7": "116:44",
+  "sekil/2-248-49909027": "142:20316",
+  "sekil/2-145-4102b477": "142:20322",
+  "sekil/2-2055-15d2ee1b": "142:20328",
+  "sekil/1-60-bb25717d-daire": "182:3350"
+ },
+ "hareketler": {
+  "emblem-loading/default": "10:7",
+  "emblem-loading/inherit": "10:89",
+  "emblem-fill": "91:6",
+  "stamp-press": "91:93",
+  "hello": "90:18",
+  "peek-in": "90:151",
+  "breathe": "90:269",
+  "listen": "90:512",
+  "speak": "90:660",
+  "point": "90:808",
+  "correct": "90:926",
+  "not-yet": "90:981",
+  "think": "90:1074",
+  "found": "90:1267",
+  "stamp": "90:1360",
+  "high-five": "90:1478",
+  "jump": "90:1596",
+  "walk": "90:1729",
+  "pass-by": "90:1792",
+  "rest": "90:1937"
+ },
+ "belgeler": {
+  "KeyboardAwareForm": "97:39431",
+  "VisuallyHidden": "104:37112",
+  "PullToRefresh": "105:27988",
+  "SwipeActions": "105:28281",
+  "baslangic": "114:3748",
+  "katki": "111:19830",
+  "temel-ilkeler": "111:17270",
+  "temel-renk": "125:71789",
+  "temel-koyu-mod": "111:17714",
+  "temel-yazi": "125:73710",
+  "temel-bosluk": "111:18441",
+  "temel-hareket": "125:74963",
+  "temel-character": "125:76425",
+  "temel-ikonlar": "125:78245",
+  "temel-cizimler": "125:79532",
+  "temel-ses": "125:81078",
+  "temel-dil": "125:85948",
+  "temel-erisilebilirlik": "111:19158",
+  "temel-ekran-okuyucu": "125:82721",
+  "temel-performans": "111:19459",
+  "temel-tokenlar": "125:84013",
+  "temel-harita": "125:84972",
+  "ekran-Welcome": "111:20000",
+  "ekran-Question": "111:20119",
+  "ekran-Answer": "111:20386",
+  "ekran-ClassForm": "118:810",
+  "ekran-Speaking": "111:20917",
+  "ekran-Games": "111:21057",
+  "ekran-DayEnd": "111:21486",
+  "ekran-Passport": "111:21658",
+  "ekran-Settings": "111:23022",
+  "ekran-FamilyAccount": "111:23553",
+  "ekran-FamilyReport": "111:24008",
+  "ekran-TeacherPanel": "111:24598",
+  "ekran-ClassPage": "112:32"
+ }
 }

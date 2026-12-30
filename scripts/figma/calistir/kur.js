@@ -211,6 +211,14 @@ async function dress(node, t, o, root = false) {
     if (shape.fills.length || !shape.strokes.length) shape.fills = [await paintOf(t.fill)];
     else shape.strokes = [await paintOf(t.fill)];
   }
+  if (t.t === 'A' && t.dyes && has('dyes')) {
+    const seen = [];
+    for (const shape of node.findAll((n) => n.type === 'VECTOR' && n.fills.length && n.fills[0].type === 'SOLID')) {
+      const own = JSON.stringify(shape.fills[0].color);
+      if (!seen.includes(own)) seen.push(own);
+      if (t.dyes[seen.indexOf(own)]) shape.fills = [await paintOf(t.dyes[seen.indexOf(own)])];
+    }
+  }
   // Örneğin kümesinden ayrılan rengi, varyantı seçildikten sonra yazılır.
   for (const { n, i, of, kind, fill, stroke, rad } of t.over ?? []) {
     const named = n ? node.findAll((x) => x.name === n) : [node];

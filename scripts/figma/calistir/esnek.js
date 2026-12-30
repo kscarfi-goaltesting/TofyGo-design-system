@@ -123,7 +123,12 @@ for (; index < data.sets.length; index++, done = 0) {
       }
     }
     const last = texts(c);
-    if (undo.length && first.some((h, i) => last[i] > h + 6)) {
+    // Bileşen doğru dururken kopyası ezilebilir: saran kökün içinde ona en veren parça kalmamıştır (Checkbox).
+    const copy = c.createInstance();
+    temp.appendChild(copy);
+    const crushed = Math.abs(copy.width - c.width) > 1 || Math.abs(copy.height - c.height) > 1;
+    copy.remove();
+    if (undo.length && (crushed || first.some((h, i) => last[i] > h + 6))) {
       for (const [kid, mode, auto, width] of undo.reverse()) {
         if (auto) kid.textAutoResize = auto;
         kid.layoutSizingHorizontal = mode;
