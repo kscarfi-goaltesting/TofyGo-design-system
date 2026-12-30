@@ -253,10 +253,19 @@ async function dress(node, t, o, root = false) {
         if (fill) node.layoutSizingHorizontal = 'FILL';
         else if (t.sh === 'FIXED') {
           node.textAutoResize = 'HEIGHT';
-          node.resize(t.b[2], node.height);
+          // Yarım piksel pay: tek satırlık dar yazı ölçü yuvarlamasıyla ikiye bölünmesin.
+          node.resize(t.b[2] + 0.5, node.height);
           // Dengeli kırılan yazı Figma'da kıl payı geniş ölçülür ve bir satır artar: birkaç piksel pay satırı geri verir.
           const tall = node.height;
           for (const room of [1, 2, 4]) if (node.height > t.b[3] + 6 && node.height === tall) node.resize(Math.ceil(t.b[2] + room), node.height);
+          // Kodda satıra kaymayan yazı (alanın içindeki değer) kutusundan taşar, iki satıra bölünmez.
+          if (node.height > t.b[3] + 6) {
+            node.textAutoResize = 'WIDTH_AND_HEIGHT';
+            if (Math.abs(node.height - t.b[3]) > 6) {
+              node.textAutoResize = 'HEIGHT';
+              node.resize(t.b[2], node.height);
+            }
+          }
         }
         else if (o && !t.abs) node.layoutSizingHorizontal = 'HUG';
       }
@@ -314,6 +323,8 @@ const slotOf = (node, t, key) => {
 };
 /** Kopyanın yuvasına içerik. */
 async function fillSlots(node, t, owner) {
+  // Kümenin yuvasında örnek içerik durabilir (Popover): kopyaya yalnızca kendi içeriği girer.
+  if (t.slots) for (const slot of node.findAllWithCriteria({ types: ['SLOT'] })) if (slot.id.split(';').length === 2) for (const old of [...slot.children]) old.remove();
   for (const [key, kids] of Object.entries(t.slots ?? {})) for (const kid of kids) await build(kid, slotOf(node, t, key), owner);
 }
 async function build(t, parent, owner) {
@@ -461,6 +472,12 @@ const settle = async (node, t, top = true) => {
   const kids = (t.k ?? []).map((kid, i) => [node.children[i], kid]).filter(([n]) => n);
   if (t.wrap && kids.every(([, kid]) => Math.abs(kid.b[1] + kid.b[3] / 2 - t.k[0].b[1] - t.k[0].b[3] / 2) < 4)) node.layoutWrap = 'NO_WRAP';
   for (const [n, kid] of kids) await settle(n, kid, false);
+  // Boşluksuz yazıyı ("MM/DD/YYYY") tarayıcı bölmez, Figma eğik çizgiden böler: kendi enini alır.
+  if (t.t === 'T' && !/\s/.test(node.characters) && node.height > t.b[3] * 1.5) {
+    await figma.loadFontAsync(node.fontName);
+    node.textTruncation = 'DISABLED';
+    node.textAutoResize = 'WIDTH_AND_HEIGHT';
+  }
   if (t.t !== 'F' && t.t !== 'R') return;
   const far = (a, b) => Math.abs(a - b) > 3;
   if (!t.turn && !(top && node.layoutSizingVertical === 'FILL') && (far(node.width, t.b[2]) || far(node.height, t.b[3]))) {

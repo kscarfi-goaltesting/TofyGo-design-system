@@ -288,9 +288,18 @@ export function read(el: Element, origin = el.getBoundingClientRect(), opened = 
   if ((el instanceof HTMLInputElement && !/^(checkbox|radio|range|file|hidden|button|submit)$/.test(el.type)) || el instanceof HTMLTextAreaElement) {
     // Alanın yazısı bir düğüm değildir: değeri, yoksa ipucu okunur.
     const shown = el.value || el.placeholder;
-    if (el.value === '') s.color = getComputedStyle(el, '::placeholder').color;
+    if (el.value === '') {
+      const hint = getComputedStyle(el, '::placeholder');
+      s.color = hint.color;
+      // Biçim örneği dar alanda değerden küçük yazılabilir.
+      const size = parseFloat(hint.fontSize);
+      if (Math.abs(size - Number(s['font-size'])) > 0.1) {
+        s['line-height'] = (Number(s['line-height']) * size) / Number(s['font-size']);
+        s['font-size'] = size;
+      }
+    }
     const inner: Raw['box'] = [box[0] + Number(s['padding-left']) + Number(s['border-left']), box[1] + Number(s['padding-top']) + Number(s['border-top']), box[2] - Number(s['padding-left']) - Number(s['padding-right']) - Number(s['border-left']) - Number(s['border-right']), Number(s['line-height'])];
-    const line: Raw[] = shown ? [{ t: 'text', name: 'value', box: [inner[0], inner[1] + (el instanceof HTMLInputElement ? (box[3] - Number(s['padding-top']) - Number(s['padding-bottom']) - inner[3]) / 2 : 0), inner[2], inner[3]], s: { ...s, position: 'static', opacity: 1, 'max-width': 'none', 'max-lines': '1' }, kids: [], ...(el instanceof HTMLInputElement && { ink: valueInk(el, el.type === 'password' ? '•'.repeat(shown.length) : shown) }), text: el instanceof HTMLInputElement && el.type === 'password' ? '•'.repeat(shown.length) : shown }] : [];
+    const line: Raw[] = shown ? [{ t: 'text', name: 'value', box: [inner[0], inner[1] + (el instanceof HTMLInputElement ? (box[3] - Number(s['padding-top']) - Number(s['padding-bottom']) - inner[3]) / 2 : 0), inner[2], inner[3]], s: { ...s, position: 'static', opacity: 1, 'max-width': 'none', 'max-lines': '1' }, kids: [], ...(el instanceof HTMLInputElement && { ink: valueInk(el, el.type === 'password' ? '•'.repeat(shown.length) : shown) * (Number(s['font-size']) / parseFloat(getComputedStyle(el).fontSize)) }), text: el instanceof HTMLInputElement && el.type === 'password' ? '•'.repeat(shown.length) : shown }] : [];
     return { t: 'box', name: nameOf(el), box, s: { ...s, display: 'flex', dir: 'row', cross: el instanceof HTMLInputElement ? 'center' : 'start' }, kids: line };
   }
   if (s.display === 'inline' && isText(el)) {

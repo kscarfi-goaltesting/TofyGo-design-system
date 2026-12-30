@@ -183,7 +183,7 @@ if (step === 2) {
     const before = await c.getInteractionsAsync();
     const same = before.length === wires.length && wires.every((w, i) => before[i].trigger.type === w.trigger.type && before[i].actions[0]?.destinationId === byKey.get(w.to).id && before[i].actions[0]?.transition?.duration === w.duration);
     if (same) continue;
-    for (const old of before) await c.removeInteractionAsync({ interactionId: old.id });
+    for (const old of before) await c.removeInteractionAsync({ interactionId: old.id }).catch(() => {}); // Hedefi silinen bağlantı kendiliğinden gitmiştir.
     for (const { trigger, to, duration, ease } of wires)
       await c.createInteractionAsync({ trigger, actions: [{ type: 'CHANGE_TO', destinationId: byKey.get(to).id, transition: { type: 'SMART_ANIMATE', duration, easing: { type: 'CUSTOM_CUBIC_BEZIER', easingFunctionCubicBezier: { x1: ease[0], y1: ease[1], x2: ease[2], y2: ease[3] } } } }] });
     report.wired += wires.length;
