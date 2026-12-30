@@ -29,7 +29,8 @@ export async function openStage() {
   const page = await browser.newPage({ viewport: { width: 1400, height: 1400 } });
   page.on('pageerror', (error) => console.error(`sahne: ${error.message}`));
   const open = async (name: string, theme = 'light', extra: string[] = [], doc: Doc = false) => {
-    await page.setViewportSize({ width: 1400, height: (doc ? undefined : heights[name]) ?? 1400 });
+    // Örnek ekranın penceresi cihazın boyudur, onu çağıran verir: `useAtLeast` pencereye bakar.
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) await page.setViewportSize({ width: 1400, height: (doc ? undefined : heights[name]) ?? 1400 });
     await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${Array.isArray(doc) ? `&sayfa${doc.map((id) => `&bolum=${id}`).join('')}` : typeof doc === 'object' ? `&ekran=${doc.ekran}` : doc ? '&belge' : ''}`);
     await page.waitForFunction(() => 'about' in window || 'failed' in window, undefined, { timeout: 40_000 });
     const failed = await page.evaluate(() => window.failed);

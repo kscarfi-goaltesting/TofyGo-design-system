@@ -916,14 +916,14 @@
     "motion.place",
     "motion.fade"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   },
   {
    "when": "Düzelince",
    "tokens": [
     "motion.close"
    ],
-   "figma": "not: hareketi başlatan şey (ses, süre, kaydırma, veri) Figma bileşeninde yoktur"
+   "figma": "varyant: status. Değeri uygulama verir, önizlemede sağ panelden seçilir"
   }
  ],
  "FileUpload": [

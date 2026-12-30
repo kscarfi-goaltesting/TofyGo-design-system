@@ -17,6 +17,10 @@ interface Module { default: { args?: Props; parameters?: { center?: boolean; aud
 const stories = import.meta.glob<Module>(['../src/components/*/*.stories.tsx', '!../src/components/*/*.native.stories.tsx']);
 export interface Exception {
   args?: Props;
+  /** Seçmeli içerik: hikâyelerin `args`ında olmayan prop'un örneği. Sağ panelde kapalı başlar. */
+  more?: Props;
+  /** Sığan bileşende kabını dolduran yuvalar (panelin içi). */
+  fills?: string[];
   /** Sağ panele çıkmayan prop'lar */
   skip?: string[];
   /** Eksenin değerleri, ilki varsayılan */
@@ -103,7 +107,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
   // 1. Hikâyelerden seçmeli içerik: açıklama, ikon, düğme.
   const extra: Props = {};
   const candidates = props.filter((prop) => base[prop.name] === undefined && !prop.values && prop.type !== 'boolean').flatMap((prop) => {
-    const value = others.map((args) => args[prop.name]).find((x) => typeof x === 'string' || iconOf(x) || isNode(x));
+    const value = own.more?.[prop.name] ?? others.map((args) => args[prop.name]).find((x) => typeof x === 'string' || iconOf(x) || isNode(x));
     if (value !== undefined) return [[prop.name, value] as const];
     return prop.type === 'IconData' ? [[prop.name, iconSet.StarIcon] as const] : [];
   });
@@ -158,7 +162,7 @@ export async function auto(name: string): Promise<FigmaSpec> {
     const usual = base[key] === undefined && !own.axes?.[key] ? looks.indexOf(flat(start)) : 0;
     const sorted = usual > 0 ? [values[usual]!, ...values.filter((_, i) => i !== usual)] : values;
     const drawn = sorted.filter((value) => looks[values.indexOf(value)] !== undefined);
-    if (new Set(looks.filter(Boolean)).size > 1) axes[key] = drawn;
+    if (own.axes?.[key] || new Set(looks.filter(Boolean)).size > 1) axes[key] = drawn;
   }
   // 3. Yazılar, ikonlar, yuvalar
   // Kapalı başlayan bileşenin (Collapsible) yazısı ancak açık hâlinde görünür.
@@ -193,12 +197,13 @@ export async function auto(name: string): Promise<FigmaSpec> {
   }
   if (nodes.length) {
     const marks = Object.fromEntries(nodes.map(({ name: key }) => [key, <div key={key} data-figma-slot={key} style={{ inlineSize: '100%', blockSize: 48 }} />]));
-    const [marked] = await shoot([{ node: element({ ...extra, ...marks }), width: wide }], own.root);
+    // Kapalı bileşenin yuvası ancak açık hâlinde görünür.
+    const marked = await shoot([{}, ...trials.map(({ key, value }) => ({ [key]: value }))].map((given) => ({ node: element({ ...extra, ...marks, ...given }), width: wide })), own.root);
     const find = (raw: Raw | undefined, key: string): Raw | undefined => (raw?.t === 'slot' && raw.name === key ? raw : raw?.kids.map((kid) => find(kid, key)).find(Boolean));
     for (const { name: key } of nodes) {
-      const mark = find(marked, key);
+      const mark = marked.map((raw) => find(raw, key)).find(Boolean);
       // Enini içeriğinden alan yuva örnek bir kareyle durur.
-      if (mark) slots[key] = { height: 48, ...(mark.box[2] < 1 || fit ? { width: 48, fill: false } : {}), ...(key in extra || removable.has(key) ? { optional: true } : {}) };
+      if (mark) slots[key] = { height: 48, ...(mark.box[2] < 1 || (fit && !own.fills?.includes(key)) ? { width: 48, fill: false } : {}), ...(key in extra || removable.has(key) ? { optional: true } : {}) };
     }
   }
   // 4. Genişlikle değişen yerleşim. Sınırlar kırılım token'larıdır.

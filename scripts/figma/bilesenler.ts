@@ -120,7 +120,7 @@ function payload(shot: Capture, moments: Moment[]) {
 }
 
 const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-// `--eski`: sayfa yeniden okunmaz, son okunan kullanılır.
+// `--eski`: sayfa yeniden okunmaz, son okunan kullanılır. `--koru`: Figma'daki varyantların kimliği korunur, içleri yenilenir.
 const old = process.argv.includes('--eski');
 mkdirSync(outDir, { recursive: true });
 const stage = old ? undefined : await openStage();
@@ -134,7 +134,7 @@ try {
     counterparts[name] = moments.map((moment) => ({ when: moment.when, tokens: moment.tokens, figma: counterpart(shot, moment) }));
     const counts = new Map<string, number>();
     for (const { path, what } of problems) counts.set(`${path}: ${what}`, (counts.get(`${path}: ${what}`) ?? 0) + 1);
-    const { files } = writePayload(`bilesen-${idOf(name)}`, ['kur', 'bilesen'], data);
+    const { files } = writePayload(`bilesen-${idOf(name)}`, ['kur', 'bilesen'], process.argv.includes('--koru') ? { ...data, keep: true } : data);
     console.log(`${name}: ${data.variants.length} hâl, ${data.derived.length} hesap, ${files.length} parça`, [...counts].slice(0, 12).map(([what, n]) => `${what} ×${n}`));
   }
   const before = existsSync(ledger) ? (JSON.parse(readFileSync(ledger, 'utf8')) as typeof counterparts) : {};

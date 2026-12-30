@@ -476,8 +476,11 @@ export function convert(capture: Capture, component: string, target: (name: stri
       if (first.parent) {
         const kids = first.parent.k!.filter((kid) => !kid.abs);
         at = { ...at, path: `/${first.path}` };
+        const [left, , wide] = first.parent.b;
         for (const kid of kids) {
-          kid.abs = ['MIN', 'MIN'];
+          // Kabının enini dolduran parça kabıyla birlikte daralır.
+          const spans = 'SCFT'.includes(kid.t) && !(kid.t === 'F' && kid.sh === 'FIXED') && wide > 60 && kid.b[0] <= left + 1 && kid.b[0] + kid.b[2] >= left + wide - 1;
+          kid.abs = [spans ? 'STRETCH' : 'MIN', 'MIN'];
           if (kid.sh === 'FILL' || kid.sv === 'FILL') hold(kid);
         }
         hold(first.parent);
@@ -744,7 +747,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
       const pill = (r: number) => r > 0 && Math.abs(r - Math.min(p.box[2], p.box[3]) / 2) < 0.1 && !sizes.some((id) => near(fine.size[id]!, Number(four.f.s['radius-top-left'])));
       const rad = corners.map((corner) => (four.p.s[`radius-${corner}`] === '50%' || pill(Number(four.p.s[`radius-${corner}`])) ? [9999, 'radius/full'] : (num(four, `radius-${corner}`, 'köşe') ?? [0]))) as Bound[];
       if (rad.some(([r]) => r > 0)) node.rad = rad;
-      if (/hidden|clip/.test(String(p.s.overflow))) node.clip = 1;
+      // Kapalı panel: boyu sıfırdır, içi görünmez.
+      if (/hidden|clip/.test(String(p.s.overflow)) || (p.name === 'panel' && p.box[3] < 0.5)) node.clip = 1;
       if ((p.name === 'before' || p.name === 'after') && (p.s.outline ?? 'none') === 'none') {
         node.t = 'R';
         return node;

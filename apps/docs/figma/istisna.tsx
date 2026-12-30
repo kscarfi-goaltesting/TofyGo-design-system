@@ -9,7 +9,10 @@ const layer: Exception = { preview: 'on', args: { open: true }, skip: ['open'] }
 const picker: Exception = { preview: 'axis' };
 
 /** Paneli alanın kardeşidir: ikisi alt alta bir kutuda durur, yoksa panel alanın yerini alır. */
-const panel: Exception = { ...picker, width: 342, wrap: (node) => <div className="ds-picker" style={{ display: 'flex', flexDirection: 'column', inlineSize: '100%' }}>{node}</div> };
+const panel: Exception = { ...picker, width: 342, wrap: (node) => <div className="ds-picker" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ds-offset-touch)', inlineSize: '100%' }}>{node}</div> };
+
+/** Butonu ve paneli yan yana iki kök öğedir: bir kutuda alt alta durur, yoksa yalnızca butonu okunur. Boyu ancak açıkken belli olur. */
+const anchored: Exception = { preview: 'on', args: { open: true }, axes: { open: [false, true] }, wrap: (node) => <div className="ds-anchored" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--ds-offset-touch)', inlineSize: 'fit-content' }}>{node}</div> };
 
 /** Yalnızca yetişkin ekranında çizilen hâli olan bileşen: yetişkinin ekranında durur, ölçüsü çocuğun ölçüsüdür. */
 const grown = (align: 'flex-start' | 'stretch'): Exception => ({
@@ -55,6 +58,27 @@ export function narrowScreen(name: string) {
 
 export const exceptions: Record<string, Exception> = {
   // Çubuğun kabı iç payından sonra ölçülür: 600 px'te daha geniş hâline geçmez.
+  // Hikâyelerin `args`ında olmayan içerik: örnek yazılar yine o bileşenin hikâyelerinden gelir.
+  CheckboxGroup: { more: { description: 'One short email every Sunday.' } },
+  RadioGroup: { more: { description: 'Weekdays at 17:30.', message: 'Pick one to go on.' } },
+  NumberInput: { more: { description: 'Without the teacher.', message: 'Add a number to go on.' } },
+  PasswordField: { more: { description: 'You use it only on the parent page.', message: 'This is not your password. Try again.' } },
+  PinInput: { more: { message: 'Not yet. Look once more.' } },
+  TextField: { more: { suffix: 'words' } },
+  Fieldset: { more: { message: 'Add an email or a phone number.' } },
+  FileUpload: { more: { message: 'class.png is another file type. Choose CSV or PDF.' } },
+  EmptyState: { more: { description: 'Deniz started two days ago.' } },
+  Sheet: { ...layer, more: { description: 'From your trip to Istanbul.' } },
+  ErrorSummary: { more: { title: 'Two rows of the list need another look' } },
+  DayDone: { more: { title: 'That was a good day.' } },
+  // Yalnızca bir hâlinde görünen yazılar: örnekleri baştan verilir.
+  LoadingState: { args: { title: 'Making the report…', longMessage: 'Still working. The report will be here when you come back.', action: <div /> } },
+  Form: { args: { failedMessage: 'Not saved. Fix two things and try again.' } },
+  // Biçim yalnızca buton iskeletinde, liste eni yalnızca geniş kapta görünür.
+  Skeleton: { axes: { shape: ['rounded', 'pill'] } },
+  // Hikâyesi iki sütunu kendi durumuyla çizer: içerik yuvaları burada verilir.
+  SplitView: { args: { list: <div />, detail: <div />, detailLabel: 'Deniz' }, axes: { listWidth: ['sm', 'md'] }, width: { narrow: 342, wide: 840 } },
+  FoldCard: { args: { children: <div /> }, more: { below: <div /> } },
   ActionBar: { width: { narrow: 342, wide: 840 } },
   // Çocuk ekranında dış bağlantı yazıya döner, sayı ve süre çizgisi hiç çizilmez.
   Link: grown('flex-start'),
@@ -74,24 +98,23 @@ export const exceptions: Record<string, Exception> = {
   Heading: { width: { narrow: 342, wide: 1200 }, root: '.ds-heading', wrap: (node) => <div style={{ containerType: 'inline-size', inlineSize: '100%' }}>{node}</div> },
   Banner: { ...grown('stretch'), axes: { closeAfter: [0, 60000] } },
   Dialog: layer,
-  Sheet: layer,
   AlertDialog: { ...layer, width: { narrow: 342, wide: 600 } },
   ParentGate: layer,
-  Popover: { preview: 'on' },
-  DropdownMenu: { preview: 'on' },
+  Popover: { ...anchored, fills: ['children'] },
+  DropdownMenu: anchored,
   Tooltip: { preview: 'on' },
   ContextMenu: { preview: 'on' },
   // Çerçeve gösterdiği butonu arar: boş yuvada bulamaz, örnekteki buton durur.
   CoachMark: { preview: 'on', keep: ['children'] },
   // Yalnızca odaklanınca görünür.
   SkipLink: { preview: 'on', target: null },
-  Select: picker,
-  Combobox: picker,
+  Select: { ...picker, more: { description: 'Single words and short sounds' } },
+  Combobox: { ...picker, more: { description: 'Single words and short sounds' } },
   MultiSelect: picker,
   // Takvim paneli alandan geniştir: kap panelin enindedir, yoksa son gün kesilir.
-  DatePicker: { ...panel, width: 372 },
+  DatePicker: { ...panel, width: 372, more: { message: 'Choose January 4' } },
   // Geniş ekranda iki ay yan yana açılır, 372 px'lik kapta üst üste binerdi: tek ay açılan ekranın enindeki gibi çizilir.
   DateRangePicker: { ...panel, width: 372 },
-  TimePicker: panel,
+  TimePicker: { ...panel, more: { message: 'Choose 08:00 or later.' } },
   FilterBar: picker,
 };
