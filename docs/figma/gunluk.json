@@ -1,0 +1,292 @@
+{
+ "$aciklama": "Figma'daki değişiklik günlüğünün satırları. Cümleler sürüm notlarından alınır: docs/surum-notu.md ve etiketlerdeki eski hâlleri.",
+ "rows": [
+  [
+   "3.0.1",
+   "Düzeltme",
+   "29.12.2026",
+   "Stepper",
+   "3.0.1 telefondaki dikey `Stepper`’ı düzeltir. 3.0.0’da adımların arası ekran boyu kadar açılıyordu."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "AspectRatio ve Image",
+   "On iki oran. Kareden `21:9` ve `9:16` arasına."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Avatar ve AvatarGroup",
+   "`shape=\"circle\"` tam daire."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Indicator",
+   "`tone` ile dokuz renk. Kırmızı yalnızca yetişkin ekranında."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Calendar ve DatePicker",
+   "Ay ve yıl birer buton. Basınca liste günlerin yerinde açılır."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "ThemeSwitch ve LanguageSwitch",
+   "`shape=\"pill\"`."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Stepper",
+   "`orientation=\"vertical\"`. Açıklamalar dar ekranda da görünür."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Alert, Toast, Banner",
+   "`variant=\"tinted\"` kutuyu tonun rengine boyar."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Banner içinde closeAfter, Toast içinde showTime",
+   "Haber süreyle kapanır. Kısalan çizgi yalnızca yetişkin ekranında çizilir: çocuk ekranında geri sayım yoktur."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "AudioPlayer",
+   "`tone=\"plain\"` ya da `tone=\"record\"`."
+  ],
+  [
+   "3.0.0",
+   "Yeni",
+   "29.12.2026",
+   "Combobox",
+   "Temizle ikonu okun hemen yanında."
+  ],
+  [
+   "3.0.0",
+   "Kalktı",
+   "29.12.2026",
+   "Footer",
+   "`Stack` ve `Link` ile kendi alt bilginizi kurun"
+  ],
+  [
+   "3.0.0",
+   "Kalktı",
+   "29.12.2026",
+   "CityWindow",
+   "Şehri `LearningImage scene` ya da `SceneCard` gösterir"
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Damgayı çocuk basar",
+   "`StampPress`. Yerini seçer, bastırır, bırakır. Kısa basış dokulu, uzun basış dolu iz bırakır."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Sorunun geçtiği yer görünür",
+   "`SceneCard` konuşanı ve bulunduğu şehri gösterir. Ses çalarken konuşan büyür."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Soru telefonun boyuna uyar",
+   "`SceneCard`, `AnswerGroup` ve `AnswerOption` içinde `size=\"fill\"`. Dört şık da ekrandadır, basınca hiçbir şey kaymaz."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Kelime yerinde hecelenir",
+   "`WordCard` içinde `parts` ve `spokenPart`. Duyulan heceyi `useSpokenPart` sesin yerinden bulur."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Uzağa giden harf ve kart görünür",
+   "Ötekilerin üstünden geçer, sesi yerine varınca gelir."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Kapak ve veda",
+   "Pasaport açılarak büyür, gece çocuğun patisinden iner. İkisi de `ScreenTransition` içindedir."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Açılmayan sayfa",
+   "`OfflineState` içinde `reason=\"not-loaded\"`. Boş bir bank çizer, damgaların güvende olduğunu söyler."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Table",
+   "`stickyHeader` sütun adlarını ekranın üstünde tutar. `narrow=\"rows\"` telefonda satırı kısaltır, `mark` değerin yanına durum yazar."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "ReportBars",
+   "Satıra basılır, ayrıntı altında açılır (`selected`, `detail`). `marks=\"count\"` tek tek sayılır."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "PageHeader",
+   "`sticky` ile üstte kalır, `note` kısa bilgiyi yanına yazar."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "PagePreview",
+   "Yazdırılacak kâğıdın küçüğü. Kaç kâğıt gerektiğini `sheetsFor` hesaplar."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "FoldCard",
+   "İşi biten kart tek satıra katlanır, \"Change\" geri açar."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "CharacterStage",
+   "`size=\"fill\"` başlık ve butondan kalan yeri alır. `grounded` ayağını altındaki kartın kenarına bastırır."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "PageHeader içinde character",
+   "Tofy başlığın yanında durur."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Pati izi",
+   "Dev iz yalnızca kapaktadır, bir ekranda tek işte görünür. Bunu `one-emblem` lint kuralı da söyler."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Kitap",
+   "Bileşen görerek bulunur, arama cevabı gösterir, altı kart sayfada denenir. Soru ekranı okudukça yanınızda kurulur."
+  ],
+  [
+   "2.1.0",
+   "Yeni",
+   "29.12.2026",
+   "Storybook",
+   "\"Parçaları göster\" bileşenin parçalarını yerinde numaralar. Ses sayfasında her sesin dalgası görünür."
+  ],
+  [
+   "2.0.1",
+   "Düzeltme",
+   "28.12.2026",
+   "Stil dosyası",
+   "2.0.1, 2.0.0'ın yerine geçer. Web'de 2.0.0 kurmayın, stil dosyası hatalıydı."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Ses ve titreşim",
+   "`@tofygo/player` paketi görüntüyü, sesi ve titreşimi aynı karede başlatır. Efekt, müzik ve titreşim kapalı başlar."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Marka klasörü",
+   "Renk, yazı, logo, karakter ve ses tek klasördedir. Bileşen koduna dokunmadan yeni marka çıkar."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "danger",
+   "Silme ve hata yetişkin ekranında kırmızıdır, yanında hep ikon ve kelime vardır. Çocuğun yanlış cevabı yine sarıdır."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Hap biçim",
+   "Butonda, alanda, sekmede ve seçim gruplarında `shape=\"pill\"`."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Formlar",
+   "`Form` gönderimi, hata özetini ve odağı yönetir."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Yeni bileşenler",
+   "`AlertDialog`, `AppOpening`, `ButtonGroup`, `CoachMark`, `CopyButton`, `DateRangePicker`, `ErrorSummary`, `FieldMessage`, `FilterBar`, `Footer`, `Form`, `HintText`, `Label`, `MultiSelect`, `QRCode`, `SoundSettings`, `SoundWelcome`, `Timeline`, `Timestamp`, `ToggleButton`."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Yeni ekranlar",
+   "Sınıf formu, Sınıf sayfası, Oyunlar ve Aile hesabı. Kodları belgeden kopyalanır."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Yan yana dizi",
+   "Yer daralınca geniş parçalar kalan yeri alır, butonun yazısı en son bölünür."
+  ],
+  [
+   "2.0.0",
+   "Yeni",
+   "28.12.2026",
+   "Küçük eklemeler",
+   "`SafeAreaScreen` içinde `banner`, `ActionBar` içinde `keepSpace`, çalarlarda `level`. `VideoPlayer` telefonda `require('./film.mp4')` da alır."
+  ],
+  [
+   "1.0.0",
+   "Yeni",
+   "24.12.2026",
+   "İlk sürüm",
+   "React ve React Native için 120 bileşen, tek token kaynağı, 225 ikon ve Tofy'nin 16 hareketi."
+  ]
+ ]
+}

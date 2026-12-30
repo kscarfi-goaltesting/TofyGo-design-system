@@ -14,6 +14,7 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | D | Kalan bileşenler, belge ve notlarıyla | Bitti: 138 bileşen kümesi, 142 belge sayfası |
 | E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Bitti: 16 Tofy hareketi, 3 amblem, 18 temel sayfa, 13 ekran, 7 Guidelines dosyası |
 | F | Bağımsız denetim, yayın için kullanıcıya haber | Denetim bitti, aşağıda. Yayın kullanıcıda |
+| G | Dosyanın tasarımcı için düzenlenmesi | Bitti: kapak, rehber, günlük, 18 dizin sayfası, 142 bileşen sayfası |
 
 ### Son sayım (30 Aralık 2026)
 
@@ -32,6 +33,28 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | Bağımsız denetim | 15 bileşen, 3 temel sayfa, 2 ekran. 22 bulgunun hepsi düzeltildi |
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
+
+## Dosyanın düzeni
+
+Kullanıcı 30 Aralık'ta Orion Design System dosyasını örnek gösterdi. Oradan yalnızca sayfa yapısı ve gösterim biçimi alındı. Rengi, yazısı ve çizimi alınmadı, dosyasına yazılmadı.
+
+**Sayfalar:** Kapak, Dosya rehberi, başlangıç sayfası, Değişiklik günlüğü, TEMELLER, BİLEŞENLER (13 numaralı grup), EKRANLAR, VARLIKLAR, YARDIMCILAR. Alt sayfanın adı `↳` ile başlar.
+
+**Bileşen sayfası, soldan sağa:**
+
+1. Varyant tablosu: satır ve sütun başlıkları prop adları, kesik çerçevenin içi kümenin kendisi.
+2. Özellikler: sağ paneldeki her seçenek, türü ve değerleri.
+3. Telefon örneği, açık ve koyu temada.
+4. Bunların altında Storybook belgesinin tamamı, altı sütunda.
+
+- **Emoji yok:** Orion sayfa adlarında emoji kullanır. Burada kullanılmadı, çünkü markada emoji ikon yerine geçmez.
+- **Numara:** `Form` hem grup hem bileşen adıdır. Grup adları bu yüzden numaralıdır.
+- **Telefonu olmayanlar:** AspectRatio, Divider, SafeAreaScreen, ScrollArea, Surface, Form, ActionBar ve ScreenTransition tek başına boş görünür. Örnekleri EKRANLAR bölümündedir.
+- **Hareketler sayfası** çerçeveye alınmadı. Figma'da zaman çizelgesi en üstteki çerçevenindir, ortak çerçevede süreler birbirini ezerdi.
+- **Değişiklik günlüğü** `gunluk.json`'dan gelir. Cümleleri sürüm notlarındandır. Yeni sürümde satır eklenir, `dizin.ts` yeniden koşulur.
+- **Betikler:** bileşen, temel ve ekran sayfasını `duzen.ts`, giriş ve dizin sayfalarını `dizin.ts` kurar. Bir belge ya da küme yeniden yazılınca ikisi yinelenir.
+- **Elle yapılanlar:** sayfaların sırası ve adı (`dizin.ts --agac` doğru sırayı yazar), Hareketler sayfasının başlığı ve etiketleri.
+- **Dosyanın küçük resmi:** Figma MCP bunu seçemiyor. Kapağa sağ tıklayıp "Set as thumbnail" denir.
 
 ## Yöntem
 
@@ -180,7 +203,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 - ReportBars çubuğu kabıyla orantılı büyür. Skeleton'ın avatar ve düğme blokları kendi enine bağlıdır.
 - DatePicker, DateRangePicker ve TimePicker'da alan kabını doldurur, açılan panel 8 px aşağıda durur.
 - FoldCard yazısı, VisitedDays günleri ve LoadingState zemini 320 px'lik ekranda küçülür.
-- Sayfalar Storybook'un sırasındadır, bölümlerin arasında ayraç vardır.
+- NavigationBar'ın `md` boyunda düğmeler çubuğun enini paylaşır. AppOpening 390 × 844 ekrandır, pati izi ortadadır ve token'daki açıyla yatar.
 - Table ve Collapsible kabının enine uzar. LessonProgress'te çubuk kalan yeri alır, sayı kendi enindedir. RadioGroup ve CheckboxGroup dikeyken en az genişliğe bağlıdır, yoksa "Medium" ortadan bölünür.
 - NumberInput'taki beş boş gri kutu silindi. SpeakButton belgesinde dinleyen hâlin Tofy'si gizlidir.
 - ReportBars'ın seçilebilir varyantlarında dolu patilerin rengi, duran ikizinden alındı.

@@ -4,7 +4,7 @@ const report = { page: page.id, created: 0, kept: 0, errors: [], groups: [] };
 const existing = new Map(page.findAllWithCriteria({ types: ['COMPONENT'] }).map((c) => [c.name, c]));
 let y = 0;
 for (const group of data.groups) {
-  const box = childOf(page, group.label, () => figma.createAutoLayout('VERTICAL', { itemSpacing: 24 }));
+  const box = page.findOne((n) => n.type === 'FRAME' && n.name === group.label) ?? childOf(page, group.label, () => figma.createAutoLayout('VERTICAL', { itemSpacing: 24 }));
   box.fills = [];
   let title = box.children.find((x) => x.type === 'TEXT');
   if (!title) {

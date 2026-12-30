@@ -4,6 +4,8 @@ Bu adımları siz yaparsınız. Dosya: [TofyGo Design System](https://www.figma.
 
 ## 1. Kütüphaneyi yayımlayın
 
+Önce **Kapak** sayfasındaki çerçeveye sağ tıklayıp **Set as thumbnail** seçin. Dosya listesinde kapak görünür.
+
 1. Dosyayı açın, sol panelde **Assets** sekmesine geçin.
 2. **Library** simgesine (açık kitap) basın.
 3. **Publish** düğmesine basın. Listede bileşenler, yazı stilleri ve `2 …` ile başlayan dört değişken koleksiyonu görünür. `1 Ham`, `3 Bileşen`, `4 Hesap` ve `5 Belge ölçüsü` görünmez, bu doğrudur.

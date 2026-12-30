@@ -56,9 +56,18 @@ const samples = async (node, t) => {
 if (data.measure) {
   // Yalnızca ölçüm: var olan sayfa okunur, hiçbir şey değişmez.
   const before = report.moved;
-  for (const { tree } of sections) { const node = frame.children.find((n) => n.name === tree.n); if (node) await samples(node, tree); else report.errors.push(`yok: ${tree.n}`); }
+  for (const { tree } of sections) { const node = sectionsOf(frame).find((n) => n.name === tree.n); if (node) await samples(node, tree); else report.errors.push(`yok: ${tree.n}`); }
   mark.remove();
   return { id: frame.id, errors: before.length || report.errors.length ? [...report.errors, `kayan ${before.length}: ${[...new Map(before.map((x) => [x.split(' ').slice(1).join(' '), x])).values()].slice(0, data.measure).join(' | ')}`] : [] };
+}
+// Sütunlara dizilmiş belge önce tek kâğıda döner; bölümler yazılınca `duzen.ts` yeniden dizer.
+const spreadRow = frame.children.find((n) => n.name === 'sutunlar');
+if (spreadRow) {
+  for (const node of sectionsOf(frame)) frame.appendChild(node);
+  spreadRow.remove();
+  frame.resize(1200, frame.height);
+  frame.layoutSizingHorizontal = 'FIXED';
+  frame.layoutSizingVertical = 'HUG';
 }
 for (; index < sections.length; index++) {
   if (outOfTime()) return save(), { ...report, index, of: sections.length, done: false };

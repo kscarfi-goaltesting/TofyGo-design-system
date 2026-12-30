@@ -21,8 +21,10 @@ const hex = (value) => {
 };
 /** Yazının Figma'daki biçem adı. */
 const fontOf = (family, weight) => ({ family, style: weight >= 700 ? 'Bold' : 'Regular' });
+/** Sayfa adı Figma'da girintilidir (`  ↳ Button`); betikler yalın adla arar. */
+const bare = (name) => name.replace(/^[\s↳]+/, '');
 const pageOf = async (name) => {
-  let page = figma.root.children.find((x) => x.type === 'PAGE' && x.name === name);
+  let page = figma.root.children.find((x) => x.type === 'PAGE' && bare(x.name) === name);
   if (!page) {
     page = figma.createPage();
     page.name = name;
@@ -39,6 +41,8 @@ const variable = async (name) => {
   if (!found) throw new Error(`değişken yok: ${name}`);
   return found;
 };
+/** Belgenin bölümleri: kapak ve sütunlara dizilmiş olanlar, Storybook'taki sırayla. */
+const sectionsOf = (frame) => frame.children.flatMap((n) => (n.name === 'sutunlar' ? n.children.flatMap((column) => [...column.children]) : [n]));
 /** Değişkenin açık moddaki rengi: takma ad zinciri sonuna kadar izlenir. */
 const colorOf = async (v) => {
   const { valuesByMode } = v;

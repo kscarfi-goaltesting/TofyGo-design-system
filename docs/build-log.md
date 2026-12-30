@@ -931,4 +931,5 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *Kelime ortadan bölündü.* `RadioGroup`ta "Med" ve "ium" iki satıra düştü, çünkü seçenek kabın en dar hâline kadar inebiliyordu. En az genişlik bağlandı, 150 sayfada bölünen kelime arandı, başka çıkmadı.
 - *Kopya eski kümede kaldı.* Küme yeniden kurulunca `AvatarGroup`taki altı avatar silinen kümeyi gösteriyordu. Kural: her yeniden kurulumdan sonra kopyaların ana bileşeni bir sayfaya kadar izlenir.
 - *Halka kartla büyümedi.* Kabına yaslanan 1.090 katmanın boyu ayrıca bir değişkene bağlıydı, bağ yaslanmayı eziyordu. Varsayılan boyda görünmedi, belgedeki kısa kart gösterdi. Kural: esneyen katmanın boyu bağlanmaz, `esnek.ts` bunu her kümede denetler.
-
+- *Tam ekran bileşen şerit çıkmıştı.* Figma'daki `AppOpening` 128 piksel boyundaydı, çünkü okuyucu onu ekransız bir kapta ölçmüştü. Telefon örneğine konunca göründü. Kural: tam ekran bileşen telefon boyunda bir çerçevede denetlenir.
+- *Küçük parça telefonda dev oldu.* Telefon örneği her bileşeni satır enine yayıyordu, `Spinner` 24 pikselden 326'ya çıktı. 200 pikselden dar parça artık kendi boyunda kalır.

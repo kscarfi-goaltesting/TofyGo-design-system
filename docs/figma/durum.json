@@ -1202,5 +1202,13 @@
   "ekran-FamilyReport": "111:24008",
   "ekran-TeacherPanel": "111:24598",
   "ekran-ClassPage": "112:32"
+ },
+ "duzen": {
+  "tarih": "2026-12-30",
+  "bilesenSayfasi": 142,
+  "dizinSayfasi": 18,
+  "telefonOrnegi": 260,
+  "surumKaydi": "2438816610848981335",
+  "oncekiSurum": "2438813119017660362"
  }
 }

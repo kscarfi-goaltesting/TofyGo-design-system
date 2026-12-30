@@ -7,7 +7,7 @@ const out = { sections: 0, notes: 0, variants: 0, wrong: [] };
 let at = data.from ?? 0;
 for (; at < data.pages.length && Date.now() - started < 40000; at++) {
   const { name, page: pageName, sections, notes } = data.pages[at];
-  const page = figma.root.children.find((each) => each.name === pageName);
+  const page = figma.root.children.find((each) => bare(each.name) === pageName);
   if (!page) {
     out.wrong.push(`${name}: sayfa yok`);
     continue;
@@ -18,9 +18,10 @@ for (; at < data.pages.length && Date.now() - started < 40000; at++) {
     out.wrong.push(`${name}: belge yok`);
     continue;
   }
-  if (frame.children.length !== sections.length) out.wrong.push(`${name}: bölüm ${frame.children.length}/${sections.length}`);
+  const drawn = sectionsOf(frame);
+  if (drawn.length !== sections.length) out.wrong.push(`${name}: bölüm ${drawn.length}/${sections.length}`);
   for (const [id, hash] of sections) {
-    const node = frame.children.find((each) => each.name === id);
+    const node = drawn.find((each) => each.name === id);
     out.sections++;
     if (!node || plainText(textOf(node)) !== hash) out.wrong.push(`${name}/${id}${node ? '' : ' yok'}`);
   }
