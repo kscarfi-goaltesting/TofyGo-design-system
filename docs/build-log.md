@@ -941,3 +941,14 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Test, takvimde aradığı gün gelince düştü.** 31 Aralık 2026'da React Native'in dört `Calendar` testi düştü: hepsi o günün düğmesini adıyla arıyordu, takvim de bugünün adına “Today” ekler. Ürün doğruydu. İki kütüphanenin testleri artık hep 30 Aralık 2026'da koşar (`packages/core/test/fixed-day.ts`), saat akmaya devam eder. Kural: bileşen testi gerçek güne bakmaz.
 
 **Bir kez düşen, tekrarlanmayan test.** Aynı gün iki test takımı aynı anda koşarken `MultiSelect`'in “temizleyince seçim boşalır” testi bir kez düştü: ikinci “Clear” basışının olayı beklenirken görünmedi. Tek başına 3, yük altında 50 tekrarda düşmedi. Nedeni bulunmadı. Yeniden görülürse önce panelin kapanış hareketine bakılır.
+
+**Figma'da varyantlar kaymıştı, denetim görmemişti.** 31 Aralık'ta kullanıcı söyledi. Eski denetim katmanların ölçüsünü okuyordu, Figma'nın çizdiği görüntüye hiç bakmıyordu. 5.151 varyant bu kez piksel piksel kodla karşılaştırıldı.
+
+- *Basınca inen parça sırayı bozdu.* Kod düğmeyi basınca 1-2 px aşağı iter. Dönüştürücü yeni yere göre sıralayınca komşusuyla yer değiştiriyordu. Kural: sıra, duran hâlden okunur.
+- *Varsayılan, tablodaki yere bağlıdır.* Figma ilk satırın en solundakini varsayılan sayar. 70 kümede ekrana sürüklenen bileşen kodun varsayılanı değildi. Kural: tablonun ilk hücresi kodun varsayılanıdır.
+- *Verilmeyen seçenek ilk değer sanıldı.* `CharacterStage`'de `pose` verilmeyince her hareket aynı pozla çizilmişti. Kural: verilmeyen seçeneğin görünüşü ayrıca çizilir ve değerlerle karşılaştırılır.
+- *Kodun sahnesi de yanlış olabilir.* Boyunu kabından alan parça, sahnede sıfır boyda ölçüldü. `Divider`'ın dikey hâli görünmüyordu. Kural: fark çıkınca gerçek hikâyeye de bakılır, sıfır boylu varyant aranır.
+- *Kabına yaslanan tek parça 1 px'e çöktü.* Saran kabın içinde yalnız esneyen parça varsa Figma kabı daraltır. Kural: böyle kapta en az bir parçanın kendi boyu olur.
+- *`resetOverrides` ölçüyü de sildi.* Yazıyı düzeltmek isterken kopyaların eni ve boyu gitti. Kural: kopyada yalnızca değişen alan yazılır.
+- *Eski kopya eski bağı tuttu.* Ana bileşenin içindeki resim bağı çözülünce belgedeki kopyalar eski resimde kaldı. Kural: ana bileşen değişince kopyalarına da bakılır.
+- *Geç yüklenen resim boş alındı.* Kural: okuyucu resimler çözülünce ölçer.

@@ -143,17 +143,33 @@ const make = {
       stage.fills = [await paint('surface/canvas')];
       stage.clipsContent = true;
       await round(stage, 'radius/inner');
-      if (set) {
+      if (set && visible(set.defaultVariant ?? set)) {
         let main = set;
         if (set.type === 'COMPONENT_SET') {
           const base = { ...set.defaultVariant.variantProperties, ...(set.defaultVariant.variantProperties.kap ? { kap: 'narrow' } : {}) };
-          main = set.children.find((c) => Object.entries(base).every(([k, v]) => c.variantProperties[k] === v)) ?? set.defaultVariant;
+          const plain = set.children.find((c) => Object.entries(base).every(([k, v]) => c.variantProperties[k] === v)) ?? set.defaultVariant;
+          // Tam ekran boyundaki varsayılan kutuda okunmaz: tek ekseni değişen, sığan varyant varsa o gösterilir.
+          main = plain.height <= 700 ? plain : (set.children.find((c) => c.height <= 700 && Object.entries(plain.variantProperties).filter(([k, v]) => c.variantProperties[k] !== v).length === 1) ?? plain);
         }
         const node = main.createInstance();
         stage.appendChild(node);
         const fit = Math.min(1, 312 / node.width, 200 / node.height);
-        if (fit < 1) node.rescale(fit);
-      } else await words(stage, 'Görüntüsü yok, davranışı var.', 'helper', 'text/soft');
+        if (fit < 1) {
+          // Kopyanın içinde ölçülen parça küçülürken yerinden oynayabilir: oynadıysa küçük resim bağsız çizilir.
+          const spots = () => {
+            const edge = (stage.children[0] ?? node).absoluteBoundingBox;
+            return stage.findAll((n) => n.absoluteBoundingBox && n !== stage.children[0]).map((n) => n.absoluteBoundingBox.x - edge.x);
+          };
+          const before = spots();
+          node.rescale(fit);
+          if (spots().some((x, i) => Math.abs(x - before[i] * fit) > 20)) {
+            node.remove();
+            const loose = main.createInstance().detachInstance();
+            stage.appendChild(loose);
+            loose.rescale(fit);
+          }
+        }
+      } else await words(stage, set ? 'İçine ne koyarsanız onu gösterir.' : 'Görüntüsü yok, davranışı var.', 'helper', 'text/soft');
       await link(card, name, name);
       wrapped(await words(card, set?.description?.split('\n')[0] || (await summaryOf(name)) || ' ', 'helper', 'text/soft'));
     }

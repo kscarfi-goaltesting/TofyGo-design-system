@@ -11,7 +11,7 @@ export default spec({
   text: { children: 'Continue' },
   icons: { icon: { name: 'arrow-right', optional: true } },
   draw: ({ children, state: _, ...props }) => (
-    <Button {...(props as Omit<ButtonProps, 'children'>)} icon={ArrowRightIcon}>
+    <Button icon={ArrowRightIcon} {...(props as Omit<ButtonProps, 'children'>)}>
       {children as string}
     </Button>
   ),

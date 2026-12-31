@@ -31,6 +31,8 @@ const slot = (id: string) => {
   const { width, height, fill } = spec.slots![id]!;
   return <div data-figma-slot={id} style={{ inlineSize: fill === false ? width : '100%', minInlineSize: 48, blockSize: height }} />;
 };
+/** `&yalin=icon,…`: Figma'da kapalı duran bu parçalar çizilmez. `piksel.ts` varyantı bu hâliyle karşılaştırır. */
+const hidden: Record<string, undefined> = Object.fromEntries((query.get('yalin') ?? '').split(',').filter(Boolean).map((key) => [key, undefined]));
 const stage = createRoot(document.getElementById('root')!);
 const scene = (theme: 'light' | 'dark', without?: string) => (
   <StrictMode>
@@ -38,7 +40,7 @@ const scene = (theme: 'light' | 'dark', without?: string) => (
       {combos.map((combo, i) => (
         // token-dışı: sahnede hâller arasındaki boşluk, Figma'ya gitmez
         <div key={i} data-case={i} style={{ containerType: 'inline-size', inlineSize: `calc(${widthOf(combo)}px + var(--extra, 0px))`, marginBlockEnd: 24, position: 'relative', blockSize: spec.height?.(combo), display: spec.height?.(combo) ? 'grid' : spec.fit ? 'flex' : undefined, alignItems: spec.fit ? 'start' : undefined, '--ds-screen-height': '100%' } as CSSProperties}>
-          {spec.draw({ ...combo, ...spec.text, ...(without ? { [without]: undefined } : {}) } as Combo & Record<string, unknown>, (id) => (id === without ? undefined : slot(id)))}
+          {spec.draw({ ...combo, ...spec.text, ...(without ? { [without]: undefined } : {}), ...hidden } as Combo & Record<string, unknown>, (id) => (id === without || id in hidden ? undefined : slot(id)))}
         </div>
       ))}
     </AppProvider>

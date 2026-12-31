@@ -9,7 +9,7 @@ import { root } from './yuk.ts';
 const docs = new URL('apps/docs/', root);
 const require = createRequire(new URL('package.json', docs));
 /** Başka bileşenin içinde kullanıldığı için birleşim sınırına takılsa da kurulan hâller. `eksik.ts` yazar. */
-const needed = JSON.parse(readFileSync(new URL('ek.json', import.meta.url), 'utf8')) as Record<string, string[]>;
+export const needed = JSON.parse(readFileSync(new URL('ek.json', import.meta.url), 'utf8')) as Record<string, string[]>;
 /** Dar telefonda başka dizilen sayfa, telefonun boyunda okunur. */
 const heights: Record<string, number> = { StampPress: 844 };
 const states = { hover: ['hover'], pressed: ['hover', 'active'], focus: ['focus', 'focus-visible'] } as const;
@@ -28,15 +28,16 @@ export async function openStage() {
   // Uzun pencere: ekranın boyuna bakan ölçüler en büyük hâlini alır.
   const page = await browser.newPage({ viewport: { width: 1400, height: 1400 } });
   page.on('pageerror', (error) => console.error(`sahne: ${error.message}`));
-  const open = async (name: string, theme = 'light', extra: string[] = [], doc: Doc = false) => {
+  const drawn = () => page.waitForFunction(() => document.querySelectorAll('.ds-art:not([data-ready])').length === 0, undefined, { timeout: 20_000 });
+  const open = async (name: string, theme = 'light', extra: string[] = [], doc: Doc = false, bare: string[] = []) => {
     // Örnek ekranın penceresi cihazın boyudur, onu çağıran verir: `useAtLeast` pencereye bakar.
     if (!doc || typeof doc !== 'object' || Array.isArray(doc)) await page.setViewportSize({ width: 1400, height: (doc ? undefined : heights[name]) ?? 1400 });
-    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${Array.isArray(doc) ? `&sayfa${doc.map((id) => `&bolum=${id}`).join('')}` : typeof doc === 'object' ? `&ekran=${doc.ekran}` : doc ? '&belge' : ''}`);
+    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${bare.length ? `&yalin=${bare.join()}` : ''}${Array.isArray(doc) ? `&sayfa${doc.map((id) => `&bolum=${id}`).join('')}` : typeof doc === 'object' ? `&ekran=${doc.ekran}` : doc ? '&belge' : ''}`);
     await page.waitForFunction(() => 'about' in window || 'failed' in window, undefined, { timeout: 40_000 });
     const failed = await page.evaluate(() => window.failed);
     if (failed) throw new Error(failed);
     await page.evaluate(() => window.ready);
-    await page.waitForFunction(() => document.querySelectorAll('.ds-art:not([data-ready])').length === 0, undefined, { timeout: 20_000 });
+    await drawn();
     // Temel sayfanın kod örnekleri sonradan iner: yazısı durulana kadar beklenir.
     for (let seen = -1, now = 0; Array.isArray(doc) && seen !== now; ) {
       seen = now;
@@ -72,7 +73,7 @@ export async function openStage() {
       document.body.style.display = '';
     });
   };
-  return { browser, page, open, force, close: async () => (await browser.close(), await server.close()) };
+  return { browser, page, open, drawn, force, close: async () => (await browser.close(), await server.close()) };
 }
 
 export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name: string, extra: string[] = needed[name] ?? [], doc: Doc = false): Promise<Capture> {

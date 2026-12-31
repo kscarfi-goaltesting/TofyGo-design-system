@@ -6,10 +6,12 @@
   "variant=secondary, size=lg, selected=false, loading=false, disabled=true, shape=pill, state=default"
  ],
  "CharacterStage": [
-  "motion=breathe, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=correct, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=found, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=breathe, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=correct, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=found, pose=undefined, size=md, grounded=false, interactive=false",
   "motion=hello, pose=empty, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=istanbul, size=xl, grounded=false, interactive=false",
   "motion=hello, pose=loading, size=md, grounded=false, interactive=false",
   "motion=hello, pose=loading, size=xl, grounded=false, interactive=false",
   "motion=hello, pose=london, size=md, grounded=false, interactive=false",
@@ -21,23 +23,32 @@
   "motion=hello, pose=tokyo, size=md, grounded=false, interactive=false",
   "motion=hello, pose=welcome, size=md, grounded=false, interactive=false",
   "motion=hello, pose=writing, size=md, grounded=false, interactive=false",
-  "motion=high-five, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=jump, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=high-five, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=jump, pose=istanbul, size=lg, grounded=false, interactive=false",
   "motion=jump, pose=london, size=lg, grounded=false, interactive=false",
   "motion=jump, pose=new-york, size=lg, grounded=false, interactive=false",
   "motion=jump, pose=tokyo, size=lg, grounded=false, interactive=false",
-  "motion=listen, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=not-yet, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=pass-by, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=peek-in, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=point, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=point, pose=istanbul, size=sm, grounded=false, interactive=false",
-  "motion=rest, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=rest, pose=istanbul, size=xl, grounded=false, interactive=false",
-  "motion=speak, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=stamp, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=stamp, pose=istanbul, size=xl, grounded=false, interactive=false",
-  "motion=think, pose=istanbul, size=md, grounded=false, interactive=false",
-  "motion=walk, pose=istanbul, size=md, grounded=false, interactive=false"
+  "motion=jump, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=listen, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=not-yet, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=pass-by, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=peek-in, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=point, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=point, pose=undefined, size=sm, grounded=false, interactive=false",
+  "motion=rest, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=rest, pose=undefined, size=xl, grounded=false, interactive=false",
+  "motion=speak, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=stamp, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=stamp, pose=undefined, size=xl, grounded=false, interactive=false",
+  "motion=think, pose=undefined, size=md, grounded=false, interactive=false",
+  "motion=walk, pose=undefined, size=md, grounded=false, interactive=false"
+ ],
+ "EmptyState": [
+  "character=istanbul, size=lg, kap=narrow",
+  "character=istanbul, size=md, kap=wide"
+ ],
+ "MemoryTile": [
+  "status=flipped, word=undefined, size=md, state=default",
+  "status=matched, word=undefined, size=md, state=default"
  ]
 }

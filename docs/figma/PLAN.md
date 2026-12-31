@@ -15,22 +15,40 @@ Oturum kesilirse: bu dosyayı ve `durum.json`'u oku, `node scripts/figma/<ad>.ts
 | E | Animasyonlar, temel sayfalar, Guidelines dosyaları, örnek ekranlar | Bitti: 16 Tofy hareketi, 3 amblem, 18 temel sayfa, 13 ekran, 7 Guidelines dosyası |
 | F | Bağımsız denetim, yayın için kullanıcıya haber | Bitti: denetim aşağıda, kütüphane ve yedi Guidelines dosyası 30 Aralık'ta yayımlandı |
 | G | Dosyanın tasarımcı için düzenlenmesi | Bitti: kapak, rehber, günlük, 18 dizin sayfası, 142 bileşen sayfası |
+| H | Uçtan uca test: her varyant kodla karşılaştırıldı | Bitti, 31 Aralık. Kütüphane yeniden yayımlanmalı |
 
-### Son sayım (30 Aralık 2026)
+### Son sayım (31 Aralık 2026)
 
 | Ölçüt | Sonuç |
 |---|---|
-| Bileşen | 135 küme ve 3 tek bileşen, 5.148 varyant, aynı adlı varyant 0 |
-| Değişken | 7.732: ham 194, anlamsal 537, bileşen 1.576, hesap 1.565, belge 3.860 |
-| Metin | 173 sayfa, 2.197 bölüm, 138 not ve 5.148 varyant açıklamasının özeti kaynakla aynı |
+| Bileşen | 135 küme ve 3 tek bileşen, 5.165 varyant, aynı adlı varyant 0 |
+| Değişken | 7.765: ham 194, anlamsal 537, bileşen 1.576, kalanı hesap ve belge değişkeni |
+| Metin | 173 sayfa, 2.197 bölüm, 138 not ve 5.148 varyant açıklaması. Özetleri 30 Aralık'ta kaynakla aynıydı, 31 Aralık'ta yeniden karşılaştırılmadı |
 | Bağsız değer | 0. Sayılmayan tek şey görünmez katmanın sıfır opaklığıdır |
 | Kopuk kopya, kopuk takma ad, deneme markası | 0 |
 | Kapsamı `ALL_SCOPES` olan | 201, hepsi süre ve eğri. Nedeni aşağıda |
 | Yazı stili | 36, yinelenen 0. Gölge ve renk stili 0 |
 | Storybook bağlantısı | Web 138, native 137. Canlı sitede hepsi açıldı, kırık 0 |
 | Hareket | `correct`, `walk`, üç amblem, bekleyen Button, Spinner ve Skeleton videoya alınıp kare kare izlendi. Kalan 14 Tofy hareketi aynı betikten çıkar, süreleri okundu, videosu izlenmedi |
-| Denenmeyen | Prototip geçişleri Figma'nın oynatıcısında elle denenmedi, bağlantıları okunarak denetlendi |
+| Prototip | 84 kümede 5.372 geçiş, hepsi aynı kümenin var olan bir varyantına gider |
+| Denenmeyen | Prototip geçişleri Figma'nın oynatıcısında elle denenmedi |
 | Bağımsız denetim | 15 bileşen, 3 temel sayfa, 2 ekran. 22 bulgunun hepsi düzeltildi |
+
+### Uçtan uca test (31 Aralık 2026)
+
+Kullanıcı bazı varyantların kaydığını söyledi. Önceki denetim ağaçtaki ölçülere bakıyordu, Figma'nın çizdiği görüntüye bakmıyordu.
+
+| Ölçüm | Kapsam | Sonuç |
+|---|---|---|
+| Varyantın yeri | 135 küme, 5.165 varyant | Binme, taşma ve başlık çakışması 0 |
+| Kodla piksel karşılaştırması | 138 bileşen, 5.151 varyant | 78'i farklı çıktı. Gerçek kusurlar düzeltildi, kalanı "Bilinen farklar"da |
+| Bağlar | 82.617 katman, 10.635 kopya | Bağsız renk, kopuk kopya, stilsiz yazı ve efekt 0 |
+| Değişkenler | 8 koleksiyon | Kopuk takma ad, açıklamasız ve yinelenen 0 |
+| Varsayılan varyant | 135 küme | 70'inde yanlış hâl varsayılandı, düzeltildi |
+| Belge sayfaları | 150 sayfa | Binen ve taşan yazı 0. Boş resim ve boş örnekler dolduruldu |
+| Gözle bakılan | 130 bileşenin açık ve koyu telefonu, 13 ekran | Bulunanlar düzeltildi |
+
+Eksik varsayılan hâl dört kümede eklendi: CharacterStage, EmptyState, MemoryTile ve SceneCard. Piksel karşılaştırması bu dördü yenilenmeden önce koşuldu, sonra tablolarına gözle bakıldı. `haller.ts` bütün bileşenlerde koşulmadı.
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
 
@@ -63,6 +81,12 @@ Kullanıcı 30 Aralık'ta Orion Design System dosyasını örnek gösterdi. Orad
 3. `scripts/figma/calistir/yukleyici.js` yükü okur, çalıştırır ve düğümünü siler.
 4. Kod yeniden çalışınca var olanı bulur, yalnızca değişeni yazar. Listede olmayanı silmez, adını söyler.
 
+**Bir küme yenilenince sıra:** `bilesenler.ts --koru`, `esnek.ts`, `yerinde.ts`, `duzen.ts`, `dizin.ts`.
+
+**Varsayılan varyant:** Figma ilk satırın en solundaki varyantı varsayılan sayar. Tablonun ilk hücresi bu yüzden kodun varsayılan hâlidir.
+
+**Verilmeyen seçenek:** `pose` ya da `character` verilmeyince görünüş hiçbir değere benzemiyorsa kümede `undefined` değeri vardır. Bu eksenler `apps/docs/figma/istisna.tsx`'te yazılıdır.
+
 | Betik | Ne üretir ya da denetler |
 |---|---|
 | `degiskenler.ts` | Değişkenler ve yazı stilleri |
@@ -79,6 +103,9 @@ Kullanıcı 30 Aralık'ta Orion Design System dosyasını örnek gösterdi. Orad
 | `baglantilar.ts <web> <native>` | Storybook bağlantıları, derlenmiş iki sitenin dizininde |
 | `proplar.ts`, `eksik.ts`, `gorunus.ts` | Eksik prop, eksik çizim ve kopyaya yazılamayan görünüş farkı |
 | `gorsel.ts` | Storybook ile piksel karşılaştırması |
+| `piksel.ts`, `piksel.py` | Her varyantın Figma görüntüsünü kodun görüntüsüyle karşılaştırır, farklı olanı söyler |
+| `haller.ts` | Aynı varyantın hâlleri arasında yeri değişen parçaları kodla karşılaştırır |
+| `yerinde.ts <Ad>` | Dönüştürücünün kuramadığı ayrıntıları kümenin içinde düzeltir. `--koru` ile yenilenen kümeden sonra yeniden koşulur |
 
 ## Kararlar
 
@@ -133,7 +160,7 @@ Kullanıcı 30 Aralık'ta Orion Design System dosyasını örnek gösterdi. Orad
 | `transition` ve `typography` türü | Figma'da birleşik değişken yok | Hareket üç değişken, yazı beş değişken ve bir stil |
 | Boyu `inherit` olan kesirli satır | Figma satır boyunu tam piksele yuvarlar (23,4 → 24) | Satır başına en çok 0,6 px fark kalır |
 | Eşit enli rakam | Figma'da `tabular-nums` açılamıyor | Saat ve sayı 1-7 px farklı durur, kutusu aynıdır |
-| `text-wrap: balance` | Figma'da yok | Uzun başlık ve açıklama başka yerden bölünebilir |
+| `text-wrap: balance` | Figma'da yok | Uzun başlık ve açıklama başka yerden bölünebilir: `EmptyState` `lg`'de ikinci satıra tek kelime iner |
 | Yazının altındaki çizgiyi değişkene bağlamak | Alan yalnızca sayı kabul ediyor. Metin özelliğine bağlı yazıda elle verilen çizgi de siliniyor | Dört yazı stili taşır: `link/inline`, `link/standalone` ve `-hover` hâlleri. Değer token'dan yazılır |
 | Markalar sayfası | Baştan sona Kerte ve Pırpır'ı anlatıyor, deneme markaları Figma'ya aktarılmaz | Storybook'ta durur |
 | VisuallyHidden | Ekranda görünmez, çizilecek bir şeyi yok | Kuralı erişilebilirlik sayfasında ve Guidelines'ta durur |
@@ -210,3 +237,12 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 - NumberInput'taki beş boş gri kutu silindi. SpeakButton belgesinde dinleyen hâlin Tofy'si gizlidir.
 - ReportBars'ın seçilebilir varyantlarında dolu patilerin rengi, duran ikizinden alındı.
 - Combobox ve SearchField'daki `value` yazısı `calistir/dolu.js` ile eklenir.
+
+**31 Aralık testinde elle düzeltilenler:**
+
+- CharacterStage'in `fill` varyantındaki çizim: 160 × 160, zemine yaslı. Kodun sahnesinde kabın boyu sıfır olduğu için betik onu boş çizer.
+- İstanbul pozunu gösteren kopyalar: Celebration, EmptyState ve Tofy sayfasında `pose=istanbul` varyantına bağlıdır.
+- Image belgesindeki 15, AspectRatio belgesindeki 13 ve Form belgesindeki 5 örnek. Çizim bütün görünür, boş oranın zemini vardır, formda alan ve düğme durur.
+- Ses sayfasının telefonu, Harita ve İlkeler sayfalarındaki resimler, hareket karelerinin kartları.
+- Divider belgesindeki dikey çizgi 48 px'tir. Kodda boyunu yanındakilerden alır.
+- Tofy sayfasındaki "Aynı ekran, üç cihaz" kutuları boştur: Storybook'ta oraya canlı sayfa gelir.

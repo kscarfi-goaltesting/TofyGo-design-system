@@ -573,6 +573,11 @@ export function convert(capture: Capture, component: string, target: (name: stri
     return one;
   };
   const artName = (of: string) => artNames.get(of) ?? of;
+  /** Basınca inen parça birkaç piksel iner. Daha uzun kayma yerleşimdir (yazısı gizli kartta ortaya inen resim). */
+  const sunk = (raw: Raw) => {
+    const y = capture.combos[at.combo]!.state === 'pressed' ? Number(/^matrix\(1, 0, 0, 1, 0, (-?[\d.]+)\)$/.exec(String(raw.s.transform))?.[1] ?? 0) : 0;
+    return Math.abs(y) <= 6 ? y : 0;
+  };
   function copied(four: Four, parent?: { four: Four; lay: 'H' | 'V' }): Node | undefined {
     const { p, w } = four;
     const inside = kidsOf(four)[0];
@@ -607,7 +612,8 @@ export function convert(capture: Capture, component: string, target: (name: stri
     const left = p.kids[0]!.s['justify-items'] === 'start' && known.plain[copy.index]!.s['justify-items'] !== 'start' && p.box[2] - known.plain[copy.index]!.box[2] > 1;
     const grows = !left && w.box[2] - p.box[2] > 16;
     const wide = known.wider[copy.index]!.box[2] - known.plain[copy.index]!.box[2] > 16;
-    const node: Node = { t: 'C', n: p.name, b: box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
+    // Basılınca inen kopya akıştaki yerinde durur: inişi kendi basılı varyantının içindedir.
+    const node: Node = { t: 'C', n: p.name, b: box.dy ? [box.b[0], +(box.b[1] - box.dy[0]).toFixed(3), box.b[2], box.b[3]] : box.b, of: p.of!, variant: copy.variant, texts: copy.texts, icons: copy.icons, sh: grows ? 'FILL' : wide ? 'FIXED' : 'HUG', sv: 'HUG', ...(box.abs ? { abs: box.abs } : {}), ...(box.op ? { op: box.op } : {}) };
     if (Object.keys(copy.arts).length) node.arts = copy.arts;
     if (p.zoom) node.zoom = p.zoom;
     // Katman sırası ve kenar boşluğu kopya olunca da okunduğu yerden gelir.
@@ -810,7 +816,9 @@ export function convert(capture: Capture, component: string, target: (name: stri
       }
       if (pad.some(([x]) => x > 0)) node.pad = pad;
       const kids = kidsOf(four);
-      const over = (a: Four, b: Four) => a.p.box[0] < b.p.box[0] + b.p.box[2] - 1 && b.p.box[0] < a.p.box[0] + a.p.box[2] - 1 && a.p.box[1] < b.p.box[1] + b.p.box[3] - 1 && b.p.box[1] < a.p.box[1] + a.p.box[3] - 1;
+      // Basılınca inen parça komşusuna binmiş sayılmaz: sıra ve dizilim inmeden önceki yerden okunur.
+      const top = ({ p: k }: Four) => k.box[1] - sunk(k);
+      const over = (a: Four, b: Four) => a.p.box[0] < b.p.box[0] + b.p.box[2] - 1 && b.p.box[0] < a.p.box[0] + a.p.box[2] - 1 && top(a) < top(b) + b.p.box[3] - 1 && top(b) < top(a) + a.p.box[3] - 1;
       // Aynı gözde üst üste duran seçeneklerden görünmeyeni çizilmez.
       // Görünmeyen ama kutuya enini veren içerik kalır, üstündeki parça akıştan çıkar.
       const spacer = kids.find((kid) => kid.p.s.opacity === 0 && !['before', 'state'].includes(kid.p.name) && !['absolute', 'fixed'].includes(String(kid.p.s.position)) && kids.some((x) => x !== kid && over(x, kid) && x.p.s.opacity !== 0 && x.p.box[2] < kid.p.box[2] - 1));
@@ -821,7 +829,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
       // Izgarada ekrandaki sıra koddakinden başka olabilir.
       // Dikey dizilimde sıra yalnızca yukarıdan aşağıyadır: alttakine biraz binen parça onun yanında sayılmaz.
       const upright = flex && String(p.s.dir).startsWith('column');
-      const flow = [...placed].sort((a, b) => (!upright && Math.abs(a.p.box[1] - b.p.box[1]) < 1 || (!upright && a.p.box[1] < b.p.box[1] + b.p.box[3] - 1 && b.p.box[1] < a.p.box[1] + a.p.box[3] - 1) ? a.p.box[0] - b.p.box[0] : a.p.box[1] - b.p.box[1]));
+      const flow = [...placed].sort((a, b) => (!upright && Math.abs(top(a) - top(b)) < 1 || (!upright && top(a) < top(b) + b.p.box[3] - 1 && top(b) < top(a) + a.p.box[3] - 1) ? a.p.box[0] - b.p.box[0] : top(a) - top(b)));
       // Yukarı taşan ilk parça: eksi boşluk kendi üst payından düşülür, taşanı kesmez.
       const [head] = flow;
       const lift = head ? Number(head.p.s['margin-top']) : 0;
@@ -830,9 +838,9 @@ export function convert(capture: Capture, component: string, target: (name: stri
         if (at[0]! >= 0) lifted.set(head.p, [size(at[0]!, at[1]!, at[2]!, 'üst pay'), -lift]);
       }
       let lay: 'H' | 'V' = flex ? (String(p.s.dir).startsWith('column') ? 'V' : 'H') : 'V';
-      if (!flex && flow.length > 1 && flow[1]!.p.box[1] < flow[0]!.p.box[1] + flow[0]!.p.box[3] - 1 && !over(flow[0]!, flow[1]!)) lay = 'H';
+      if (!flex && flow.length > 1 && top(flow[1]!) < top(flow[0]!) + flow[0]!.p.box[3] - 1 && !over(flow[0]!, flow[1]!)) lay = 'H';
       // Her satırı tek parça olan sarma alt alta dizilimdir.
-      const stacked = lay === 'H' && String(p.s.wrap).startsWith('wrap') && flow.length > 1 && flow.slice(1).every((kid, i) => kid.p.box[1] >= flow[i]!.p.box[1] + flow[i]!.p.box[3] - 1);
+      const stacked = lay === 'H' && String(p.s.wrap).startsWith('wrap') && flow.length > 1 && flow.slice(1).every((kid, i) => top(kid) >= top(flow[i]!) + flow[i]!.p.box[3] - 1);
       if (stacked) lay = 'V';
       node.lay = lay;
       node.k = [];
@@ -1079,9 +1087,7 @@ export function convert(capture: Capture, component: string, target: (name: stri
         const value = num(four, name);
         if (value && value[0] > 0 && !(key.startsWith('min') && value[0] <= 1)) node[key] = value;
       }
-      const shift = /matrix\(1, 0, 0, 1, 0, ([\d.-]+)\)/.exec(String(p.s.transform));
-      // Basınca inen parça birkaç piksel iner. Daha uzun kayma yerleşimdir (yazısı gizli kartta ortaya inen resim).
-      if (shift && Number(shift[1]) && Math.abs(Number(shift[1])) <= 6 && capture.combos[at.combo]!.state === 'pressed') {
+      if (sunk(p)) {
         const parts = [four.p, four.f, four.o].map((x) => parseFloat(/, ([\d.e-]+)\)$/.exec(String(x.s.transform))?.[1] ?? '0'));
         node.dy = size(parts[0]!, parts[1]!, parts[2]!, 'kayma');
       }

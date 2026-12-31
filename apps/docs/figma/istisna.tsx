@@ -69,7 +69,11 @@ export const exceptions: Record<string, Exception> = {
   TextField: { more: { suffix: 'words' } },
   Fieldset: { more: { message: 'Add an email or a phone number.' } },
   FileUpload: { more: { message: 'class.png is another file type. Choose CSV or PDF.' } },
-  EmptyState: { more: { description: 'Deniz started two days ago.' } },
+  // Karakter verilmeyince ikon durur: varsayılan budur.
+  EmptyState: { more: { description: 'Deniz started two days ago.' }, axes: { character: ['undefined', '*'] } },
+  // Çizimsiz kartın yüzünde kelime, konuşansız sahnede yalnızca yer durur.
+  MemoryTile: { axes: { word: ['umbrella', 'undefined', '*'] } },
+  SceneCard: { axes: { speaker: ['woman-at-market', 'undefined', '*'] } },
   Sheet: { ...layer, more: { description: 'From your trip to Istanbul.' } },
   ErrorSummary: { more: { title: 'Two rows of the list need another look' } },
   DayDone: { more: { title: 'That was a good day.' } },
@@ -96,6 +100,8 @@ export const exceptions: Record<string, Exception> = {
   // `selected` hiç verilmeyen satır seçilmez, basılır ve ok taşır: `false` seçilebilen ama seçilmemiş satırdır.
   ListItem: { axes: { selected: ['undefined', false, true] } },
   ChildRow: { axes: { selected: ['undefined', false, true] } },
+  // `pose` verilmeyince hareketin kendi karesi durur: varsayılan budur.
+  CharacterStage: { axes: { pose: ['undefined', '*'] } },
   // Boyunu kabın genişliği belirler: `@container` sınırı breakpoint.md (ekran başlığı) ve breakpoint.lg.
   Breadcrumbs: { width: { narrow: 342, wide: 840 } },
   // Altında iş duran sayfada damgalar ikişerdir. Yeni damganın basılışı StampPress'tedir, durduğunda sayfa aynıdır.
@@ -108,7 +114,7 @@ export const exceptions: Record<string, Exception> = {
   FlashCard: { given: { audio: 'umbrella.mp3' }, axes: { word: ['umbrella', 'undefined', '*'] }, rare: ['word'] },
   // Sayılan iş küçük kareyle, bilinmeyen süre akan çizgiyle, bekleyen satır iskeletle çizilir: değerin kendi örneği gerekir.
   ReportBars: { axes: { marks: ['bar', 'count', 'emblem'] }, along: { 'marks=count': 'Count', 'marks=emblem': 'Emblems', 'onSelectedChange=true': { selected: null } } },
-  ProgressBar: { axes: { value: ['number', 'null'] }, along: { 'value=number': 'Default', 'value=null': { value: null } } },
+  ProgressBar: { axes: { value: ['number', 'null'] }, along: { 'value=number': { value: 6, max: 10 }, 'value=null': { value: null } } },
   Table: { along: { 'loading=true': { rows: [] } } },
   Calendar: { given: { isUnavailable: (day: string) => [0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay()) } },
   // Oynatıcı yoksa "Hear a sound" kapalı çizilir.

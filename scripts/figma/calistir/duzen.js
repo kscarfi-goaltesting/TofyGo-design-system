@@ -10,19 +10,38 @@ if (!mark.children.length) mark.appendChild(figma.createFrame());
 
 const ranks = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 const states = ['default', 'hover', 'pressed', 'focus'];
-const order = (options) => {
+/** Değerlerin sırası küçükten büyüğedir; `first` verilirse o başa gelir. */
+const order = (options, first) => {
   const rank = options.every((x) => ranks.includes(x) || x === 'none') ? ['none', ...ranks] : options.every((x) => states.includes(x)) ? states : options.every((x) => x === 'true' || x === 'false') ? ['false', 'true'] : options.every((x) => /^\d+$/.test(x)) ? [...options].sort((a, b) => a - b) : options;
-  return new Map(rank.map((x, i) => [x, i]));
+  return new Map((first === undefined ? rank : [first, ...rank.filter((x) => x !== first)]).map((x, i) => [x, i]));
 };
 const said = (axis, value) => (axis === 'state' ? value : value === 'true' ? axis : `${axis}: ${value}`);
 const widthOf = (text) => Math.ceil(text.length * 7.8) + 8;
 
+/** Kodun varsayılanı. Figma tuvale tablonun ilk satırının en solundaki varyantı koyar: tablo bu değerlerle başlar. */
+function starts(set) {
+  const code = data.defaults[set.name] ?? {}, built = set.children[0].variantProperties;
+  const axes = Object.entries(set.componentPropertyDefinitions).filter(([, d]) => d.type === 'VARIANT');
+  return Object.fromEntries(axes.map(([key, { variantOptions: all }]) => {
+    if (all.includes(code[key])) return [key, code[key]];
+    return [key, ['state', 'kap'].includes(key) || all.every((x) => /^(true|false|\d+)$/.test(x)) ? undefined : built[key]];
+  }));
+}
+
 /** Satır ve sütun eksenlerini seçer: boş hücresi az, ekrana oturan tablo. */
 function plan(set) {
+  const wanted = starts(set);
   const definitions = Object.entries(set.componentPropertyDefinitions).filter(([, d]) => d.type === 'VARIANT' && d.variantOptions.length > 1);
-  const orders = Object.fromEntries(definitions.map(([key, d]) => [key, order(d.variantOptions)]));
-  const base = { ...set.defaultVariant.variantProperties };
-  const cells = set.children.map((node) => ({ node, v: { ...node.variantProperties }, w: Math.ceil(node.width), h: Math.ceil(node.height) }));
+  const orders = Object.fromEntries(definitions.map(([key, d]) => [key, order(d.variantOptions, wanted[key])]));
+  const far = (c) => definitions.map(([key]) => orders[key].get(c.variantProperties[key]));
+  const first = set.children.map((c) => ({ c, d: far(c) })).sort((a, b) => a.d.filter(Boolean).length - b.d.filter(Boolean).length || a.d.reduce((d, x, i) => d || x - b.d[i], 0))[0].c;
+  const base = { ...first.variantProperties };
+  // Halka hücreler arasındaki boşluğa sığar; daha uzağa taşan (Tofy, ipucu, dalga) hücreyi büyütür ki komşusuna binmesin.
+  const cells = set.children.map((node) => {
+    const [box, ink] = [node.absoluteBoundingBox, node.absoluteRenderBounds ?? node.absoluteBoundingBox];
+    const [l, t, r, b] = [box.x - ink.x, box.y - ink.y, ink.x + ink.width - box.x - box.width, ink.y + ink.height - box.y - box.height].map((v) => (v > 15 ? Math.ceil(v) - 8 : 0));
+    return { node, v: { ...node.variantProperties }, l, t, w: Math.ceil(node.width) + l + r, h: Math.ceil(node.height) + t + b };
+  });
   // Kapalı ve bekleyen hâl yalnızca duran varyantta varsa ayrı eksen değil, durumun bir değeridir.
   if (orders.state)
     for (const key of ['disabled', 'loading']) {
@@ -66,10 +85,10 @@ function plan(set) {
       if (!best || cost < best.cost) best = { cost, c, r, panels, cols, rows };
     }
   }
-  return best;
+  return { ...best, first };
 }
 async function table(set, body) {
-  const { c, r, panels } = plan(set);
+  const { c, r, panels, first: start } = plan(set);
   const labels = tidy(figma.createFrame());
   labels.name = 'etiketler';
   body.appendChild(labels);
@@ -82,7 +101,9 @@ async function table(set, body) {
   const edge = 32;
   const names = r.levels.map((l) => Math.min(320, Math.max(...l.map(widthOf))) + 16);
   const sideWide = names.reduce((a, b) => a + b, 0);
-  const widths = c.all.map((l) => Math.max(...l.cells.map((x) => x.w)) + 32);
+  const span = (cells, lead, size) => Math.max(...cells.map((x) => x[lead])) + Math.max(...cells.map((x) => x[size] - x[lead]));
+  const shift = c.all.map((l) => Math.max(...l.cells.map((x) => x.l)));
+  const widths = c.all.map((l) => span(l.cells, 'l', 'w') + 32);
   // Başlık sütunlarına sığmazsa son sütun genişler.
   for (const level of c.levels) for (let i = 0; i < level.length; ) {
     let j = i + 1;
@@ -91,7 +112,7 @@ async function table(set, body) {
     if (lack > 0) widths[j - 1] += lack;
     i = j;
   }
-  const heights = r.all.map((l) => Math.max(...l.cells.map((x) => x.h), 24) + 32);
+  const heights = r.all.map((l) => Math.max(span(l.cells, 't', 'h'), 24) + 32);
   const total = heights.reduce((a, b) => a + b, 0);
   const wide = sideWide + widths.reduce((a, b) => a + b, 0) + 32;
   const top = edge + c.levels.length * 28 + (c.levels.length ? 12 : 0);
@@ -101,7 +122,7 @@ async function table(set, body) {
       let x = x0 + sideWide;
       for (let i = 0; i < level.length; i++) {
         const outer = c.levels.slice(0, d).some((l) => l[i] !== l[i - 1]);
-        if (!i || level[i] !== level[i - 1] || outer) await label(level[i], x, edge + d * 28, d < c.levels.length - 1);
+        if (!i || level[i] !== level[i - 1] || outer) await label(level[i], x + (d === c.levels.length - 1 ? shift[i] : 0), edge + d * 28, d < c.levels.length - 1);
         x += widths[i];
       }
     }
@@ -125,11 +146,12 @@ async function table(set, body) {
       }
     }
     let x = x0 + sideWide;
+    const drop = Math.max(...line.cells.map((k) => k.t));
     for (const [j, column] of c.all.entries()) {
       const cell = line.cells.find((k) => column.cells.includes(k));
       if (cell) {
-        cell.node.x = Math.round(x);
-        cell.node.y = Math.round(y);
+        cell.node.x = Math.round(x + shift[j]);
+        cell.node.y = Math.round(y + drop);
       }
       x += widths[j];
     }
@@ -141,7 +163,7 @@ async function table(set, body) {
   set.resize(...size);
   labels.resize(...size);
   body.resize(...size);
-  return { size, columns: c.all.length, rows: r.all.length, panels: panel + 1 };
+  return { size, start, columns: c.all.length, rows: r.all.length, panels: panel + 1 };
 }
 
 const kinds = { VARIANT: 'Varyant', TEXT: 'Yazı', BOOLEAN: 'Aç / kapa', INSTANCE_SWAP: 'Değiştirme', SLOT: 'Yuva' };
@@ -190,10 +212,6 @@ async function propertySheet(page, set, name, group) {
 }
 
 let bar;
-/** İçi yuva olan parça tek başına görünmez: boş telefon çizilmez, örneği ekran sayfalarındadır. */
-const visible = (component) =>
-  !!component.findOne((n) => n.visible && (n.type === 'TEXT' || (n.type !== 'INSTANCE' && ['fills', 'strokes'].some((k) => Array.isArray(n[k]) && n[k].some((f) => f.visible !== false)))));
-
 async function phone(page, set, name, dark) {
   const frame = figma.createAutoLayout('VERTICAL');
   frame.name = dark ? 'örnek/koyu' : 'örnek/açık';
@@ -236,10 +254,13 @@ async function phone(page, set, name, dark) {
   const list = [];
   if (set.type === 'COMPONENT') list.push(set);
   else {
-    const base = { ...set.defaultVariant.variantProperties };
+    let base = { ...set.defaultVariant.variantProperties };
     if (base.kap) base.kap = 'narrow';
     const find = (want) => set.children.find((c) => Object.entries(want).every(([k, x]) => c.variantProperties[k] === x));
-    const start = find(base) ?? set.defaultVariant;
+    // Varsayılan hâl telefona sığmıyorsa tek ekseni değişen, sığan ilk varyant gösterilir.
+    const plain = find(base) ?? set.defaultVariant;
+    const start = plain.height <= 700 || whole ? plain : (set.children.find((c) => c.height <= 700 && Object.entries(base).filter(([k, x]) => c.variantProperties[k] !== x).length === 1) ?? plain);
+    base = { ...start.variantProperties };
     list.push(start);
     // Tofy ekranda tektir, büyük parça da: öbürlerinden ilk eksenin değerleri alt alta gelir.
     const [axis, d] = Object.entries(set.componentPropertyDefinitions).find(([k, x]) => x.type === 'VARIANT' && !data.quiet.includes(k)) ?? [];
@@ -276,8 +297,52 @@ async function phone(page, set, name, dark) {
 
 // Belge sütunları: Storybook'taki sıra soldan sağa sürer.
 const columns = [['kullanım', 'ne-zaman', 'ornek', 'parcalar', 'olculer'], ['çeşitler', 'cesitler'], ['kurallar', 'kurallar', 'davranis'], ['hareket', 'hareket'], ['metin ve kod', 'metin', 'erisilebilirlik', 'kod'], ['prop ve token', 'proplar', 'baglar']];
+/** Storybook'ta kayan ya da boyu sayfada ölçülen kutu Figma'da içeriği kadar uzar: kod ve örnek altındaki yazıya binmez. */
+const kept = ['control', 'marks', 'corner', 'word'];
+async function settle(node) {
+  // Önceki kurulumdan kalan iki kusur: satırı kırpılmış belge yazısı, yuvarlağın dışına düşen parça numarası.
+  if (node.type === 'TEXT' && ['metin', 'ad', 'sayi'].includes(node.name)) {
+    if (node.leadingTrim === 'CAP_HEIGHT') node.leadingTrim = 'NONE';
+    if (node.name === 'sayi' && node.layoutPositioning === 'ABSOLUTE') node.layoutPositioning = 'AUTO';
+  }
+  if (!node.visible || node.type !== 'FRAME') return;
+  if (node.name === 'pre') {
+    node.maxHeight = null;
+    if (node.layoutMode !== 'NONE' && node.paddingLeft < 4) for (const side of ['paddingLeft', 'paddingRight']) node.setBoundVariable(side, await variable('space/md'));
+  }
+  // Madde imi Storybook'ta CSS'ten gelir, Figma'da yazının kendi listesidir.
+  if (node.name === 'ul' && Math.abs(node.paddingLeft - 22.5) < 1 && node.children.length) {
+    const items = node.children.map((c) => (c.type === 'TEXT' ? c : c.children?.length === 1 && c.children[0].type === 'TEXT' ? c.children[0] : null));
+    if (!items.includes(null)) {
+      for (const c of items) c.setRangeListOptions(0, c.characters.length, { type: 'UNORDERED' });
+      node.paddingLeft = 0;
+    }
+  }
+  // Tablo hücresinin yazısı hücresine sığar, satır iner.
+  if (['td', 'th'].includes(node.name) && node.layoutMode === 'VERTICAL')
+    for (const c of node.children)
+      if (c.type === 'TEXT' && c.x + c.width > node.width - 4) {
+        c.layoutPositioning = 'AUTO';
+        if (node.paddingLeft < 4) Object.assign(node, { paddingLeft: c.x, paddingTop: c.y });
+        if (node.paddingRight < 4) node.paddingRight = node.paddingLeft;
+        c.layoutSizingHorizontal = 'FILL';
+        c.textAutoResize = 'HEIGHT';
+      }
+  for (const c of node.children) await settle(c);
+  if (node.layoutMode === 'NONE' || node.layoutSizingVertical !== 'FIXED' || node.clipsContent || kept.includes(node.name)) return;
+  const box = node.absoluteBoundingBox;
+  const low = (c) => (c.visible && c.name !== 'yer' && c.layoutPositioning !== 'ABSOLUTE' && c.absoluteBoundingBox ? c.absoluteBoundingBox.y + c.absoluteBoundingBox.height : 0);
+  if (box && (node.name === 'pre' || Math.max(0, ...node.children.map(low)) > box.y + box.height + 2)) node.layoutSizingVertical = 'HUG';
+}
+
 async function spread(doc) {
-  if (doc.children.some((n) => n.name === 'sutunlar')) return;
+  const before = doc.children.find((n) => n.name === 'sutunlar');
+  if (before) {
+    // Boyu değişen bölüm sütunu uzatır: temel sayfa baştan bölünür, bileşen sayfasının sütunu adıyla bellidir.
+    if (before.children.some((n) => !/^sutun\/\d+$/.test(n.name))) return;
+    for (const node of before.children.flatMap((n) => [...n.children])) doc.appendChild(node);
+    before.remove();
+  }
   const [cover, ...sections] = [...doc.children];
   const row = stack('sutunlar', 'HORIZONTAL', 0, doc);
   await gap(row, 'space/lg');
@@ -376,7 +441,11 @@ for (; at < data.names.length; at++) {
   await figma.setCurrentPageAsync(page);
   const doc = page.children.find((n) => n.name === 'belge');
   const set = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).find((n) => n.name === name && n.parent.type !== 'COMPONENT_SET');
-  if (doc) await spread(doc);
+  if (doc) {
+    for (const [family, style] of [['Atkinson Hyperlegible Next', 'Regular'], ['Atkinson Hyperlegible Next', 'Bold'], ['Baloo 2', 'Bold']]) await figma.loadFontAsync({ family, style });
+    await settle(doc);
+    await spread(doc);
+  }
   if (!set) {
     // Ekran ve temel sayfa: gerçek ekranlar üstte, belge altında.
     const title = doc?.findOne((n) => n.name === 'bolum/kapak')?.children.filter((n) => n.type === 'TEXT').map((n) => n.characters) ?? [];
@@ -405,6 +474,7 @@ for (; at < data.names.length; at++) {
   await round(body, 'radius/inner');
   foot(sheet, `${set.type === 'COMPONENT_SET' ? `${set.children.length} varyant. ` : ''}Belge bu tablonun altında. Kod, prop’lar ve notlar Dev Mode’da.`);
   for (const n of old) n.remove();
+  if (sized.start && set.defaultVariant !== sized.start) out.push(`${name} varsayılanı ${set.defaultVariant.name}, beklenen ${sized.start.name}`);
   const row = [sheet, await propertySheet(page, set, name, group)];
   const tall = visible(set.type === 'COMPONENT_SET' ? set.defaultVariant : set) ? [await phone(page, set, name, false), await phone(page, set, name, true)] : [];
   row.push(...tall);

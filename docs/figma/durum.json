@@ -1210,5 +1210,14 @@
   "telefonOrnegi": 260,
   "surumKaydi": "2438816610848981335",
   "oncekiSurum": "2438813119017660362"
+ },
+ "test": {
+  "tarih": "2026-12-31",
+  "kume": 135,
+  "varyant": 5165,
+  "gecis": 5372,
+  "surumKaydi": "2439156891980121738",
+  "oncekiSurum": "2439129352626435174",
+  "yayimlandi": false
  }
 }

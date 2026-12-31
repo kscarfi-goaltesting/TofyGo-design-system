@@ -22,6 +22,7 @@ const pause = () => (save(), { ...brief(), step, index, of: variants.length, don
 const page = await pageOf(data.page);
 /** Kutu, sıra ve parça aynıysa ağaç kopyalanabilir. */
 const shape = (t) => `${t.t}${t.n}${t.of ?? ''}${t.prop ?? ''}${t.abs ? 'a' : ''}${(t.over ?? []).map((x) => x.n + x.i).join()}(${(t.k ?? []).map(shape).join()})`;
+const slotted = (t) => t.t === 'S' || (t.k ?? []).some(slotted);
 const distance = (t, o) => Object.keys({ ...t, ...o }).filter((key) => key !== 'k' && key !== 'b' && !eq(t[key], o[key])).length + (t.k ?? []).reduce((sum, kid, i) => sum + distance(kid, o.k[i]), 0);
 
 // 1. Varyantlar
@@ -39,7 +40,8 @@ if (step === 0) {
     let c = single ? set : known.get(key);
     const [near] = (samples.get(shape(tree)) ?? []).map((x) => ({ ...x, far: distance(tree, x.tree) })).sort((a, b) => a.far - b.far);
     // Slotlu varyantta her slot kümede özellik açıp kapatır: kopyalamak yeniden kurmaktan hızlıdır.
-    const old = near && c && !single && shape(tree).includes('S') ? c : undefined;
+    // Yayımlanmış kümede (`keep`) varyant silinmez: silinenin yerine geçen ikizin kimliği başkadır, kullanan tasarımlar kopar.
+    const old = near && c && !single && !data.keep && slotted(tree) ? c : undefined;
     const fresh = !c || !!old;
     if (old) old.remove();
     if (fresh && near) {

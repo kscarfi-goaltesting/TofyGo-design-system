@@ -59,3 +59,8 @@ const sheetOf = async (page, name, least) => {
   return sheet;
 };
 
+
+/** İçi yuva olan parça tek başına görünmez: boş telefon çizilmez, örneği ekran sayfalarındadır. Yalnızca çizgi olan parça (Divider) görünür. */
+const visible = (component) =>
+  (Math.min(component.width, component.height) <= 8 && [component.fills, component.strokes].some((x) => Array.isArray(x) && x.length > 0)) ||
+  !!component.findOne((n) => n.visible && (n.type === 'TEXT' || n.type === 'INSTANCE' || (['fills', 'strokes'].some((k) => Array.isArray(n[k]) && n[k].some((f) => f.visible !== false)))));

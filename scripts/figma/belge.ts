@@ -61,7 +61,7 @@ function numbers(tree: Node, parts: Capture['parts']): Node {
   const badges = placed.map((part): Node => {
     const out = part.before ? -room - size : (part.flat ? wide : high) + room;
     const at = part.along === 0 ? [out, part.spot - size / 2] : [part.spot - size / 2, out];
-    return { t: 'F', n: 'numara', b: [at[0]!, at[1]!, size, size], lay: 'H', main: 'CENTER', cross: 'CENTER', abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: v('space.md'), h: v('space.md'), fill: 'fill/primary/default', rad: round('radius.full'), k: [{ t: 'T', n: 'sayi', b: [0, 0, 8, 10], text: String(part.i + 1), style: 'label', fill: 'text/on-primary', sh: 'HUG', sv: 'HUG' }] };
+    return { t: 'F', n: 'numara', b: [at[0]!, at[1]!, size, size], lay: 'H', main: 'CENTER', cross: 'CENTER', abs: ['MIN', 'MIN'], sh: 'FIXED', sv: 'FIXED', w: v('space.md'), h: v('space.md'), fill: 'fill/primary/default', rad: round('radius.full'), k: [{ t: 'T', n: 'sayi', b: [at[0]! + size / 2 - 4, at[1]! + size / 2 - 12, 8, 24], text: String(part.i + 1), style: 'label', fill: 'text/on-primary', sh: 'HUG', sv: 'HUG' }] };
   });
   return { ...tree, k: [...(tree.k ?? []), ...lines, ...badges] };
 }

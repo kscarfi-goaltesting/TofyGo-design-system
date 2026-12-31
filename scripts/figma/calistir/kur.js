@@ -200,7 +200,8 @@ async function dress(node, t, o, root = false) {
       if (t.deco && t.deco[1]) node.textDecorationOffset = { unit: 'PIXELS', value: t.deco[1] };
     }
     // `text-box: trim-both cap alphabetic`: kutu büyük harfin boyudur.
-    if (t.b[3] < (node.lineHeight.value ?? 0) * 0.65) node.leadingTrim = 'CAP_HEIGHT';
+    // Belge şablonunun yazısında ölçü yoktur (100 × 10 yazılır), satırı tam kalır.
+    if (!(t.b[2] === 100 && t.b[3] === 10) && t.b[3] < (node.lineHeight.value ?? 0) * 0.65) node.leadingTrim = 'CAP_HEIGHT';
     if (has('lines') && t.lines) {
       node.textTruncation = 'ENDING';
       node.maxLines = t.lines;
