@@ -953,4 +953,4 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *Eski kopya eski bağı tuttu.* Ana bileşenin içindeki resim bağı çözülünce belgedeki kopyalar eski resimde kaldı. Kural: ana bileşen değişince kopyalarına da bakılır.
 - *Geç yüklenen resim boş alındı.* Kural: okuyucu resimler çözülünce ölçer.
 - *Saydam görüntü siyah sayıldı.* Karşılaştırma bütün varyantları farklı gösterdi. `piksel.py` Figma'nın görüntüsünü önce beyaza oturtur.
-- *Boş sahne gerçek kusurmuş.* `CharacterStage`'in `fill` boyu, yüksekliği belli olmayan kapta Chromium'da hiç çizilmiyor. Sahnenin hatası sanılmıştı, Storybook'ta da aynı çıktı. Henüz düzeltilmedi.
+- *Boş sahne gerçek kusurmuş.* `CharacterStage`'in `fill` boyu, yüksekliği belli olmayan kapta Chromium'da hiç çizilmiyor. Sahnenin hatası sanılmıştı, Storybook'ta da aynı çıktı. Düz akıştaki kutunun `cqb`si sıfırdır, tarayıcı en az boyu sonradan ekler. Kural: `cqb`ye bakan hesap en az boydan başlar (3.0.3).

@@ -1,6 +1,6 @@
 {
   "name": "@ds/core",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "İki kütüphanenin ortak çekirdeği: prop tipleri, durum makineleri, metinler, hareket ve ses adları.",
   "license": "UNLICENSED",

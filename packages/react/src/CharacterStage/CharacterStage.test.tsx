@@ -295,6 +295,21 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(same!.height).toBeCloseTo(300, 0);
   });
 
+  it.each([
+    ['düz akışta', {}, 128],
+    ['alçak sütunda', { display: 'flex', flexDirection: 'column', blockSize: 60 }, 128],
+    ['satırda', { display: 'flex', blockSize: 300 }, 300],
+  ] as const)('kalan yeri dolduran karakter %s görünür ve kutusunu doldurur', async (_name, style, height) => {
+    const { container } = await render(<div style={{ inlineSize: 342, ...style }}><CharacterStage motion="hello" size="fill" paused /></div>);
+    const stage = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
+    const drawing = container.querySelector('.ds-character-stage__still')!.getBoundingClientRect();
+    const { trim } = characterMotions.hello;
+    expect(stage.height).toBeCloseTo(height, 0);
+    // Ayaklar alt kenardadır, figür ya boyu ya eni doldurur. Çizimin payı yuvarlanır, birkaç piksel oynar.
+    expect(Math.abs(drawing.bottom - trim.bottom * drawing.height - stage.bottom)).toBeLessThan(4);
+    expect(Math.max(drawing.height * 0.8 / stage.height, drawing.width * 0.68 / stage.width)).toBeCloseTo(1, 1);
+  });
+
   it.each([{ size: 'fill' }, { size: 'lg', grounded: true }] as const)('sayfanın en altında durunca çizimin saydam altı sayfayı uzatmaz: %o', async (extra) => {
     const { container } = await render(
       <div data-page="" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', blockSize: 500, inlineSize: 360, overflow: 'auto' }}>

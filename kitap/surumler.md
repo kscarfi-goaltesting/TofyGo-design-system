@@ -13,9 +13,13 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `3.0.2` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi/TofyGo-design-system/releases/tag/v3.0.2); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `3.0.3` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi/TofyGo-design-system/releases/tag/v3.0.3); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
 
 Bileşen token’ı bu kuralın dışındadır: boyadığı parça kalkınca küçük sürümde de kalkabilir. Kalkanların adını bu sayfa yazar.
+
+## 3.0.3
+
+Webde [CharacterStage](bilesenler/character-stage.md), `size="fill"` ile yüksekliği verilmemiş bir kutuda boş kalmaz: karakter 128 px boyunda görünür. React Native’de bu kusur yoktu. Adlar ve prop’lar aynıdır.
 
 ## 3.0.2
 

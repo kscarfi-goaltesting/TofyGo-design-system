@@ -157,9 +157,12 @@
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
-/* Kutunun kendi birimi (`cqi`, `cqb`) yalnızca içindekilerde okunur, bu yüzden kare burada ölçülür. */
+/*
+ * Kutunun kendi birimi (`cqi`, `cqb`) yalnızca içindekilerde okunur, bu yüzden kare burada ölçülür.
+ * Düz akıştaki kutunun `cqb`si sıfırdır: tarayıcı en az boyu sonradan ekler. Kutu en az boyundan kısa olmadığı için hesap da ondan başlar.
+ */
 .ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__still, .ds-character-stage__motion > *, .ds-character-stage__pose, .ds-character-stage__greet) {
-  --_size: min(var(--ds-character-stage-size-fill), 100cqi * var(--_share) / var(--_across), 100cqb / var(--_down));
+  --_size: min(var(--ds-character-stage-size-fill), 100cqi * var(--_share) / var(--_across), max(100cqb, var(--ds-character-stage-size-sm)) / var(--_down));
 }
 
 .ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__still, .ds-character-stage__motion > *) {

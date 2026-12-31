@@ -1,5 +1,7 @@
 **3.0.0: kenarlar yumuşadı, haber bileşenleri renk ve süre aldı, iki bileşen kalktı.**
 
+**3.0.3 webde kaybolan `CharacterStage`’i düzeltir.** `size="fill"` yüksekliği verilmemiş bir kutuda boş kalıyordu, şimdi karakter 128 px boyunda görünür. React Native’de bu kusur yoktu. Adlar ve prop’lar aynıdır.
+
 **3.0.2 paketlerin içindeki bağlantıları yeniler.** Depo `kscarfi` hesabına taşındı, 3.0.1 paketleri eski adresi gösteriyordu. `Banner` de `closeAfter={0}` verilince ekrana “0” yazmaz. Adlar ve prop’lar aynıdır.
 
 **3.0.1 telefondaki dikey `Stepper`’ı düzeltir.** 3.0.0’da adımların arası ekran boyu kadar açılıyordu. Web paketinin kodu aynıdır. TofyGo paketleri artık lisans metnini de taşır: tüm hakları saklıdır.

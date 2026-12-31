@@ -2,6 +2,13 @@
  "$aciklama": "Figma'daki değişiklik günlüğünün satırları. Cümleler sürüm notlarından alınır: docs/surum-notu.md ve etiketlerdeki eski hâlleri.",
  "rows": [
   [
+   "3.0.3",
+   "Düzeltme",
+   "31.12.2026",
+   "CharacterStage",
+   "`CharacterStage` webde `size=\"fill\"` ile yüksekliği verilmemiş bir kutuda boş kalmaz. Karakter 128 px boyunda görünür."
+  ],
+  [
    "3.0.2",
    "Düzeltme",
    "31.12.2026",

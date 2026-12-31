@@ -1,6 +1,6 @@
 {
   "name": "@ds/react-native",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "private": true,
   "description": "Bileşenler, React Native için. Web paketiyle aynı adlar ve prop'lar.",
   "license": "UNLICENSED",

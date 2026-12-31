@@ -32,7 +32,7 @@ Oynatıcıyı uygulama açılırken bir kez kurun ve sağlayıcıya verin. Başk
 
 {% code title="Terminal" %}
 ```bash
-npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-player-3.0.2.tgz
+npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.3/tofygo-player-3.0.3.tgz
 ```
 {% endcode %}
 
@@ -55,7 +55,7 @@ const player = createPlayer();
 
 {% code title="Terminal" %}
 ```bash
-npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-player-3.0.2.tgz
+npm install https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.3/tofygo-player-3.0.3.tgz
 npx expo install expo-audio expo-haptics
 ```
 {% endcode %}

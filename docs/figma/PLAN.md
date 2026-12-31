@@ -240,7 +240,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 
 **31 Aralık testinde elle düzeltilenler:**
 
-- CharacterStage'in `fill` varyantındaki çizim: 160 × 160, zemine yaslı. Kod, boyu belli olmayan kapta karakteri boş çizer; bu, bileşenin açık kusurudur. Boyu 128 px verilen kapta Figma ile aynıdır.
+- CharacterStage'in `fill` varyantındaki çizim: 160 × 160, zemine yaslı. 3.0.2 boyu belli olmayan kapta karakteri boş çiziyordu, 3.0.3'te düzeldi: betik artık onu kendisi çizer.
 - İstanbul pozunu gösteren kopyalar: Celebration, EmptyState ve Tofy sayfasında `pose=istanbul` varyantına bağlıdır.
 - Image belgesindeki 15, AspectRatio belgesindeki 13 ve Form belgesindeki 5 örnek. Çizim bütün görünür, boş oranın zemini vardır, formda alan ve düğme durur.
 - Ses sayfasının telefonu, Harita ve İlkeler sayfalarındaki resimler, hareket karelerinin kartları.

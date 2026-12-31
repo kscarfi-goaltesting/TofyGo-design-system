@@ -10,7 +10,7 @@
 | Storybook | https://kscarfi.github.io/TofyGo-design-system/storybook/ |
 | React Native önizlemesi | https://kscarfi.github.io/TofyGo-design-system/native/ |
 | Öneriler | https://kscarfi.github.io/TofyGo-design-system/oneriler/ |
-| Kurulabilir paketler | https://github.com/kscarfi/TofyGo-design-system/releases/tag/v3.0.2 |
+| Kurulabilir paketler | https://github.com/kscarfi/TofyGo-design-system/releases/tag/v3.0.3 |
 | Emülatör ve simülatör görüntüleri | https://github.com/kscarfi/TofyGo-design-system/tree/native-goruntuler |
 
 ## Sonuç
