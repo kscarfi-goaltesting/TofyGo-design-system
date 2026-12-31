@@ -1,6 +1,6 @@
 {
   "name": "@ds/motion",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "description": "Karakterin 16 hareketi ve amblemin hareketleri: Lottie, canlı SVG, duran kare ve liste dosyası. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",

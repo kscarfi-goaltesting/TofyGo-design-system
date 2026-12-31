@@ -1,6 +1,6 @@
 {
   "name": "@ds/lint",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "private": true,
   "description": "Tasarım sisteminin lint kuralları: ham değer, bilinmeyen token, yasak kalıp ve kelime. ESLint, Stylelint ve düz metin.",
   "license": "UNLICENSED",

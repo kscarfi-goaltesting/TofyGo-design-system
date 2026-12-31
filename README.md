@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-react-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-icons-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-art-3.0.2.tgz
 ```
 
 `src/App.tsx`:
@@ -54,10 +54,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-native-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-motion-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-react-native-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-icons-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-art-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-motion-3.0.2.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \

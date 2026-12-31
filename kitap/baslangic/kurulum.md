@@ -32,9 +32,9 @@ keywords:
 {% code title="Terminal" %}
 ```bash
 npm install \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-react-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-icons-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-art-3.0.2.tgz
 ```
 {% endcode %}
 
@@ -45,10 +45,10 @@ npm install \
 {% code title="Terminal" %}
 ```bash
 npm install \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-react-native-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-icons-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-art-3.0.1.tgz \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-motion-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-react-native-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-icons-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-art-3.0.2.tgz \
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-motion-3.0.2.tgz
 npx expo install expo-font lottie-react-native react-native-gesture-handler \
   react-native-keyboard-controller react-native-reanimated react-native-safe-area-context \
   react-native-svg react-native-worklets
@@ -249,7 +249,7 @@ module.exports = withCharacterMotion(getDefaultConfig(__dirname));
 {% code title="Terminal" %}
 ```bash
 npm install --save-dev eslint typescript-eslint stylelint \
-  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.1/tofygo-lint-3.0.1.tgz
+  https://github.com/kscarfi/TofyGo-design-system/releases/download/v3.0.2/tofygo-lint-3.0.2.tgz
 ```
 {% endcode %}
 

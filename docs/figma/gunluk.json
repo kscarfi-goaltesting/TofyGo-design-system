@@ -2,6 +2,20 @@
  "$aciklama": "Figma'daki değişiklik günlüğünün satırları. Cümleler sürüm notlarından alınır: docs/surum-notu.md ve etiketlerdeki eski hâlleri.",
  "rows": [
   [
+   "3.0.2",
+   "Düzeltme",
+   "31.12.2026",
+   "Paketler",
+   "3.0.2 paketlerin içindeki bağlantıları yeniler. Depo `kscarfi` hesabına taşındı, 3.0.1 paketleri eski adresi gösteriyordu."
+  ],
+  [
+   "3.0.2",
+   "Düzeltme",
+   "31.12.2026",
+   "Banner",
+   "`Banner` de `closeAfter={0}` verilince ekrana “0” yazmaz."
+  ],
+  [
    "3.0.1",
    "Düzeltme",
    "29.12.2026",
