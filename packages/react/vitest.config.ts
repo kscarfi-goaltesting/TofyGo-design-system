@@ -27,6 +27,7 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.tsx', 'test/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],
+    setupFiles: ['../core/test/fixed-day.ts'],
     css: true,
     testTimeout: 8000,
     browser: {

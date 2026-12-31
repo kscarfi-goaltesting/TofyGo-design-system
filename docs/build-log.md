@@ -937,3 +937,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *Tip denetimi yalnızca GitHub'da düştü.* `scripts/figma/gorsel.ts` ikonları derlenmiş klasörden alıyordu. O klasör bende duruyordu, GitHub'da ise tip denetiminden sonra oluşuyor. Betik artık kaynaktan okuyor. Kural: betik, başka paketin `dist` klasöründen modül almaz; tip denetimi boş `dist` ile de geçer.
 
 **Test, giriş hareketinin ortasında ölçtü.** 30 Aralık'ta Firefox'ta pasaport geçişinin testi 2,2 piksel farkla düştü. Karakter 240 ms'de tam boyuna gelir; test yerini bu sürede ölçüyor, bileşen birkaç milisaniye sonra ölçüyordu. Ürün doğruydu. Aynı fark yavaş makine taklidiyle Chromium'da da çıktı. Kural: bir yerin ölçüsü, oradaki giriş hareketi bitirildikten sonra alınır.
+
+**Test, takvimde aradığı gün gelince düştü.** 31 Aralık 2026'da React Native'in dört `Calendar` testi düştü: hepsi o günün düğmesini adıyla arıyordu, takvim de bugünün adına “Today” ekler. Ürün doğruydu. İki kütüphanenin testleri artık hep 30 Aralık 2026'da koşar (`packages/core/test/fixed-day.ts`), saat akmaya devam eder. Kural: bileşen testi gerçek güne bakmaz.
+
+**Bir kez düşen, tekrarlanmayan test.** Aynı gün iki test takımı aynı anda koşarken `MultiSelect`'in “temizleyince seçim boşalır” testi bir kez düştü: ikinci “Clear” basışının olayı beklenirken görünmedi. Tek başına 3, yük altında 50 tekrarda düşmedi. Nedeni bulunmadı. Yeniden görülürse önce panelin kapanış hareketine bakılır.
