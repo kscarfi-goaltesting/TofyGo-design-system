@@ -1,0 +1,73 @@
+19:41:55.156 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:41:55.158 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:41:55.183 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:41:55.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:41:55.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+19:41:55.185 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=sound}) RUNNING
+19:41:57.525 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+19:41:57.525 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+19:42:03.523 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=sound}) COMPLETED
+19:42:03.524 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+19:42:03.525 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+19:42:03.528 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+19:42:03.528 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+19:42:03.529 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Play" is visible RUNNING
+19:42:16.371 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Play" is visible COMPLETED
+19:42:16.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Play" RUNNING
+19:42:17.777 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Play, title=, value=, text=, hintText=, resource-id=, bounds=[169,253][233,317], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=169, y=253, width=64, height=64))
+19:42:23.949 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+19:42:23.952 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 285) using hierarchy based logic for wait
+19:42:23.953 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:42:23.953 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:31.047 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:42:31.047 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Play" COMPLETED
+19:42:31.047 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Played 1" is visible RUNNING
+19:42:32.061 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Played 1" is visible COMPLETED
+19:42:32.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Listen again" is visible RUNNING
+19:42:33.017 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Listen again" is visible COMPLETED
+19:42:33.017 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot ses-1-bitti RUNNING
+19:42:33.019 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:42:33.019 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:33.320 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot ses-1-bitti COMPLETED
+19:42:33.320 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Listen again" RUNNING
+19:42:34.279 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Listen again, title=, value=, text=, hintText=, resource-id=, bounds=[169,253][233,317], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=169, y=253, width=64, height=64))
+19:42:34.988 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:42:34.989 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 285) using hierarchy based logic for wait
+19:42:34.990 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:42:34.991 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:41.009 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:42:41.010 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Listen again" COMPLETED
+19:42:41.010 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Played 2" is visible RUNNING
+19:42:42.107 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Played 2" is visible COMPLETED
+19:42:42.125 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 8000 ms RUNNING
+19:42:42.126 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 8000
+19:42:42.126 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:42:42.126 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:42.631 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:42:42.632 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:44.673 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 8000 ms COMPLETED
+19:42:44.674 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Played 2" is visible RUNNING
+19:42:45.754 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Played 2" is visible COMPLETED
+19:42:45.755 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Back 10 seconds" RUNNING
+19:42:46.695 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Back 10 seconds, title=, value=, text=, hintText=, resource-id=, bounds=[97,257][153,313], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=97, y=257, width=56, height=56))
+19:42:47.348 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:42:47.349 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (125, 285) using hierarchy based logic for wait
+19:42:47.350 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:42:47.350 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:42:49.253 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:42:49.253 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Back 10 seconds" COMPLETED
+19:42:49.254 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "Played 3" is visible RUNNING
+19:42:57.279 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "Played 3" is visible
+19:43:00.861 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:43:00.863 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:43:01.196 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "Played 3" is visible WARNED
+19:43:01.197 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Played 2" is visible RUNNING
+19:43:02.250 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Played 2" is visible COMPLETED
+19:43:02.251 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Every sound file opens|Did not open.*" is visible RUNNING
+19:43:03.277 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Every sound file opens|Did not open.*" is visible COMPLETED
+19:43:03.278 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot ses-2-dosyalar RUNNING
+19:43:03.280 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:43:03.280 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:43:03.729 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot ses-2-dosyalar COMPLETED
+19:43:03.729 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Every sound file opens" is visible RUNNING
+19:43:04.788 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Every sound file opens" is visible COMPLETED

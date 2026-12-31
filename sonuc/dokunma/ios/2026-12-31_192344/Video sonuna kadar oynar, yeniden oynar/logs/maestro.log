@@ -1,0 +1,51 @@
+19:35:56.941 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:35:56.941 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:35:56.942 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:35:56.942 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:35:56.943 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+19:35:56.943 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:35:56.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:35:56.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:35:56.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:35:56.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+19:35:56.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+19:35:58.374 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+19:35:58.374 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+19:36:00.365 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+19:36:00.366 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+19:36:00.368 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+19:36:00.368 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+19:36:00.369 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+19:36:00.369 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+19:36:13.601 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+19:36:13.601 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+19:36:13.601 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Play" RUNNING
+19:36:14.769 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Play, title=, value=, text=, hintText=, resource-id=, bounds=[169,153][233,217], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=169, y=153, width=64, height=64))
+19:36:15.911 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:36:15.921 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 185) using hierarchy based logic for wait
+19:36:15.961 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:36:15.965 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:36:25.670 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:36:25.670 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Play" COMPLETED
+19:36:25.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Watch again" is visible RUNNING
+19:36:31.981 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Watch again" is visible COMPLETED
+19:36:31.989 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot video-1-bitti RUNNING
+19:36:31.991 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:36:32.003 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:36:32.679 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot video-1-bitti COMPLETED
+19:36:32.679 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Watch again" RUNNING
+19:36:33.676 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Watch again, title=, value=, text=, hintText=, resource-id=, bounds=[169,153][233,217], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=169, y=153, width=64, height=64))
+19:36:34.529 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:36:34.530 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 185) using hierarchy based logic for wait
+19:36:34.530 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:36:34.531 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:36:42.291 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:36:42.291 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Watch again" COMPLETED
+19:36:42.291 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Watch again" is not visible RUNNING
+19:36:44.504 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Watch again" is not visible COMPLETED
+19:36:44.504 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot video-2-yeniden RUNNING
+19:36:44.505 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:36:44.506 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:36:45.076 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot video-2-yeniden COMPLETED
+19:36:45.076 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Watch again" is visible RUNNING
+19:36:48.828 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Watch again" is visible COMPLETED

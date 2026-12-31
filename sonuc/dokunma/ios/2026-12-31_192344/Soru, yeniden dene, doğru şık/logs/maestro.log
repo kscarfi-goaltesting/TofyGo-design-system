@@ -1,0 +1,69 @@
+19:38:51.329 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:38:51.371 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:38:51.372 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:38:51.372 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:38:51.372 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+19:38:51.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:38:51.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:38:51.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:38:51.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:38:51.374 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+19:38:51.374 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+19:38:52.939 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+19:38:52.940 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+19:38:55.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+19:38:55.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+19:38:55.431 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+19:38:55.431 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+19:38:55.431 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+19:38:55.432 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+19:39:05.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+19:39:05.672 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+19:39:05.673 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "a dog.*" RUNNING
+19:39:06.747 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=a dog, title=, value=radio button, unchecked, text=radio button, unchecked, hintText=, resource-id=, bounds=[24,216][378,280], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=216, width=354, height=64))
+19:39:07.418 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:39:07.419 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 248) using hierarchy based logic for wait
+19:39:07.420 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:39:07.420 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:12.132 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:39:12.133 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "a dog.*" COMPLETED
+19:39:12.134 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Not yet. Look once more." is visible RUNNING
+19:39:14.140 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Not yet. Look once more." is visible COMPLETED
+19:39:14.140 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "This one" is not visible RUNNING
+19:39:16.050 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "This one" is not visible COMPLETED
+19:39:16.051 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot soru-1-henuz-degil RUNNING
+19:39:16.054 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:39:16.055 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:16.313 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot soru-1-henuz-degil COMPLETED
+19:39:16.313 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Try again" RUNNING
+19:39:17.014 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Try again, title=, value=, text=, hintText=, resource-id=, bounds=[24,506][378,562], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=506, width=354, height=56))
+19:39:17.574 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:39:17.575 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 534) using hierarchy based logic for wait
+19:39:17.575 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:39:17.575 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:20.245 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:39:20.246 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Try again" COMPLETED
+19:39:20.247 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Not yet. Look once more." is not visible RUNNING
+19:39:21.780 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Not yet. Look once more." is not visible COMPLETED
+19:39:21.780 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*Tried" is visible RUNNING
+19:39:22.617 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*Tried" is visible COMPLETED
+19:39:22.617 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot soru-2-yeniden RUNNING
+19:39:22.619 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:39:22.620 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:22.965 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot soru-2-yeniden COMPLETED
+19:39:22.965 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "a cat.*" RUNNING
+19:39:23.794 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=a cat, title=, value=radio button, unchecked, text=radio button, unchecked, hintText=, resource-id=, bounds=[24,136][378,200], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=136, width=354, height=64))
+19:39:24.477 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:39:24.478 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 168) using hierarchy based logic for wait
+19:39:24.478 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:39:24.478 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:28.220 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:39:28.221 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "a cat.*" COMPLETED
+19:39:28.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Yes! That’s the one." is visible RUNNING
+19:39:29.064 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Yes! That’s the one." is visible COMPLETED
+19:39:29.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Next" is visible RUNNING
+19:39:29.990 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Next" is visible COMPLETED
+19:39:29.991 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot soru-3-dogru RUNNING
+19:39:29.992 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:39:29.992 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:39:30.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot soru-3-dogru COMPLETED

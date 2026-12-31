@@ -1,0 +1,63 @@
+16:59:18.907 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:59:18.907 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+16:59:18.908 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:59:18.908 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+16:59:18.909 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+16:59:18.947 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+16:59:18.947 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+16:59:18.979 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=select--long&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+16:59:21.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+16:59:21.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:59:21.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+16:59:21.940 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+16:59:21.940 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+16:59:21.940 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Şanlıurfa" RUNNING
+16:59:21.995 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Şanlıurfa, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[105,294][891,394], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=105, y=294, width=786, height=100))
+16:59:23.125 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:59:23.125 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (498, 344) using hierarchy based logic for wait
+16:59:24.718 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:59:24.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Şanlıurfa" COMPLETED
+16:59:24.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Van" is visible RUNNING
+16:59:24.762 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Van" is visible COMPLETED
+16:59:24.762 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:59:24.762 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Adana" is not visible RUNNING
+16:59:25.344 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Adana" is not visible COMPLETED
+16:59:25.344 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:59:25.344 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+16:59:25.345 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+16:59:25.345 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+16:59:25.345 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:59:25.515 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+16:59:25.515 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:59:25.757 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+16:59:25.757 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot uzun-liste RUNNING
+16:59:25.758 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:59:25.758 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:59:25.887 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot uzun-liste COMPLETED
+16:59:25.887 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Van" RUNNING
+16:59:25.960 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Van, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[63,2225][142,2283], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=63, y=2225, width=79, height=58))
+16:59:27.144 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:59:27.144 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (102, 2254) using hierarchy based logic for wait
+16:59:28.298 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:59:28.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Van" COMPLETED
+16:59:28.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+16:59:28.299 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+16:59:28.299 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+16:59:28.299 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:59:28.453 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+16:59:28.453 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:59:28.665 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+16:59:28.666 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*Van" is visible RUNNING
+16:59:28.726 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*Van" is visible COMPLETED
+16:59:28.726 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Trabzon" is not visible RUNNING
+16:59:29.263 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Trabzon" is not visible COMPLETED

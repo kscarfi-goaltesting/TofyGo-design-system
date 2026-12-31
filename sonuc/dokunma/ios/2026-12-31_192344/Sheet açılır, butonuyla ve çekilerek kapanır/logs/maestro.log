@@ -1,0 +1,64 @@
+19:30:41.333 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:30:41.334 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:30:41.334 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:30:41.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:30:41.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+19:30:41.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+19:30:41.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+19:30:41.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+19:30:41.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+19:30:41.338 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+19:30:41.338 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+19:30:50.855 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+19:30:50.855 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+19:30:57.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+19:30:57.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+19:30:57.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+19:30:57.581 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+19:30:57.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+19:30:57.581 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+19:31:45.251 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+19:31:45.253 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+19:31:45.253 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "New words" RUNNING
+19:31:46.217 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=New words, title=, value=, text=, hintText=, resource-id=, bounds=[24,86][213,142], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=86, width=189, height=56))
+19:31:47.160 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:31:47.168 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (118, 114) using hierarchy based logic for wait
+19:31:47.172 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:31:47.195 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:31:51.064 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:31:51.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "New words" COMPLETED
+19:31:51.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is visible RUNNING
+19:31:52.620 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is visible COMPLETED
+19:31:52.621 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot sheet-acik RUNNING
+19:31:52.622 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:31:52.759 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:31:53.912 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot sheet-acik COMPLETED
+19:31:53.916 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Close" RUNNING
+19:31:55.747 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Close, title=, value=, text=, hintText=, resource-id=, bounds=[342,169][390,217], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=342, y=169, width=48, height=48))
+19:31:57.573 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:31:57.576 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (366, 193) using hierarchy based logic for wait
+19:31:57.578 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:31:57.578 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:32:00.199 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:32:00.426 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Close" COMPLETED
+19:32:00.427 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is not visible RUNNING
+19:32:02.363 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is not visible COMPLETED
+19:32:02.378 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "New words" RUNNING
+19:32:03.278 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=New words, title=, value=, text=, hintText=, resource-id=, bounds=[24,86][213,142], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=86, width=189, height=56))
+19:32:04.436 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+19:32:04.437 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (118, 114) using hierarchy based logic for wait
+19:32:04.438 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+19:32:04.438 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:32:09.978 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+19:32:10.025 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "New words" COMPLETED
+19:32:10.025 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is visible RUNNING
+19:32:10.767 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is visible COMPLETED
+19:32:10.768 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction on "New words" RUNNING
+19:32:11.572 [ INFO] maestro.Maestro.swipe: Swiping DOWN from point: Point(x=179, y=194)
+19:32:14.436 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction on "New words" COMPLETED
+19:32:14.436 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is not visible RUNNING
+19:32:16.231 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is not visible COMPLETED
+19:32:16.231 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot sheet-kapali RUNNING
+19:32:16.233 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+19:32:16.234 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+19:32:16.598 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot sheet-kapali COMPLETED

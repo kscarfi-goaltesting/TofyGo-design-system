@@ -1,0 +1,60 @@
+16:58:10.740 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:58:10.740 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+16:58:10.741 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:58:10.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+16:58:10.742 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+16:58:10.772 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+16:58:10.773 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+16:58:10.789 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=sheet--default&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+16:58:13.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+16:58:13.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:58:13.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+16:58:13.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+16:58:13.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+16:58:13.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "New words" RUNNING
+16:58:13.988 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=New words, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[221,241][491,304], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=221, y=241, width=270, height=63))
+16:58:15.118 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:58:15.119 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (356, 272) using hierarchy based logic for wait
+16:58:16.609 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:58:16.610 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "New words" COMPLETED
+16:58:16.610 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is visible RUNNING
+16:58:16.635 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is visible COMPLETED
+16:58:16.635 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot sheet-acik RUNNING
+16:58:16.635 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:58:16.636 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:58:16.786 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot sheet-acik COMPLETED
+16:58:16.787 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Close" RUNNING
+16:58:16.850 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Close, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[923,431][1049,557], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[955,463][1018,526], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[955,463][1018,526], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=com.horcrux.svg.SvgView, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[966,474][1006,514], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=com.horcrux.svg.g, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[966,474][1006,514], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=yq2, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=923, y=431, width=126, height=126))
+16:58:18.044 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:58:18.044 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (986, 494) using hierarchy based logic for wait
+16:58:19.162 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:58:19.162 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Close" COMPLETED
+16:58:19.162 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is not visible RUNNING
+16:58:19.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is not visible COMPLETED
+16:58:19.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "New words" RUNNING
+16:58:19.782 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=New words, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[221,241][491,304], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=221, y=241, width=270, height=63))
+16:58:20.912 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:58:20.912 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (356, 272) using hierarchy based logic for wait
+16:58:22.065 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:58:22.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "New words" COMPLETED
+16:58:22.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is visible RUNNING
+16:58:22.127 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is visible COMPLETED
+16:58:22.127 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction on "New words" RUNNING
+16:58:22.190 [ INFO] maestro.Maestro.swipe: Swiping DOWN from point: Point(x=482, y=496)
+16:58:23.462 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction on "New words" COMPLETED
+16:58:23.462 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "suitcase.*" is not visible RUNNING
+16:58:24.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "suitcase.*" is not visible COMPLETED
+16:58:24.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot sheet-kapali RUNNING
+16:58:24.021 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:58:24.022 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:58:24.125 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot sheet-kapali COMPLETED

@@ -1,0 +1,38 @@
+16:54:32.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:54:32.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:54:32.357 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:54:32.358 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:54:32.360 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+16:54:32.360 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:54:32.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:54:32.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:54:32.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:54:32.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+16:54:32.363 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+16:54:32.363 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+16:54:32.364 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:54:32.365 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+16:54:32.366 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+16:54:32.486 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+16:54:32.488 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+16:54:32.560 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=keyboard-aware-form--overview&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+16:54:37.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+16:54:37.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:54:37.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+16:54:38.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+16:54:38.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+16:54:38.022 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Teacher.*" RUNNING
+16:54:38.332 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Teacher, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[105,1397][975,1453], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.EditText, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=105, y=1397, width=870, height=56))
+16:54:39.849 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:54:39.853 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1425) using hierarchy based logic for wait
+16:54:42.202 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:54:42.202 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Teacher.*" COMPLETED
+16:54:42.205 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text Ada RUNNING
+16:54:42.208 [ INFO] maestro.Maestro.inputText: Inputting text: Ada
+16:54:47.298 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text Ada COMPLETED
+16:54:47.298 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Create class" is visible RUNNING
+16:54:48.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Create class" is visible COMPLETED
+16:54:48.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot klavye RUNNING
+16:54:48.049 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:54:48.053 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:54:48.488 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot klavye COMPLETED

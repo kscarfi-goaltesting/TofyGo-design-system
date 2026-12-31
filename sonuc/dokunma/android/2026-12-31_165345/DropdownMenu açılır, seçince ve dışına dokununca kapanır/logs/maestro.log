@@ -1,0 +1,61 @@
+16:54:49.114 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:54:49.115 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:54:49.116 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:54:49.116 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:54:49.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+16:54:49.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+16:54:49.118 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:54:49.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+16:54:49.119 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+16:54:49.432 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+16:54:49.432 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+16:54:49.506 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=dropdown-menu--default&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+16:54:54.478 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+16:54:54.478 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:54:54.478 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+16:54:54.661 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+16:54:54.663 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+16:54:54.665 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Report" RUNNING
+16:54:54.784 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Report, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[116,233][268,291], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=116, y=233, width=152, height=58))
+16:54:56.070 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:54:56.073 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (192, 262) using hierarchy based logic for wait
+16:54:58.079 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:54:58.079 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Report" COMPLETED
+16:54:58.079 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Send to parents" is visible RUNNING
+16:54:58.507 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Send to parents" is visible COMPLETED
+16:54:58.512 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot menu-acik RUNNING
+16:54:58.512 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:54:58.519 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:54:58.938 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot menu-acik COMPLETED
+16:54:58.939 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Rename" RUNNING
+16:54:59.011 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Rename, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[157,1800][1017,1858], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=157, y=1800, width=860, height=58))
+16:55:00.170 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:55:00.171 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (587, 1829) using hierarchy based logic for wait
+16:55:01.561 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:01.562 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Rename" COMPLETED
+16:55:01.562 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Send to parents" is not visible RUNNING
+16:55:02.204 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Send to parents" is not visible COMPLETED
+16:55:02.205 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Report" RUNNING
+16:55:02.270 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Report, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[116,233][268,291], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=116, y=233, width=152, height=58))
+16:55:03.403 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:55:03.404 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (192, 262) using hierarchy based logic for wait
+16:55:04.684 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:04.684 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Report" COMPLETED
+16:55:04.684 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Send to parents" is visible RUNNING
+16:55:04.751 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Send to parents" is visible COMPLETED
+16:55:04.751 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (50%,20%) RUNNING
+16:55:04.794 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 480) using hierarchy based logic for wait
+16:55:06.007 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:06.007 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (50%,20%) COMPLETED
+16:55:06.008 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Send to parents" is not visible RUNNING
+16:55:06.602 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Send to parents" is not visible COMPLETED
+16:55:06.602 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot menu-kapali RUNNING
+16:55:06.603 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:55:06.603 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:55:06.748 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot menu-kapali COMPLETED

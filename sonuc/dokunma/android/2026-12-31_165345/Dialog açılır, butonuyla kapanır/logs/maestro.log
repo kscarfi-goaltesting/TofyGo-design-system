@@ -1,0 +1,64 @@
+16:55:30.169 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:55:30.169 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:55:30.170 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:55:30.170 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:55:30.171 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+16:55:30.171 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+16:55:30.172 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:55:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+16:55:30.173 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+16:55:30.207 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+16:55:30.207 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+16:55:30.246 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=dialog--default&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+16:55:32.289 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+16:55:32.289 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+16:55:32.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+16:55:32.324 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+16:55:32.324 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+16:55:32.324 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Rename class" RUNNING
+16:55:32.382 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Rename class, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[116,233][428,291], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=116, y=233, width=312, height=58))
+16:55:33.549 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:55:33.550 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (272, 262) using hierarchy based logic for wait
+16:55:35.085 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:35.086 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Rename class" COMPLETED
+16:55:35.086 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "New name for Class 4B" is visible RUNNING
+16:55:35.123 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "New name for Class 4B" is visible COMPLETED
+16:55:35.123 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot dialog-acik RUNNING
+16:55:35.124 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:55:35.124 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:55:35.371 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot dialog-acik COMPLETED
+16:55:35.371 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Cancel" RUNNING
+16:55:35.429 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Cancel, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[192,2182][344,2240], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=192, y=2182, width=152, height=58))
+16:55:36.615 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:55:36.616 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (268, 2211) using hierarchy based logic for wait
+16:55:37.704 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:37.704 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Cancel" COMPLETED
+16:55:37.704 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "New name for Class 4B" is not visible RUNNING
+16:55:38.261 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "New name for Class 4B" is not visible COMPLETED
+16:55:38.261 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot dialog-kapali RUNNING
+16:55:38.262 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:55:38.262 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:55:38.400 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot dialog-kapali COMPLETED
+16:55:38.400 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+16:55:38.401 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Rename class" RUNNING
+16:55:38.419 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Rename class, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[116,233][428,291], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=116, y=233, width=312, height=58))
+16:55:39.589 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+16:55:39.590 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (272, 262) using hierarchy based logic for wait
+16:55:40.705 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+16:55:40.705 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Rename class" COMPLETED
+16:55:40.705 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "New name for Class 4B" is visible RUNNING
+16:55:40.771 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "New name for Class 4B" is visible COMPLETED
+16:55:40.772 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+16:55:40.773 [ INFO] maestro.Maestro.backPress: Pressing back
+16:55:41.669 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+16:55:41.670 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "New name for Class 4B" is not visible RUNNING
+16:55:42.227 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "New name for Class 4B" is not visible COMPLETED
+16:55:42.227 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Rename class" is visible RUNNING
+16:55:42.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Rename class" is visible COMPLETED
+16:55:42.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED

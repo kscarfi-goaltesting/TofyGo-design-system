@@ -1,0 +1,3280 @@
+{
+ "unnamed": [],
+ "trees": {
+  "accordion--default": [
+   {
+    "role": "Button",
+    "name": "What is a task?",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[32,210][1049,336]"
+   },
+   {
+    "role": "Button",
+    "name": "How do I get a stamp?",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[32,362][1049,488]"
+   },
+   {
+    "role": "Button",
+    "name": "Can I stop early?",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[32,627][1049,753]"
+   }
+  ],
+  "alert--default": [],
+  "alert-dialog--default": [
+   {
+    "role": "Button",
+    "name": "Delete class",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[349,199][732,325]"
+   }
+  ],
+  "audio-button--default": [
+   {
+    "role": "Button",
+    "name": "Listen: umbrella",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][273,409]"
+   }
+  ],
+  "checkbox--default": [
+   {
+    "role": "CheckBox",
+    "name": "Show the words too",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,199][1038,325]"
+   }
+  ],
+  "chip--default": [
+   {
+    "role": "Button",
+    "name": "Animals",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][404,325]"
+   }
+  ],
+  "collapsible--default": [
+   {
+    "role": "Button",
+    "name": "Show the text",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[32,199][478,325]"
+   }
+  ],
+  "combobox--default": [
+   {
+    "role": "View",
+    "name": "City, Type a city",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,281][1017,407]"
+   }
+  ],
+  "dialog--default": [
+   {
+    "role": "Button",
+    "name": "Rename class",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][480,325]"
+   }
+  ],
+  "dropdown-menu--default": [
+   {
+    "role": "Button",
+    "name": "Report",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][404,325]"
+   }
+  ],
+  "error-summary--default": [
+   {
+    "role": "Button",
+    "name": "Class name, Write a name.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,331][975,469]"
+   },
+   {
+    "role": "Button",
+    "name": "Level, Pick a level.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,490][975,628]"
+   }
+  ],
+  "hint-button--default": [
+   {
+    "role": "Button",
+    "name": "Show a hint",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][514,325]"
+   }
+  ],
+  "hint-text--default": [],
+  "journey-map--default": [],
+  "keyboard-aware-form--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][158,325]"
+   },
+   {
+    "role": "EditText",
+    "name": "Write the word",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,507][975,563]"
+   },
+   {
+    "role": "Button",
+    "name": "Continue",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2191][1017,2274]"
+   }
+  ],
+  "loading-state--default": null,
+  "logo--default": [],
+  "match-pair--default": [
+   {
+    "role": "Button",
+    "name": "key",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][509,491]"
+   },
+   {
+    "role": "Button",
+    "name": "bread",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[572,199][1017,491]"
+   },
+   {
+    "role": "Button",
+    "name": "bread",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,533][509,825]"
+   },
+   {
+    "role": "Button",
+    "name": "key",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[572,533][1017,825]"
+   },
+   {
+    "role": "Button",
+    "name": "camera",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,867][509,1159]"
+   },
+   {
+    "role": "Button",
+    "name": "boots",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[572,867][1017,1159]"
+   },
+   {
+    "role": "Button",
+    "name": "boots",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1201][509,1493]"
+   },
+   {
+    "role": "Button",
+    "name": "camera",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[572,1201][1017,1493]"
+   }
+  ],
+  "number-input--default": [
+   {
+    "role": "Button",
+    "name": "Decrease: Daily time",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[79,297][173,391]"
+   },
+   {
+    "role": "EditText",
+    "name": "Daily time",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[252,315][324,373]"
+   },
+   {
+    "role": "Button",
+    "name": "Increase: Daily time",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[583,297][677,391]"
+   }
+  ],
+  "offline-state--default": [
+   {
+    "role": "Button",
+    "name": "Try again",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[84,2169][996,2316]"
+   }
+  ],
+  "page-header--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][158,325]"
+   }
+  ],
+  "page-preview--default": [],
+  "parent-gate--default": [
+   {
+    "role": "Button",
+    "name": "Settings",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][501,346]"
+   }
+  ],
+  "question-header--default": [
+   {
+    "role": "Button",
+    "name": "Listen to the question",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][273,409]"
+   }
+  ],
+  "range-slider--default": [],
+  "report-bars--default": [],
+  "segmented-control--default": [
+   {
+    "role": "RadioButton",
+    "name": "Easy",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[74,292][262,397]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Medium",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[262,292][527,397]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Hard",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[527,292][718,397]"
+   }
+  ],
+  "side-navigation--default": [
+   {
+    "role": "View",
+    "name": "Home",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,451][751,598]"
+   },
+   {
+    "role": "View",
+    "name": "Journey",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,619][751,766]"
+   },
+   {
+    "role": "View",
+    "name": "Games",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,787][751,934]"
+   },
+   {
+    "role": "View",
+    "name": "Passport, New stamp",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,955][751,1102]"
+   },
+   {
+    "role": "Button",
+    "name": "Make the menu narrow",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,1165][751,1312]"
+   }
+  ],
+  "skeleton--default": [],
+  "skill-progress--default": [],
+  "speak-button--default": [
+   {
+    "role": "Button",
+    "name": "Tap and say: I like cats.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[326,262][641,577]"
+   }
+  ],
+  "speech-bubble--default": [],
+  "swipe-actions--default": [
+   {
+    "role": "Button",
+    "name": "Deniz, 12 words this week",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[64,199][924,379]"
+   },
+   {
+    "role": "Button",
+    "name": "Actions for Deniz",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[924,226][1017,352]"
+   },
+   {
+    "role": "Button",
+    "name": "Print",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[1071,199][1017,379]"
+   }
+  ],
+  "table--default": [
+   {
+    "role": "View",
+    "name": "Sort by, Word list",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,302][870,428]"
+   },
+   {
+    "role": "Button",
+    "name": "Word list, ascending order",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,302][1017,428]"
+   }
+  ],
+  "tag-input--default": [
+   {
+    "role": "EditText",
+    "name": "Subjects",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,378][975,462]"
+   }
+  ],
+  "task-stars--default": [],
+  "text-field--default": [
+   {
+    "role": "EditText",
+    "name": "Email",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,389][975,453]"
+   }
+  ],
+  "toggle-button--default": [
+   {
+    "role": "Button",
+    "name": "Captions",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][514,346]"
+   }
+  ],
+  "toolbar--default": [
+   {
+    "role": "Button",
+    "name": "Pin",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][189,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Edit",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[210,199][336,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Make a copy",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[357,199][483,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Share",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[504,199][630,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Print",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[693,199][819,325]"
+   },
+   {
+    "role": "Button",
+    "name": "More actions",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[840,199][966,325]"
+   }
+  ],
+  "video-player--default": [
+   {
+    "role": "Button",
+    "name": "Play",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[457,384][625,552]"
+   }
+  ],
+  "ekranlar-cevap--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,199][147,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Listen to the talk",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,388][273,598]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "umbrella",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,862][517,1282]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "suitcase",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[559,862][1013,1282]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "hat",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1324][517,1744]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "key",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[559,1324][1013,1744]"
+   }
+  ],
+  "ekranlar-sinif-formu--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][158,325]"
+   },
+   {
+    "role": "EditText",
+    "name": "Class name",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[168,738][912,794]"
+   },
+   {
+    "role": "View",
+    "name": "Level, Pick one",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,974][954,1100]"
+   },
+   {
+    "role": "View",
+    "name": "Topics, optional, Pick one or more",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,1322][954,1448]"
+   },
+   {
+    "role": "View",
+    "name": "Term, optional, First day to last day",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,1593][954,1719]"
+   },
+   {
+    "role": "EditText",
+    "name": "Note for families, optional",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[168,1946][912,2202]"
+   },
+   {
+    "role": "Button",
+    "name": "Save the class",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,2269][557,2395]"
+   }
+  ],
+  "ekranlar-sinif--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[933,178][1038,283]"
+   },
+   {
+    "role": "Button",
+    "name": "Back to Classes",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,448][294,532]"
+   },
+   {
+    "role": "Button",
+    "name": "Invite",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[696,553][1017,679]"
+   },
+   {
+    "role": "View",
+    "name": "Children",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,835][335,961]"
+   },
+   {
+    "role": "View",
+    "name": "Tasks",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[335,835][547,961]"
+   },
+   {
+    "role": "View",
+    "name": "Files",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[547,835][739,961]"
+   },
+   {
+    "role": "View",
+    "name": "History",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[739,835][984,961]"
+   },
+   {
+    "role": "EditText",
+    "name": "Find a child",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,1055][828,1119]"
+   },
+   {
+    "role": "Button",
+    "name": "Print",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,1024][1017,1150]"
+   },
+   {
+    "role": "Button",
+    "name": "Filters",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1192][395,1318]"
+   },
+   {
+    "role": "Button",
+    "name": "Ada, The blue boat",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1360][870,1549]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Ada",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,1392][1017,1518]"
+   },
+   {
+    "role": "Button",
+    "name": "Arda, At the market",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1570][870,1759]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Arda",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,1602][1017,1728]"
+   },
+   {
+    "role": "Button",
+    "name": "Bora, The school trip",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1780][870,1969]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Bora",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,1812][1017,1938]"
+   },
+   {
+    "role": "Button",
+    "name": "Can, At the market",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1990][870,2143]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Can",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,2022][1017,2143]"
+   },
+   {
+    "role": "Button",
+    "name": "Ceren, At the market",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2200][870,2143]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Ceren",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,2232][1017,2143]"
+   },
+   {
+    "role": "Button",
+    "name": "Give a task to the class",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2211][1017,2337]"
+   }
+  ],
+  "ekranlar-ebeveyn-raporu--default": [
+   {
+    "role": "RadioButton",
+    "name": "This week",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[74,400][540,505]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Last week",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[540,400][1007,505]"
+   },
+   {
+    "role": "Button",
+    "name": "The school trip, Wednesday, 8 of 10",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[95,2094][984,2274]"
+   },
+   {
+    "role": "Button",
+    "name": "The blue boat, Tuesday, Finished",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[95,2295][984,2400]"
+   }
+  ],
+  "ekranlar-oyunlar--default": [
+   {
+    "role": "Button",
+    "name": "Say hi to Tofy",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[765,199][1017,418]"
+   },
+   {
+    "role": "Button",
+    "name": "Flashcards, Turn a card.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,481][518,985]"
+   },
+   {
+    "role": "Button",
+    "name": "Memory Game, Find two cards.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[560,481][1015,985]"
+   },
+   {
+    "role": "Button",
+    "name": "Match the Words, Find each pair.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1027][518,1531]"
+   },
+   {
+    "role": "Button",
+    "name": "Spell Sprint, Build a word.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[560,1027][1015,1531]"
+   },
+   {
+    "role": "Button",
+    "name": "Hidden Objects, Look for hidden things.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1573][518,2127]"
+   },
+   {
+    "role": "Button",
+    "name": "Story Order, What comes first?",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[560,1573][1015,2127]"
+   },
+   {
+    "role": "Button",
+    "name": "The school trip, Listen",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2301][903,2400]"
+   },
+   {
+    "role": "Button",
+    "name": "A morning in Istanbul, Watch",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[945,2301][1080,2400]"
+   }
+  ],
+  "ekranlar-pasaport--default": [
+   {
+    "role": "Button",
+    "name": "Stamp it",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1965][785,2101]"
+   },
+   {
+    "role": "View",
+    "name": "Today",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,2127][326,2337]"
+   },
+   {
+    "role": "View",
+    "name": "Passport",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[347,2127][701,2337]"
+   },
+   {
+    "role": "View",
+    "name": "Journey",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[722,2127][1059,2337]"
+   }
+  ],
+  "ekranlar-soru--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,199][147,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Listen to the talk",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,709][273,919]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "A school trip",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1093][1015,1282]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "A science fair",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1324][1015,1513]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "A sports game",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1555][1015,1744]"
+   }
+  ],
+  "ekranlar-konusma--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,199][147,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Listen to the question",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,388][273,598]"
+   },
+   {
+    "role": "Button",
+    "name": "Tap and say: umbrella",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[382,1614][697,1929]"
+   }
+  ],
+  "activity-row--default": [],
+  "avatar--default": [],
+  "badge--default": [],
+  "button-group--default": [
+   {
+    "role": "Button",
+    "name": "Smaller",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][401,346]"
+   },
+   {
+    "role": "Button",
+    "name": "Bigger",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[406,199][716,346]"
+   }
+  ],
+  "calendar--default": [
+   {
+    "role": "Button",
+    "name": "Previous month",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][189,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Month: December",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[227,210][548,315]"
+   },
+   {
+    "role": "Button",
+    "name": "Year: 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[569,210][782,315]"
+   },
+   {
+    "role": "Button",
+    "name": "Next month",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[819,199][945,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Tuesday, December 1, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,423][315,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Wednesday, December 2, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,423][441,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Thursday, December 3, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[441,423][567,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Friday, December 4, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,423][693,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Saturday, December 5, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[693,423][819,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Sunday, December 6, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[819,423][945,549]"
+   },
+   {
+    "role": "Button",
+    "name": "Monday, December 7, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,549][189,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Tuesday, December 8, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,549][315,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Wednesday, December 9, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,549][441,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Thursday, December 10, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[441,549][567,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Friday, December 11, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,549][693,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Saturday, December 12, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[693,549][819,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Sunday, December 13, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[819,549][945,675]"
+   },
+   {
+    "role": "Button",
+    "name": "Monday, December 14, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,675][189,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Tuesday, December 15, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,675][315,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Wednesday, December 16, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,675][441,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Thursday, December 17, 2026",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[441,675][567,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Friday, December 18, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,675][693,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Saturday, December 19, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[693,675][819,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Sunday, December 20, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[819,675][945,801]"
+   },
+   {
+    "role": "Button",
+    "name": "Monday, December 21, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,801][189,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Tuesday, December 22, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,801][315,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Wednesday, December 23, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,801][441,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Thursday, December 24, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[441,801][567,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Friday, December 25, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,801][693,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Saturday, December 26, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[693,801][819,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Sunday, December 27, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[819,801][945,927]"
+   },
+   {
+    "role": "Button",
+    "name": "Monday, December 28, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,927][189,1053]"
+   },
+   {
+    "role": "Button",
+    "name": "Tuesday, December 29, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,927][315,1053]"
+   },
+   {
+    "role": "Button",
+    "name": "Wednesday, December 30, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,927][441,1053]"
+   },
+   {
+    "role": "Button",
+    "name": "Thursday, December 31, 2026, Today",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[441,927][567,1053]"
+   }
+  ],
+  "card--default": [],
+  "celebration--default": [
+   {
+    "role": "Button",
+    "name": "Continue",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[84,2170][996,2317]"
+   }
+  ],
+  "child-row--default": [
+   {
+    "role": "Button",
+    "name": "Deniz, Finished London, yesterday",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[95,262][986,451]"
+   }
+  ],
+  "context-menu--default": [
+   {
+    "role": "Button",
+    "name": "Class 4B, 24 children",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][870,379]"
+   },
+   {
+    "role": "Button",
+    "name": "More for Class 4B",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[891,226][1017,352]"
+   }
+  ],
+  "copy-button--default": [
+   {
+    "role": "Button",
+    "name": "Copy class code",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][618,325]"
+   }
+  ],
+  "day-done--default": [
+   {
+    "role": "Button",
+    "name": "Bye, Tofy",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[84,2148][996,2316]"
+   }
+  ],
+  "empty-state--default": [
+   {
+    "role": "Button",
+    "name": "Pick a city",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[336,646][744,793]"
+   }
+  ],
+  "field-message--default": [],
+  "file-upload--default": [
+   {
+    "role": "Button",
+    "name": "Class list: Choose a file, CSV or PDF · Up to 10 MB",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,358][1017,866]"
+   }
+  ],
+  "filter-bar--default": [
+   {
+    "role": "Button",
+    "name": "Filters",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][395,325]"
+   }
+  ],
+  "form--default": [
+   {
+    "role": "EditText",
+    "name": "Class name",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,316][975,372]"
+   },
+   {
+    "role": "View",
+    "name": "Level, Pick one",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,552][1017,678]"
+   },
+   {
+    "role": "Button",
+    "name": "Save the class",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,741][494,867]"
+   }
+  ],
+  "grid--default": [],
+  "hidden-object--default": [
+   {
+    "role": "Button",
+    "name": "teapot",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,945][367,1071]"
+   },
+   {
+    "role": "Button",
+    "name": "sun",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[388,945][625,1071]"
+   },
+   {
+    "role": "Button",
+    "name": "chair",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[646,945][916,1071]"
+   },
+   {
+    "role": "Button",
+    "name": "boat",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1092][322,1218]"
+   }
+  ],
+  "icon-button--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][210,346]"
+   }
+  ],
+  "image--default": [],
+  "label--default": [],
+  "language-switch--default": [
+   {
+    "role": "RadioButton",
+    "name": "English",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[74,292][323,397]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Türkçe",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[323,292][556,397]"
+   }
+  ],
+  "learning-image--default": [],
+  "list-item--default": [
+   {
+    "role": "Button",
+    "name": "Memory Game",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[32,199][1049,346]"
+   }
+  ],
+  "pagination--default": [
+   {
+    "role": "Button",
+    "name": "Previous page",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[288,199][414,325]"
+   },
+   {
+    "role": "Button",
+    "name": "Next page",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[666,199][792,325]"
+   }
+  ],
+  "passport-page--default": [],
+  "pin-input--default": [
+   {
+    "role": "EditText",
+    "name": "Class code",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,358][630,505]"
+   }
+  ],
+  "popover--default": [
+   {
+    "role": "Button",
+    "name": "About this word",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][688,346]"
+   }
+  ],
+  "progress-bar--default": [],
+  "pull-to-refresh--default": [
+   {
+    "role": "Button",
+    "name": "Refresh",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[638,389][1017,494]"
+   },
+   {
+    "role": "Button",
+    "name": "Deniz, 12 words this week",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,526][1017,706]"
+   },
+   {
+    "role": "Button",
+    "name": "Ada, 9 words this week",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,727][1017,907]"
+   },
+   {
+    "role": "Button",
+    "name": "Can, 15 words this week",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,928][1017,1108]"
+   },
+   {
+    "role": "Button",
+    "name": "Elif, 7 words this week",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1129][1017,1309]"
+   }
+  ],
+  "radio-group--default": [
+   {
+    "role": "RadioButton",
+    "name": "Easy, 1 of 3",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,281][1038,407]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Medium, 2 of 3",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,428][1038,554]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Hard, 3 of 3",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,575][1038,701]"
+   }
+  ],
+  "safe-area-screen--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][158,325]"
+   }
+  ],
+  "scene-card--default": [
+   {
+    "role": "Button",
+    "name": "Listen to the talk",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,526][273,736]"
+   }
+  ],
+  "screen-transition--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[253,2127][521,2274]"
+   },
+   {
+    "role": "Button",
+    "name": "Next",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[563,2127][827,2274]"
+   }
+  ],
+  "slider--default": [],
+  "sound-welcome--default": [
+   {
+    "role": "Button",
+    "name": "Hear a sound",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[261,1651][820,1798]"
+   },
+   {
+    "role": "Button",
+    "name": "Turn sounds on",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[84,1882][996,2029]"
+   },
+   {
+    "role": "Button",
+    "name": "Not now",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[84,2071][996,2218]"
+   }
+  ],
+  "spell-row--default": [
+   {
+    "role": "Button",
+    "name": "Listen",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[435,199][645,409]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter 1 of 5, empty",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[183,472][309,619]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter 2 of 5, empty",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[330,472][456,619]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter 3 of 5, empty",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[477,472][603,619]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter 4 of 5, empty",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[624,472][750,619]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter 5 of 5, empty",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[771,472][897,619]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter a",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[183,682][309,829]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter r",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[330,682][456,829]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter d",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[477,682][603,829]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter e",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[624,682][750,829]"
+   },
+   {
+    "role": "Button",
+    "name": "Letter b",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[771,682][897,829]"
+   }
+  ],
+  "split-view--default": [
+   {
+    "role": "Button",
+    "name": "Deniz, 12 words",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][1017,379]"
+   },
+   {
+    "role": "Button",
+    "name": "Ada, 9 words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,400][1017,580]"
+   },
+   {
+    "role": "Button",
+    "name": "Can, 15 words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,601][1017,781]"
+   }
+  ],
+  "stamp--default": [],
+  "stamp-press--default": [
+   {
+    "role": "Button",
+    "name": "Stamp it",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[147,1802][701,1949]"
+   }
+  ],
+  "stepper--default": [],
+  "switch--default": [
+   {
+    "role": "Switch",
+    "name": "Sound",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,199][1038,325]"
+   }
+  ],
+  "tabs--default": [
+   {
+    "role": "View",
+    "name": "Stamps",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][316,325]"
+   },
+   {
+    "role": "View",
+    "name": "Words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[316,199][539,325]"
+   },
+   {
+    "role": "View",
+    "name": "Days",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[539,199][731,325]"
+   }
+  ],
+  "textarea--default": [
+   {
+    "role": "EditText",
+    "name": "What did you see?",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,363][975,618]"
+   }
+  ],
+  "theme-switch--default": [
+   {
+    "role": "RadioButton",
+    "name": "Light",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[74,292][272,397]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Dark",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[272,292][461,397]"
+   },
+   {
+    "role": "RadioButton",
+    "name": "Automatic",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[461,292][775,397]"
+   }
+  ],
+  "timestamp--default": [],
+  "toast--default": [
+   {
+    "role": "Button",
+    "name": "Close",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[832,246][937,351]"
+   }
+  ],
+  "tooltip--default": [
+   {
+    "role": "Button",
+    "name": "More info",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][168,304]"
+   }
+  ],
+  "visually-hidden--default": [],
+  "ekranlar-gun-sonu--default": [
+   {
+    "role": "Button",
+    "name": "Finish the day",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2106][1017,2274]"
+   }
+  ],
+  "ekranlar-aile-hesabi--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,628][158,754]"
+   },
+   {
+    "role": "Button",
+    "name": "Start",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,1616][954,1784]"
+   }
+  ],
+  "ekranlar-ayarlar--default": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][158,325]"
+   },
+   {
+    "role": "Switch",
+    "name": "Sound effects",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,563][975,737]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Sound effects",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,758][386,884]"
+   },
+   {
+    "role": "Switch",
+    "name": "Vibration",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,995][975,1169]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Vibration",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,1190][386,1316]"
+   },
+   {
+    "role": "Switch",
+    "name": "Music",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,1426][975,1600]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Music",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[126,1621][386,1747]"
+   },
+   {
+    "role": "Switch",
+    "name": "Remind me once a day",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,2229][975,2400]"
+   }
+  ],
+  "ekranlar-ogretmen-paneli--default": [
+   {
+    "role": "CheckBox",
+    "name": "Select all rows",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,642][179,716]"
+   },
+   {
+    "role": "Button",
+    "name": "Sort by Child, Child, ascending order",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[221,604][412,688]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Ada, Last task: The blue boat, Words to look at again: island, seal",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,776][1017,962]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Bora, Last task: The school trip, Words to look at again: ticket",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,965][1017,1151]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Ceren, Last task: The blue boat",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1154][1017,1340]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Deniz, Last task: The school trip, Words to look at again: museum, map",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1343][1017,1529]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Efe, Last task: At the market, Words to look at again: please, bread",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1532][1017,1718]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Select Leyla, Last task: The blue boat, Words to look at again: letter",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1721][1017,1886]"
+   },
+   {
+    "role": "Button",
+    "name": "Give a task to 6 children",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1954][1017,2080]"
+   },
+   {
+    "role": "View",
+    "name": "Class",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,2169][352,2337]"
+   },
+   {
+    "role": "View",
+    "name": "Report",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[373,2169][707,2337]"
+   },
+   {
+    "role": "View",
+    "name": "To print",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[728,2169][1059,2337]"
+   }
+  ],
+  "ekranlar-karsilama--default": [
+   {
+    "role": "Button",
+    "name": "Open it",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,2106][1017,2274]"
+   }
+  ],
+  "action-bar--default": [
+   {
+    "role": "Button",
+    "name": "Check",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,204][1017,351]"
+   }
+  ],
+  "answer-option--default": [
+   {
+    "role": "RadioButton",
+    "name": "a cat",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][1017,367]"
+   }
+  ],
+  "app-opening--default": [
+   {
+    "role": "ViewGroup",
+    "name": "TofyGo",
+    "from": "text",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[0,136][1080,2400]"
+   }
+  ],
+  "aspect-ratio--default": [],
+  "audio-player--default": [
+   {
+    "role": "Button",
+    "name": "Back 10 seconds",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[267,587][414,734]"
+   },
+   {
+    "role": "Button",
+    "name": "Play",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[456,576][624,744]"
+   },
+   {
+    "role": "Button",
+    "name": "Forward 10 seconds",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[666,587][813,734]"
+   },
+   {
+    "role": "Button",
+    "name": "Speed, 1×",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,786][323,912]"
+   },
+   {
+    "role": "Button",
+    "name": "Show the words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[497,786][975,912]"
+   }
+  ],
+  "avatar-group--default": [],
+  "banner--default": [],
+  "breadcrumbs--default": [
+   {
+    "role": "Button",
+    "name": "Back to Class 4B",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,199][345,304]"
+   }
+  ],
+  "carousel--default": [
+   {
+    "role": "Button",
+    "name": "Previous",
+    "from": "label",
+    "state": [
+     "focusable"
+    ],
+    "bounds": "[236,974][383,1121]"
+   },
+   {
+    "role": "Button",
+    "name": "Next",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[698,974][845,1121]"
+   }
+  ],
+  "checkbox-group--default": [
+   {
+    "role": "CheckBox",
+    "name": "Songs",
+    "from": "label",
+    "state": [
+     "checkable",
+     "checked",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,281][1038,407]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Photos",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,428][1038,554]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Maps",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,575][1038,701]"
+   },
+   {
+    "role": "CheckBox",
+    "name": "Games",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,722][1038,848]"
+   }
+  ],
+  "coach-mark--default": [
+   {
+    "role": "Button",
+    "name": "Listen",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[349,199][731,346]"
+   }
+  ],
+  "date-picker--default": [
+   {
+    "role": "EditText",
+    "name": "Report day",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,312][876,376]"
+   },
+   {
+    "role": "Button",
+    "name": "Open the calendar: Report day",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[896,297][991,391]"
+   }
+  ],
+  "date-range-picker--default": [
+   {
+    "role": "View",
+    "name": "Report days, Dec 1 to Dec 23, 2026",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,281][1017,407]"
+   }
+  ],
+  "description-list--default": [],
+  "divider--default": [],
+  "fieldset--default": [
+   {
+    "role": "EditText",
+    "name": "First name",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,504][975,560]"
+   },
+   {
+    "role": "EditText",
+    "name": "School, optional",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,775][975,831]"
+   }
+  ],
+  "flash-card--default": [
+   {
+    "role": "Button",
+    "name": "Front side. umbrella",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][1017,1249]"
+   }
+  ],
+  "fold-card--default": [
+   {
+    "role": "Button",
+    "name": "Change Note for families",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[712,231][986,357]"
+   }
+  ],
+  "game-card--default": [
+   {
+    "role": "Button",
+    "name": "Flashcards, Turn a card. Say the word.",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][903,703]"
+   }
+  ],
+  "icon--default": [],
+  "indicator--default": [
+   {
+    "role": "Button",
+    "name": "Passport",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][210,346]"
+   }
+  ],
+  "ink-counter--default": [],
+  "lesson-progress--default": [],
+  "letter-tile--default": [
+   {
+    "role": "Button",
+    "name": "Letter b",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][189,346]"
+   }
+  ],
+  "memory-tile--default": [
+   {
+    "role": "Button",
+    "name": "Card 3 of 8, closed",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][588,535]"
+   }
+  ],
+  "multi-select--default": [
+   {
+    "role": "View",
+    "name": "Listening days, Pick one or more",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,281][1017,407]"
+   }
+  ],
+  "navigation-bar--default": [
+   {
+    "role": "View",
+    "name": "Home",
+    "from": "label",
+    "state": [
+     "selected",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[21,162][242,372]"
+   },
+   {
+    "role": "View",
+    "name": "Journey",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[263,162][515,372]"
+   },
+   {
+    "role": "View",
+    "name": "Games",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[536,162][768,372]"
+   },
+   {
+    "role": "View",
+    "name": "Passport",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[789,162][1059,372]"
+   }
+  ],
+  "number-pad--default": [
+   {
+    "role": "EditText",
+    "name": "Your answer",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,306][756,403]"
+   },
+   {
+    "role": "Button",
+    "name": "1",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,449][294,596]"
+   },
+   {
+    "role": "Button",
+    "name": "2",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,449][546,596]"
+   },
+   {
+    "role": "Button",
+    "name": "3",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,449][798,596]"
+   },
+   {
+    "role": "Button",
+    "name": "4",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,617][294,764]"
+   },
+   {
+    "role": "Button",
+    "name": "5",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,617][546,764]"
+   },
+   {
+    "role": "Button",
+    "name": "6",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,617][798,764]"
+   },
+   {
+    "role": "Button",
+    "name": "7",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,785][294,932]"
+   },
+   {
+    "role": "Button",
+    "name": "8",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,785][546,932]"
+   },
+   {
+    "role": "Button",
+    "name": "9",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,785][798,932]"
+   },
+   {
+    "role": "Button",
+    "name": "0",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[315,953][546,1100]"
+   },
+   {
+    "role": "Button",
+    "name": "Delete",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[567,953][798,1100]"
+   }
+  ],
+  "password-field--default": [
+   {
+    "role": "EditText",
+    "name": "Password",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,312][876,376]"
+   },
+   {
+    "role": "Button",
+    "name": "Show password",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[896,297][991,391]"
+   }
+  ],
+  "process-frames--default": [],
+  "qrcode--default": [],
+  "report-card--default": [
+   {
+    "role": "Button",
+    "name": "Open lesson",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[168,1707][553,1833]"
+   }
+  ],
+  "scroll-area--default": [],
+  "search-field--default": [
+   {
+    "role": "EditText",
+    "name": "Search words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[189,312][975,376]"
+   }
+  ],
+  "select--default": [
+   {
+    "role": "View",
+    "name": "Your city, Pick a city",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,281][1017,407]"
+   }
+  ],
+  "sheet--default": [
+   {
+    "role": "Button",
+    "name": "New words",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,199][564,346]"
+   }
+  ],
+  "sound-settings--default": [
+   {
+    "role": "Switch",
+    "name": "Sound effects",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,199][1038,373]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Sound effects",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,394][323,520]"
+   },
+   {
+    "role": "Switch",
+    "name": "Vibration",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,631][1038,805]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Vibration",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,826][323,952]"
+   },
+   {
+    "role": "Switch",
+    "name": "Music",
+    "from": "label",
+    "state": [
+     "checkable",
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[42,1062][1038,1236]"
+   },
+   {
+    "role": "Button",
+    "name": "Try: Music",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[63,1257][323,1383]"
+   }
+  ],
+  "spinner--default": null,
+  "time-picker--default": [
+   {
+    "role": "EditText",
+    "name": "Reminder",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[105,312][876,376]"
+   },
+   {
+    "role": "Button",
+    "name": "Open the list of times: Reminder",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[896,297][991,391]"
+   }
+  ],
+  "timeline--default": [],
+  "visited-days--default": [],
+  "waveform--default": [],
+  "word-card--default": []
+ }
+}
