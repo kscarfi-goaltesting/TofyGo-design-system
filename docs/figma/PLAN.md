@@ -41,14 +41,14 @@ Kullanıcı bazı varyantların kaydığını söyledi. Önceki denetim ağaçta
 | Ölçüm | Kapsam | Sonuç |
 |---|---|---|
 | Varyantın yeri | 135 küme, 5.165 varyant | Binme, taşma ve başlık çakışması 0 |
-| Kodla piksel karşılaştırması | 138 bileşen, 5.151 varyant | 78'i farklı çıktı. Gerçek kusurlar düzeltildi, kalanı "Bilinen farklar"da |
+| Kodla piksel karşılaştırması | 138 bileşen, 5.165 varyant | 78'i farklı çıktı. Gerçek kusurlar düzeltildi, kalanı "Bilinen farklar"da |
 | Bağlar | 82.617 katman, 10.635 kopya | Bağsız renk, kopuk kopya, stilsiz yazı ve efekt 0 |
 | Değişkenler | 8 koleksiyon | Kopuk takma ad, açıklamasız ve yinelenen 0 |
 | Varsayılan varyant | 135 küme | 70'inde yanlış hâl varsayılandı, düzeltildi |
 | Belge sayfaları | 150 sayfa | Binen ve taşan yazı 0. Boş resim ve boş örnekler dolduruldu |
 | Gözle bakılan | 130 bileşenin açık ve koyu telefonu, 13 ekran | Bulunanlar düzeltildi |
 
-Eksik varsayılan hâl dört kümede eklendi: CharacterStage, EmptyState, MemoryTile ve SceneCard. Piksel karşılaştırması bu dördü yenilenmeden önce koşuldu, sonra tablolarına gözle bakıldı. `haller.ts` bütün bileşenlerde koşulmadı.
+Eksik varsayılan hâl dört kümede eklendi: CharacterStage, EmptyState, MemoryTile ve SceneCard. Bu dördü ve Divider yenilendikten sonra 164 varyantı yeniden karşılaştırıldı. Kalan fark kenar yumuşatması ile `EmptyState` `lg` başlığının satır kırılmasıdır. `haller.ts` bütün bileşenlerde koşulmadı.
 
 Pilottan sonra durulmaz: kullanıcı 29 Aralık'ta "Figma plugin'inin her şeyi yapmasına izin veriyorum. Onay istemene gerek yok" dedi. Kütüphaneyi yine kendisi yayımlar.
 
@@ -240,7 +240,7 @@ Görünüşü değiştirdiği hâlde kümeye girmeyen prop'lar ve nedenleri:
 
 **31 Aralık testinde elle düzeltilenler:**
 
-- CharacterStage'in `fill` varyantındaki çizim: 160 × 160, zemine yaslı. Kodun sahnesinde kabın boyu sıfır olduğu için betik onu boş çizer.
+- CharacterStage'in `fill` varyantındaki çizim: 160 × 160, zemine yaslı. Kod, boyu belli olmayan kapta karakteri boş çizer; bu, bileşenin açık kusurudur. Boyu 128 px verilen kapta Figma ile aynıdır.
 - İstanbul pozunu gösteren kopyalar: Celebration, EmptyState ve Tofy sayfasında `pose=istanbul` varyantına bağlıdır.
 - Image belgesindeki 15, AspectRatio belgesindeki 13 ve Form belgesindeki 5 örnek. Çizim bütün görünür, boş oranın zemini vardır, formda alan ve düğme durur.
 - Ses sayfasının telefonu, Harita ve İlkeler sayfalarındaki resimler, hareket karelerinin kartları.

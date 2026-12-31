@@ -18,7 +18,9 @@ const stage = await openStage();
 for (const name of names) {
   try {
     const variants = sets.get(name)!.v;
-    await stage.open(name, 'light', needed[name], false, sets.get(name)!.kapali);
+    // Kapalı parça kalkınca basılan parça değişebilir: ek hâl, durumlu adıyla da istenir.
+    const extra = (needed[name] ?? []).flatMap((key) => (key.includes('state=') ? [key] : [key, `${key}, state=default`]));
+    await stage.open(name, 'light', extra, false, sets.get(name)!.kapali);
     const { spec, combos } = await stage.page.evaluate(() => window.about());
     await stage.force(spec, combos);
     // Tema denemesinde yeniden kurulan çizimler inene kadar beklenir.

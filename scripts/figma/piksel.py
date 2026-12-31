@@ -27,7 +27,9 @@ def run(entry):
     name = entry['name']
     if not os.path.exists(f'{code}/{name}.json') or not os.path.exists(f'{sheets}/{name}.png'):
         return name, None
-    sheet = np.asarray(Image.open(f'{sheets}/{name}.png').convert('RGB'), dtype=np.int16)
+    # Figma'nın görüntüsü saydam gelebilir: kod da beyaz zeminde çekilir.
+    drawing = Image.open(f'{sheets}/{name}.png').convert('RGBA')
+    sheet = np.asarray(Image.alpha_composite(Image.new('RGBA', drawing.size, 'white'), drawing).convert('RGB'), dtype=np.int16)
     drawn = {one['id']: one for one in json.load(open(f'{code}/{name}.json'))}
     found = []
     for spot in entry['v']:

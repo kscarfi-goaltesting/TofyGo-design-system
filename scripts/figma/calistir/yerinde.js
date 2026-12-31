@@ -275,6 +275,14 @@ const fixes = {
     c.layoutSizingVertical = 'FIXED';
     c.setBoundVariable('height', await measured(48));
   },
+  /** Onay işareti odak halkasının üstündedir. */
+  async MemoryTile(c, q) {
+    if (q.state !== 'focus') return;
+    const ring = one(c, 'focus-ring');
+    const { x, y } = ring;
+    ring.parent.insertChild(0, ring);
+    absolute(ring, x, y);
+  },
   async Chip(c, q) {
     if (q.onRemove !== 'true' || q.selected !== 'false' || q.icon !== 'false') return;
     const main = one(c, 'main');

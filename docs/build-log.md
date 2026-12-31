@@ -952,3 +952,5 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *`resetOverrides` ölçüyü de sildi.* Yazıyı düzeltmek isterken kopyaların eni ve boyu gitti. Kural: kopyada yalnızca değişen alan yazılır.
 - *Eski kopya eski bağı tuttu.* Ana bileşenin içindeki resim bağı çözülünce belgedeki kopyalar eski resimde kaldı. Kural: ana bileşen değişince kopyalarına da bakılır.
 - *Geç yüklenen resim boş alındı.* Kural: okuyucu resimler çözülünce ölçer.
+- *Saydam görüntü siyah sayıldı.* Karşılaştırma bütün varyantları farklı gösterdi. `piksel.py` Figma'nın görüntüsünü önce beyaza oturtur.
+- *Boş sahne gerçek kusurmuş.* `CharacterStage`'in `fill` boyu, yüksekliği belli olmayan kapta Chromium'da hiç çizilmiyor. Sahnenin hatası sanılmıştı, Storybook'ta da aynı çıktı. Henüz düzeltilmedi.
